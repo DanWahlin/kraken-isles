@@ -171,7 +171,7 @@
       "source": {
         "chapter": "00-quick-start",
         "anchor": "step-1-test-copilot-cli",
-        "hash": "649949ce4cdf"
+        "hash": "93cad39d324f"
       }
     },
     {
@@ -202,7 +202,7 @@
       "source": {
         "chapter": "00-quick-start",
         "anchor": "step-3-try-copilot-cli-with-the-book-app",
-        "hash": "e678d7b74781"
+        "hash": "dab303608fc6"
       }
     },
     {
@@ -238,7 +238,7 @@
       "source": {
         "chapter": "00-quick-start",
         "anchor": "verify-it-works",
-        "hash": "462ed4890cd9"
+        "hash": "7c9995725c73"
       }
     },
     {
@@ -532,7 +532,7 @@
       "source": {
         "chapter": "00-quick-start",
         "anchor": "step-1-test-copilot-cli",
-        "hash": "649949ce4cdf"
+        "hash": "93cad39d324f"
       }
     },
     {
@@ -543,7 +543,7 @@
       "source": {
         "chapter": "00-quick-start",
         "anchor": "step-3-try-copilot-cli-with-the-book-app",
-        "hash": "e678d7b74781"
+        "hash": "dab303608fc6"
       }
     },
     {
@@ -735,42 +735,42 @@
     "cli.juno.brief.01": {
       "chapter": "00-quick-start",
       "anchor": "verify-it-works",
-      "hash": "462ed4890cd9"
+      "hash": "7c9995725c73"
     },
     "cli.juno.brief.02": {
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
-      "hash": "649949ce4cdf"
+      "hash": "93cad39d324f"
     },
     "cli.juno.hatch.01": {
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
-      "hash": "649949ce4cdf"
+      "hash": "93cad39d324f"
     },
     "cli.juno.hatch.feedback.01": {
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
-      "hash": "649949ce4cdf"
+      "hash": "93cad39d324f"
     },
     "cli.juno.reply.01": {
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
-      "hash": "649949ce4cdf"
+      "hash": "93cad39d324f"
     },
     "cli.juno.reply.02": {
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
-      "hash": "649949ce4cdf"
+      "hash": "93cad39d324f"
     },
     "cli.juno.reply.03": {
       "chapter": "00-quick-start",
       "anchor": "step-3-try-copilot-cli-with-the-book-app",
-      "hash": "e678d7b74781"
+      "hash": "dab303608fc6"
     },
     "cli.juno.reply.04": {
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
-      "hash": "649949ce4cdf"
+      "hash": "93cad39d324f"
     }
   }
 }
