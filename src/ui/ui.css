@@ -2246,6 +2246,11 @@ html.reduced-motion .ci-quality-option {
 }
 
 /* The opening (docs/specs/OPENING-living-chart.md): the cabin and living chart play under this. */
+/* Raise the app shell above the veil; its fixed-position stacking context traps child layers. */
+html.ci-opening-active #ui:has(.ci-screen-voyage-loading) {
+  z-index: 8;
+}
+
 .ci-opening {
   position: absolute;
   inset: 0;
