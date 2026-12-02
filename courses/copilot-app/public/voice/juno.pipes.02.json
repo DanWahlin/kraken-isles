@@ -1,0 +1,97 @@
+{
+  "id": "juno.pipes.02",
+  "speaker": "Juno",
+  "text": "One job’s a command, Captain, and one’s a request. Each fitting on the rail carries one of them.",
+  "words": [
+    {
+      "word": "One",
+      "start": 0,
+      "end": 0.3
+    },
+    {
+      "word": "job’s",
+      "start": 0.3,
+      "end": 0.6
+    },
+    {
+      "word": "a",
+      "start": 0.6,
+      "end": 0.71
+    },
+    {
+      "word": "command",
+      "start": 0.71,
+      "end": 1.33
+    },
+    {
+      "word": "Captain",
+      "start": 1.33,
+      "end": 2.04
+    },
+    {
+      "word": "and",
+      "start": 2.04,
+      "end": 2.22
+    },
+    {
+      "word": "one’s",
+      "start": 2.22,
+      "end": 2.64
+    },
+    {
+      "word": "a",
+      "start": 2.64,
+      "end": 2.84
+    },
+    {
+      "word": "request",
+      "start": 2.84,
+      "end": 3.472
+    },
+    {
+      "word": "Each",
+      "start": 3.472,
+      "end": 3.96
+    },
+    {
+      "word": "fitting",
+      "start": 3.96,
+      "end": 4.267
+    },
+    {
+      "word": "on",
+      "start": 4.267,
+      "end": 4.34
+    },
+    {
+      "word": "the",
+      "start": 4.34,
+      "end": 4.464
+    },
+    {
+      "word": "rail",
+      "start": 4.464,
+      "end": 4.78
+    },
+    {
+      "word": "carries",
+      "start": 4.78,
+      "end": 5.24
+    },
+    {
+      "word": "one",
+      "start": 5.24,
+      "end": 5.387
+    },
+    {
+      "word": "of",
+      "start": 5.387,
+      "end": 5.488
+    },
+    {
+      "word": "them",
+      "start": 5.488,
+      "end": 5.738
+    }
+  ]
+}

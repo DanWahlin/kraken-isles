@@ -43,6 +43,10 @@ await page.goto(url, { waitUntil: 'load' });
 await page.waitForFunction(() => window.__dev?.ready === true && window.__dev.session(), null, {
   timeout: 180000,
 });
+await page.evaluate(async () => {
+  const { setVoyageSeed } = await import('/src/learn/option-order.ts');
+  setVoyageSeed(() => 42);
+});
 await page.waitForTimeout(1500);
 
 const shots = [];

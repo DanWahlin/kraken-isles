@@ -99,8 +99,6 @@ export function createGuildcrestContent(host: IslandContentHost): GuildcrestCont
             }
           },
           wrong: 'apart',
-          fix: ['hand', 'handOut', 'quill'],
-          again: ['chart', 'playChart'],
           right: 'together',
           chord: 0.8,
         }),

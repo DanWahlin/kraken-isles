@@ -116,7 +116,7 @@ export const KEELHAVEN_ISLAND: IslandEntry = {
   theme: { file: 'music_salty_sway', lufs: -15.3 },
   terrainRegions: keelhavenTerrainRegions,
   floraPalette: KEELHAVEN_FLORA_PALETTE,
-  puzzles: { 'drydock-ring': 'circuit', 'lock-flight': 'circuit', retake: 'ceremony' },
+  puzzles: { 'drydock-ring': 'circuit', 'lock-flight': 'circuit', retake: 'rounds' },
   market: { keeper: { npc: 'bram', name: 'Bram' }, lines: 'keepers' },
   stream: {
     nearLoads: 'always',

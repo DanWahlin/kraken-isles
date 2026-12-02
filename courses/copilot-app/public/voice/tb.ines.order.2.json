@@ -1,52 +1,57 @@
 {
   "id": "tb.ines.order.2",
   "speaker": "Ines",
-  "text": "Next: get a recap of your last day's work.",
+  "text": "Next: catch up on what you did yesterday, before standup.",
   "words": [
     {
       "word": "Next",
       "start": 0,
-      "end": 0.66
+      "end": 0.613
     },
     {
-      "word": "get",
-      "start": 0.66,
-      "end": 1
+      "word": "catch",
+      "start": 0.613,
+      "end": 1.333
     },
     {
-      "word": "a",
-      "start": 1,
-      "end": 1.12
+      "word": "up",
+      "start": 1.333,
+      "end": 1.493
     },
     {
-      "word": "recap",
-      "start": 1.12,
-      "end": 1.547
-    },
-    {
-      "word": "of",
-      "start": 1.547,
+      "word": "on",
+      "start": 1.493,
       "end": 1.632
     },
     {
-      "word": "your",
+      "word": "what",
       "start": 1.632,
-      "end": 1.824
+      "end": 1.8
     },
     {
-      "word": "last",
-      "start": 1.824,
-      "end": 2.12
+      "word": "you",
+      "start": 1.8,
+      "end": 1.96
     },
     {
-      "word": "day's",
-      "start": 2.12,
-      "end": 2.496
+      "word": "did",
+      "start": 1.96,
+      "end": 2.152
     },
     {
-      "word": "work",
-      "start": 2.496,
-      "end": 2.746
+      "word": "yesterday",
+      "start": 2.152,
+      "end": 2.88
+    },
+    {
+      "word": "before",
+      "start": 2.88,
+      "end": 3.44
+    },
+    {
+      "word": "standup",
+      "start": 3.44,
+      "end": 3.69
     }
   ]
 }

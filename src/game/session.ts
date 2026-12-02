@@ -4,6 +4,7 @@ import { chartLabel, firstShowing } from '../learn/content/labels';
 import { courseVoiceBase } from '../course/catalog';
 import { Vector3 } from 'three/webgpu';
 import { buildSlice } from '../engine/build-slice';
+import { debugEnabled } from '../engine/debug';
 import { releaseRemovedObjects } from '../util/dispose-three';
 import type { InputState } from '../engine/input';
 import type { Character } from '../world/characters';
@@ -47,6 +48,7 @@ import { SLUICE_ID } from './puzzles/sluice';
 import { migrateQuests, storyEvent, storyHolds } from './story';
 import type { HintTier, Puzzle, PuzzleHost, PuzzleTerminal, SailAction } from './puzzles/types';
 import { createArrival } from './session/arrival';
+import { createEventLog } from './session/event-log';
 import { createSessionCompass } from './session/compass';
 import { createHomePuzzles } from './session/home-puzzles';
 import { createIslandSetups } from './session/island-setups';
@@ -310,8 +312,18 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     hero.group.rotation.y = player.heading;
     cam.snapBehind(heading);
   };
+  /** Quest steps and island changes, for tests (records only with `?debug` or in dev). */
+  const events = createEventLog({ enabled: debugEnabled(), now: () => performance.now() });
   // Routes for the compass, the crew and Unstuck: each island's walks and the sea lanes between them.
   const wayfinder = new Wayfinder(Object.fromEntries(ISLAND_LIST.map((e) => [e.id, gameOf(e.id).ways])));
+  /** A puzzle's mark at sea (a buoy to sail to), or null. */
+  const sailMark = () => {
+    for (let i = 0; i < puzzles.length; i++) {
+      const mark = puzzles[i]!.sailTarget?.() ?? null;
+      if (mark) return mark;
+    }
+    return null;
+  };
   const compass = createSessionCompass({
     status,
     hud,
@@ -329,13 +341,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       battles.active ||
       overlayModal,
     goals: () => compassGoals(gameOf(island).quests, quests()),
-    sailMark: () => {
-      for (let i = 0; i < puzzles.length; i++) {
-        const mark = puzzles[i]!.sailTarget?.() ?? null;
-        if (mark) return mark;
-      }
-      return null;
-    },
+    sailMark,
     sailTarget,
   });
 
@@ -344,6 +350,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   seatPlank();
   /** Moves the session to an island's berth: the plank, its task list, and its time of day. */
   const setIsland = (id: IslandId) => {
+    events.note('island', island, id);
     island = id;
     berth = ISLANDS[id];
     placePlank();
@@ -376,6 +383,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   const setQuest = (id: string, step: string) => {
     if (learn) learn.progress.setQuest(id, step);
     else localQuests[id] = step;
+    events.note('quest', island, id, step);
     // Anchorage's Seal lights the point lighthouse (the cue shows it; this covers skips and tests).
     if (storyHolds('anchorage', 'sealed', quests())) village.setLighthouseLit(true);
     noteOpenings();
@@ -1422,6 +1430,21 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           ...courseBoardSpot(COURSE_BOARDS[id]),
         })),
       puzzle: (id: string) => puzzles.find((p) => p.id === id)?.debug ?? null,
+      puzzles: () => puzzles.map((p) => ({ id: p.id, label: p.label ?? null, engaged: p.engaged() })),
+      compass: () => {
+        const goals = compassGoals(gameOf(island).quests, quests());
+        const aim = compass.aim;
+        const mark = sailMark();
+        return {
+          main: goals.main ? { ids: [...goals.main.ids], label: goals.main.label } : null,
+          optional: goals.optional.map((g) => ({ ids: [...g.ids], label: g.label })),
+          aim: aim ? { id: aim.id, x: aim.x, y: aim.y, z: aim.z } : null,
+          mark: mark ? { x: mark.x, z: mark.z, label: mark.label } : null,
+          length: compass.mainLength,
+        };
+      },
+      targets: (ids) => interactions.matching(ids),
+      events: (since) => events.list(since),
       liftSpots: () =>
         (contentHook('liftSpots')?.() ?? null) as ReturnType<GameSession['debug']['liftSpots']>,
       near: (x, z, r) => interactions.within(x, z, r),
@@ -1441,19 +1464,18 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       lighthouseLit: () => !!contentHook('lighthouseLit')?.(),
       anchorageLighthouseLit: () => village.lighthouseLit(),
       lighthouseTransit: () => lighthouse.transit,
-      cast: () =>
-        contentList
-          .flatMap((c) => c.npcs)
-          .map((n) => ({
-            id: n.spec.id,
-            name: n.spec.name,
-            x: n.x,
-            y: n.y,
-            z: n.z,
-            h: n.heading,
-            clip: n.spec.clip,
-            ground: world.groundAt(n.x, n.z),
-          })),
+      cast: (all = false) =>
+        (all ? talk.everyone() : contentList.flatMap((c) => c.npcs)).map((n) => ({
+          id: n.spec.id,
+          name: n.spec.name,
+          x: n.x,
+          y: n.y,
+          z: n.z,
+          h: n.heading,
+          clip: n.spec.clip,
+          keepY: !!n.spec.keepY,
+          ground: world.groundAt(n.x, n.z),
+        })),
       quest: (id: string, step: string) => setQuest(id, step),
       /** Holds the camera on a shot (tests' stills), or hands it back to the follow camera (null). */
       shot: (shot) => (shot ? cam.cut(shot) : cam.release()),
@@ -1515,6 +1537,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         focus: interactions.current?.id ?? null,
         dialogue: dialogue.active,
         welcome: welcome.running,
+        scripting: talk.scripting,
         ship: {
           x: +dyn.pose.x.toFixed(2),
           z: +dyn.pose.z.toFixed(2),

@@ -5,7 +5,7 @@
   "chapter": "07-automations",
   "quest": "Q7.5",
   "circuit": "clock",
-  "$comment": "Gears & Bells in the Clock Court (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the clock desk (Edit), the day gear (Manual to Daily), the ring’s crank (Hours: 08:00; the dial), the peg board (clear the other hours; Minute :00), the save bell (Save automation; the card and Automation details), the tide gauge (a local run needs the computer awake) and the morning log (Recent runs; tighten a noisy prompt). The places, lamps and the Lighthouse’s clock ring are the game’s; every word is this file’s.",
+  "$comment": "Gears & Bells in the Clock Court (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the clock desk (Edit), the day gear (Manual to Daily), the ring’s crank (Hours: 08:00; the dial), the peg board (clear the other hours; Minute :00, read from a log with a report at each selected hour), the save bell (Save automation; the card and Automation details), the tide gauge (a local run needs the computer awake, read from a log with a missed morning) and the morning log (Recent runs; tighten a noisy prompt). The places, lamps and the Lighthouse’s clock ring are the game’s; every word is this file’s. The logs are samples (Greta’s old clock), not the player’s runs.",
   "places": {
     "desk": {
       "acts": "desk",
@@ -40,7 +40,7 @@
     "tide": {
       "acts": "tide",
       "name": "The tide gauge",
-      "means": "The computer awake, and the app running",
+      "means": "What a scheduled local run needs",
       "cite": "ex2"
     },
     "log": {
@@ -224,35 +224,36 @@
           "kind": "choose",
           "title": "Clear the pegs",
           "line": "tw.greta.pegs",
-          "prompt": "**08:00** is selected in **Hours**. The default **09:00** is selected too. What do you do?",
+          "prompt": "**08:00** is selected in **Hours**. Greta’s old log, from a clock set the same way, shows each morning’s report twice. Why, and what do you do?",
           "options": [
             {
-              "id": "clear",
-              "text": "Clear **09:00**, so that only **08:00** remains selected, and keep **Minute** at **:00**",
-              "right": true,
-              "result": "The nine peg comes out. One peg in the ring."
-            },
-            {
               "id": "both",
-              "text": "Leave both: the first one wins",
-              "reason": "This field allows more than one hour. Clear any other selected hours, so that only your chosen hour remains selected.",
+              "text": "Leave it: two reports are safer than one",
+              "reason": "Two runs make two reports to read. This field allows more than one hour, so clear the other hours and keep only your chosen one.",
               "backTo": "pegs",
               "cite": "ex2"
             },
             {
+              "id": "clear",
+              "text": "The default **09:00** is still selected too. Clear it, so only **08:00** remains, and keep **Minute** at **:00**",
+              "right": true,
+              "result": "The nine peg comes out. One peg in the ring, and one report a morning."
+            },
+            {
               "id": "minute",
               "text": "Set **Minute** to **:30** to split the difference",
-              "reason": "Keep **Minute** at **:00**. Clear the other hour.",
+              "reason": "The log shows a run at each selected hour. Keep **Minute** at **:00**, and clear the other hour.",
               "backTo": "pegs",
               "cite": "ex2"
             }
           ],
           "hints": [
-            "Count the pegs.",
-            "Only your chosen hour stays.",
+            "What times are in the log?",
+            "Each selected hour makes a run.",
             "Clear **09:00**, and keep **Minute** at **:00**."
           ],
-          "cite": "ex2"
+          "cite": "ex2",
+          "detail": ["Mon · 08:00 ✓ report · 09:00 ✓ report", "Tue · 08:00 ✓ report · 09:00 ✓ report"]
         },
         {
           "id": "save",
@@ -298,31 +299,36 @@
           "kind": "choose",
           "title": "Read the tide",
           "line": "tw.greta.tide",
-          "prompt": "This automation is local. What must be true at 08:00 tomorrow for the run to happen?",
+          "prompt": "This automation is local. Greta’s log from last week has a gap, and nobody changed the schedule. What happened on Tuesday?",
           "options": [
             {
-              "id": "awake",
-              "text": "My computer is awake, and the GitHub Copilot app is running",
-              "right": true,
-              "result": "The float rises. Tide in, and the wheel turns."
+              "id": "deleted",
+              "text": "The schedule was deleted, then made again",
+              "reason": "Nobody changed it, and Wednesday ran on time. A scheduled local run happens only when your computer is awake and the app is running.",
+              "backTo": "tide",
+              "cite": "tsRun"
             },
             {
-              "id": "asleep",
-              "text": "Nothing: a schedule runs whatever my computer is doing",
-              "reason": "If your computer is asleep at the scheduled time, the run does not happen.",
-              "backTo": "tide",
-              "cite": "ex2"
+              "id": "awake",
+              "text": "At 08:00 the computer was asleep, or the GitHub Copilot app wasn’t running",
+              "right": true,
+              "result": "The float rises. Tide in, and the wheel turns: a local run needs the computer awake and the app running."
             },
             {
               "id": "catchup",
-              "text": "Nothing: a missed run starts when I open the app later",
+              "text": "Nothing’s wrong: Tuesday’s run starts when I open the app",
               "reason": "A scheduled local run happens only when your computer is awake and the GitHub Copilot app is running.",
               "backTo": "tide",
               "cite": "tsRun"
             }
           ],
-          "hints": ["What turns the wheel?", "No tide, no turn.", "The computer awake, and the app running."],
-          "cite": "ex2"
+          "hints": [
+            "The schedule didn’t change. What else does a local run need?",
+            "No tide, no turn.",
+            "The computer awake, and the app running."
+          ],
+          "cite": "ex2",
+          "detail": ["Mon · 08:00 ✓ report", "Tue · no run", "Wed · 08:00 ✓ report"]
         },
         {
           "id": "morning",

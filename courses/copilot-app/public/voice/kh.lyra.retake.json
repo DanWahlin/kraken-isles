@@ -1,87 +1,117 @@
 {
   "id": "kh.lyra.retake",
   "speaker": "Lyra",
-  "text": "Listen to my take. One note rings wrong. Find the bar, and I'll play it again.",
+  "text": "Here’s my chart, and here’s my take. One bar doesn’t match. Find it, fix only that bar, and we’ll play it back.",
   "words": [
     {
-      "word": "Listen",
+      "word": "Here’s",
       "start": 0,
-      "end": 0.187
-    },
-    {
-      "word": "to",
-      "start": 0.187,
-      "end": 0.293
+      "end": 0.267
     },
     {
       "word": "my",
-      "start": 0.293,
-      "end": 0.48
+      "start": 0.267,
+      "end": 0.387
     },
     {
-      "word": "take",
-      "start": 0.48,
-      "end": 1.45
-    },
-    {
-      "word": "One",
-      "start": 1.45,
-      "end": 1.888
-    },
-    {
-      "word": "note",
-      "start": 1.888,
-      "end": 2.12
-    },
-    {
-      "word": "rings",
-      "start": 2.12,
-      "end": 2.373
-    },
-    {
-      "word": "wrong",
-      "start": 2.373,
-      "end": 2.912
-    },
-    {
-      "word": "Find",
-      "start": 2.912,
-      "end": 3.4
-    },
-    {
-      "word": "the",
-      "start": 3.4,
-      "end": 3.58
-    },
-    {
-      "word": "bar",
-      "start": 3.58,
-      "end": 3.86
+      "word": "chart",
+      "start": 0.387,
+      "end": 0.9
     },
     {
       "word": "and",
-      "start": 3.86,
-      "end": 3.96
+      "start": 0.9,
+      "end": 0.992
     },
     {
-      "word": "I'll",
-      "start": 3.96,
-      "end": 4.112
+      "word": "here’s",
+      "start": 0.992,
+      "end": 1.253
     },
     {
-      "word": "play",
-      "start": 4.112,
-      "end": 4.293
+      "word": "my",
+      "start": 1.253,
+      "end": 1.44
+    },
+    {
+      "word": "take",
+      "start": 1.44,
+      "end": 2.08
+    },
+    {
+      "word": "One",
+      "start": 2.08,
+      "end": 3.12
+    },
+    {
+      "word": "bar",
+      "start": 3.12,
+      "end": 3.4
+    },
+    {
+      "word": "doesn’t",
+      "start": 3.4,
+      "end": 3.747
+    },
+    {
+      "word": "match",
+      "start": 3.747,
+      "end": 4.384
+    },
+    {
+      "word": "Find",
+      "start": 4.384,
+      "end": 5.36
     },
     {
       "word": "it",
-      "start": 4.293,
-      "end": 4.453
+      "start": 5.36,
+      "end": 5.9
     },
     {
-      "word": "again",
-      "start": 4.453,
-      "end": 4.703
+      "word": "fix",
+      "start": 5.9,
+      "end": 6.128
+    },
+    {
+      "word": "only",
+      "start": 6.128,
+      "end": 6.368
+    },
+    {
+      "word": "that",
+      "start": 6.368,
+      "end": 6.66
+    },
+    {
+      "word": "bar",
+      "start": 6.66,
+      "end": 7.3
+    },
+    {
+      "word": "and",
+      "start": 7.3,
+      "end": 7.387
+    },
+    {
+      "word": "we’ll",
+      "start": 7.387,
+      "end": 7.568
+    },
+    {
+      "word": "play",
+      "start": 7.568,
+      "end": 7.787
+    },
+    {
+      "word": "it",
+      "start": 7.787,
+      "end": 7.92
+    },
+    {
+      "word": "back",
+      "start": 7.92,
+      "end": 8.17
     }
   ]
 }

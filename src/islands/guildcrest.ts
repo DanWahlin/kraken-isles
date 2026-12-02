@@ -84,7 +84,7 @@ export const GUILDCREST_ISLAND: IslandEntry = {
   theme: { file: 'music_harps_return', lufs: -15.6 },
   terrainRegions: guildcrestTerrainRegions,
   floraPalette: GUILDCREST_FLORA_PALETTE,
-  puzzles: { 'pattern-book': 'circuit', toolbelt: 'circuit', 'song-chart': 'ceremony' },
+  puzzles: { 'pattern-book': 'circuit', toolbelt: 'circuit', 'song-chart': 'rounds' },
   market: { keeper: { npc: 'moira', name: 'Moira' }, lines: 'keepers' },
   stream: {
     nearLoads: 'always',

@@ -283,6 +283,8 @@ export const PUZZLE_MECHANICS = [
   'checklist',
   'budget',
   'ceremony',
+  // Rounds on a choice card, one option fits each (Rook's dispatch board, Lyra's re-take).
+  'rounds',
   // Keelhaven's Two Circuits (src/game/puzzles/circuit/places.ts): its content is in the pack before
   // the island's wiring step adds the mechanic's module.
   'circuit',

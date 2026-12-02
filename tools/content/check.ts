@@ -689,6 +689,7 @@ export function checkContent(
           key === 'line' ||
           (key === 'ok' && path.startsWith('items')) ||
           path.startsWith('lines') ||
+          /\.lines\.\w+$/.test(path) ||
           /^orders\.\w+\.wrong/.test(path)
         )
           voiced(rel, path, v, ahead);
@@ -1206,6 +1207,32 @@ function checkBindings(
     });
   }
   if (p.mechanic === 'circuit' && p.places) checkCircuit(rel, p, issue);
+  if (p.mechanic === 'rounds' && Array.isArray(p.items)) checkRounds(rel, p.items as RoundsItemData[], issue);
+}
+
+interface RoundsItemData {
+  options?: readonly { id: string; right?: true }[];
+  pattern?: readonly { bars: readonly number[]; play?: true }[];
+}
+
+/**
+ * A rounds file (COURSE-PACKS.md §4): each round has exactly one right option (with none, the card
+ * would ask for good: it has no Leave), its options' ids are its own, at most one pattern row is
+ * played, and a pattern's rows have the same number of bars (they're drawn lined up by bar).
+ */
+function checkRounds(rel: string, items: readonly RoundsItemData[], issue: Issue): void {
+  items.forEach((it, i) => {
+    const path = `items[${i}]`;
+    const options = it.options ?? [];
+    const right = options.filter((o) => o.right).length;
+    if (right !== 1) issue(rel, `${path}.options`, `needs exactly one "right" option, not ${right}`);
+    const ids = options.map((o) => o.id);
+    if (new Set(ids).size !== ids.length) issue(rel, `${path}.options`, 'has two options with the same id');
+    const rows = it.pattern ?? [];
+    if (rows.filter((r) => r.play).length > 1) issue(rel, `${path}.pattern`, 'plays more than one row');
+    if (new Set(rows.map((r) => r.bars.length)).size > 1)
+      issue(rel, `${path}.pattern`, 'has rows with different numbers of bars');
+  });
 }
 
 interface CircuitOption {

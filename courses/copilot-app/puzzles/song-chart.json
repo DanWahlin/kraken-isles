@@ -1,17 +1,58 @@
 {
-  "$schema": "../../schemas/puzzle-ceremony.schema.json",
+  "$schema": "../../schemas/puzzle-rounds.schema.json",
   "id": "Q4.1.song-chart",
-  "mechanic": "ceremony",
+  "mechanic": "rounds",
   "quest": "Q4.1",
-  "$comment": "Lyra's song chart on the inn's porch (Q4.1, docs/specs/ISLAND-04-guildcrest.md §7): Callum and Isla play from memory, out of step; the player hands out the chart and they play this song the same way. Harp’s Return joins the Songbook. Her talk is the island's lyra script (04 · From the Studio).",
+  "chapter": "04-skills-custom-agents",
+  "$comment": "Lyra's song chart on the inn's porch (Q4.1, docs/specs/ISLAND-04-guildcrest.md §7), played in Lyra's talk: Callum and Isla play from memory, out of step. Then the rounds: which note goes on the chart for every song like this (a skill holds instructions for a repeated task), and whether a chart makes the song right (you still check the result). Then they play from the chart, and Harp’s Return joins the Songbook. `bridge` is the chart in the app: a skill. 04 · From the Studio: A Song Chart for the Session.",
+  "items": [
+    {
+      "order": "Callum and Isla play from memory, and drift apart. Lyra has two notes for them. Which one goes on the chart, for every song like this?",
+      "options": [
+        {
+          "id": "tonight",
+          "label": "Tonight, Isla takes the second solo",
+          "says": "That’s just for tonight. On the chart, Isla would take that solo every time the chart’s played.",
+          "section": "from-the-studio-a-song-chart-for-the-session"
+        },
+        {
+          "id": "count",
+          "label": "Count in together, and keep the marked tempo",
+          "right": true,
+          "says": "That’s for every song like this one. Write it on the chart once, and every playing gets it.",
+          "section": "from-the-studio-a-song-chart-for-the-session"
+        }
+      ]
+    },
+    {
+      "order": "They play from the chart. Is the song right now?",
+      "options": [
+        {
+          "id": "check",
+          "label": "Listen and check: a chart doesn’t make it right by itself",
+          "right": true,
+          "says": "Right. A chart doesn’t guarantee a good performance. You still check the result.",
+          "section": "from-the-studio-a-song-chart-for-the-session"
+        },
+        {
+          "id": "written",
+          "label": "Yes: it’s written down, so it’s right",
+          "says": "A chart doesn’t guarantee a good performance. You still check the result.",
+          "section": "from-the-studio-a-song-chart-for-the-session"
+        }
+      ]
+    }
+  ],
   "text": {
     "playFree": "Play it from memory",
-    "handOut": "Hand out the chart",
-    "playChart": "Play from the chart",
     "apart": "Same tune, two ways. Callum and Isla drift a beat apart.",
     "together": "One chart, one song: they play it the same way.",
     "unlocked": "Harp’s Return joins your Songbook.",
     "hint1": "Listen: the fiddle and the whistle don’t agree.",
-    "hint2": "Hand the chart to the players, then listen again."
+    "eyebrow": "Lyra’s song chart",
+    "title": "The chart",
+    "next": "Play on",
+    "done": "Hear it",
+    "bridge": "In the app, a skill is that chart: instructions for a repeated task. You still check the result."
   }
 }

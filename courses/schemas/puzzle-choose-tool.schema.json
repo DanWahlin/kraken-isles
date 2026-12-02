@@ -59,6 +59,66 @@
       "type": "object",
       "minProperties": 2
     },
+    "before": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "send", "right", "ok", "wrong"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "send": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What you send: shown in the orders by the rail, and {prompt} in its readouts."
+          },
+          "right": {
+            "const": "hatch",
+            "description": "The fitting that carries it: the hatch (a command). The jobs' hints (`job.hint1`-`job.hint3`) are written for it."
+          },
+          "ok": {
+            "type": "object"
+          },
+          "wrong": {
+            "type": "object"
+          },
+          "lines": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ok": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wrong": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "Juno's voiced lines (voice/lines.json) for the right and the wrong fitting."
+          },
+          "text": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ok": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wrong": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "Juno's unvoiced lines, for a pack without voice."
+          }
+        }
+      },
+      "description": "First Words: Juno's jobs before the course's prompt, in order (a command whose fitting is the hatch), so the right fitting isn't always the same one."
+    },
     "prompt": {
       "type": "string",
       "minLength": 1

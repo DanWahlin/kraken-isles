@@ -233,6 +233,22 @@
           "why": {
             "description": "A key of `quotes`: what the course says about a job like this.",
             "type": "string"
+          },
+          "delivered": {
+            "description": "A sample of what the hire hands back, by outcome (the game's, not real model output), shown on the result.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "right": {
+                "$ref": "#/$defs/text"
+              },
+              "over": {
+                "$ref": "#/$defs/text"
+              },
+              "short": {
+                "$ref": "#/$defs/text"
+              }
+            }
           }
         }
       }

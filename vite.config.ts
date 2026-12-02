@@ -124,7 +124,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'tools/playtest/**/*.test.ts'],
     setupFiles: ['src/course/test-setup.ts', 'src/world/terrain/rock-test-setup.ts'],
     environment: 'node',
   },

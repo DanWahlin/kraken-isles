@@ -1,0 +1,7 @@
+{
+  "cardLater": ["A0.2", "A4.2", "A5.2", "A6.2", "A7.3"],
+  "wrongOnce": ["K5.1", "K5.4", "K6.1", "K6.3", "K7.1", "K7.4"],
+  "fork": ["skip", "https://github.com/dan-sample/copilot-app-for-beginners.git"],
+  "forkRead": "dan-sample/copilot-app-for-beginners",
+  "gateCoverage": true
+}

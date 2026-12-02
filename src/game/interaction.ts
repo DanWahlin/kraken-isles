@@ -100,6 +100,22 @@ export class Interactions {
       .sort((a, b) => a.d - b.d);
   }
 
+  /** Every interactable whose id is in `ids` (a trailing `*` matches a prefix), and whether it's usable now (tests). */
+  matching(
+    ids: readonly string[],
+  ): { id: string; x: number; y: number; z: number; radius: number; on: boolean }[] {
+    return this.items
+      .filter((it) => idMatches(ids, it.id))
+      .map((it) => ({
+        id: it.id,
+        x: it.x,
+        y: it.y,
+        z: it.z,
+        radius: it.radius,
+        on: !it.enabled || it.enabled(),
+      }));
+  }
+
   fire(back = false): boolean {
     if (!this.current) return false;
     this.current.onInteract(back);

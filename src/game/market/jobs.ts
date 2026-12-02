@@ -61,6 +61,8 @@ export interface MarketJob {
   why: CourseQuote;
   /** What the course says about every job of its size (shown after `why` on the work order). */
   also: readonly CourseQuote[];
+  /** A sample of what the hire hands back, by outcome (the pack's). */
+  delivered: Readonly<Partial<Record<OutcomeId, string>>>;
 }
 
 /** Gilda's jobs board, in order: two quick looks, then two hard jobs (keys 1-4). */
@@ -249,6 +251,7 @@ onCourse(() => {
     brief: j.brief,
     why: QUOTES[j.why],
     also: (m.sizes[j.size].quotes ?? []).flatMap((k) => (QUOTES[k] ? [QUOTES[k]] : [])),
+    delivered: j.delivered ?? {},
   }));
   EFFORT_LABEL = Object.fromEntries(EFFORTS.map((e) => [e, effortData(m, e)?.label ?? e])) as Record<
     Effort,

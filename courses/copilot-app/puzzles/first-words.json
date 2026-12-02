@@ -3,7 +3,7 @@
   "id": "Q0.8.pipes",
   "mechanic": "choose-tool",
   "quest": "Q0.8",
-  "$comment": "First Words (Q0.8): two fittings on the ship's rail, the speaking tube (to the crew) and the hatch (to the engine room). For the Copilot app course, the Prompt Box and Terminal: speaking the course's first prompt into one of them answers the quiz (the right tool is the tube). {prompt} is the prompt.",
+  "$comment": "First Words (Q0.8): two fittings on the ship's rail, the speaking tube (to the crew) and the hatch (to the engine room). For the Copilot app course, the Prompt Box and Terminal. Juno's jobs come first (`before`): `git --version` (00 §Check Your Tools in Terminal), whose fitting is the hatch, so the right fitting isn't always the tube. Then the course's first prompt: speaking it into a fitting answers the quiz (the right tool is the tube). In a job's readouts, {prompt} is what it sends; elsewhere it's the prompt. `orders` titles the list of jobs shown by the rail.",
   "quiz": "S0.2",
   "tools": {
     "tube": {
@@ -16,6 +16,43 @@
       "option": "terminal"
     }
   },
+  "before": [
+    {
+      "id": "git",
+      "send": "git --version",
+      "right": "hatch",
+      "ok": {
+        "title": "Terminal · engine room",
+        "lines": [
+          {
+            "text": "$ {prompt}",
+            "tone": "cmd"
+          },
+          {
+            "text": "git version 2.49.0",
+            "tone": "ok"
+          }
+        ]
+      },
+      "wrong": {
+        "title": "Copilot app · project session",
+        "lines": [
+          {
+            "text": "> {prompt}",
+            "tone": "cmd"
+          },
+          {
+            "text": "Sent to the agent as a request. Nothing ran in Terminal.",
+            "tone": "other"
+          }
+        ]
+      },
+      "lines": {
+        "ok": "juno.git.ok",
+        "wrong": "juno.git.tube"
+      }
+    }
+  ],
   "prompt": "Give me an overview of the copilot-app-for-beginners course repository…",
   "hatch": {
     "title": "Terminal · engine room",
@@ -94,6 +131,10 @@
     "hint2": "Requests to the agent go in the prompt box. That’s the brass speaking tube.",
     "hint3": "I’ve spoken it into the Prompt Box for you. Listen.",
     "plate.tube": "PROMPT BOX",
-    "plate.hatch": "TERMINAL"
+    "plate.hatch": "TERMINAL",
+    "orders": "Juno’s orders",
+    "job.hint1": "Is this a command to run, or a request for the agent?",
+    "job.hint2": "Commands you run yourself go in Terminal. That’s the iron hatch.",
+    "job.hint3": "I’ve sent it down the hatch for you. Listen."
   }
 }

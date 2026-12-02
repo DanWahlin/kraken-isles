@@ -93,7 +93,7 @@ async function clickHotspot() {
  * [right, wrong] ids; the options show shuffled, so picks go by id (keys 1-9 in the order shown).
  */
 const WRONG_FIRST = [
-  ['bar2', 'bar1'],
+  // (The re-take's rounds take untried options in turn: its two verses share bar ids.)
   // The ledgers: replace the query, then think the Issues query covers Pull requests.
   ['add', 'replace'],
   ['same', 'shared'],

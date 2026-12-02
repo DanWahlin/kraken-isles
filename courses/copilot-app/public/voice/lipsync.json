@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T05:04:30.934Z",
+  "generatedAt": "2026-12-01T21:20:49.719Z",
   "generator": "Rhubarb Lip Sync 1.14.0",
   "scope": "Every voiced islander (not Wingman)",
   "lines": {
@@ -521,12 +521,6 @@
       "t": [0, 4, 18, 7, 16, 7, 28, 8, 7, 30, 16, 7, 7, 7, 18, 4, 4, 14, 14, 14, 21, 8, 7, 20, 28, 21, 9],
       "v": "XBCAFCABCBEFCAHCBCBFACBEBX"
     },
-    "juno.brief.02": {
-      "h": "21b08b01d340b44d",
-      "e": "neutral",
-      "t": [0, 4, 27, 7, 22, 13, 21, 7, 21, 21, 14, 7, 35, 8, 8, 10, 7, 6, 28, 7, 14, 14, 11],
-      "v": "XBCAFBCBFBCBAFABDBCBCX"
-    },
     "juno.brief.03": {
       "h": "5b1103352387fff3",
       "e": "neutral",
@@ -537,15 +531,6 @@
       ],
       "v": "XBABCEFGEGFCGBEACHBCAGEABCEBEBADBEBXBGBDCBCEBACBCBCABHCBAFECAFCAGEFEX"
     },
-    "juno.brief.04": {
-      "h": "fc4d7d4ae7c27343",
-      "e": "neutral",
-      "t": [
-        0, 12, 4, 8, 17, 42, 9, 16, 14, 14, 14, 7, 8, 17, 21, 14, 7, 7, 10, 10, 35, 67, 16, 7, 14, 21, 7, 7,
-        14, 21, 75, 17, 7, 21, 7, 14, 14, 7, 21, 7, 42, 4
-      ],
-      "v": "XFACBADCBCBACHEFBAEBXBFCBGBCBXBCBFCBGBCBX"
-    },
     "juno.brief.05": {
       "h": "129dcbe44236fe37",
       "e": "neutral",
@@ -555,15 +540,6 @@
         5, 25, 4
       ],
       "v": "FGBDBCBXBABCBABXBABCBABAEFBCAFBFABCBDBCBEFBCEFBCBFAXCECABCX"
-    },
-    "juno.pipes.01": {
-      "h": "24242351c3962861",
-      "e": "concerned",
-      "t": [
-        0, 5, 15, 7, 21, 7, 7, 28, 7, 14, 7, 76, 5, 5, 14, 7, 8, 21, 21, 86, 12, 32, 7, 21, 7, 14, 7, 7, 7, 7,
-        21, 28, 49, 4
-      ],
-      "v": "XBCBFCBEBCBDBCBACBXABGBCDBCBCBCBX"
     },
     "juno.done.sealed.01": {
       "h": "00d9345cbdb5149f",
@@ -2629,28 +2605,31 @@
       "v": "ABAEHCBACEBGFBDBCBHCBEGBAEX"
     },
     "tb.ines.order.1": {
-      "h": "6d46c66d6901bcf3",
+      "h": "fa80159014804b56",
       "e": "neutral",
-      "t": [0, 3, 8, 16, 7, 21, 21, 57, 24, 8, 15, 49, 8, 6, 20, 15, 13, 21, 7, 7, 7, 7, 7, 21, 8],
-      "v": "XACBEFXEACBAFCABEBGEFBEX"
+      "t": [
+        0, 3, 8, 14, 7, 21, 7, 21, 68, 10, 7, 21, 7, 8, 7, 21, 13, 13, 14, 7, 8, 14, 7, 21, 7, 28, 8, 15, 35,
+        4
+      ],
+      "v": "XGCBEBEXCBCBAFCABEBADCBGBAFBX"
     },
     "tb.ines.order.2": {
-      "h": "b89f1182469e0a2b",
+      "h": "4e1c365e45d231be",
       "e": "neutral",
-      "t": [0, 4, 15, 77, 14, 7, 21, 8, 15, 7, 7, 7, 7, 7, 14, 14, 14, 7, 14, 35, 18],
-      "v": "XCBCBCACGFBHCBCBFECX"
+      "t": [0, 6, 14, 35, 37, 25, 14, 7, 8, 21, 7, 35, 28, 21, 21, 22, 8, 9, 14, 14, 14, 21, 7, 7, 21, 16, 8],
+      "v": "XCBXCBCADFBCBCBABGEBCBCAXB"
     },
     "tb.ines.order.3": {
-      "h": "767ed624cb782801",
+      "h": "081b1de88ec0eae4",
       "e": "neutral",
-      "t": [0, 3, 7, 20, 23, 4, 4, 21, 14, 8, 7, 14, 8, 20, 7, 7, 8, 7, 27, 7, 8, 32, 14, 42],
-      "v": "XCDECBCBACBAEBCACBCABCB"
+      "t": [0, 3, 25, 14, 22, 6, 20, 8, 13, 14, 14, 28, 8, 16, 14, 8, 12, 21, 7, 8, 29, 14, 28, 20],
+      "v": "XCECGBACBCBAEBACBCABCBX"
     },
     "tb.ines.order.4": {
-      "h": "ee4a97731afde272",
+      "h": "2cc466cecd917167",
       "e": "neutral",
-      "t": [0, 8, 22, 21, 51, 55, 7, 35, 7, 7, 28, 7, 14, 7, 14, 13],
-      "v": "XCBXFBFBCBGCEBX"
+      "t": [0, 4, 24, 14, 42, 12, 20, 14, 7, 28, 35, 7, 7, 7, 21, 8, 14, 28, 4],
+      "v": "XCBXABDFBFGCEBAEBX"
     },
     "tb.ines.order.5": {
       "h": "b3c4f9fa4177c1d6",
@@ -3032,10 +3011,13 @@
       "v": "XBCBEBXBCBCBCBEBCXBCEHCBXACBCBXBCBACBCGCBX"
     },
     "kh.lyra.retake": {
-      "h": "b027b063cf1b851a",
-      "e": "concerned",
-      "t": [0, 3, 22, 7, 8, 5, 5, 21, 14, 95, 6, 20, 35, 35, 52, 8, 7, 7, 8, 8, 35, 7, 8, 15, 14, 42, 30],
-      "v": "XBFACBCBXFCBEXGCBADBCAHBCX"
+      "h": "9fd66aa8337dfd15",
+      "e": "neutral",
+      "t": [
+        0, 7, 18, 8, 7, 13, 14, 26, 4, 32, 8, 34, 14, 111, 5, 11, 8, 16, 7, 14, 7, 7, 8, 18, 21, 90, 13, 7,
+        62, 4, 25, 7, 21, 7, 7, 8, 27, 7, 35, 16, 8, 11, 7, 7, 8, 19, 14, 4
+      ],
+      "v": "XBACBDBCBACBXFCADBCBCACBXGCBGBFBCBADBXBAHCBACBX"
     },
     "kh.lyra.03": {
       "h": "22e3362b825f1eb3",
@@ -6712,6 +6694,48 @@
         14, 21, 80, 27, 10, 37, 14, 28, 14, 12, 85
       ],
       "v": "XEGCABCHCABCBXFBDBGBCFBDABEFBFXCACBDBAX"
+    },
+    "juno.brief.git": {
+      "h": "5efad2b8e99754ce",
+      "e": "neutral",
+      "t": [
+        0, 4, 19, 7, 7, 12, 7, 7, 28, 38, 16, 6, 19, 28, 30, 8, 7, 42, 10, 52, 43, 87, 7, 6, 35, 47, 12, 21,
+        7, 14, 7, 15
+      ],
+      "v": "XFBDABGFXABCBXBCBABXBCBCBHCBCBX"
+    },
+    "juno.brief.then": {
+      "h": "3f16873476cf45bf",
+      "e": "neutral",
+      "t": [0, 6, 5, 26, 35, 7, 31, 10, 7, 8, 13, 10, 6, 6, 28, 7, 28, 7],
+      "v": "XBCBFCGBAFABDBCBX"
+    },
+    "juno.pipes.02": {
+      "h": "d7ec377996ecfd8b",
+      "e": "concerned",
+      "t": [
+        0, 5, 8, 21, 7, 7, 11, 5, 19, 9, 24, 28, 9, 6, 26, 26, 16, 7, 14, 7, 7, 14, 7, 14, 28, 50, 26, 7, 21,
+        7, 14, 7, 7, 7, 7, 21, 21, 14, 7, 7, 7, 7, 7, 12, 19
+      ],
+      "v": "XFCBEABCADCABCXBFCBCBFCBXBGBDCBCBHCBFCBGBCAX"
+    },
+    "juno.git.ok": {
+      "h": "b8a5ebb640e81176",
+      "e": "neutral",
+      "t": [
+        0, 3, 16, 26, 5, 18, 10, 15, 14, 14, 14, 48, 13, 14, 8, 22, 7, 7, 7, 35, 21, 7, 7, 7, 72, 22, 14, 7,
+        7, 14, 7, 7, 28, 4
+      ],
+      "v": "XBCEFACBEBXBEACHBCBCFCBXCEBCBFCBX"
+    },
+    "juno.git.tube": {
+      "h": "10d8376e52e6049f",
+      "e": "concerned",
+      "t": [
+        0, 10, 6, 6, 7, 7, 7, 7, 7, 8, 51, 7, 7, 7, 21, 14, 7, 21, 8, 6, 27, 56, 8, 17, 7, 21, 7, 14, 21, 14,
+        14, 14, 7, 21, 7, 14, 7, 35, 61, 14, 7, 7, 7, 14, 21
+      ],
+      "v": "XBCBFCBCAFCBCBCBCABCBADCBFBFBCHGEFCECBCECBEX"
     }
   }
 }

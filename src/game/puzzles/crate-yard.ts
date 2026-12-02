@@ -2,6 +2,7 @@ import type { CrateYardSite } from '../../world/sites/crate-yard';
 import {
   MERIDIAN_YARD,
   crateAt,
+  inYard,
   initialState,
   push,
   solve,
@@ -208,6 +209,21 @@ export function createCrateYard(
     const p = host.player;
     return site.cellAt(p.x, p.z) ?? layout.entry;
   };
+  /** A cell's centre and the world heading in the middle of `dir`'s quarter (debug only). */
+  const standFor = (from: readonly [number, number], dir: keyof typeof DIR) => {
+    const c = site.cellCenter(from[0], from[1]);
+    const n = 64;
+    let sx = 0,
+      sz = 0;
+    for (let k = 0; k < n; k++) {
+      const h = (k / n) * Math.PI * 2;
+      if (site.facing(h) === dir) {
+        sx += Math.sin(h);
+        sz += Math.cos(h);
+      }
+    }
+    return { x: c.x, z: c.z, heading: Math.atan2(sx, sz), dir };
+  };
 
   return {
     id: YARD_ID,
@@ -244,6 +260,22 @@ export function createCrateYard(
     debug: {
       state: () => ({ at: state.at.map(([x, z]) => [x, z]), solved, moves, hint: hintCrate }),
       push: (x: number, z: number, dir: 'n' | 's' | 'e' | 'w') => tryPush([x, z], dir),
+      /** Where to stand and face for the next push of the yard's own solution (a playtest pushes it with E). */
+      next: () => {
+        const step = solve(layout, state, standing())?.[0];
+        return step ? standFor(step.from, step.dir) : null;
+      },
+      /** Where to stand and face for a push a plate refuses (the wrong kind of crate). */
+      refused: () => {
+        for (const [cx, cz] of state.at)
+          for (const dir of Object.keys(DIR) as (keyof typeof DIR)[]) {
+            const from: [number, number] = [cx - DIR[dir][0], cz - DIR[dir][1]];
+            if (!inYard(layout, from[0], from[1]) || crateAt(state, from[0], from[1]) >= 0) continue;
+            const r = push(layout, { at: state.at.map(([x, z]) => [x, z]) }, from, dir);
+            if (!r.ok && r.reason === 'wrong-plate') return standFor(from, dir);
+          }
+        return null;
+      },
       undo: () => takeBack(),
       solve: () => {
         for (const step of solve(layout, state, standing()) ?? []) tryPush(step.from, step.dir);

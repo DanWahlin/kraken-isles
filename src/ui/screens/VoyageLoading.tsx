@@ -7,13 +7,19 @@ export function VoyageLoading({ state, bridge }: { state: UiState; bridge: GameB
 }
 
 /**
- * Over the opening (the cabin and the living chart): a Skip button (Esc skips too), and, only while
- * it's holding for the island, a quiet line saying what's still loading. A click or tap anywhere
- * opens the chest when it's waiting (the glowing ring over the lock is its own button), and
- * otherwise skips ahead, like E, Space and gamepad A.
+ * Over the opening (the cabin and the living chart): a Skip button (Esc skips too), a short
+ * preparation message, and, while it's holding for the island, a quiet line saying what's still
+ * loading. A click or tap anywhere opens the chest when it's waiting (the glowing ring over the lock
+ * is its own button), and otherwise skips ahead, like E, Space and gamepad A.
  */
 function OpeningOverlay({ state, bridge }: { state: UiState; bridge: GameBridge }) {
   const pct = Math.round(state.progress.value * 100);
+  const preparing = !state.progress.holding && state.progress.value <= 0.02;
+  const status = state.progress.holding
+    ? `${state.progress.message}… ${pct}%`
+    : preparing
+      ? 'Preparing your voyage…'
+      : '';
   return (
     <main
       className="ci-opening"
@@ -22,8 +28,8 @@ function OpeningOverlay({ state, bridge }: { state: UiState; bridge: GameBridge 
         if (e.button === 0 && !(e.target instanceof HTMLButtonElement)) bridge.pressOpening();
       }}
     >
-      <p className={`ci-opening-hold${state.progress.holding ? ' show' : ''}`} role="status">
-        {state.progress.holding ? `${state.progress.message}… ${pct}%` : ''}
+      <p className={`ci-opening-hold${status ? ' show' : ''}`} role="status">
+        {status}
       </p>
       <button type="button" className="ci-opening-skip" onClick={() => bridge.skipOpening()}>
         Skip <span aria-hidden="true">Esc</span>

@@ -383,9 +383,14 @@
       "text": "Setup’s done, Captain, so let’s ask the crew about the course."
     },
     {
-      "id": "juno.brief.02",
+      "id": "juno.brief.git",
       "speaker": "Juno",
-      "text": "In the app, you’d send this to the agent from your project session:"
+      "text": "Two jobs for you. First, check the ship’s Git: git --version."
+    },
+    {
+      "id": "juno.brief.then",
+      "speaker": "Juno",
+      "text": "Then this one, from your project session:"
     },
     {
       "id": "juno.brief.03",
@@ -396,19 +401,14 @@
       "text": "“Give me an overview of the copilot-app-for-beginners course repository. Focus on the learning path and the samples/book-app-web folder.”"
     },
     {
-      "id": "juno.brief.04",
-      "speaker": "Juno",
-      "text": "You’ve been running commands in Terminal all morning. This one’s different. It’s a request for the agent."
-    },
-    {
       "id": "juno.brief.05",
       "speaker": "Juno",
       "text": "Two fittings on the rail, just behind me. The brass speaking tube goes up to the crew, and the iron hatch goes down to the engine room. Your call, Captain."
     },
     {
-      "id": "juno.pipes.01",
+      "id": "juno.pipes.02",
       "speaker": "Juno",
-      "text": "It’s a request for the agent, not a command. Pick the fitting on the rail that carries it."
+      "text": "One job’s a command, Captain, and one’s a request. Each fitting on the rail carries one of them."
     },
     {
       "id": "juno.done.sealed.01",
@@ -455,6 +455,16 @@
         "rate": "+20%"
       },
       "text": "That went to the engine room, Captain. Terminal runs commands, not requests."
+    },
+    {
+      "id": "juno.git.ok",
+      "speaker": "Juno",
+      "text": "The engine room answers. Terminal ran it right away. Now the request."
+    },
+    {
+      "id": "juno.git.tube",
+      "speaker": "Juno",
+      "text": "That went up to the crew as a request, Captain. A command you run yourself goes down the hatch, to Terminal."
     },
     {
       "id": "pim.solved.03",
@@ -1779,22 +1789,22 @@
     {
       "id": "tb.ines.order.1",
       "speaker": "Ines",
-      "text": "First order: Copilot needs the Book App's source folder."
+      "text": "First order: ask how the Book App's search box filters books."
     },
     {
       "id": "tb.ines.order.2",
       "speaker": "Ines",
-      "text": "Next: get a recap of your last day's work."
+      "text": "Next: catch up on what you did yesterday, before standup."
     },
     {
       "id": "tb.ines.order.3",
       "speaker": "Ines",
-      "text": "Now: attach the bug report about the empty state."
+      "text": "Now: fix the bug the testers reported about the empty state."
     },
     {
       "id": "tb.ines.order.4",
       "speaker": "Ines",
-      "text": "And: use what Rook's crew's session found."
+      "text": "And: build on what Rook's crew found this morning."
     },
     {
       "id": "tb.ines.order.5",
@@ -2054,7 +2064,7 @@
     {
       "id": "kh.lyra.retake",
       "speaker": "Lyra",
-      "text": "Listen to my take. One note rings wrong. Find the bar, and I'll play it again."
+      "text": "Here’s my chart, and here’s my take. One bar doesn’t match. Find it, fix only that bar, and we’ll play it back."
     },
     {
       "id": "kh.lyra.03",

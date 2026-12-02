@@ -46,6 +46,8 @@ describe('crate yard', () => {
     // Each trick crate starts one push from the wrong plate.
     expect(plateAt(L, tour.at[0] - 1, tour.at[1])).toBe('tavern');
     expect(plateAt(L, worktree.at[0] + 1, worktree.at[1])).toBe('slipway');
+    // The pair: the same question, general (a chat) or about this repository (a project session).
+    expect(L.crates[idx('repo-worktrees')]!.kind).toBe('slipway');
     // No reason leans on "does it change files" alone.
     for (const c of L.crates) expect(c.why, c.id).not.toMatch(/^.*changes files/);
   });
@@ -75,8 +77,12 @@ describe('crate yard', () => {
     const pr = idx('pr');
     // "Open a pull request" at [3,2] goes straight onto the project plate at [4,2].
     expect(push(L, s, [2, 2], 'e')).toMatchObject({ ok: true, crate: pr, to: [4, 2], placed: true });
-    // "Add a test" at [3,3] can't be pushed west onto "Ask a quick question" at [2,3].
-    expect(push(L, s, [4, 3], 'w')).toMatchObject({ ok: false, reason: 'blocked', crate: idx('test') });
+    // "Explain this repo’s worktrees" at [3,3] can't be pushed west onto "Ask a quick question" at [2,3].
+    expect(push(L, s, [4, 3], 'w')).toMatchObject({
+      ok: false,
+      reason: 'blocked',
+      crate: idx('repo-worktrees'),
+    });
     expect(push(L, s, [4, 4], 'n')).toMatchObject({ ok: false, reason: 'none' });
     // Nor off the yard's edge.
     expect(push(L, s, [2, 1], 'n')).toMatchObject({ ok: false, reason: 'blocked', crate: idx('bug') });

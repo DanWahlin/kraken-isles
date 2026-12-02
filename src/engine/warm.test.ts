@@ -31,6 +31,18 @@ describe('revealPrewarm', () => {
     expect(late.visible).toBe(false);
   });
 
+  it("keeps a part shown while its owner's update hides it, then applies the owner's last write", () => {
+    const { root, late } = world();
+    const hide = revealPrewarm(root);
+    late.visible = false;
+    expect(late.visible).toBe(true);
+    late.visible = true;
+    hide();
+    expect(late.visible).toBe(true);
+    late.visible = false;
+    expect(late.visible).toBe(false);
+  });
+
   it('lets a warm compile a part that appears later', async () => {
     const { root, lateMesh } = world();
     const compiled: Object3D[] = [];

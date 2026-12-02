@@ -24,6 +24,7 @@ import {
 import { lineOf, puzzleOn, textOf } from '../course/puzzles';
 import { storyHolds, type StoryCondition } from './story';
 import { createPracticeSession } from './puzzles/practice-session';
+import { createChoiceCard } from './choice-card';
 import type { ScriptStep } from './script';
 import { THOUSAND_BOUGH_NPCS, thousandBoughExtras } from './thousand-bough-npcs';
 import { MARKET_PUZZLE, marketStall } from './market/stalls';
@@ -152,6 +153,13 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
     modal = on;
     host.setModal(on);
   };
+  /** The set pieces' card (Rook's dispatch board): it has the keys while it's up. */
+  const card = createChoiceCard({
+    blocked: () => !!host.learn?.busy,
+    reduced: host.reducedMotion,
+    modal: setModal,
+  });
+  let practice: ReturnType<typeof createPracticeSession> | null = null;
 
   // ---- P2.3 Flag Hoist ----
   const hoistText = (key: string, v?: Readonly<Record<string, string>>) => textOf(hoistContent(), key, v);
@@ -328,6 +336,11 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
   host.cues.set('tb-flume-open', async () => {
     openBoardSoon = true;
   });
+  host.cues.set('tb-practice-dispatch', async () => {
+    if (!practice) return;
+    await practice.run();
+    card.close();
+  });
   host.cues.set('tb-flag-hoist', async () => {
     if (puzzleOn('flag-hoist')) await runHoist();
   });
@@ -418,15 +431,8 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
           },
           s,
         );
-    // Rook's practice session, with the player's own branch and issue number (Your setup).
-    const practice = !puzzleOn('practice-session')
-      ? null
-      : createPracticeSession({
-          rook: A.rook,
-          player: host.player,
-          setup: () => host.learn?.getState().setup ?? null,
-          started: () => story('practiceStarted'),
-        });
+    // Rook's dispatch board: played in his brief (the `tb-practice-dispatch` cue).
+    practice = !puzzleOn('practice-session') ? null : createPracticeSession(card);
     for (const p of [routing, practice]) if (p) site.puzzle(p);
     addInteraction({
       id: 'gondola:bell',
@@ -526,8 +532,10 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
     setHearing(false);
     unwatchBranch?.();
     unwatchBranch = null;
+    card.close();
     site.clear();
     routing = null;
+    practice = null;
     openBoardSoon = false;
     inBooth = null;
     sys = null;
@@ -583,6 +591,8 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
     debug: {
       ready: () => !!sys,
       routing: () => routing?.debug ?? null,
+      card: () => card.debugView(),
+      choose: (id: string) => card.choose(id),
       // `right`: the right pick's key (1-4), for the tests and the reel.
       hoist: () => {
         const o = hoist?.order;
@@ -604,6 +614,7 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
       setHearing(false);
       site.dropLife();
       unmountHoist?.();
+      card.dispose();
       for (const id of ['gondola:bell', 'basket:bottom', 'basket:top', 'lantern:lever'])
         host.interactions.remove(id);
       for (const b of THOUSAND_BOUGH.bottles) host.interactions.remove(`bottle:${b.id}`);

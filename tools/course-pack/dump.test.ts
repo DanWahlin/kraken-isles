@@ -509,13 +509,6 @@ test('dump the course data', async () => {
       gear.gearTone(l, 'octo'),
     ]),
   };
-  const practice = (await tryImport('game/puzzles/practice-session'))!;
-  dump.puzzlePractice = [
-    { os: null, issue: null, branch: null, model: null },
-    { os: 'mac', issue: 7, branch: 'my-branch', model: null },
-    { os: null, issue: 0, branch: null, model: null },
-  ].map((x) => practice.practiceSessionReadout(x));
-
   const crane = (await tryImport('world/sites/crane-logic'))!;
   const yoursList = [
     crane.YOUR_REPOSITORY,

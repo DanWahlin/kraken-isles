@@ -1,0 +1,62 @@
+{
+  "id": "juno.brief.git",
+  "speaker": "Juno",
+  "text": "Two jobs for you. First, check the ship’s Git: git --version.",
+  "words": [
+    {
+      "word": "Two",
+      "start": 0,
+      "end": 0.224
+    },
+    {
+      "word": "jobs",
+      "start": 0.224,
+      "end": 0.52
+    },
+    {
+      "word": "for",
+      "start": 0.52,
+      "end": 0.68
+    },
+    {
+      "word": "you",
+      "start": 0.68,
+      "end": 1.04
+    },
+    {
+      "word": "First",
+      "start": 1.04,
+      "end": 2.213
+    },
+    {
+      "word": "check",
+      "start": 2.213,
+      "end": 2.5
+    },
+    {
+      "word": "the",
+      "start": 2.5,
+      "end": 2.624
+    },
+    {
+      "word": "ship’s",
+      "start": 2.624,
+      "end": 3.06
+    },
+    {
+      "word": "Git",
+      "start": 3.06,
+      "end": 4.01
+    },
+    {
+      "word": "git",
+      "start": 4.01,
+      "end": 5.4
+    },
+    {
+      "word": "version",
+      "start": 5.4,
+      "end": 5.65
+    }
+  ]
+}

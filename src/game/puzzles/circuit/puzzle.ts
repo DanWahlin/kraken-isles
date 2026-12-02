@@ -265,6 +265,7 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
       const pick = await host.ask({
         ...head(s),
         prompt: s.prompt ?? s.text ?? '',
+        detail: s.detail,
         options: [...s.options!.map((o) => ({ id: o.id, label: o.text, tried: tried.has(o.id) })), leave()],
       });
       if (!pick || pick === LEAVE) return leaveStation(s);

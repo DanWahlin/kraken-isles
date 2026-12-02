@@ -130,6 +130,57 @@
   color: var(--ci-muted, rgba(246, 236, 214, 0.72));
   font: 600 0.8rem/1.25 var(--ci-ui);
 }
+.ci-sc-pattern {
+  width: 100%;
+  margin: 0 0 10px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  font: 700 0.84rem/1.2 var(--ci-ui);
+}
+.ci-sc-pattern th {
+  padding: 0 4px;
+  color: var(--ci-muted, rgba(246, 236, 214, 0.72));
+  text-align: left;
+  white-space: nowrap;
+}
+.ci-sc-pattern td {
+  padding: 3px 6px 5px;
+  border: 1px solid rgba(232, 200, 138, 0.28);
+  border-radius: 8px;
+  text-align: center;
+}
+.ci-sc-pattern td small {
+  display: block;
+  color: var(--ci-muted, rgba(246, 236, 214, 0.72));
+  font-size: 0.64rem;
+}
+.ci-sc-pattern td span {
+  color: var(--ci-gold, #e8c88a);
+  letter-spacing: 0.22em;
+}
+.ci-sc-fields {
+  display: grid;
+  gap: 1px;
+  margin: 3px 0 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.24);
+  font: 600 0.78rem/1.35 var(--ci-ui);
+}
+.ci-sc-fields div {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  gap: 6px;
+}
+.ci-sc-fields dt {
+  color: var(--ci-muted, rgba(246, 236, 214, 0.72));
+}
+.ci-sc-fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .ci-sc-message {
   min-height: 1.4em;
   margin: 10px 2px 4px;
@@ -147,7 +198,9 @@
   font: 600 0.72rem/1.6 var(--ci-ui);
   text-align: center;
 }
-.ci-sc-live {
+/* Read by screen readers, not shown (the live region, and each beat bar's count). */
+.ci-sc-live,
+.ci-sc-sr {
   position: absolute;
   width: 1px;
   height: 1px;

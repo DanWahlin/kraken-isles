@@ -104,7 +104,7 @@ export const THOUSAND_BOUGH_ISLAND: IslandEntry = {
     'channel-routing': 'route',
     workspaces: 'match',
     'flag-hoist': 'classify',
-    'practice-session': 'checklist',
+    'practice-session': 'rounds',
   },
   market: { keeper: { npc: 'lani', name: 'Lani' }, lines: 'keepers' },
   stream: {

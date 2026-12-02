@@ -16,8 +16,19 @@ export interface SeaChoiceOption {
   label: string;
   /** A second, smaller line (the course's own words for a mode, say). */
   sub?: string;
+  /** Labelled values drawn as a small card (a session's details, a log line), `code` and `**bold**` kept. */
+  fields?: readonly { label: string; value: string }[];
   tried?: boolean;
 }
+
+/** A row of bars to compare (Lyra's chart, her take): each bar is its count of beats. */
+export interface SeaChoicePatternRow {
+  label: string;
+  bars: readonly number[];
+}
+
+/** A bar read aloud: its number and its beats (the dots are hidden from screen readers). */
+const beatsText = (i: number, n: number) => `bar ${i + 1}, ${n} beat${n === 1 ? '' : 's'}`;
 
 /**
  * What the at-sea choice card shows (P1.2 The Three Helms): Rhea's order cards, the next heading at
@@ -34,6 +45,8 @@ export interface SeaChoiceView {
   prompt: string;
   /** Lines listed under the prompt (the plan under review). */
   detail: readonly string[];
+  /** Rows of bars to compare, lined up by bar. */
+  pattern?: readonly SeaChoicePatternRow[];
   options: readonly SeaChoiceOption[];
   message: { text: string; tone: 'good' | 'bad' | 'info' } | null;
   /** The option the gamepad's on. */
@@ -56,6 +69,11 @@ export interface SeaChoiceStore {
 function SeaChoice({ store }: { store: SeaChoiceStore }) {
   const v = useSyncExternalStore(store.subscribe, store.get);
   const pad = useRef(new PadEdges());
+  const said = useRef<HTMLParagraphElement>(null);
+  // A short screen scrolls the card: a new message (why a pick doesn't fit) scrolls into view.
+  useEffect(() => {
+    if (v.message?.text) said.current?.scrollIntoView({ block: 'nearest' });
+  }, [v.message?.text]);
   // Number keys pick an option (the walker's keys stay with the ship, which the crew has).
   useEffect(() => {
     if (!v.open) return;
@@ -125,6 +143,24 @@ function SeaChoice({ store }: { store: SeaChoiceStore }) {
             ))}
           </ol>
         ) : null}
+        {v.pattern?.length ? (
+          <table className="ci-sc-pattern">
+            <tbody>
+              {v.pattern.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row">{r.label}</th>
+                  {r.bars.map((n, i) => (
+                    <td key={i}>
+                      <small aria-hidden="true">{i + 1}</small>
+                      <span aria-hidden="true">{'●'.repeat(n)}</span>
+                      <span className="ci-sc-sr">{beatsText(i, n)}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : null}
         <ol className="ci-sc-options">
           {v.options.map((o, i) => (
             <li key={o.id}>
@@ -133,7 +169,9 @@ function SeaChoice({ store }: { store: SeaChoiceStore }) {
                 className={`${i === v.focus ? 'is-focus' : ''}${o.tried ? ' is-tried' : ''}`}
                 disabled={v.busy}
                 data-choice={o.id}
-                aria-label={plain(`${o.label}${o.sub ? `: ${o.sub}` : ''}${o.tried ? ' (tried)' : ''}`)}
+                aria-label={plain(
+                  `${o.label}${o.sub ? `: ${o.sub}` : ''}${(o.fields ?? []).map((f) => `, ${f.label} ${f.value}`).join('')}${o.tried ? ' (tried)' : ''}`,
+                )}
                 onClick={() => store.choose(o.id)}
                 onFocus={() => store.setFocus(i)}
               >
@@ -143,17 +181,35 @@ function SeaChoice({ store }: { store: SeaChoiceStore }) {
                     <Rich text={o.label} />
                   </b>
                   {o.sub ? <small>{o.sub}</small> : null}
+                  {o.fields?.length ? (
+                    <dl className="ci-sc-fields">
+                      {o.fields.map((f) => (
+                        <div key={f.label}>
+                          <dt>{f.label}</dt>
+                          <dd>
+                            <Rich text={f.value} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
                 </span>
               </button>
             </li>
           ))}
         </ol>
-        <p className={`ci-sc-message is-${v.message?.tone ?? 'info'}`}>
+        <p ref={said} className={`ci-sc-message is-${v.message?.tone ?? 'info'}`}>
           <Rich text={v.message?.text ?? ''} />
         </p>
         {v.options.length ? (
           <p className="ci-sc-help" aria-hidden="true">
-            Press <kbd>1</kbd>–<kbd>{v.options.length}</kbd> or tap a choice
+            Press <kbd>1</kbd>
+            {v.options.length > 1 ? (
+              <>
+                –<kbd>{v.options.length}</kbd>
+              </>
+            ) : null}{' '}
+            or tap a choice
           </p>
         ) : null}
         <div className="ci-sc-live" role="status" aria-live="polite">

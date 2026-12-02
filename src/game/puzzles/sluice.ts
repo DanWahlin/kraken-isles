@@ -279,6 +279,14 @@ export function createSluice(
         if (now && !solved) void onSolved();
       },
       turn: (i: number, back = false) => turn(i, back),
+      /** E presses each tile still needs (0 when its openings already fit), so tests can turn them like a player. */
+      turnsLeft: () =>
+        layout.tiles.map((t, i) => {
+          if (!rotatable(t)) return 0;
+          for (let k = 0; k < 4; k++)
+            if (openings(t.kind, (rots[i]! + k) % 4) === openings(t.kind, t.solution)) return k;
+          return 0;
+        }),
       lever: () => pullLever(),
       /** Where things are, so tests can walk up and press E like a player. */
       spots: () => ({

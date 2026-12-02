@@ -3230,6 +3230,8 @@ function createLighthouseLamp(): Group {
   const group = new Group();
   group.name = 'anchorage-lighthouse-lamp';
   group.visible = false;
+  // Shown for the warm: lit by the Seal, it built two shaders on the spot.
+  group.userData.prewarm = true;
   const glow = new Mesh(
     mergeGeometries([
       litGeometry(new CylinderGeometry(1.24, 1.24, 1.55, 16), L.x, g + 1.1, L.z, 1, 1, 1, 0xfff1a6),

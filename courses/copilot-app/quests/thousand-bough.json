@@ -430,11 +430,6 @@
       "secondBridge": {
         "Q2.5": "done"
       },
-      "practiceStarted": {
-        "Q2.7": {
-          "not": null
-        }
-      },
       "basketOpen": {
         "Q2.9": {
           "not": [null, "start"]
@@ -829,6 +824,9 @@
         "doubloons": 15
       },
       {
+        "cue": "tb-practice-dispatch"
+      },
+      {
         "say": "tb.rook.go"
       },
       {
@@ -1066,7 +1064,7 @@
     "barks.tb_kid_a": "The second bark paraphrases 02 · why-the-github-copilot-app-uses-worktrees.",
     "barks.tb_weaver": "The first bark paraphrases 02 · context-syntax.",
     "barks.tb_lookout": "Jory stands on the lookout once the Channel Routing twist is done; the first bark paraphrases 02 · two-previews-collided.",
-    "rook": "Exercise 1, briefed: Create from (a stop check: how you start it), the base branch and the session’s own working branch, the plan, the baseline and the expected result, with the prompts on three cards. Then you do it in the app (the `app` step), and come back.",
+    "rook": "Exercise 1, briefed: Create from (a stop check: how you start it), the base branch and the session’s own working branch, the plan, the baseline and the expected result, with the prompts on three cards, then Rook’s dispatch board (`tb-practice-dispatch`: send each order to the session set up for it). Then you do it in the app (the `app` step), and come back.",
     "rook.back": "Back from the app: your session’s working branch (Skip is “I haven’t done it yet”, for players without the app), then, only if you gave it, the issue’s number and what the empty state says now.",
     "pip": "Exercise 2, briefed: /chronicle standup, /context and the session details, on three cards. Then you run them in the app (the `app` step), and come back.",
     "pip.back": "Back from the app: what the chronicle said, only if you gave your session’s branch at Rook (you did Exercise 1).",

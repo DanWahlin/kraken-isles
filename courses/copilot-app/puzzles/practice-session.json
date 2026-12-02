@@ -1,33 +1,151 @@
 {
-  "$schema": "../../schemas/puzzle-checklist.schema.json",
+  "$schema": "../../schemas/puzzle-rounds.schema.json",
   "id": "tb.practice-session",
-  "mechanic": "checklist",
-  "$comment": "The Practice Bough's session terminal near Rook (Chapter 02 · Exercise: Start a Session from a Branch). {courseBranch} is the practice branch: the session's base branch, where Create from starts it in a new worktree. {branch} and {issue} are the player's own values from Your setup (or the course's practice values); a line with \"you\" is inked as theirs once they've given that value, and \"show\" keeps it for once they have (\"given\") or until then (\"missing\"). The working branch is the app's (Where a session runs: a new worktree gets its own branch; the session details show it).",
-  "title": "Session from {courseBranch}",
-  "readout": [
+  "mechanic": "rounds",
+  "chapter": "02-sessions-worktrees-context",
+  "$comment": "Rook's dispatch board on the Practice Bough (Chapter 02 · Exercise: Start a Session from a Branch), played in Rook's brief (the island's `tb-practice-dispatch` cue) before he sends you to the app. Each order goes to the session set up for it: the base branch where the bug lives, and the issue that describes it attached. {courseBranch}, {issue} and {issueTitle} are the course's practice values (course.json `practice`), never the player's own; the second order's values are samples, and say so. `section` is the 02 README section each line follows. `bridge` is where the same details are in the app (02 · the exercise's note on the session details).",
+  "items": [
     {
-      "text": "Create from › Branches › {courseBranch}",
-      "tone": "cmd"
+      "order": "Fix the empty-state message. The bug lives on `{courseBranch}`, and issue #{issue} describes it. Which session's set up for it?",
+      "options": [
+        {
+          "id": "main",
+          "label": "Crew Heron",
+          "fields": [
+            {
+              "label": "Base branch",
+              "value": "`main`"
+            },
+            {
+              "label": "Attached",
+              "value": "#{issue} {issueTitle}"
+            }
+          ],
+          "says": "The crew starts from `main`, where the empty state's already right. There's nothing to fix there: start from `{courseBranch}`.",
+          "section": "exercise-start-a-session-from-a-branch-and-attach-an-issue"
+        },
+        {
+          "id": "bare",
+          "label": "Crew Marlin",
+          "fields": [
+            {
+              "label": "Base branch",
+              "value": "`{courseBranch}`"
+            },
+            {
+              "label": "Attached",
+              "value": "Nothing"
+            }
+          ],
+          "says": "Right branch, but nothing's attached, so Copilot never sees the bug report. Type `#` in the prompt box and attach #{issue}.",
+          "section": "context-syntax"
+        },
+        {
+          "id": "fit",
+          "label": "Crew Kestrel",
+          "right": true,
+          "fields": [
+            {
+              "label": "Base branch",
+              "value": "`{courseBranch}`"
+            },
+            {
+              "label": "Attached",
+              "value": "#{issue} {issueTitle}"
+            }
+          ],
+          "says": "That's the one. The crew starts where the bug lives, with the bug report in hand. It's the session the exercise has you build.",
+          "section": "exercise-start-a-session-from-a-branch-and-attach-an-issue"
+        }
+      ]
     },
     {
-      "text": "New worktree"
+      "order": "Next order: the reading list loses its order. The bug lives on `reading-list-order`, and issue #12 describes it.",
+      "detail": ["Sample values for practice. They aren't in your fork."],
+      "options": [
+        {
+          "id": "wrong-issue",
+          "label": "Crew Kestrel",
+          "fields": [
+            {
+              "label": "Base branch",
+              "value": "`reading-list-order`"
+            },
+            {
+              "label": "Attached",
+              "value": "#{issue} {issueTitle}"
+            }
+          ],
+          "says": "Right branch, wrong bug report. The plan would chase the empty state, not the reading list. Attach #12 instead.",
+          "section": "context-syntax"
+        },
+        {
+          "id": "main",
+          "label": "Crew Heron",
+          "fields": [
+            {
+              "label": "Base branch",
+              "value": "`main`"
+            },
+            {
+              "label": "Attached",
+              "value": "#12 Keep the reading list in order"
+            }
+          ],
+          "says": "Right issue, but `main` doesn't have this bug. Start from `reading-list-order`, where it lives.",
+          "section": "where-a-session-runs"
+        },
+        {
+          "id": "fit",
+          "label": "Crew Marlin",
+          "right": true,
+          "fields": [
+            {
+              "label": "Base branch",
+              "value": "`reading-list-order`"
+            },
+            {
+              "label": "Attached",
+              "value": "#12 Keep the reading list in order"
+            }
+          ],
+          "says": "Same recipe, new values: start from the branch where the bug lives, and attach the issue that describes it.",
+          "section": "exercise-start-a-session-from-a-branch-and-attach-an-issue"
+        }
+      ]
     },
     {
-      "text": "Base branch: {courseBranch}"
-    },
-    {
-      "text": "Working branch: {branch}",
-      "you": "branch",
-      "show": "given"
-    },
-    {
-      "text": "Working branch: its own (select the session name)",
-      "you": "branch",
-      "show": "missing"
-    },
-    {
-      "text": "Attached: #{issue} {issueTitle}",
-      "you": "issue"
+      "order": "Crew Marlin has made its changes. Which branch are they on?",
+      "options": [
+        {
+          "id": "base",
+          "label": "The base branch, `reading-list-order`",
+          "says": "The base branch is only where the session started. A new worktree gets a working branch of its own.",
+          "section": "where-a-session-runs"
+        },
+        {
+          "id": "main",
+          "label": "`main`",
+          "says": "Nothing lands on `main` by itself. The session works in its own worktree, on its own branch.",
+          "section": "why-the-github-copilot-app-uses-worktrees"
+        },
+        {
+          "id": "own",
+          "label": "The session's own working branch",
+          "right": true,
+          "says": "Right. Each new worktree has its own working branch, so the crew's changes stay apart from the branch it started from.",
+          "section": "where-a-session-runs"
+        }
+      ]
     }
-  ]
+  ],
+  "text": {
+    "eyebrow": "Rook’s dispatch board",
+    "title": "Send the crew",
+    "next": "Next order",
+    "done": "Back to Rook",
+    "bridge": "In the app, select the session’s name at the top of the window. Its working branch and base branch are listed there.",
+    "hint1": "Check two things on each session: where it starts, and what’s attached.",
+    "hint2": "The base branch should be the one where the bug lives, and the attached issue should be the one that describes it."
+  }
 }

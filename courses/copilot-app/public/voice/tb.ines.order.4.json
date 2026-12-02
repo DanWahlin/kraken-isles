@@ -1,16 +1,21 @@
 {
   "id": "tb.ines.order.4",
   "speaker": "Ines",
-  "text": "And: use what Rook's crew's session found.",
+  "text": "And: build on what Rook's crew found this morning.",
   "words": [
     {
       "word": "And",
       "start": 0,
-      "end": 0.9
+      "end": 0.787
     },
     {
-      "word": "use",
-      "start": 0.9,
+      "word": "build",
+      "start": 0.787,
+      "end": 1.147
+    },
+    {
+      "word": "on",
+      "start": 1.147,
       "end": 1.232
     },
     {
@@ -21,22 +26,27 @@
     {
       "word": "Rook's",
       "start": 1.4,
-      "end": 1.648
+      "end": 1.728
     },
     {
-      "word": "crew's",
-      "start": 1.648,
-      "end": 1.97
-    },
-    {
-      "word": "session",
-      "start": 1.97,
-      "end": 2.387
+      "word": "crew",
+      "start": 1.728,
+      "end": 1.96
     },
     {
       "word": "found",
-      "start": 2.387,
-      "end": 2.637
+      "start": 1.96,
+      "end": 2.192
+    },
+    {
+      "word": "this",
+      "start": 2.192,
+      "end": 2.39
+    },
+    {
+      "word": "morning",
+      "start": 2.39,
+      "end": 2.64
     }
   ]
 }

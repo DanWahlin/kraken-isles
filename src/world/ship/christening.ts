@@ -202,6 +202,8 @@ export function createChristeningSystem(shipMaterial: Material): ChristeningSyst
   const group = new Group();
   group.name = 'ship christening coconut burst';
   group.visible = false;
+  // The burst and its sparkle are shown for the island's warm (the title's ship never plays it).
+  group.userData.prewarm = true;
 
   const { geometry, parts } = buildDebrisGeometry();
   const debris = new Mesh(geometry, shipMaterial);
@@ -209,6 +211,7 @@ export function createChristeningSystem(shipMaterial: Material): ChristeningSyst
   debris.castShadow = false;
   debris.receiveShadow = false;
   debris.visible = false;
+  debris.userData.prewarm = true;
   const position = geometry.getAttribute('position') as BufferAttribute;
   const base = new Float32Array(position.array as Float32Array);
   group.add(debris);
@@ -220,6 +223,7 @@ export function createChristeningSystem(shipMaterial: Material): ChristeningSyst
   const sparkle = new Mesh(sparkleGeometry, createSparkleMaterial());
   sparkle.name = 'christening crack sparkle';
   sparkle.visible = false;
+  sparkle.userData.prewarm = true;
   group.add(sparkle);
 
   let start: P3 = { x: 0, y: 0, z: 0 };

@@ -27,8 +27,26 @@ interface Readout {
   lines: readonly TerminalLine[];
 }
 
-/** `puzzles/first-words.json`: choose the right tool for the course's first prompt. */
+/**
+ * A job Juno gives before the course's first prompt (a command to run, say), so the right fitting
+ * isn't always the same one. `lines` are its voiced lines (`ok`, `wrong`); a pack without voice
+ * gives `text` (the same keys) instead.
+ */
+interface FirstWordsJob {
+  id: string;
+  /** What you send (`{prompt}` style: shown in the orders readout and filled into the readouts). */
+  send: string;
+  right: Pipe;
+  ok: Readout;
+  wrong: Readout;
+  lines?: { ok?: string; wrong?: string };
+  text?: { ok?: string; wrong?: string };
+}
+
+/** `puzzles/first-words.json`: choose the right tool for each of Juno's jobs, then the course's first prompt. */
 interface FirstWordsFile extends PuzzleFile {
+  /** Jobs sent before the prompt, in order. */
+  before?: readonly FirstWordsJob[];
   /** The quiz the choice answers. */
   quiz: string;
   /** The ship's two fittings: their label, the quiz option each one picks, and which is right. */
@@ -42,14 +60,17 @@ interface FirstWordsFile extends PuzzleFile {
 }
 const content = () => puzzleContent<FirstWordsFile>('first-words');
 const T = (key: string) => textOf(content(), key);
-const readout = (r: Readout): readonly TerminalLine[] =>
-  r.lines.map((l) => ({ ...l, text: fill(l.text, { prompt: content().prompt }) }));
+const readout = (r: Readout, prompt = content().prompt): readonly TerminalLine[] =>
+  r.lines.map((l) => ({ ...l, text: fill(l.text, { prompt }) }));
+const jobs = (): readonly FirstWordsJob[] => content().before ?? [];
 
 /**
  * First Words (POC §4.4), choose the tool: two fittings on the ship's rail, the brass speaking
- * tube (to the crew) and the iron hatch (to the engine room). Speaking the course's first prompt into
- * one of them answers the course's quiz. The wrong one prints what the pack says and clanks shut; the
- * right one carries it to the crew, and Juno reads back the expected output (`puzzles/first-words.json`).
+ * tube (to the crew) and the iron hatch (to the engine room). Juno's jobs come first (`before`: a
+ * command, whose fitting is the hatch), each sent through the fitting that carries it; then the
+ * course's first prompt, whose fitting answers the course's quiz. A wrong fitting prints what the pack
+ * says; the right one runs it, and for the prompt Juno reads back the expected output
+ * (`puzzles/first-words.json`). The orders show by the rail until the last one's sent.
  */
 export function createFirstWords(host: PuzzleHost, ship: FirstWordsShip, docked: () => boolean): Puzzle {
   const tube = new Vector3();
@@ -61,6 +82,8 @@ export function createFirstWords(host: PuzzleHost, ship: FirstWordsShip, docked:
   let wasActive = false;
   /** Seconds the crew's reply has stayed up since the quest finished (it clears after a minute). */
   let replyAge = 0;
+  /** Juno's jobs sent through the right fitting (the prompt's turn once it's `jobs().length`). */
+  let job = 0;
 
   const quest = puzzleQuest('first-words');
   const { pipes } = puzzleSteps('first-words');
@@ -100,10 +123,45 @@ export function createFirstWords(host: PuzzleHost, ship: FirstWordsShip, docked:
   at(tube, 'tube', content().tools.tube.label);
   at(hatch, 'hatch', content().tools.hatch.label);
 
+  /** Juno's line for a job's outcome: voiced when the pack has it, else its text. */
+  const jobBeat = (j: FirstWordsJob, k: 'ok' | 'wrong') => {
+    const id = j.lines?.[k];
+    const text = j.text?.[k];
+    return host.beat(id ? [{ say: id }] : text ? [{ text, speaker: 'Juno' }] : [], 'Juno');
+  };
+
+  async function sendJob(j: FirstWordsJob, which: Pipe): Promise<void> {
+    ship.pipes.play(which);
+    const right = which === j.right;
+    host.audio?.sfx.oneShot(
+      which === 'hatch' ? 'hatch_clank' : 'tube_voice',
+      which === 'hatch' ? hatch : tube,
+      0.9,
+    );
+    await sleep(right ? 900 : 700);
+    const r = right ? j.ok : j.wrong;
+    title = r.title;
+    lines = readout(r, j.send);
+    if (right) {
+      job++;
+      setHint(null);
+      host.audio?.sfx.oneShot('chime_solve', undefined, 0.5);
+    }
+    await jobBeat(j, right ? 'ok' : 'wrong');
+    // Done with that one: the orders come back with the next one marked.
+    if (right) lines = null;
+  }
+
   async function speak(which: Pipe): Promise<void> {
     if (running) return;
     running = true;
     const c = content();
+    const j = jobs()[job];
+    if (j) {
+      await sendJob(j, which);
+      running = false;
+      return;
+    }
     const g = host.learn?.answerInWorld(c.quiz, { type: 'scenario', option: c.tools[which].option });
     ship.pipes.play(which);
     if (!c.tools[which].right) {
@@ -126,6 +184,18 @@ export function createFirstWords(host: PuzzleHost, ship: FirstWordsShip, docked:
     if (!ok) host.hud.toast(T('finishWithJuno'), 3.5);
   }
 
+  /** Juno's orders by the rail: each job and then the prompt, the next one marked. */
+  const orders = (): PuzzleTerminal => {
+    const list = [...jobs().map((j) => j.send), content().prompt];
+    return {
+      title: T('orders'),
+      lines: list.map((text, i) => ({
+        text: `${i < job ? '✓' : i === job ? '▸' : '·'} ${text}`,
+        tone: i < job ? 'ok' : i === job ? 'cmd' : undefined,
+      })),
+    };
+  };
+
   const near = (r = 6) => {
     const p = host.player;
     return Math.hypot(p.x - tube.x, p.z - tube.z) < r;
@@ -134,17 +204,20 @@ export function createFirstWords(host: PuzzleHost, ship: FirstWordsShip, docked:
   return {
     id: FIRST_WORDS_ID,
     engaged: () => active() && near(),
-    hintKey: () => `${hinted ?? '-'}`,
+    hintKey: () => `${job}:${hinted ?? '-'}`,
     hint(tier: HintTier) {
       if (!active()) return null;
-      if (tier === 1) return T('hint1');
+      const j = jobs()[job];
+      const right: Pipe = j?.right ?? 'tube';
+      const k = j ? 'job.' : '';
+      if (tier === 1) return T(`${k}hint1`);
       if (tier === 2) {
-        setHint('tube');
-        return T('hint2');
+        setHint(right);
+        return T(`${k}hint2`);
       }
       if (running || !docked()) return null;
-      void speak('tube');
-      return T('hint3');
+      void speak(right);
+      return T(`${k}hint3`);
     },
     update(dt: number) {
       locate();
@@ -162,13 +235,16 @@ export function createFirstWords(host: PuzzleHost, ship: FirstWordsShip, docked:
     },
     terminal(): PuzzleTerminal | null {
       const q = host.quests()[quest];
-      if (!lines || (q !== pipes && q !== 'done') || !near(5)) return null;
-      return { title, lines };
+      if (!near(5) || (q !== pipes && q !== 'done')) return null;
+      if (lines) return { title, lines };
+      return q === pipes && jobs().length ? orders() : null;
     },
     debug: {
       state: () => ({
         quest: host.quests()[quest] ?? null,
         running,
+        job,
+        right: jobs()[job]?.right ?? 'tube',
         hinted,
         title,
         lines: lines?.length ?? 0,

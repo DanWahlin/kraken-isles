@@ -46,7 +46,7 @@ declare global {
 }
 
 /** Dev builds, or any build opened with ?debug (used by Playwright). Never exposes secrets. */
-function debugEnabled(): boolean {
+export function debugEnabled(): boolean {
   return import.meta.env.DEV || new URLSearchParams(location.search).has('debug');
 }
 

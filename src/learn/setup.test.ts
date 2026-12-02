@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { Dialogue } from '../game/dialogue';
-import { practiceSessionReadout } from '../game/puzzles/practice-session';
 import { runScript } from '../game/script';
 import { PAGES, QUIZZES } from './content/index';
 import { exportCode, importCode, parseProgress, Progress, type ProgressStorage } from './progress';
@@ -271,28 +270,6 @@ describe('content with your setup', () => {
     expect(setupMatches(YOURS, 'branch:given')).toBe(true);
     expect(setupMatches(EMPTY_SETUP, 'issue:given')).toBe(false);
     expect(setupMatches(YOURS, 'issue:given')).toBe(true);
-  });
-
-  it('shows the session terminal with its base branch, and the player’s working branch and issue', () => {
-    const blank = practiceSessionReadout(EMPTY_SETUP);
-    expect(blank).toMatchObject({
-      title: 'Session from practice-empty-state-copy',
-      lines: expect.arrayContaining([
-        { text: 'Base branch: practice-empty-state-copy', tone: undefined },
-        { text: 'Attached: #3 Improve the empty state copy', tone: undefined },
-      ]),
-    });
-    // Until they give it, the working branch isn't the practice branch: it's the session's own.
-    expect(blank.lines.filter((l) => l.text.startsWith('Working branch'))).toEqual([
-      { text: 'Working branch: its own (select the session name)', tone: undefined },
-    ]);
-    const yours = practiceSessionReadout(YOURS);
-    expect(yours.title).toBe('Session from practice-empty-state-copy');
-    expect(yours.lines.filter((l) => l.text.startsWith('Working branch'))).toEqual([
-      { text: 'Working branch: copilot/empty-state-copy', tone: 'you' },
-    ]);
-    expect(yours.lines).toContainEqual({ text: 'Base branch: practice-empty-state-copy', tone: undefined });
-    expect(yours.lines).toContainEqual({ text: 'Attached: #7 Improve the empty state copy', tone: 'you' });
   });
 });
 
