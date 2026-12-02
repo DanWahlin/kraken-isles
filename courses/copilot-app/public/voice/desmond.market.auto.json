@@ -6,117 +6,117 @@
     {
       "word": "Copilot",
       "start": 0,
-      "end": 0.629
+      "end": 0.709
     },
     {
       "word": "Fusion's",
-      "start": 0.629,
-      "end": 1.24
+      "start": 0.709,
+      "end": 1.44
     },
     {
       "word": "the",
-      "start": 1.24,
-      "end": 1.413
+      "start": 1.44,
+      "end": 1.733
     },
     {
       "word": "house",
-      "start": 1.413,
-      "end": 1.75
+      "start": 1.733,
+      "end": 2.08
     },
     {
       "word": "special",
-      "start": 1.75,
-      "end": 2.72
+      "start": 2.08,
+      "end": 3.173
     },
     {
       "word": "It's",
-      "start": 2.72,
-      "end": 3.34
+      "start": 3.173,
+      "end": 4.24
     },
     {
       "word": "not",
-      "start": 3.34,
-      "end": 3.58
+      "start": 4.24,
+      "end": 4.54
     },
     {
       "word": "one",
-      "start": 3.58,
-      "end": 3.827
+      "start": 4.54,
+      "end": 4.8
     },
     {
       "word": "model",
-      "start": 3.827,
-      "end": 4.693
+      "start": 4.8,
+      "end": 5.653
     },
     {
       "word": "it",
-      "start": 4.693,
-      "end": 4.853
+      "start": 5.653,
+      "end": 6.453
     },
     {
       "word": "picks",
-      "start": 4.853,
-      "end": 5.16
+      "start": 6.453,
+      "end": 6.74
     },
     {
       "word": "the",
-      "start": 5.16,
-      "end": 5.36
+      "start": 6.74,
+      "end": 6.891
     },
     {
       "word": "models",
-      "start": 5.36,
-      "end": 5.92
+      "start": 6.891,
+      "end": 7.52
     },
     {
       "word": "and",
-      "start": 5.92,
-      "end": 6.2
+      "start": 7.52,
+      "end": 7.78
     },
     {
       "word": "the",
-      "start": 6.2,
-      "end": 6.391
+      "start": 7.78,
+      "end": 7.92
     },
     {
       "word": "workflow",
-      "start": 6.391,
-      "end": 7.02
+      "start": 7.92,
+      "end": 8.64
     },
     {
       "word": "for",
-      "start": 7.02,
-      "end": 7.264
+      "start": 8.64,
+      "end": 8.928
     },
     {
       "word": "each",
-      "start": 7.264,
-      "end": 7.64
+      "start": 8.928,
+      "end": 9.26
     },
     {
       "word": "job",
-      "start": 7.64,
-      "end": 8.368
+      "start": 9.26,
+      "end": 10.128
     },
     {
       "word": "Mind",
-      "start": 8.368,
-      "end": 9.413
+      "start": 10.128,
+      "end": 12.267
     },
     {
       "word": "it",
-      "start": 9.413,
-      "end": 9.76
+      "start": 12.267,
+      "end": 12.4
     },
     {
       "word": "isn't",
-      "start": 9.76,
-      "end": 10.16
+      "start": 12.4,
+      "end": 12.8
     },
     {
       "word": "Autopilot",
-      "start": 10.16,
-      "end": 10.41
+      "start": 12.8,
+      "end": 13.05
     }
   ]
 }

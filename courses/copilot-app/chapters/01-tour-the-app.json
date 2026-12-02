@@ -1921,6 +1921,21 @@
       "chapter": "01-tour-the-app",
       "anchor": "copilot-fusion",
       "hash": "8338257de5eb"
+    },
+    "mer.market.open": {
+      "chapter": "01-tour-the-app",
+      "anchor": "models-and-reasoning-effort",
+      "hash": "0f81a0a94c0c"
+    },
+    "desmond.market.hello": {
+      "chapter": "01-tour-the-app",
+      "anchor": "models-and-reasoning-effort",
+      "hash": "0f81a0a94c0c"
+    },
+    "desmond.market.open": {
+      "chapter": "01-tour-the-app",
+      "anchor": "models-and-reasoning-effort",
+      "hash": "0f81a0a94c0c"
     }
   },
   "cited": {

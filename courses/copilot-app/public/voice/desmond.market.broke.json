@@ -6,82 +6,82 @@
     {
       "word": "No",
       "start": 0,
-      "end": 0.224
+      "end": 0.32
     },
     {
       "word": "starfish",
-      "start": 0.224,
-      "end": 0.8
+      "start": 0.32,
+      "end": 0.96
     },
     {
       "word": "yet",
-      "start": 0.8,
-      "end": 1.36
+      "start": 0.96,
+      "end": 1.424
     },
     {
       "word": "They're",
-      "start": 1.36,
-      "end": 2.434
+      "start": 1.424,
+      "end": 2.114
     },
     {
       "word": "hidden",
-      "start": 2.434,
-      "end": 2.76
+      "start": 2.114,
+      "end": 2.4
     },
     {
       "word": "all",
-      "start": 2.76,
-      "end": 3.2
+      "start": 2.4,
+      "end": 2.688
     },
     {
       "word": "over",
-      "start": 3.2,
-      "end": 3.56
+      "start": 2.688,
+      "end": 2.92
     },
     {
       "word": "the",
-      "start": 3.56,
-      "end": 3.76
+      "start": 2.92,
+      "end": 3.12
     },
     {
       "word": "islands",
-      "start": 3.76,
-      "end": 4.656
+      "start": 3.12,
+      "end": 4.144
     },
     {
       "word": "Come",
-      "start": 4.656,
-      "end": 5.408
+      "start": 4.144,
+      "end": 4.448
     },
     {
       "word": "back",
-      "start": 5.408,
-      "end": 5.648
+      "start": 4.448,
+      "end": 4.672
     },
     {
       "word": "when",
-      "start": 5.648,
-      "end": 5.86
+      "start": 4.672,
+      "end": 4.82
     },
     {
       "word": "you've",
-      "start": 5.86,
-      "end": 6.133
+      "start": 4.82,
+      "end": 5.013
     },
     {
       "word": "found",
-      "start": 6.133,
-      "end": 6.44
+      "start": 5.013,
+      "end": 5.32
     },
     {
       "word": "a",
-      "start": 6.44,
-      "end": 6.58
+      "start": 5.32,
+      "end": 5.44
     },
     {
       "word": "few",
-      "start": 6.58,
-      "end": 6.83
+      "start": 5.44,
+      "end": 5.69
     }
   ]
 }

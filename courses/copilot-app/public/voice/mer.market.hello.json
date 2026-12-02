@@ -1,112 +1,162 @@
 {
   "id": "mer.market.hello",
   "speaker": "Gilda",
-  "text": "Ahoy, Captain! Welcome to Gilda's Model Market. Trade your starfish for a model that fits the job. Bigger models cost more.",
+  "text": "Ahoy, Captain! Welcome to Gilda's Model Market. Trade your starfish for a model that fits the job. Bigger models cost more. Not sure which? Start with Copilot Fusion, the house special.",
   "words": [
     {
       "word": "Ahoy",
       "start": 0,
-      "end": 0.84
+      "end": 0.54
     },
     {
       "word": "Captain",
-      "start": 0.84,
-      "end": 1.75
+      "start": 0.54,
+      "end": 1.11
     },
     {
       "word": "Welcome",
-      "start": 1.75,
-      "end": 2.267
+      "start": 1.11,
+      "end": 1.653
     },
     {
       "word": "to",
-      "start": 2.267,
-      "end": 2.4
+      "start": 1.653,
+      "end": 1.8
     },
     {
       "word": "Gilda's",
-      "start": 2.4,
-      "end": 2.933
+      "start": 1.8,
+      "end": 2.213
     },
     {
       "word": "Model",
-      "start": 2.933,
-      "end": 3.269
+      "start": 2.213,
+      "end": 2.549
     },
     {
       "word": "Market",
-      "start": 3.269,
-      "end": 3.947
+      "start": 2.549,
+      "end": 3.213
     },
     {
       "word": "Trade",
-      "start": 3.947,
-      "end": 4.912
+      "start": 3.213,
+      "end": 3.712
     },
     {
       "word": "your",
-      "start": 4.912,
-      "end": 5.136
+      "start": 3.712,
+      "end": 3.92
     },
     {
       "word": "starfish",
-      "start": 5.136,
-      "end": 5.92
+      "start": 3.92,
+      "end": 4.6
     },
     {
       "word": "for",
-      "start": 5.92,
-      "end": 6.24
+      "start": 4.6,
+      "end": 4.76
     },
     {
       "word": "a",
-      "start": 6.24,
-      "end": 6.373
+      "start": 4.76,
+      "end": 4.867
     },
     {
       "word": "model",
-      "start": 6.373,
-      "end": 6.672
+      "start": 4.867,
+      "end": 5.232
     },
     {
       "word": "that",
-      "start": 6.672,
-      "end": 6.864
+      "start": 5.232,
+      "end": 5.44
     },
     {
       "word": "fits",
-      "start": 6.864,
-      "end": 7.14
+      "start": 5.44,
+      "end": 5.78
     },
     {
       "word": "the",
-      "start": 7.14,
-      "end": 7.3
+      "start": 5.78,
+      "end": 5.96
     },
     {
       "word": "job",
-      "start": 7.3,
-      "end": 8.2
+      "start": 5.96,
+      "end": 6.8
     },
     {
       "word": "Bigger",
-      "start": 8.2,
-      "end": 8.937
+      "start": 6.8,
+      "end": 7.417
     },
     {
       "word": "models",
-      "start": 8.937,
-      "end": 9.36
+      "start": 7.417,
+      "end": 7.84
     },
     {
       "word": "cost",
-      "start": 9.36,
-      "end": 9.744
+      "start": 7.84,
+      "end": 8.224
     },
     {
       "word": "more",
-      "start": 9.744,
-      "end": 9.994
+      "start": 8.224,
+      "end": 8.7
+    },
+    {
+      "word": "Not",
+      "start": 8.7,
+      "end": 9.184
+    },
+    {
+      "word": "sure",
+      "start": 9.184,
+      "end": 9.493
+    },
+    {
+      "word": "which",
+      "start": 9.493,
+      "end": 10.013
+    },
+    {
+      "word": "Start",
+      "start": 10.013,
+      "end": 10.512
+    },
+    {
+      "word": "with",
+      "start": 10.512,
+      "end": 10.72
+    },
+    {
+      "word": "Copilot",
+      "start": 10.72,
+      "end": 11.257
+    },
+    {
+      "word": "Fusion",
+      "start": 11.257,
+      "end": 11.8
+    },
+    {
+      "word": "the",
+      "start": 11.8,
+      "end": 11.96
+    },
+    {
+      "word": "house",
+      "start": 11.96,
+      "end": 12.22
+    },
+    {
+      "word": "special",
+      "start": 12.22,
+      "end": 12.47
     }
   ]
 }

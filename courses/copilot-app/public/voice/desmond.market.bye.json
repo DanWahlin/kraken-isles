@@ -11,57 +11,57 @@
     {
       "word": "sailing",
       "start": 0.37,
-      "end": 0.86
+      "end": 0.99
     },
     {
       "word": "Captain",
-      "start": 0.86,
-      "end": 1.56
+      "start": 0.99,
+      "end": 1.68
     },
     {
       "word": "A",
-      "start": 1.56,
-      "end": 1.86
+      "start": 1.68,
+      "end": 2.16
     },
     {
       "word": "job",
-      "start": 1.86,
-      "end": 2.208
+      "start": 2.16,
+      "end": 2.448
     },
     {
       "word": "done",
-      "start": 2.208,
-      "end": 2.464
+      "start": 2.448,
+      "end": 2.688
     },
     {
       "word": "here",
-      "start": 2.464,
-      "end": 2.789
+      "start": 2.688,
+      "end": 2.949
     },
     {
       "word": "counts",
-      "start": 2.789,
-      "end": 3.253
+      "start": 2.949,
+      "end": 3.44
     },
     {
       "word": "at",
-      "start": 3.253,
-      "end": 3.413
+      "start": 3.44,
+      "end": 3.667
     },
     {
       "word": "every",
-      "start": 3.413,
-      "end": 3.749
+      "start": 3.667,
+      "end": 4.057
     },
     {
       "word": "market",
-      "start": 3.749,
-      "end": 4.227
+      "start": 4.057,
+      "end": 4.467
     },
     {
       "word": "stall",
-      "start": 4.227,
-      "end": 4.477
+      "start": 4.467,
+      "end": 4.717
     }
   ]
 }

@@ -6,62 +6,62 @@
     {
       "word": "High",
       "start": 0,
-      "end": 0.297
+      "end": 0.32
     },
     {
       "word": "effort",
-      "start": 0.297,
-      "end": 0.68
+      "start": 0.32,
+      "end": 0.86
     },
     {
       "word": "for",
-      "start": 0.68,
-      "end": 0.84
+      "start": 0.86,
+      "end": 1.08
     },
     {
       "word": "a",
-      "start": 0.84,
-      "end": 0.933
+      "start": 1.08,
+      "end": 1.187
     },
     {
       "word": "quick",
-      "start": 0.933,
-      "end": 1.28
+      "start": 1.187,
+      "end": 1.616
     },
     {
       "word": "look",
-      "start": 1.28,
-      "end": 1.88
+      "start": 1.616,
+      "end": 2.52
     },
     {
       "word": "The",
-      "start": 1.88,
-      "end": 2.55
+      "start": 2.52,
+      "end": 3.92
     },
     {
       "word": "default",
-      "start": 2.55,
-      "end": 3.067
+      "start": 3.92,
+      "end": 4.52
     },
     {
       "word": "would",
-      "start": 3.067,
-      "end": 3.248
+      "start": 4.52,
+      "end": 4.752
     },
     {
       "word": "have",
-      "start": 3.248,
-      "end": 3.488
+      "start": 4.752,
+      "end": 4.928
     },
     {
       "word": "done",
-      "start": 3.488,
-      "end": 3.76
+      "start": 4.928,
+      "end": 5.264
     },
     {
       "word": "fine",
-      "start": 3.76,
-      "end": 4.01
+      "start": 5.264,
+      "end": 5.514
     }
   ]
 }
