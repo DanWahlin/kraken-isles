@@ -6,42 +6,42 @@
     {
       "word": "Right-sized",
       "start": 0,
-      "end": 1.408
+      "end": 1.2
     },
     {
       "word": "Take",
-      "start": 1.408,
-      "end": 1.648
+      "start": 1.2,
+      "end": 1.872
     },
     {
       "word": "some",
-      "start": 1.648,
-      "end": 1.904
+      "start": 1.872,
+      "end": 2.064
     },
     {
       "word": "starfish",
-      "start": 1.904,
-      "end": 2.464
+      "start": 2.064,
+      "end": 2.64
     },
     {
       "word": "back",
-      "start": 2.464,
-      "end": 2.78
-    },
-    {
-      "word": "for",
-      "start": 2.78,
+      "start": 2.64,
       "end": 3.04
     },
     {
-      "word": "hiring",
+      "word": "for",
       "start": 3.04,
-      "end": 3.6
+      "end": 3.36
+    },
+    {
+      "word": "hiring",
+      "start": 3.36,
+      "end": 3.933
     },
     {
       "word": "smart",
-      "start": 3.6,
-      "end": 3.85
+      "start": 3.933,
+      "end": 4.183
     }
   ]
 }

@@ -218,7 +218,7 @@
   "gilda": {
     "hello": {
       "voice": "mer.market.hello",
-      "text": "Ahoy, Captain! Welcome to Gilda's Model Market. Trade your starfish for a model that fits the job. Bigger models cost more.",
+      "text": "Ahoy, Captain! Welcome to Gilda's Model Market. Trade your starfish for a model that fits the job. Bigger models cost more. Not sure which? Start with Copilot Fusion, the house special.",
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "models-and-reasoning-effort",
@@ -227,7 +227,12 @@
     },
     "open": {
       "voice": "mer.market.open",
-      "text": "Pick a job from the board, then hire a model and set the effort dial."
+      "text": "Pick a job from the board. Copilot Fusion's a good place to start: set its effort level to fit the job. Or hire a model and set its effort dial.",
+      "source": {
+        "chapter": "01-tour-the-app",
+        "anchor": "models-and-reasoning-effort",
+        "hash": "0f81a0a94c0c"
+      }
     },
     "auto": {
       "voice": "mer.market.auto",
@@ -312,7 +317,7 @@
     "anchorage": {
       "hello": {
         "voice": "desmond.market.hello",
-        "text": "Welcome, Captain! This is Desmond's Model Market. Hire a model that fits the job, and pay in starfish. Bigger models cost more.",
+        "text": "Welcome, Captain! This is Desmond's Model Market. Hire a model that fits the job, and pay in starfish. Bigger models cost more. Not sure which? Try Copilot Fusion, the house special.",
         "source": {
           "chapter": "01-tour-the-app",
           "anchor": "models-and-reasoning-effort",
@@ -321,7 +326,12 @@
       },
       "open": {
         "voice": "desmond.market.open",
-        "text": "Choose a job from the board, then hire a model and set the effort dial."
+        "text": "Choose a job from the board. Copilot Fusion's a good place to start: set its effort level to fit the job. Or hire a model and set its effort dial.",
+        "source": {
+          "chapter": "01-tour-the-app",
+          "anchor": "models-and-reasoning-effort",
+          "hash": "0f81a0a94c0c"
+        }
       },
       "auto": {
         "voice": "desmond.market.auto",

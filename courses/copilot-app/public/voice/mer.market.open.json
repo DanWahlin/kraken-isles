@@ -1,21 +1,21 @@
 {
   "id": "mer.market.open",
   "speaker": "Gilda",
-  "text": "Pick a job from the board, then hire a model and set the effort dial.",
+  "text": "Pick a job from the board. Copilot Fusion's a good place to start: set its effort level to fit the job. Or hire a model and set its effort dial.",
   "words": [
     {
       "word": "Pick",
       "start": 0,
-      "end": 0.2
+      "end": 0.12
     },
     {
       "word": "a",
-      "start": 0.2,
-      "end": 0.3
+      "start": 0.12,
+      "end": 0.24
     },
     {
       "word": "job",
-      "start": 0.3,
+      "start": 0.24,
       "end": 0.512
     },
     {
@@ -26,57 +26,132 @@
     {
       "word": "the",
       "start": 0.66,
-      "end": 0.787
+      "end": 0.8
     },
     {
       "word": "board",
-      "start": 0.787,
-      "end": 1.552
+      "start": 0.8,
+      "end": 1.8
     },
     {
-      "word": "then",
-      "start": 1.552,
-      "end": 1.904
+      "word": "Copilot",
+      "start": 1.8,
+      "end": 2.48
     },
     {
-      "word": "hire",
-      "start": 1.904,
-      "end": 2.2
+      "word": "Fusion's",
+      "start": 2.48,
+      "end": 3.08
     },
     {
       "word": "a",
-      "start": 2.2,
-      "end": 2.307
+      "start": 3.08,
+      "end": 3.136
     },
     {
-      "word": "model",
-      "start": 2.307,
-      "end": 2.74
+      "word": "good",
+      "start": 3.136,
+      "end": 3.253
     },
     {
-      "word": "and",
-      "start": 2.74,
-      "end": 3.16
+      "word": "place",
+      "start": 3.253,
+      "end": 3.547
+    },
+    {
+      "word": "to",
+      "start": 3.547,
+      "end": 3.667
+    },
+    {
+      "word": "start",
+      "start": 3.667,
+      "end": 4.32
     },
     {
       "word": "set",
-      "start": 3.16,
-      "end": 3.54
+      "start": 4.32,
+      "end": 4.84
     },
     {
-      "word": "the",
-      "start": 3.54,
-      "end": 3.657
+      "word": "its",
+      "start": 4.84,
+      "end": 5.006
     },
     {
       "word": "effort",
-      "start": 3.657,
-      "end": 4.096
+      "start": 5.006,
+      "end": 5.36
+    },
+    {
+      "word": "level",
+      "start": 5.36,
+      "end": 5.813
+    },
+    {
+      "word": "to",
+      "start": 5.813,
+      "end": 5.98
+    },
+    {
+      "word": "fit",
+      "start": 5.98,
+      "end": 6.2
+    },
+    {
+      "word": "the",
+      "start": 6.2,
+      "end": 6.4
+    },
+    {
+      "word": "job",
+      "start": 6.4,
+      "end": 6.987
+    },
+    {
+      "word": "Or",
+      "start": 6.987,
+      "end": 7.616
+    },
+    {
+      "word": "hire",
+      "start": 7.616,
+      "end": 8.04
+    },
+    {
+      "word": "a",
+      "start": 8.04,
+      "end": 8.147
+    },
+    {
+      "word": "model",
+      "start": 8.147,
+      "end": 8.58
+    },
+    {
+      "word": "and",
+      "start": 8.58,
+      "end": 8.92
+    },
+    {
+      "word": "set",
+      "start": 8.92,
+      "end": 9.1
+    },
+    {
+      "word": "its",
+      "start": 9.1,
+      "end": 9.314
+    },
+    {
+      "word": "effort",
+      "start": 9.314,
+      "end": 9.6
     },
     {
       "word": "dial",
-      "start": 4.096,
-      "end": 4.346
+      "start": 9.6,
+      "end": 9.85
     }
   ]
 }

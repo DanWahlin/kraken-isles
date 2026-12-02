@@ -1,117 +1,162 @@
 {
   "id": "desmond.market.hello",
   "speaker": "Desmond",
-  "text": "Welcome, Captain! This is Desmond's Model Market. Hire a model that fits the job, and pay in starfish. Bigger models cost more.",
+  "text": "Welcome, Captain! This is Desmond's Model Market. Hire a model that fits the job, and pay in starfish. Bigger models cost more. Not sure which? Try Copilot Fusion, the house special.",
   "words": [
     {
       "word": "Welcome",
       "start": 0,
-      "end": 0.53
+      "end": 0.54
     },
     {
       "word": "Captain",
-      "start": 0.53,
-      "end": 1.072
+      "start": 0.54,
+      "end": 1.296
     },
     {
       "word": "This",
-      "start": 1.072,
-      "end": 1.573
+      "start": 1.296,
+      "end": 1.6
     },
     {
       "word": "is",
-      "start": 1.573,
-      "end": 1.75
+      "start": 1.6,
+      "end": 1.83
     },
     {
       "word": "Desmond's",
-      "start": 1.75,
-      "end": 2.373
+      "start": 1.83,
+      "end": 2.453
     },
     {
       "word": "Model",
-      "start": 2.373,
-      "end": 2.72
+      "start": 2.453,
+      "end": 2.789
     },
     {
       "word": "Market",
-      "start": 2.72,
-      "end": 3.568
+      "start": 2.789,
+      "end": 3.664
     },
     {
       "word": "Hire",
-      "start": 3.568,
-      "end": 4.12
+      "start": 3.664,
+      "end": 3.96
     },
     {
       "word": "a",
-      "start": 4.12,
-      "end": 4.227
+      "start": 3.96,
+      "end": 4.053
     },
     {
       "word": "model",
-      "start": 4.227,
-      "end": 4.64
+      "start": 4.053,
+      "end": 4.352
     },
     {
       "word": "that",
-      "start": 4.64,
-      "end": 5.024
+      "start": 4.352,
+      "end": 4.56
     },
     {
       "word": "fits",
-      "start": 5.024,
-      "end": 5.32
+      "start": 4.56,
+      "end": 4.9
     },
     {
       "word": "the",
-      "start": 5.32,
-      "end": 5.52
+      "start": 4.9,
+      "end": 5.06
     },
     {
       "word": "job",
-      "start": 5.52,
-      "end": 5.98
+      "start": 5.06,
+      "end": 5.56
     },
     {
       "word": "and",
-      "start": 5.98,
-      "end": 6.48
+      "start": 5.56,
+      "end": 5.76
     },
     {
       "word": "pay",
-      "start": 6.48,
-      "end": 6.8
+      "start": 5.76,
+      "end": 6.107
     },
     {
       "word": "in",
-      "start": 6.8,
-      "end": 7.056
+      "start": 6.107,
+      "end": 6.4
     },
     {
       "word": "starfish",
-      "start": 7.056,
-      "end": 8.28
+      "start": 6.4,
+      "end": 7.36
     },
     {
       "word": "Bigger",
-      "start": 8.28,
-      "end": 8.629
+      "start": 7.36,
+      "end": 7.817
     },
     {
       "word": "models",
-      "start": 8.629,
-      "end": 9.12
+      "start": 7.817,
+      "end": 8.224
     },
     {
       "word": "cost",
-      "start": 9.12,
-      "end": 9.536
+      "start": 8.224,
+      "end": 8.56
     },
     {
       "word": "more",
-      "start": 9.536,
-      "end": 9.786
+      "start": 8.56,
+      "end": 9.28
+    },
+    {
+      "word": "Not",
+      "start": 9.28,
+      "end": 9.568
+    },
+    {
+      "word": "sure",
+      "start": 9.568,
+      "end": 9.827
+    },
+    {
+      "word": "which",
+      "start": 9.827,
+      "end": 10.36
+    },
+    {
+      "word": "Try",
+      "start": 10.36,
+      "end": 10.82
+    },
+    {
+      "word": "Copilot",
+      "start": 10.82,
+      "end": 11.429
+    },
+    {
+      "word": "Fusion",
+      "start": 11.429,
+      "end": 12.12
+    },
+    {
+      "word": "the",
+      "start": 12.12,
+      "end": 12.293
+    },
+    {
+      "word": "house",
+      "start": 12.293,
+      "end": 12.62
+    },
+    {
+      "word": "special",
+      "start": 12.62,
+      "end": 12.87
     }
   ]
 }
