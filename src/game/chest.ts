@@ -336,7 +336,7 @@ export function createChest(o: { lite?: boolean } = {}): TreasureChest {
     },
     update(dt, t) {
       if (anim >= 0) {
-        anim = Math.min(1, anim + dt / OPEN_TIME);
+        anim = Math.min(1, anim + Math.max(dt, 0) / OPEN_TIME);
         const e = 1 - Math.pow(1 - anim, 3);
         // A little overshoot bounce at the end reads as a heavy lid.
         hinge.rotation.x = OPEN_ANGLE * e + Math.sin(e * Math.PI) * -0.12;

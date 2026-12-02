@@ -258,7 +258,9 @@ export class Engine {
     const raw = (now - this.last) / 1000;
     this.last = now;
     this.counters.noteFrameGap(raw * 1000, this.clock.sim);
-    const dt = Math.min(raw, 0.1);
+    // A frame's timestamp can be earlier than `last` (set by performance.now() when the tab came
+    // back), so the first frame after a hidden tab can read a negative gap: never step back in time.
+    const dt = Math.min(Math.max(raw, 0), 0.1);
     if (raw > 0) this.fps += (1 / raw - this.fps) * 0.05;
 
     const alpha = this.step.advance(dt, (h) => {
