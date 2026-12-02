@@ -104,6 +104,21 @@ describe('the game is course-neutral', () => {
     expect(found).toEqual([]);
   }, 30_000);
 
+  // The playtests play any course from its pack and its playtest JSON (docs/specs/PLAYTESTS.md).
+  it('keeps course ids and quest ids out of the playtest code', () => {
+    const PLAYTEST_DENIED = [/['"`]Q\d+\.\d/, /copilot-app/, /copilot-cli/];
+    const found: string[] = [];
+    for (const path of files(join(ROOT, 'tools/playtest'))) {
+      const rel = relative(ROOT, path).split('\\').join('/');
+      if (/\.test\.ts$/.test(rel) || !/\.ts$/.test(rel)) continue;
+      code(readFileSync(path, 'utf8'), false).forEach((line, i) => {
+        for (const what of PLAYTEST_DENIED)
+          if (what.test(line)) found.push(`${rel}:${i + 1} ${what}: ${line.trim()}`);
+      });
+    }
+    expect(found).toEqual([]);
+  });
+
   it('finds the words it looks for, in code and not in comments', () => {
     const denied = (src: string, tsx = false) =>
       code(src, tsx).some((l) => DENIED.some((d) => d.what.test(l)));

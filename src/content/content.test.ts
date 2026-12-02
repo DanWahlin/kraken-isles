@@ -473,6 +473,17 @@ describe('the content checks report broken edits by entry', () => {
     );
   });
 
+  it('a rounds round with no right option (the card would ask for good), and a First Words job’s voice line', () => {
+    const board = json<{ items: { options: { right?: boolean }[] }[] }>(
+      `${PACK}/puzzles/practice-session.json`,
+    );
+    for (const o of board.items[0]!.options) delete o.right;
+    expect(paths(issuesWith('puzzles/practice-session.json', board))).toEqual(['items[0].options']);
+    const words = json<{ before: { lines: { ok: string } }[] }>(`${PACK}/puzzles/first-words.json`);
+    words.before[0]!.lines.ok = 'juno.nope';
+    expect(paths(issuesWith('puzzles/first-words.json', words))).toEqual(['before[0].lines.ok']);
+  });
+
   it('a board off its island, or in the water', () => {
     const spots = {
       anchorage: { ...COURSE_BOARDS.anchorage, x: 723, z: -768.6 },

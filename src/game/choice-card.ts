@@ -1,5 +1,5 @@
 import { orderOptions } from '../learn/option-order';
-import type { SeaChoiceOption, SeaChoiceView } from '../ui/puzzles/SeaChoice';
+import type { SeaChoiceOption, SeaChoicePatternRow, SeaChoiceView } from '../ui/puzzles/SeaChoice';
 
 /** What a choice card asks: its heading, the question, and the options (each an id and its words). */
 export interface ChoiceAsk {
@@ -9,6 +9,8 @@ export interface ChoiceAsk {
   sub?: string;
   prompt: string;
   detail?: readonly string[];
+  /** Rows of bars to compare (a chart and a take), each bar drawn as its beats, lined up by bar. */
+  pattern?: readonly SeaChoicePatternRow[];
   options: readonly SeaChoiceOption[];
   /**
    * Shows the options in the given order (ordered ones, like a tune's bars). Otherwise they're
@@ -29,10 +31,14 @@ export interface ChoiceCard {
   /** Holds the buttons (a voice line plays). */
   busy(on: boolean): void;
   readonly open: boolean;
+  /** Open and waiting for a pick (false while it shows a pick's message before the next ask). */
+  readonly waiting: boolean;
   close(): void;
   /** Picks for a test, as a click would. */
   choose(id: string): void;
   readonly view: SeaChoiceView;
+  /** The view and whether it waits for a pick (an island's `card` debug hook). */
+  debugView(): SeaChoiceView & { waiting: boolean };
   dispose(): void;
 }
 
@@ -43,7 +49,15 @@ function cardKey(a: ChoiceAsk): string {
   return `card:${a.eyebrow}|${a.title}|${ids}`;
 }
 
-export function createChoiceCard(o: { blocked(): boolean; reduced(): boolean }): ChoiceCard {
+/**
+ * `modal` (the session's) is held on while each ask waits, so the card has the keys and the walker
+ * doesn't move under it.
+ */
+export function createChoiceCard(o: {
+  blocked(): boolean;
+  reduced(): boolean;
+  modal?(on: boolean): void;
+}): ChoiceCard {
   let view: SeaChoiceView = {
     open: false,
     eyebrow: '',
@@ -51,6 +65,7 @@ export function createChoiceCard(o: { blocked(): boolean; reduced(): boolean }):
     sub: '',
     prompt: '',
     detail: [],
+    pattern: [],
     options: [],
     message: null,
     focus: 0,
@@ -90,27 +105,40 @@ export function createChoiceCard(o: { blocked(): boolean; reduced(): boolean }):
       });
     });
   };
+  /** Opens the card on an ask and waits for the pick (or a close: ''). */
+  const show = (a: ChoiceAsk): Promise<string> => {
+    mount();
+    set({
+      open: true,
+      eyebrow: a.eyebrow,
+      title: a.title,
+      sub: a.sub ?? '',
+      prompt: a.prompt,
+      detail: a.detail ?? [],
+      pattern: a.pattern ?? [],
+      options: a.ordered ? a.options : orderOptions(a.options, cardKey(a), (x) => x.id.startsWith('·')),
+      focus: 0,
+      busy: false,
+      reduced: o.reduced(),
+    });
+    return new Promise<string>((resolve) => (picked = resolve));
+  };
   return {
-    ask(a) {
-      mount();
-      set({
-        open: true,
-        eyebrow: a.eyebrow,
-        title: a.title,
-        sub: a.sub ?? '',
-        prompt: a.prompt,
-        detail: a.detail ?? [],
-        options: a.ordered ? a.options : orderOptions(a.options, cardKey(a), (x) => x.id.startsWith('·')),
-        focus: 0,
-        busy: false,
-        reduced: o.reduced(),
-      });
-      return new Promise<string>((resolve) => (picked = resolve));
+    async ask(a) {
+      o.modal?.(true);
+      try {
+        return await show(a);
+      } finally {
+        o.modal?.(false);
+      }
     },
     message: (text, tone) => set({ message: { text, tone } }),
     busy: (on) => set({ busy: on }),
     get open() {
       return view.open;
+    },
+    get waiting() {
+      return view.open && picked !== null;
     },
     close() {
       // A card closed under a waiting ask (the island went) answers it with nothing.
@@ -122,6 +150,9 @@ export function createChoiceCard(o: { blocked(): boolean; reduced(): boolean }):
     choose,
     get view() {
       return view;
+    },
+    debugView() {
+      return { ...view, waiting: view.open && picked !== null };
     },
     dispose() {
       disposed = true;

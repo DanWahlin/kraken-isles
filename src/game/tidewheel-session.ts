@@ -110,8 +110,6 @@ export function createTidewheelContent(host: IslandContentHost): TidewheelConten
               await strum(volume, gap);
           },
           wrong: 'tired',
-          fix: ['pin', 'pin', 'lever'],
-          again: ['drum', 'playDrum'],
           right: 'steady',
         }),
       );

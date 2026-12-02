@@ -100,8 +100,7 @@ export function createSunspireContent(host: IslandContentHost): SunspireContent 
             for (let i = 0; i < 3; i++) await strum(0.3, 520);
           },
           wrong: 'faint',
-          fix: ['connect', 'connect', 'lever'],
-          again: ['gear', 'playGear'],
+          fix: ['connect', 'lever'],
           right: 'clear',
         }),
       );

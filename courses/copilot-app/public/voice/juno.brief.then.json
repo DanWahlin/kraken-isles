@@ -1,0 +1,42 @@
+{
+  "id": "juno.brief.then",
+  "speaker": "Juno",
+  "text": "Then this one, from your project session:",
+  "words": [
+    {
+      "word": "Then",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "word": "this",
+      "start": 0.32,
+      "end": 0.7
+    },
+    {
+      "word": "one",
+      "start": 0.7,
+      "end": 1.024
+    },
+    {
+      "word": "from",
+      "start": 1.024,
+      "end": 1.312
+    },
+    {
+      "word": "your",
+      "start": 1.312,
+      "end": 1.48
+    },
+    {
+      "word": "project",
+      "start": 1.48,
+      "end": 1.81
+    },
+    {
+      "word": "session",
+      "start": 1.81,
+      "end": 2.06
+    }
+  ]
+}

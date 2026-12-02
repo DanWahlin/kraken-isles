@@ -15,6 +15,7 @@ import type { LighthouseDirection } from '../lighthouse-transit';
 import type { NpcCrowd } from '../npcs';
 import type { PlayerController } from '../player-controller';
 import type { Puzzle } from '../puzzles/types';
+import type { SessionEvent } from './event-log';
 
 /** Who has the controls: the walker, the helm, the crew bringing her alongside, or a fade between. */
 export type SessionMode = 'walk' | 'sail' | 'docking' | 'transition';
@@ -146,8 +147,31 @@ export interface GameSession {
     bottles(): { id: string; x: number; z: number; read: boolean }[];
     /** A puzzle's test hooks (state, solve, …) by id, e.g. 'P0.1'. */
     puzzle(id: string): Puzzle['debug'] | null;
-    /** The streamed islands' cast where they stand (tests), empty until an island's up. */
-    cast(): {
+    /** Every puzzle the session runs now, and whether you're in it (tests). */
+    puzzles(): { id: string; label: string | null; engaged: boolean }[];
+    /**
+     * The compass's goals on this island (the main one's ids and label, the optional ones'), what the
+     * gold marker's on and the route's length (tests; `aim` is null while the compass is hidden).
+     */
+    compass(): {
+      main: { ids: string[]; label: string } | null;
+      optional: { ids: string[]; label: string }[];
+      aim: { id: string; x: number; y: number; z: number } | null;
+      /** A puzzle's mark at sea (a buoy to sail to), or null. */
+      mark: { x: number; z: number; label: string } | null;
+      length: number;
+    };
+    /** Every interaction whose id is in `ids` (a trailing `*` matches a prefix), and whether it's usable now (tests). */
+    targets(
+      ids: readonly string[],
+    ): { id: string; x: number; y: number; z: number; radius: number; on: boolean }[];
+    /** The event log after `since` (a `seq`): quest steps and island changes (tests; empty without `?debug`). */
+    events(since?: number): SessionEvent[];
+    /**
+     * The streamed islands' cast where they stand (tests), empty until an island's up; with `all`,
+     * everyone you can talk to (Anchorage's people too).
+     */
+    cast(all?: boolean): {
       id: string;
       name: string;
       x: number;
@@ -155,6 +179,8 @@ export interface GameSession {
       z: number;
       h: number;
       clip: string;
+      /** Placed at its own height (a deck, a hammock), not on the ground. */
+      keepY: boolean;
       ground: number;
     }[];
     /** The lift's two landings (tests), null until the town's up. */

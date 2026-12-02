@@ -1,52 +1,62 @@
 {
   "id": "tb.ines.order.3",
   "speaker": "Ines",
-  "text": "Now: attach the bug report about the empty state.",
+  "text": "Now: fix the bug the testers reported about the empty state.",
   "words": [
     {
       "word": "Now",
       "start": 0,
-      "end": 0.64
+      "end": 0.62
     },
     {
-      "word": "attach",
-      "start": 0.64,
-      "end": 0.9
+      "word": "fix",
+      "start": 0.62,
+      "end": 0.82
     },
     {
       "word": "the",
-      "start": 0.9,
-      "end": 1
+      "start": 0.82,
+      "end": 0.94
     },
     {
       "word": "bug",
-      "start": 1,
-      "end": 1.189
-    },
-    {
-      "word": "report",
-      "start": 1.189,
-      "end": 1.64
-    },
-    {
-      "word": "about",
-      "start": 1.64,
-      "end": 1.88
+      "start": 0.94,
+      "end": 1.14
     },
     {
       "word": "the",
-      "start": 1.88,
-      "end": 2.067
+      "start": 1.14,
+      "end": 1.25
+    },
+    {
+      "word": "testers",
+      "start": 1.25,
+      "end": 1.644
+    },
+    {
+      "word": "reported",
+      "start": 1.644,
+      "end": 2.04
+    },
+    {
+      "word": "about",
+      "start": 2.04,
+      "end": 2.26
+    },
+    {
+      "word": "the",
+      "start": 2.26,
+      "end": 2.387
     },
     {
       "word": "empty",
-      "start": 2.067,
-      "end": 2.467
+      "start": 2.387,
+      "end": 2.8
     },
     {
       "word": "state",
-      "start": 2.467,
-      "end": 2.717
+      "start": 2.8,
+      "end": 3.05
     }
   ]
 }

@@ -228,11 +228,12 @@ Step 1 left puzzle content where it was; this table was the plan for step 2. Wha
 | Channel Routing (`P2.1`) | Thousand-Bough · Fen | Isolation/routing (each crew to its own wheel) | `crews[{id, label}]`, boards, feedback | `channel-routing/boards.ts` `CREWS` | Data-only |
 | Workspaces twist (`P2.2`) | Thousand-Bough · Fen | Matching + one multiple-choice | `workspaces[]`, `crews[{order, answer, why, source}]`, `twist{question, choices}` | `channel-routing/workspaces.ts`, `model.ts` `TWIST_CHOICES`, `END_LINE`, `BEST_LINE` | **Refactor first**: logic knows current checkout / worktree / cloud behaviour |
 | Flag Hoist (`P2.3`, quiz `K2.3`) | Thousand-Bough · Ines | Classification / pick a symbol | `flags[{symbol, label, meaning}]`, `orders[{text, answer, wrong, source}]` | `flag-hoist.ts` `FLAGS`, `HOIST_ORDERS`, mirrored in `CH02.cited` | Data-only |
-| Practice session terminal | Thousand-Bough · Rook | Static readout | `lines[]` with setup tokens | `practice-session.ts` | Data-only (uses `practice` defaults) |
+| Rook's dispatch board (`tb.practice-session`) | Thousand-Bough · Rook | Rounds on a choice card (which session fits the order) | `items[{order, options[{label, fields, right, says, section}]}]` | `practice-session.ts`, `rounds.ts` | Data-only (uses `practice` defaults) |
 
 Mechanics that emerge: **classify** (crates, letters, flags), **choose the tool** (first words, helms),
 **route** (sluice, channels), **match** (workspaces), **procedure with dry run** (crane), **checklist**
-(gear, practice terminal), **budget trade-off** (market), **ceremony** (christening, palette), and
+(gear), **rounds** (Rook's dispatch board, Lyra's re-take and band songs), **budget trade-off**
+(market), **ceremony** (christening, palette), and
 Keelhaven's **circuit** (the Drydock Ring and the Lock Flight: stations with lamps, a wrong pick goes
 back with its reason). A puzzle's JSON names its mechanic, so a second course can reuse the site with
 other content.
@@ -387,7 +388,7 @@ its `mechanic` and validated by `courses/schemas/puzzle-<mechanic>.schema.json`.
 | File | Mechanic | What moved | What stayed in code |
 | --- | --- | --- | --- |
 | `gear-rack.json` | checklist | the checks (tool, command, output, an out-of-date first `stale` output and its script, per-computer `notes`), the `intro`, `checked` and stale scripts, the terminal's sign-in and title, the prompts and hints | the rack, its order of play (one check per press while its quest is at `checks`) |
-| `practice-session.json` | checklist | the terminal's title and readout (setup tokens) | — |
+| `practice-session.json` | rounds | the orders, each session's details and what each says, the bridge, hints | the card, its order of play (in Rook's brief) |
 | `palette.json` | ceremony | the finished and late scripts, prompts, hints | the colours (game art) |
 | `bard.json`, `christening.json` | ceremony | Wingman's hints (and the bard's announcement) | timing, the ship name board |
 | `sluice.json` | route | the mill's signs, prompts and messages, the `workflowsOn` line | the tile grid and rules |
@@ -537,7 +538,7 @@ false, an event does nothing).
 | --- | --- | --- | --- |
 | Anchorage | `firstVisit`, `trialStarted`, `sealed`, `gangwayDown` | `landed`, `setSail` | `Q0.2` start; `Q0.10` start, done; `Q0.11` sail or done; `landed` starts `Q0.2`, `setSail` finishes `Q0.11` |
 | Port Meridian | `firstVisit`, `sealed` | — | `Q1.1` not done; `Q1.8` done |
-| Thousand-Bough | `firstVisit`, `gondolaOpen`, `secondBridge`, `practiceStarted`, `basketOpen`, `skipCrownView`, `sealed` | — | `Q2.1` not done; `Q2.4`, `Q2.5` done; `Q2.7` started; `Q2.9` past start, exam or done, done |
+| Thousand-Bough | `firstVisit`, `gondolaOpen`, `secondBridge`, `basketOpen`, `skipCrownView`, `sealed` | — | `Q2.1` not done; `Q2.4`, `Q2.5` done; `Q2.9` past start, exam or done, done |
 
 ```json
 "story": {

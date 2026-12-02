@@ -13,6 +13,7 @@ import { createIslandSite } from './island-site';
 import { MARKET_PUZZLE, marketStall } from './market/stalls';
 import type { Npc, NpcSpec } from './npcs';
 import type { CircuitHost } from './puzzles/circuit/puzzle';
+import { playRounds, type RoundsFile } from './puzzles/rounds';
 import type { ScriptStep } from './script';
 
 /**
@@ -135,8 +136,8 @@ export function frameShot(
 }
 
 /**
- * Lyra's song (a `ceremony` puzzle), the same three beats on every island: the band plays it the old
- * way and it goes wrong, you make the chapter's one change, and they play it right.
+ * Lyra's song on a frame island: the band plays it the old way and it goes wrong, the chapter's change
+ * is made (by you, in the song's rounds, or by the band in a performance), and they play it right.
  */
 export interface BandSong {
   /** The puzzle's name in the pack; its text keys name each button and message. */
@@ -150,21 +151,25 @@ export interface BandSong {
   falter(strum: (volume: number, gapMs: number, reducedGapMs?: number) => Promise<void>): Promise<void>;
   /** The message when it has gone wrong. */
   wrong: string;
-  /** The change you make: its button's id and text key, and its sound. */
-  fix: readonly [id: string, key: string, sfx: 'lever' | 'quill'];
-  /** The second playing: its button's id and text key. */
-  again: readonly [id: string, key: string];
+  /** A performance's change (a `ceremony` song): its text key, shown as the band makes it, and its sound. */
+  fix?: readonly [key: string, sfx: 'lever' | 'quill'];
   /** The message when it holds. */
   right: string;
   /** How loud the four chords of the second playing are (0.9 unless given). */
   chord?: number;
 }
 
-/** Plays a band's song on the island's card (nothing where the course has the puzzle off). */
+/**
+ * Plays a band's song on the island's card (nothing where the course has the puzzle off). Lyra's
+ * band plays it the old way first, so you hear what goes wrong. A song whose file is `rounds` then
+ * asks its rounds (what goes on the chart, what the drum plays); a performance (`ceremony`) makes
+ * the change itself. Either way the band plays it again, clean, and the song joins the Songbook.
+ */
 export async function playBandSong<W>(t: PieceTools<W>, song: BandSong): Promise<void> {
   const { host, card, ask, wait } = t;
   if (!puzzleOn(song.puzzle) || !t.world()) return;
-  const T = (k: string) => textOf(puzzleContent(song.puzzle), k);
+  const file = puzzleContent<RoundsFile>(song.puzzle);
+  const T = (k: string) => textOf(file, k);
   const strum = async (volume: number, gapMs: number, reducedGapMs = 260) => {
     host.audio?.sfx.oneShot('lute_strum', song.at, volume);
     await wait(host.reducedMotion() ? reducedGapMs : gapMs);
@@ -181,27 +186,22 @@ export async function playBandSong<W>(t: PieceTools<W>, song: BandSong): Promise
   await song.falter(strum);
   card.busy(false);
   card.message(T(song.wrong), 'bad');
-  await wait(1100);
-  const fixed = await ask({
-    ...head,
-    title: T(song.fix[1]),
-    prompt: T('hint2'),
-    options: [{ id: song.fix[0], label: T(song.fix[1]) }],
-  });
-  if (!fixed || !t.world()) return card.close();
-  host.audio?.sfx.oneShot(song.fix[2], song.at, song.fix[2] === 'quill' ? 0.6 : 0.7);
-  const again = await ask({
-    ...head,
-    title: T(song.again[1]),
-    prompt: T('hint2'),
-    options: [{ id: song.again[0], label: T(song.again[1]) }],
-  });
-  if (!again || !t.world()) return card.close();
+  await wait(1600);
+  if (file.mechanic === 'rounds') {
+    const state = { done: 0, wrong: 0, solved: false };
+    const solved = await playRounds(card, file, {}, state);
+    if (!solved || !t.world()) return card.close();
+    card.message('', 'info');
+  } else if (song.fix) {
+    card.message(T(song.fix[0]), 'info');
+    host.audio?.sfx.oneShot(song.fix[1], song.at, song.fix[1] === 'quill' ? 0.6 : 0.7);
+    await wait(1300);
+  }
   card.busy(true);
   for (let i = 0; i < 4; i++) await strum(song.chord ?? 0.9, 520);
   host.audio?.sfx.oneShot('chime_solve', song.at, 0.8);
   card.message(T(song.right), 'good');
-  await wait(1300);
+  await wait(1600);
   card.message(T('unlocked'), 'good');
   await wait(1300);
   card.busy(false);
@@ -219,15 +219,12 @@ export function createFrameIslandContent<W extends ContentWorld>(
   let disposed = false;
   const ids = new Set(plan.cast.map((n) => n.id));
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-  const card = createChoiceCard({ blocked: () => !!host.learn?.busy, reduced: host.reducedMotion });
-  const ask = async (a: ChoiceAsk): Promise<string> => {
-    host.setModal(true);
-    try {
-      return await card.ask(a);
-    } finally {
-      host.setModal(false);
-    }
-  };
+  const card = createChoiceCard({
+    blocked: () => !!host.learn?.busy,
+    reduced: host.reducedMotion,
+    modal: host.setModal,
+  });
+  const ask = card.ask;
 
   const surface: WalkSurface = {
     heightAt: (x, z, y) => decks?.heightAt(x, z, y) ?? null,
@@ -349,7 +346,7 @@ export function createFrameIslandContent<W extends ContentWorld>(
     debug: {
       ready: () => !!world,
       decks: () => world?.works.decks.length ?? 0,
-      card: () => card.view,
+      card: () => card.debugView(),
       choose: (id: string) => card.choose(id),
       /** Plays the Seal's moment (for a test's shots). */
       seal: () => circuits.seal(),

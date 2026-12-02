@@ -1,0 +1,67 @@
+{
+  "id": "juno.git.ok",
+  "speaker": "Juno",
+  "text": "The engine room answers. Terminal ran it right away. Now the request.",
+  "words": [
+    {
+      "word": "The",
+      "start": 0,
+      "end": 0.126
+    },
+    {
+      "word": "engine",
+      "start": 0.126,
+      "end": 0.448
+    },
+    {
+      "word": "room",
+      "start": 0.448,
+      "end": 0.72
+    },
+    {
+      "word": "answers",
+      "start": 0.72,
+      "end": 1.467
+    },
+    {
+      "word": "Terminal",
+      "start": 1.467,
+      "end": 2.38
+    },
+    {
+      "word": "ran",
+      "start": 2.38,
+      "end": 2.613
+    },
+    {
+      "word": "it",
+      "start": 2.613,
+      "end": 2.773
+    },
+    {
+      "word": "right",
+      "start": 2.773,
+      "end": 3.088
+    },
+    {
+      "word": "away",
+      "start": 3.088,
+      "end": 3.6
+    },
+    {
+      "word": "Now",
+      "start": 3.6,
+      "end": 4.36
+    },
+    {
+      "word": "the",
+      "start": 4.36,
+      "end": 4.55
+    },
+    {
+      "word": "request",
+      "start": 4.55,
+      "end": 4.8
+    }
+  ]
+}

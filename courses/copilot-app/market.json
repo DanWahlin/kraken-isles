@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/market.schema.json",
-  "$comment": "The Model Market's data (docs/specs/MODEL-MARKET.md, docs/content-data.md): prices in starfish, refunds and doubloons, the board rule's numbers, the stamps, the course quotes, the jobs, Gilda's lines (and `practiced`, hers alone) and the other stalls' keepers' own version of each, and a goodbye (`keepers`, by island). `sizes.*.quotes` are course sentences every work order of that size shows after its job's `why`. `house` is the house special (Copilot Fusion) and its own effort levels, lowest first. The grading rules stay in src/game/market/jobs.ts. Read from the active course pack by src/content/market.ts; checked by src/content/content.test.ts and `npm run content:check`. Quotes must be word for word in the cited section of this pack's snapshot (public/course/**); `hash` is the section's hash from `npm run course:refs -- 01`. Gilda's and the keepers' `text` must match their lines in voice/lines.json: change both, then regenerate the audio (docs/content-data.md).",
+  "$comment": "The Model Market's data (docs/specs/MODEL-MARKET.md, docs/content-data.md): prices in starfish, refunds and doubloons, the board rule's numbers, the stamps, the course quotes, the jobs, Gilda's lines (and `practiced`, hers alone) and the other stalls' keepers' own version of each, and a goodbye (`keepers`, by island). `sizes.*.quotes` are course sentences every work order of that size shows after its job's `why`. `house` is the house special (Copilot Fusion) and its own effort levels, lowest first. The grading rules stay in src/game/market/jobs.ts. Read from the active course pack by src/content/market.ts; checked by src/content/content.test.ts and `npm run content:check`. Quotes must be word for word in the cited section of this pack's snapshot (public/course/**); `hash` is the section's hash from `npm run course:refs -- 01`. Gilda's and the keepers' `text` must match their lines in voice/lines.json: change both, then regenerate the audio (docs/content-data.md). A job's `delivered` is a sample of what a hire hands back, by outcome: the game's, not real model output.",
   "picksInOrder": true,
   "categories": [
     {
@@ -172,7 +172,11 @@
       "note": "Tour the repo",
       "size": "quick",
       "brief": "A beginner-friendly tour of samples/book-app-web: what it does, how its files are organized, and what its tests cover. No files change.",
-      "why": "quick"
+      "why": "quick",
+      "delivered": {
+        "right": "A short tour: what the app does, where its source and tests live, and what the tests cover. Enough for a new deckhand.",
+        "over": "The same short tour a quick hire gives, with more words around it. The extra starfish bought nothing you needed."
+      }
     },
     {
       "id": "explain",
@@ -180,7 +184,11 @@
       "note": "Explain filterBooks",
       "size": "quick",
       "brief": "Does letter case affect the book app’s search? Refer to the file, and don’t change anything.",
-      "why": "simple"
+      "why": "simple",
+      "delivered": {
+        "right": "A plain walk through filterBooks, step by step, pointing at the lines that narrow the list.",
+        "over": "The same walk through filterBooks, in more words. The extra effort didn’t make it any clearer."
+      }
     },
     {
       "id": "bug",
@@ -188,7 +196,11 @@
       "note": "Track down a bug",
       "size": "hard",
       "brief": "Something in the book app breaks, and it isn’t obvious why.",
-      "why": "hard"
+      "why": "hard",
+      "delivered": {
+        "right": "A fix that follows the bug to its cause across the files involved, and a test that shows it’s fixed.",
+        "short": "A fix for the symptom in one file. The cause in another file is still there, and nothing shows the bug is gone."
+      }
     },
     {
       "id": "files",
@@ -196,7 +208,11 @@
       "note": "Change many files",
       "size": "hard",
       "brief": "One change that reaches across several of the book app’s files.",
-      "why": "hard"
+      "why": "hard",
+      "delivered": {
+        "right": "Changes in every file the feature needs, kept consistent, with the tests updated to match.",
+        "short": "Changes in two of the files. The others still expect the old behavior, so the tests fail."
+      }
     }
   ],
   "gilda": {

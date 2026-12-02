@@ -51,6 +51,8 @@ export interface CircuitStation {
   title: string;
   prompt?: string;
   text?: string;
+  /** A `choose` station's evidence, listed under its prompt (a run log, the board's cards). */
+  detail?: readonly string[];
   line?: string;
   options?: readonly CircuitOption[];
   tiles?: readonly CircuitTile[];

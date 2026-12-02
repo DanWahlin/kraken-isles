@@ -63,7 +63,7 @@
       "task": "Ask the agent about the course",
       "steps": {
         "start": "Find Juno, your first mate, on the pier beside your ship.",
-        "pipes": "Send the course’s overview prompt to the agent. Which fitting on your ship’s rail carries it?",
+        "pipes": "Juno has two jobs: a command and a request. Send each one through the fitting on your ship’s rail that carries it.",
         "done": "You know requests go to the agent in the prompt box, and commands go in Terminal."
       }
     },
@@ -433,7 +433,7 @@
       "when": {
         "Q0.8": "pipes"
       },
-      "say": "juno.pipes.01"
+      "say": "juno.pipes.02"
     },
     {
       "npc": "juno",
@@ -449,14 +449,40 @@
   ],
   "story": {
     "conditions": {
-      "firstVisit": { "Q0.2": "start" },
-      "trialStarted": { "Q0.10": "start" },
-      "sealed": { "Q0.10": "done" },
-      "gangwayDown": { "Q0.11": ["sail", "done"] }
+      "firstVisit": {
+        "Q0.2": "start"
+      },
+      "trialStarted": {
+        "Q0.10": "start"
+      },
+      "sealed": {
+        "Q0.10": "done"
+      },
+      "gangwayDown": {
+        "Q0.11": ["sail", "done"]
+      }
     },
     "events": {
-      "landed": [{ "when": { "Q0.2": null }, "set": { "Q0.2": "start" } }],
-      "setSail": [{ "when": { "Q0.11": "sail" }, "set": { "Q0.11": "done" } }]
+      "landed": [
+        {
+          "when": {
+            "Q0.2": null
+          },
+          "set": {
+            "Q0.2": "start"
+          }
+        }
+      ],
+      "setSail": [
+        {
+          "when": {
+            "Q0.11": "sail"
+          },
+          "set": {
+            "Q0.11": "done"
+          }
+        }
+      ]
     }
   },
   "scripts": {
@@ -554,7 +580,10 @@
         "say": "juno.brief.01"
       },
       {
-        "say": "juno.brief.02"
+        "say": "juno.brief.git"
+      },
+      {
+        "say": "juno.brief.then"
       },
       {
         "say": "juno.brief.03"
@@ -562,9 +591,6 @@
       {
         "show": "shared/app-review-panel",
         "caption": "Requests go in the **prompt box**. Commands go in **Terminal**."
-      },
-      {
-        "say": "juno.brief.04"
       },
       {
         "hide": true
@@ -578,6 +604,9 @@
       }
     ],
     "suri.solved": [
+      {
+        "quiz": "S0.5"
+      },
       {
         "say": "suri.solved.01"
       },
@@ -865,7 +894,7 @@
     "christening": "The christening (Q0.11): Nell names the ship at the bow (the `christen` cue throws the coconut), Juno reports the crew's aboard, and Wingman gives the sailing lesson. The naming line carries the captain's own ship name, so it stays a subtitle. While Port Meridian is open (the dev build, or ?meridian), the game plays wingman.sail.meridian instead of wingman.sail.03 to point the way.",
     "nell.trial": "The Harbormaster's Trial (Q0.10), with Nell at your bow once the crew's answered, so there's no walk back up the harbour. Passing, she sums up the chapter's Key Takeaways (the app's a desktop control center for agent-driven work, samples/book-app-web is the sample app, and the setup script stocked your fork), then goes straight on to the christening.",
     "lyra.soundcheck": "Lyra's soundcheck (Q0.9, optional): the course's recording-studio theme, and C0.5.",
-    "juno.brief": "Juno's opening beat (Q0.8): the course's overview prompt (the session itself was made by Bo's short prompt), where it goes in the app, and two fittings on the rail.",
+    "juno.brief": "Juno's opening beat (Q0.8): two jobs (the `git --version` check, then the course's overview prompt; the session itself was made by Bo's short prompt), where each goes in the app, and two fittings on the rail. The brief doesn't say which fitting: the player picks for each job.",
     "suri.solved": "Suri's lines once the mill race is solved (P0.1, optional), also used if you come back after quitting: with workflows on, GitHub runs the practice checks, and one fails on purpose (Chapter 00 · Add the Course Practice Items).",
     "crane.brief": "Pim and Pol's opening beat (Q0.7 `brief`), once Suri's gate lever has turned workflows on: what the setup script adds to your fork (practice, not problems), your fork's address if Ezra didn't get it (for the crane's sign and the Actions link), then the rule: `--dry-run` in Terminal, check `Repository:`, then `--yes`. It files the Actions page too, for a captain who pulled the lever without Suri's talk. It sets `crane`.",
     "pol.solved": "Pol and Pim's closing beat once the crane's done (P0.2), also used if you come back after quitting: where the commands run in the app, what to do if the `Repository:` line isn't yours (Chapter 00 · Connect to Your Repository, step 3: pick your fork, not the original), and what to do if the issues are missing afterwards (Troubleshooting · Practice items were not created).",

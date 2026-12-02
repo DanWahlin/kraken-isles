@@ -110,6 +110,12 @@ hook (release it when the site is freed).
   A part that loads after its owner is made needs a promise its warm waits for: the battle's raiders
   draw a lighter figurehead than your ship on High, which arrived after the battle's warm and
   uploaded mid-battle (`Brigantine.figurehead`, `Battle.shipsReady`; issue 266).
+- The game loop runs during the warm, so an owner's per-frame `visible` write (the crane's resting
+  crates, the mill's frames, the pipes' sparkles) hid a `userData.prewarm` part again before the
+  warm's real draws reached it: its shader was built but its geometry uploaded mid-play.
+  `revealPrewarm` now holds each part visible for the whole warm and applies the owner's last write
+  after it. Find such parts with the playtests' hitch probe (`why: hidden at warm-up`,
+  docs/specs/PLAYTESTS.md §10).
 - Don't rebuild a geometry during play (a pickup, a state change): change its buffer instead. The
   message bottles merged a new mesh per material at each pickup (4 geometries, a hitch); now each
   is built once and a read bottle's vertices collapse (`bottles.ts`).

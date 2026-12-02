@@ -283,6 +283,8 @@ function* buildMeridianTown({
   const lighthouseGlow = new Group();
   lighthouseGlow.name = 'meridian-lighthouse-glow';
   lighthouseGlow.visible = false;
+  // Lit by the Seal or after dark: Meridian's warm draws it once so its geometry doesn't upload then.
+  lighthouseGlow.userData.prewarm = true;
   /** The Seal has lit the lamp (it burns after dark without it: `lampBurning`). */
   let lighthouseSealLit = false;
   const mooringLines = createMooringLines(kit.materials);

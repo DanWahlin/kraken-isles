@@ -101,7 +101,6 @@ async function clickHotspot() {
 
 const plan = setupPlan(opt.setup);
 const captions = new Set();
-const terminals = new Set();
 const seen = new Set();
 /** Drives dialogue, quizzes and reveals until `done(state)`; `every` runs each tick. */
 /** App tasks the run puts off with Later (the rest it confirms with I did it). */
@@ -125,6 +124,10 @@ async function drive(label, done, ms = 180000, every = null) {
       continue;
     }
     if (done(s)) return s;
+    if (await answerBoard()) {
+      await page.waitForTimeout(300);
+      continue;
+    }
     if (every && (await every(s)) === 'handled') {
       await page.waitForTimeout(250);
       continue;
@@ -136,7 +139,6 @@ async function drive(label, done, ms = 180000, every = null) {
         await shot(`caption-${captions.size}`);
       }
     }
-    if (s.terminal) terminals.add(s.terminal);
     if (s.setupForm) await answerSetupForm(page, s.setupForm, plan, { shot, fail });
     else if (s.quiz) {
       if (!seen.has(s.quiz.id)) {
@@ -162,6 +164,29 @@ async function drive(label, done, ms = 180000, every = null) {
   return learnState();
 }
 const quest = (id, want) => (s) => s.quests[id] === want;
+
+/** Rook's dispatch board's picks, by round (its prompt), so each round's wrong pick is played once. */
+const boardTried = new Set();
+/**
+ * Rook's dispatch board (a rounds card in his brief): an untried option each time, so a wrong pick
+ * and its reason come first, then the right one; a round's result has one option, to move on.
+ */
+async function answerBoard() {
+  const v = await tb('card');
+  if (!v?.open || v.busy || !v.waiting) return false;
+  const key = `board-${v.prompt.slice(0, 40)}`;
+  if (!seen.has(key)) {
+    seen.add(key);
+    await page.waitForTimeout(400);
+    await shot(key.replace(/[^\w.-]+/g, '_'));
+  }
+  const ids = v.options.map((o) => o.id);
+  const pick =
+    ids.find((id) => !v.options.find((o) => o.id === id).tried && !boardTried.has(`${key}|${id}`)) ?? ids[0];
+  boardTried.add(`${key}|${pick}`);
+  await tap(`Digit${ids.indexOf(pick) + 1}`);
+  return true;
+}
 
 /** Walks up to an NPC on their level from wherever there's room, checks the prompt, and presses E. */
 async function talk(id) {
@@ -455,16 +480,6 @@ async function checkRookSetup() {
   const chronicle = await logbookPage(page, 'pg2.chronicle', shot);
   if (gaveBranch() && !chronicle.includes(plan.branch)) fail(`pg2.chronicle doesn't note ${plan.branch}`);
   if (chronicle.includes(BASE)) fail('pg2.chronicle names the base branch');
-  // The Practice Bough's session terminal, seen by Rook: its base branch, and the working branch once given.
-  const term = [...terminals].reverse().find((t) => t.includes('Working branch'));
-  if (!term?.includes(`Base branch: ${BASE}`))
-    fail(`the session terminal has no base branch: ${JSON.stringify(term)}`);
-  if (term?.includes(`Working branch: ${BASE}`))
-    fail('the session terminal calls the base branch the working branch');
-  if (gaveBranch() && !term?.includes(`Working branch: ${plan.branch}`))
-    fail(`the session terminal doesn't show ${plan.branch}: ${JSON.stringify(term)}`);
-  if (!term?.includes(`Attached: #${issue}`))
-    fail(`the session terminal doesn't show #${issue}: ${JSON.stringify(term)}`);
 }
 
 /**

@@ -771,6 +771,11 @@
       "chapter": "00-quick-start",
       "anchor": "step-1-test-copilot-cli",
       "hash": "93cad39d324f"
+    },
+    "cli.juno.brief.start": {
+      "chapter": "00-quick-start",
+      "anchor": "step-1-test-copilot-cli",
+      "hash": "93cad39d324f"
     }
   }
 }

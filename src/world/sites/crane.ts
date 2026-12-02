@@ -411,6 +411,7 @@ export function createCrane(o: CraneOptions): CraneSite {
   const hintRing = new Mesh(new TorusGeometry(1.36, 0.035, 6, 48).rotateX(Math.PI / 2), hintMat);
   hintRing.position.set(C.x, DECK + 0.95, C.z);
   hintRing.visible = false;
+  hintRing.userData.prewarm = true;
   hintRing.renderOrder = 3;
   group.add(hintRing);
 
@@ -425,6 +426,8 @@ export function createCrane(o: CraneOptions): CraneSite {
       mesh.name = `${kind} crate: ${CRANE_CARGO[k]!.id}`;
       mesh.matrixAutoUpdate = false;
       mesh.visible = false;
+      // Shown for the warm: the dry run's first ghost built its shader and each crate's geometry mid-play.
+      mesh.userData.prewarm = true;
       mesh.castShadow = kind === 'real';
       mesh.renderOrder = kind === 'ghost' ? 2 : 0;
       group.add(mesh);

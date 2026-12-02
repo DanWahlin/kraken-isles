@@ -158,7 +158,7 @@ so VS Code and other editors check your edit as you type and show each field's d
   [{ "when": { "Q0.11": "sail" }, "set": { "Q0.11": "done" } }]`. Anchorage needs `firstVisit` (the
   first welcome), `trialStarted` (Nell waits at the pier head), `sealed`, `gangwayDown`, and the events
   `landed` (a session starts) and `setSail` (you take the helm); Port Meridian `firstVisit` and `sealed`;
-  Thousand-Bough `firstVisit`, `gondolaOpen`, `secondBridge`, `practiceStarted`, `basketOpen`,
+  Thousand-Bough `firstVisit`, `gondolaOpen`, `secondBridge`, `basketOpen`,
   `skipCrownView` and `sealed`; Keelhaven `firstVisit`, `dockKitted`, `searchHullDown`, `prHullsDown` and
   `sealed`; Guildcrest `firstVisit`, `bookCopied` (the copied book's page), `journeymanHired` (Rory's
   banner) and `sealed` (the guilds' banners on the ridge) (docs/specs/ISLAND-04-guildcrest.md, § Wiring
@@ -173,11 +173,25 @@ so VS Code and other editors check your edit as you type and show each field's d
 - The game plays a fixed set of puzzles (`GAME_PUZZLES` in `src/course/puzzles.ts`), each with its
   mechanic: **classify** (`crate-yard`, `lost-letters`, `flag-hoist`), **choose-tool** (`first-words`,
   and the Copilot-only `three-helms`), **route** (`sluice`, `channel-routing`), **match**
-  (`workspaces`), **procedure** (`crane`), **checklist** (`gear-rack`, `practice-session`), **budget**
-  (the Copilot-only `market`; its economy is `market.json`) and **ceremony** (`palette`, `bard`,
-  `christening`). A pack has a file for each; the schema is `courses/schemas/puzzle-<mechanic>.schema.json`.
-  Keelhaven's puzzles come with its island: **circuit** (`drydock-ring`, `lock-flight`) and
-  **ceremony** (`retake`).
+  (`workspaces`), **procedure** (`crane`), **checklist** (`gear-rack`), **rounds**
+  (`practice-session`), **budget** (the Copilot-only `market`; its economy is `market.json`) and
+  **ceremony** (`palette`, `bard`, `christening`). A pack has a file for each; the schema is
+  `courses/schemas/puzzle-<mechanic>.schema.json`. Keelhaven's puzzles come with its island:
+  **circuit** (`drydock-ring`, `lock-flight`) and **rounds** (`retake`). The later islands' band songs
+  are **rounds** (`song-chart`, `drum-song`) or **ceremony** performances (`gear-song`, `board-song`).
+- **Rounds** (`practice-session.json`, `retake.json`, `song-chart.json`, `drum-song.json`) play on a
+  choice card, usually inside an NPC's talk (an island cue). `items` are the rounds, in order: each has
+  an `order` (the question), optional `detail` lines, an optional `pattern` (rows of bars to compare,
+  each bar its beats; the row with `play` is strummed as the round opens), `ordered` to keep the options
+  in file order, and `options`. Each option has a `label`, optional `fields` (labelled details drawn like
+  the app's, such as a session's base branch), `says` (why it doesn't fit, or what the right one does)
+  and its `section` in the file's `chapter`; exactly one is `right`. A wrong pick stays on the card,
+  dimmed, with its `says`; the right one shows its `says` until the player moves on. `text` has
+  `eyebrow`, `title`, `next`, `done`, `bridge` (where the same thing is in the real tool, shown with
+  the last result) and, where the island registers the puzzle (Rook's board, the re-take), `hint1` and
+  `hint2` (Wingman's hints while its card is up). Every round needs exactly one `right` option: the
+  card has no Leave, so the content check holds it to that. Values the game fills in (`{courseBranch}`, `{issue}`) are
+  the course's practice values, never the player's own.
 - **A circuit** (`drydock-ring.json`, `lock-flight.json`) is a loop the player walks station by
   station. `places` binds your place ids to the game's (`acts`: the ring's `post`, `stack`, `slate`,
   `caisson`, `lookout`; the flight's `ledger`, `bell`, `slate`, `gate1`, `petition`, `lamps`, `note`,
@@ -186,7 +200,8 @@ so VS Code and other editors check your edit as you type and show each field's d
   island's `close` script. A station has a `kind` (`choose`, `watch`, `sound`, `seal`, `tiles`,
   `gate`), the place it's `at`, and the section it teaches (`cite`, a key of `cites`). Each place's
   `means` (where it is in the app, `**bold**` for the app's names, with its `cite`) shows under each
-  station card's title. A `watch` station can have an `action` (one button, shown with its `prompt`):
+  station card's title. A `choose` station can list evidence under its prompt (`detail`: a run log,
+  say) for the player to read before picking. A `watch` station can have an `action` (one button, shown with its `prompt`):
   its demo plays when the player selects it. Every station
   with options has a right one, and every wrong option has its `reason`, the place it goes back to
   (`backTo`) and its `cite`; a claim that doesn't stick (`tiles`) has its `reason` and `cite` too.

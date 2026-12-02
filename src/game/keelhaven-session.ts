@@ -1,7 +1,8 @@
 import type { Object3D } from 'three/webgpu';
 import type { SliceName } from '../audio/soundscape/bank';
 import { islandSign } from '../course/active';
-import { puzzleContent, puzzleOn, textOf } from '../course/puzzles';
+import { puzzleOn } from '../course/puzzles';
+import { createRoundsPuzzle } from './puzzles/rounds';
 import { naturalWaterAt } from '../world/islands/fresh-water-natural';
 import { headingUv, KEELHAVEN_ANCHORS } from '../world/islands/keelhaven/anchors';
 import { DeckIndex } from '../world/islands/keelhaven/decks';
@@ -104,16 +105,13 @@ export function createKeelhavenContent(host: IslandContentHost): KeelhavenConten
   const sfx = (id: SliceName, at: { x: number; y: number; z: number }, gain: number) =>
     host.audio?.sfx.oneShot(id, at, gain);
   const atUv = (u: number, y: number, v: number) => ({ ...toWorld(u, v), y });
-  const card = createChoiceCard({ blocked: () => !!host.learn?.busy, reduced: host.reducedMotion });
   /** The set pieces' card: it has the keys while it's up. */
-  const ask = async (a: Parameters<typeof card.ask>[0]): Promise<string> => {
-    host.setModal(true);
-    try {
-      return await card.ask(a);
-    } finally {
-      host.setModal(false);
-    }
-  };
+  const card = createChoiceCard({
+    blocked: () => !!host.learn?.busy,
+    reduced: host.reducedMotion,
+    modal: host.setModal,
+  });
+  const ask = card.ask;
 
   const surface: WalkSurface = {
     heightAt: (x, z, y) => decks?.heightAt(x, z, y) ?? null,
@@ -127,54 +125,40 @@ export function createKeelhavenContent(host: IslandContentHost): KeelhavenConten
 
   // ---- Cues the scripts wait on (spec W.4) ----
 
-  /** The Bard's re-take (puzzles/retake.json, a ceremony): play back, find the wrong bar, record again. */
-  host.cues.set('kh-retake', async () => {
-    if (!puzzleOn('retake')) return;
-    const T = (k: string) => textOf(puzzleContent('retake'), k);
-    const lyra = KEELHAVEN_ANCHORS.lyra;
-    const strum = async (n: number) => {
-      for (let i = 0; i < n; i++) {
-        sfx('lute_strum', { x: lyra.x, y: lyra.y + 1.2, z: lyra.z }, 0.8);
-        await wait(host.reducedMotion() ? 260 : 520);
-      }
-    };
-    const head = { eyebrow: 'Lyra Wren', title: T('playBack') };
-    const play = await ask({ ...head, prompt: T('hint1'), options: [{ id: 'play', label: T('playBack') }] });
-    if (!play || !world) return card.close();
-    card.busy(true);
-    await strum(3);
-    card.busy(false);
-    const bars = ['bar1', 'bar2', 'bar3'];
-    const tried = new Set<string>();
-    for (;;) {
-      const pick = await ask({
-        ...head,
-        prompt: T('pick'),
-        options: bars.map((b) => ({ id: b, label: T(b), tried: tried.has(b) })),
-        // A tune's bars, in order.
-        ordered: true,
-      });
-      if (!pick || !world) return card.close();
-      // The second bar rings wrong (a red ripple on the music line).
-      if (pick === 'bar2') break;
-      tried.add(pick);
-      card.message(T('wrongBar'), 'bad');
-      await wait(900);
-    }
-    card.message(T('found'), 'good');
-    const again = await ask({
-      ...head,
-      title: T('recordAgain'),
-      prompt: T('found'),
-      options: [{ id: 'record', label: T('recordAgain') }],
+  /**
+   * The Bard's re-take (puzzles/retake.json, rounds): Lyra's chart and her take, drawn as beats you
+   * can count and strummed as each round opens. Find the bar that doesn't match, fix only that bar,
+   * play it back and check it, then a second verse.
+   */
+  const retakeState = { done: 0, wrong: 0, solved: false };
+  const lyraAt = {
+    x: KEELHAVEN_ANCHORS.lyra.x,
+    y: KEELHAVEN_ANCHORS.lyra.y + 1.2,
+    z: KEELHAVEN_ANCHORS.lyra.z,
+  };
+  /** The re-take's puzzle: made with each setup (its hints while the card's up), its rounds kept. */
+  let retake: ReturnType<typeof createRoundsPuzzle> | null = null;
+  const makeRetake = () =>
+    createRoundsPuzzle({
+      id: 'kh.retake',
+      name: 'retake',
+      card,
+      state: retakeState,
+      async play(bars) {
+        const beat = host.reducedMotion() ? 300 : 380;
+        for (const n of bars) {
+          for (let i = 0; i < n; i++) {
+            if (!world) return;
+            sfx('lute_strum', lyraAt, i === 0 ? 0.9 : 0.6);
+            await wait(beat);
+          }
+          await wait(beat);
+        }
+      },
     });
-    if (!again || !world) return card.close();
-    card.busy(true);
-    await strum(4);
-    sfx('chime_solve', lyra, 0.8);
-    card.message(T('clean'), 'good');
-    await wait(1100);
-    card.busy(false);
+  host.cues.set('kh-retake', async () => {
+    if (!retake || retakeState.solved) return;
+    if (await retake.run()) sfx('chime_solve', lyraAt, 0.8);
     card.close();
   });
 
@@ -413,6 +397,8 @@ export function createKeelhavenContent(host: IslandContentHost): KeelhavenConten
     if (!bottled) return none;
     // The circuits: their stations, lamps and moving hulls, laid out as the save says.
     for (const p of circuits.create(w)) site.puzzle(p);
+    retake = puzzleOn('retake') ? makeRetake() : null;
+    if (retake) site.puzzle(retake);
     return {
       roots,
       reveal() {
@@ -425,6 +411,7 @@ export function createKeelhavenContent(host: IslandContentHost): KeelhavenConten
     generation++;
     card.close();
     circuits.teardown();
+    retake = null;
     if (!world) return;
     site.clear();
     decks = null;
@@ -461,8 +448,9 @@ export function createKeelhavenContent(host: IslandContentHost): KeelhavenConten
     debug: {
       ready: () => !!world,
       decks: () => world?.works.decks.length ?? 0,
-      card: () => card.view,
+      card: () => card.debugView(),
       choose: (id: string) => card.choose(id),
+      retake: () => ({ ...retakeState }),
       toolChestOnRack: () => story('dockKitted'),
       hull: (id: 'search' | 'note' | 'stats') => circuits.debug.hull(id),
       /** Plays the Seal's moment (for a test's shots). */

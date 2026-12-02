@@ -301,6 +301,38 @@
       }
     },
     {
+      "id": "S0.5",
+      "type": "scenario",
+      "situation": "The water reaches both outlets. Suri’s wheel turns, and the check gate shows red.",
+      "prompt": "What does the red gate tell you?",
+      "options": [
+        {
+          "id": "off",
+          "text": "Workflows are still off",
+          "feedback": "Workflows are on: the water reached the gate, so its check ran. With workflows off, it wouldn’t run at all."
+        },
+        {
+          "id": "ran",
+          "text": "The check ran, and it failed. This practice check fails on purpose, so nothing’s broken"
+        },
+        {
+          "id": "more",
+          "text": "Something’s still broken. Turn more channels until the gate goes green",
+          "feedback": "The water already reaches the gate, so the check ran. Red is its result, and the course made this check fail on purpose."
+        }
+      ],
+      "answer": "ran",
+      "explain": {
+        "correct": "Right. A check that didn’t run and a check that ran and failed look different. This one ran, and it fails on purpose for practice.",
+        "wrong": "Water at the gate means the check ran. Read its sign."
+      },
+      "source": {
+        "chapter": "00-setup",
+        "anchor": "add-the-course-practice-items",
+        "hash": "15d697dd1d02"
+      }
+    },
+    {
       "id": "S0.2",
       "type": "scenario",
       "situation": "You want to send: “Give me an overview of the copilot-app-for-beginners course repository. Focus on the learning path and the samples/book-app-web folder.”",
@@ -1207,17 +1239,7 @@
       "anchor": "add-the-course-practice-items",
       "hash": "15d697dd1d02"
     },
-    "juno.brief.02": {
-      "chapter": "00-setup",
-      "anchor": "learn-more-about-the-course-repository",
-      "hash": "104572df79ac"
-    },
     "juno.brief.03": {
-      "chapter": "00-setup",
-      "anchor": "learn-more-about-the-course-repository",
-      "hash": "104572df79ac"
-    },
-    "juno.brief.04": {
       "chapter": "00-setup",
       "anchor": "learn-more-about-the-course-repository",
       "hash": "104572df79ac"
@@ -1317,11 +1339,6 @@
       "anchor": "learn-more-about-the-course-repository",
       "hash": "104572df79ac"
     },
-    "juno.pipes.01": {
-      "chapter": "00-setup",
-      "anchor": "learn-more-about-the-course-repository",
-      "hash": "104572df79ac"
-    },
     "juno.brief.01": {
       "chapter": "00-setup",
       "anchor": "learn-more-about-the-course-repository",
@@ -1336,6 +1353,31 @@
       "chapter": "00-setup",
       "anchor": "whats-next",
       "hash": "3763cb5b3b13"
+    },
+    "juno.brief.git": {
+      "chapter": "00-setup",
+      "anchor": "check-your-tools-in-terminal",
+      "hash": "8f3efb0f005a"
+    },
+    "juno.git.ok": {
+      "chapter": "00-setup",
+      "anchor": "check-your-tools-in-terminal",
+      "hash": "8f3efb0f005a"
+    },
+    "juno.git.tube": {
+      "chapter": "00-setup",
+      "anchor": "check-your-tools-in-terminal",
+      "hash": "8f3efb0f005a"
+    },
+    "juno.brief.then": {
+      "chapter": "00-setup",
+      "anchor": "learn-more-about-the-course-repository",
+      "hash": "104572df79ac"
+    },
+    "juno.pipes.02": {
+      "chapter": "00-setup",
+      "anchor": "learn-more-about-the-course-repository",
+      "hash": "104572df79ac"
     }
   },
   "cited": {

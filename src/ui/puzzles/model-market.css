@@ -802,3 +802,13 @@ body.ci-mm-open .hud-subtitle {
     visibility: hidden;
   }
 }
+
+/* A sample of what the hire handed back, so the work shows, not only its stamp. */
+.ci-mm-delivered {
+  margin: 4px 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid rgba(139, 42, 31, 0.7);
+  border-radius: 6px;
+  background: rgba(120, 80, 30, 0.1);
+  font: 600 0.9rem/1.45 var(--ci-ui);
+}

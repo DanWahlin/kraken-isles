@@ -150,6 +150,8 @@ export function createCrateYardSite(o: {
     const l = local(cell[0], cell[1]);
     const g = new Mesh(merge([box(1.44, 0.02, 1.44, { x: l.x, y: 0.071, z: l.z }, 0xffffff)]), glowMat);
     g.visible = false;
+    // Shown when a crate comes home: the island's warm draws each once so none uploads at a push.
+    g.userData.prewarm = true;
     yard.add(g);
     return g;
   });
@@ -280,6 +282,7 @@ export function createCrateYardSite(o: {
   }));
   const hint = new Mesh(merge([box(1.3, 0.02, 1.3, {}, 0xffffff)]), atlas.hint);
   hint.visible = false;
+  hint.userData.prewarm = true;
   yard.add(hint);
 
   const setCircle = (i: number) => {

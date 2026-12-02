@@ -515,6 +515,8 @@ export function createMill(o: MillOptions): MillSite {
   const focusFrame = new Mesh(frameGeo, focusMat);
   const hintFrame = new Mesh(frameGeo, hintMat);
   focusFrame.visible = hintFrame.visible = false;
+  // Shown for the warm: the first focus built its shader mid-puzzle.
+  focusFrame.userData.prewarm = hintFrame.userData.prewarm = true;
   focusFrame.renderOrder = hintFrame.renderOrder = 3;
   group.add(focusFrame, hintFrame);
 

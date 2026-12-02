@@ -3,7 +3,7 @@
   "id": "Q0.8.pipes",
   "mechanic": "choose-tool",
   "quest": "Q0.8",
-  "$comment": "First Words (Q0.8): two fittings on the ship’s rail, the speaking tube (to the crew) and the hatch (to the engine room). For the Copilot CLI course: Copilot CLI’s prompt and the shell. Asking the course’s Step 1 prompt through one of them answers the quiz (the right tool is the tube). The reply is the course’s expected output, in its own words, not a transcript (00 §Step 1: Test Copilot CLI). {prompt} is the prompt.",
+  "$comment": "First Words (Q0.8): two fittings on the ship’s rail, the speaking tube (to the crew) and the hatch (to the engine room). For the Copilot CLI course: Copilot CLI’s prompt and the shell. Juno's job comes first (`before`): start Copilot CLI with `copilot` in the shell (00 §Step 1: Test Copilot CLI, \"start the CLI if you haven't already\"), so the right fitting isn't always the tube. Then asking the course’s Step 1 prompt through one of them answers the quiz (the right tool is the tube). The reply is the course’s expected output, in its own words, not a transcript (00 §Step 1: Test Copilot CLI). {prompt} is the prompt.",
   "quiz": "S0.2",
   "tools": {
     "tube": {
@@ -16,6 +16,43 @@
       "option": "shell"
     }
   },
+  "before": [
+    {
+      "id": "start",
+      "send": "copilot",
+      "right": "hatch",
+      "ok": {
+        "title": "Terminal · the shell",
+        "lines": [
+          {
+            "text": "$ {prompt}",
+            "tone": "cmd"
+          },
+          {
+            "text": "Copilot CLI starts, and its prompt waits for you.",
+            "tone": "ok"
+          }
+        ]
+      },
+      "wrong": {
+        "title": "Copilot CLI",
+        "lines": [
+          {
+            "text": "> {prompt}",
+            "tone": "cmd"
+          },
+          {
+            "text": "Copilot CLI isn’t running yet. Start it from the shell.",
+            "tone": "other"
+          }
+        ]
+      },
+      "text": {
+        "ok": "That’s Copilot CLI started, Captain. Now ask it something.",
+        "wrong": "Copilot CLI isn’t running yet, Captain. You start it from the shell by typing copilot. That’s the hatch."
+      }
+    }
+  ],
   "prompt": "Say hello and tell me what you can help with",
   "hatch": {
     "title": "Terminal · the shell",
@@ -94,6 +131,10 @@
     "hint2": "Requests to Copilot go at its prompt. That’s the brass speaking tube.",
     "hint3": "I’ve asked it at Copilot’s prompt for you. Listen.",
     "plate.tube": "PROMPT",
-    "plate.hatch": "SHELL"
+    "plate.hatch": "SHELL",
+    "orders": "Juno’s orders",
+    "job.hint1": "Is this a command for the shell, or a request for Copilot?",
+    "job.hint2": "You start Copilot CLI from the shell. That’s the iron hatch.",
+    "job.hint3": "I’ve sent it down the hatch for you."
   }
 }

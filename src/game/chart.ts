@@ -74,7 +74,7 @@ export function coveTravelPoints(
   if (nell)
     pts.push({
       id: 'nell',
-      label: "Harbormaster's house",
+      label: "Harbormaster's house · Nell Tidewell",
       kind: 'quest',
       wx: nell.x + Math.sin(nell.heading) * 3.4,
       wz: nell.z + Math.cos(nell.heading) * 3.4,

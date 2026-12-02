@@ -91,7 +91,7 @@ export const TIDEWHEEL_ISLAND: IslandEntry = {
   puzzles: {
     'the-lever': 'circuit',
     'gears-and-bells': 'circuit',
-    'drum-song': 'ceremony',
+    'drum-song': 'rounds',
   },
   market: { keeper: { npc: 'dot', name: 'Dot' }, lines: 'keepers' },
   stream: {

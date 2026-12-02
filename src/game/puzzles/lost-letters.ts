@@ -232,6 +232,8 @@ export function createLostLetters(host: LettersHost, site: RecordsAlcovesSite): 
       },
       close: () => close(),
       desk: () => ({ ...site.desk }),
+      /** The open letter's right place, its index in DESTINATIONS (-1 with no letter): a test reads what a player reads. */
+      answer: () => (letters.letter ? DESTINATIONS.indexOf(letters.letter.answer) : -1),
     },
     dispose() {
       host.interactions.remove('letters:desk');

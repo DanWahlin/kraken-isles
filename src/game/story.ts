@@ -50,7 +50,6 @@ export interface IslandStory {
  * - `gondolaOpen`, `basketOpen` (Thousand-Bough): the gondola's bell and the Sky Basket work.
  * - `secondBridge`: the Spire's second bridge and its previews are open, and the island's extras
  *   move on.
- * - `practiceStarted`: Rook's practice terminal shows its readout.
  * - `skipCrownView`: the crown's view (a cue) no longer plays.
  * - `dockKitted` (Keelhaven): Drydock 2's rack holds Dory's tool chest.
  * - `searchHullDown`, `prHullsDown` (Keelhaven): the search hull, then both seeded pull-request hulls,
@@ -59,15 +58,7 @@ export interface IslandStory {
 export const STORY_CONDITIONS = {
   anchorage: ['firstVisit', 'trialStarted', 'sealed', 'gangwayDown'],
   meridian: ['firstVisit', 'sealed'],
-  'thousand-bough': [
-    'firstVisit',
-    'gondolaOpen',
-    'secondBridge',
-    'practiceStarted',
-    'basketOpen',
-    'skipCrownView',
-    'sealed',
-  ],
+  'thousand-bough': ['firstVisit', 'gondolaOpen', 'secondBridge', 'basketOpen', 'skipCrownView', 'sealed'],
   keelhaven: ['firstVisit', 'dockKitted', 'searchHullDown', 'prHullsDown', 'sealed'],
   guildcrest: ['firstVisit', 'bookCopied', 'journeymanHired', 'sealed'],
   sunspire: ['firstVisit', 'beamLanded', 'crateOpened', 'sealed'],

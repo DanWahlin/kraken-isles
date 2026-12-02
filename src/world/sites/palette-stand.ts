@@ -84,6 +84,8 @@ export function createPaletteStand(o: {
   hint.name = 'palette stand hint sparkle';
   hint.position.set(STAND.x, groundY + 0.65, STAND.z - 0.05);
   hint.visible = false;
+  // Shown for the warm, so the first hint doesn't upload its geometry mid-play.
+  hint.userData.prewarm = true;
 
   group.add(woodMesh, clothMesh, atlasMesh, hint);
 

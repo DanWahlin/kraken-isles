@@ -549,6 +549,12 @@ function Result({ v, a }: { v: MarketView; a: MarketActions }) {
           {T('hired', { who })} <Star n={r.paid} />
         </p>
         <p className="ci-mm-summary">{f.summary}</p>
+        {job.delivered[f.outcome] ? (
+          <>
+            <h3 className="ci-mm-step">{T('delivered')}</h3>
+            <p className="ci-mm-delivered">{job.delivered[f.outcome]}</p>
+          </>
+        ) : null}
         <h3 className="ci-mm-step">{T('keeperSays', { keeper: v.keeper })}</h3>
         <p className="ci-mm-says">{T('says', { text: v.says ?? v.lines[f.key] })}</p>
         {f.quotes.map((q) => (

@@ -1,17 +1,76 @@
 {
-  "$schema": "../../schemas/puzzle-ceremony.schema.json",
+  "$schema": "../../schemas/puzzle-rounds.schema.json",
   "id": "Q7.1.drum-song",
-  "mechanic": "ceremony",
+  "mechanic": "rounds",
   "quest": "Q7.1",
-  "$comment": "Lyra’s drum song on the Bandstand (Q7.1, docs/specs/ISLAND-07-tidewheel-caldera.md §4): the band plays the pattern by hand, as it does every night, and it drags and thins; the player pins the pattern on the music-box drum once, and the box plays it the same every time. Her talk is the island’s lyra script (07 · From the Studio).",
+  "chapter": "07-automations",
+  "$comment": "Lyra’s drum song on the Bandstand (Q7.1, docs/specs/ISLAND-07-tidewheel-caldera.md §4), played in Lyra's talk: the band plays the pattern by hand, as it does every night, and it drags and thins. Then the rounds, from the course's sequencer table: what you program (the pattern that repeats: a saved prompt), what you do before it runs on the clock (a manual run first), and who checks the mix (a human reviews the result). Then the drum plays it, and Tidewheel Lullaby joins the Songbook. `bridge` is the drum in the app: an automation. 07 · From the Studio: Programming the Sequencer.",
+  "items": [
+    {
+      "order": "The band plays the same pattern by hand every night, and tonight it drags. What do you program into the drum?",
+      "options": [
+        {
+          "id": "pattern",
+          "label": "The pattern they play every night",
+          "right": true,
+          "says": "Programmed once, it plays the same every time. In the app, that’s the saved prompt.",
+          "section": "from-the-studio-programming-the-sequencer"
+        },
+        {
+          "id": "encore",
+          "label": "Tonight’s encore, made up on the spot",
+          "says": "That changes every night. Program the pattern that repeats.",
+          "section": "from-the-studio-programming-the-sequencer"
+        }
+      ]
+    },
+    {
+      "order": "Before the drum plays on the clock each night, what do you do first?",
+      "options": [
+        {
+          "id": "clock",
+          "label": "Set it on the clock straight away",
+          "says": "Start with a manual run, so you can test it safely before you give it a schedule.",
+          "section": "from-the-studio-programming-the-sequencer"
+        },
+        {
+          "id": "crank",
+          "label": "Turn the crank once by hand, and listen",
+          "right": true,
+          "says": "Test it with a manual run first. Then give it a schedule.",
+          "section": "from-the-studio-programming-the-sequencer"
+        }
+      ]
+    },
+    {
+      "order": "The drum plays every night now. Who checks the mix?",
+      "options": [
+        {
+          "id": "nobody",
+          "label": "No one: it plays the same every time",
+          "says": "The pattern’s the same, but the result still needs a listen. A human reviews the result.",
+          "section": "from-the-studio-programming-the-sequencer"
+        },
+        {
+          "id": "human",
+          "label": "Someone still listens to each night’s playing",
+          "right": true,
+          "says": "Right. The producer checks the mix: a human reviews the result.",
+          "section": "from-the-studio-programming-the-sequencer"
+        }
+      ]
+    }
+  ],
   "text": {
     "playHand": "Play it by hand",
-    "pin": "Pin the pattern on the drum",
-    "playDrum": "Let the drum play it",
     "tired": "The same pattern by hand, night after night. Tonight it drags, and the last bar is thin.",
     "steady": "Pinned once, and the drum plays it the same every time.",
     "unlocked": "Tidewheel Lullaby joins your Songbook.",
     "hint1": "Listen: they play the pattern by hand, as they do every night.",
-    "hint2": "Program the pattern once, then let it run."
+    "eyebrow": "Lyra’s drum",
+    "title": "Program the drum",
+    "next": "Play on",
+    "done": "Let it play",
+    "bridge": "In the app, an automation is that drum: a saved prompt, run by hand first, then on a schedule. You still review what it gives you."
   }
 }

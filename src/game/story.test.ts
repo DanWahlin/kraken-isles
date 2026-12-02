@@ -105,7 +105,6 @@ describe('the Copilot app course’s story', () => {
         firstVisit: (q) => q['Q2.1'] !== 'done',
         gondolaOpen: (q) => q['Q2.4'] === 'done',
         secondBridge: (q) => q['Q2.5'] === 'done',
-        practiceStarted: (q) => !!q['Q2.7'],
         basketOpen: (q) => !!q['Q2.9'] && q['Q2.9'] !== 'start',
         skipCrownView: (q) => q['Q2.9'] === 'done' || q['Q2.9'] === 'exam',
         sealed: (q) => q['Q2.9'] === 'done',

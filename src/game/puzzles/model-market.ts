@@ -691,6 +691,8 @@ export function createModelMarket(host: MarketHost, site: ModelMarketSite, stall
       stand: () => ({ ...site.stand }),
       counter: () => ({ ...site.counter }),
       shot: () => ({ ...site.shot }),
+      /** The right-sized pick and effort for a job (Wingman's second hint). */
+      fits: (id: JobId) => fits(id),
     },
     dispose() {
       host.interactions.remove(counterId);

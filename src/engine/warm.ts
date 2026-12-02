@@ -223,15 +223,13 @@ export async function compileProgressively(
  * as the parrot's flight rig) so a warm compiles and uploads them too, and every level of a three
  * `LOD` (it shows only the level for the camera's distance: the sea stack's far level uploaded its
  * geometry mid-play when first seen from another island). Returns the function that undoes it.
+ * A shown part stays shown for the whole warm, even if its owner's update hides it each frame.
  */
 export function revealPrewarm(root: Object3D): () => void {
-  const shown: Object3D[] = [];
+  const shown: (() => void)[] = [];
   const lods: { lod: LOD; autoUpdate: boolean; visible: boolean[] }[] = [];
   root.traverse((obj) => {
-    if (obj.userData.prewarm === true && !obj.visible) {
-      obj.visible = true;
-      shown.push(obj);
-    }
+    if (obj.userData.prewarm === true && !obj.visible) shown.push(holdVisible(obj));
     const lod = obj as LOD;
     if (lod.isLOD) {
       lods.push({ lod, autoUpdate: lod.autoUpdate, visible: lod.levels.map((l) => l.object.visible) });
@@ -240,10 +238,35 @@ export function revealPrewarm(root: Object3D): () => void {
     }
   });
   return () => {
-    for (const obj of shown) obj.visible = false;
+    for (const release of shown) release();
     for (const { lod, autoUpdate, visible } of lods) {
       lod.autoUpdate = autoUpdate;
       lod.levels.forEach((l, i) => (l.object.visible = visible[i]!));
     }
+  };
+}
+
+/**
+ * Keeps `obj` shown until the returned function runs. Its owner's writes meanwhile (a site's update
+ * that hides its hint or crates every frame: the warm's draws then never reached them) are kept, and
+ * the last one takes effect then.
+ */
+function holdVisible(obj: Object3D): () => void {
+  let wanted = obj.visible;
+  Object.defineProperty(obj, 'visible', {
+    configurable: true,
+    enumerable: true,
+    get: () => true,
+    set: (v: boolean) => {
+      wanted = v;
+    },
+  });
+  return () => {
+    Object.defineProperty(obj, 'visible', {
+      configurable: true,
+      enumerable: true,
+      writable: true,
+      value: wanted,
+    });
   };
 }

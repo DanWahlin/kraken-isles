@@ -57,7 +57,7 @@
       "task": "Check that Copilot CLI works",
       "steps": {
         "start": "Find Juno, your first mate, on the pier beside your ship.",
-        "pipes": "Ask Copilot to say hello. Which fitting on your ship’s rail carries a request to Copilot?",
+        "pipes": "Juno has two jobs: a shell command and a request for Copilot. Send each one through the fitting on your ship’s rail that carries it.",
         "done": "Copilot CLI answered: it works."
       }
     },
@@ -261,14 +261,40 @@
   ],
   "story": {
     "conditions": {
-      "firstVisit": { "Q0.2": "start" },
-      "trialStarted": { "Q0.10": "start" },
-      "sealed": { "Q0.10": "done" },
-      "gangwayDown": { "Q0.11": ["sail", "done"] }
+      "firstVisit": {
+        "Q0.2": "start"
+      },
+      "trialStarted": {
+        "Q0.10": "start"
+      },
+      "sealed": {
+        "Q0.10": "done"
+      },
+      "gangwayDown": {
+        "Q0.11": ["sail", "done"]
+      }
     },
     "events": {
-      "landed": [{ "when": { "Q0.2": null }, "set": { "Q0.2": "start" } }],
-      "setSail": [{ "when": { "Q0.11": "sail" }, "set": { "Q0.11": "done" } }]
+      "landed": [
+        {
+          "when": {
+            "Q0.2": null
+          },
+          "set": {
+            "Q0.2": "start"
+          }
+        }
+      ],
+      "setSail": [
+        {
+          "when": {
+            "Q0.11": "sail"
+          },
+          "set": {
+            "Q0.11": "done"
+          }
+        }
+      ]
     }
   },
   "scripts": {
@@ -432,6 +458,9 @@
     "juno.brief": [
       {
         "say": "cli.juno.brief.01"
+      },
+      {
+        "say": "cli.juno.brief.start"
       },
       {
         "say": "cli.juno.brief.02"

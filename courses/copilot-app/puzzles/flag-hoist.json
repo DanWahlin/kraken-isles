@@ -2,7 +2,7 @@
   "$schema": "../../schemas/puzzle-classify.schema.json",
   "id": "P2.3",
   "mechanic": "classify",
-  "$comment": "Flag Hoist on the Signal Deck (Thousand-Bough, Ines): six orders. A `flag` order is answered with one of the four flags (the bins, keys 1-4; the mast's flags are drawn by `symbol`); a `choice` order with one of its own choices (`right` marks the answer; `flag` is what goes up the mast, or null). Each wrong pick drops back with Ines's reason (`text`) and the course section (`section`, an anchor in 02's README) it paraphrases. For the Copilot app course: 02 §Context Syntax, §Slash Commands and §Attaching Files (the tip, \"Less is often more\"). `line` is Ines's voiced order.",
+  "$comment": "Flag Hoist on the Signal Deck (Thousand-Bough, Ines): six orders. A `flag` order is answered with one of the four flags (the bins, keys 1-4; the mast's flags are drawn by `symbol`); a `choice` order with one of its own choices (`right` marks the answer; `flag` is what goes up the mast, or null). Each wrong pick drops back with Ines's reason (`text`) and the course section (`section`, an anchor in 02's README) it paraphrases. For the Copilot app course: 02 §Context Syntax, §Slash Commands and §Attaching Files (the tip, \"Less is often more\"). `line` is Ines's voiced order. The four flag orders name the job, not the kind of context, so the player works out what the job needs.",
   "chapter": "02-sessions-worktrees-context",
   "bins": [
     {
@@ -34,22 +34,22 @@
     {
       "kind": "flag",
       "line": "tb.ines.order.1",
-      "text": "Copilot needs the Book App’s source folder.",
+      "text": "Ask how the Book App’s search box filters books.",
       "answer": "@",
       "wrong": {
         "#": {
           "id": "order.1.#",
-          "text": "`#` brings issues and pull requests. A folder comes with `@`, like `@samples/book-app-web/src`.",
+          "text": "`#` brings issues and pull requests. The search code is in the repository’s files: bring its folder with `@`, like `@samples/book-app-web/src`.",
           "section": "context-syntax"
         },
         "/": {
           "id": "order.1./",
-          "text": "`/` runs a command. To bring a folder, type `@`.",
+          "text": "`/` runs a command. Copilot needs the search code: bring its folder with `@`.",
           "section": "context-syntax"
         },
         "&": {
           "id": "order.1.&",
-          "text": "`&` points at another session, not a folder. Folders come with `@`.",
+          "text": "`&` points at another session. The search code is in the repository’s files: bring them with `@`.",
           "section": "context-syntax"
         }
       }
@@ -57,7 +57,7 @@
     {
       "kind": "flag",
       "line": "tb.ines.order.2",
-      "text": "Get a recap of your last day’s work.",
+      "text": "Catch up on what you did yesterday, before standup.",
       "answer": "/",
       "wrong": {
         "@": {
@@ -80,12 +80,12 @@
     {
       "kind": "flag",
       "line": "tb.ines.order.3",
-      "text": "Attach the bug report about the empty state.",
+      "text": "Fix the bug the testers reported about the empty state.",
       "answer": "#",
       "wrong": {
         "@": {
           "id": "order.3.@",
-          "text": "`@` brings files or folders. A bug report is an issue, and issues come with `#`.",
+          "text": "`@` brings files or folders. The testers’ bug report is an issue, and issues come with `#`.",
           "section": "context-syntax"
         },
         "/": {
@@ -103,12 +103,12 @@
     {
       "kind": "flag",
       "line": "tb.ines.order.4",
-      "text": "Use what Rook’s crew’s session found.",
+      "text": "Build on what Rook’s crew found this morning.",
       "answer": "&",
       "wrong": {
         "@": {
           "id": "order.4.@",
-          "text": "`@` is for files and folders. Another session comes with `&`, when the prompt box offers it.",
+          "text": "`@` is for files and folders. Rook’s crew worked in its own session: point at it with `&`, when the prompt box offers it.",
           "section": "context-syntax"
         },
         "#": {

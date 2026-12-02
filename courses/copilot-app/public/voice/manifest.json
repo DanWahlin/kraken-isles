@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T00:54:27.494Z",
+  "generatedAt": "2026-12-01T21:20:24.926Z",
   "set": "testcove",
   "lines": [
     {
@@ -6980,85 +6980,6 @@
       "voice": "XEQBC9sleaE3f5ff82UR"
     },
     {
-      "id": "juno.brief.02",
-      "speaker": "Juno",
-      "text": "In the app, you’d send this to the agent from your project session:",
-      "duration": 3.208,
-      "files": {
-        "webm": "juno.brief.02.webm",
-        "m4a": "juno.brief.02.m4a"
-      },
-      "hash": "21b08b01d340b44d",
-      "words": [
-        {
-          "word": "In",
-          "start": 0,
-          "end": 0.1
-        },
-        {
-          "word": "the",
-          "start": 0.1,
-          "end": 0.24
-        },
-        {
-          "word": "app",
-          "start": 0.24,
-          "end": 0.58
-        },
-        {
-          "word": "you’d",
-          "start": 0.58,
-          "end": 0.848
-        },
-        {
-          "word": "send",
-          "start": 0.848,
-          "end": 1.072
-        },
-        {
-          "word": "this",
-          "start": 1.072,
-          "end": 1.253
-        },
-        {
-          "word": "to",
-          "start": 1.253,
-          "end": 1.38
-        },
-        {
-          "word": "the",
-          "start": 1.38,
-          "end": 1.507
-        },
-        {
-          "word": "agent",
-          "start": 1.507,
-          "end": 1.872
-        },
-        {
-          "word": "from",
-          "start": 1.872,
-          "end": 2.016
-        },
-        {
-          "word": "your",
-          "start": 2.016,
-          "end": 2.13
-        },
-        {
-          "word": "project",
-          "start": 2.13,
-          "end": 2.53
-        },
-        {
-          "word": "session",
-          "start": 2.53,
-          "end": 2.78
-        }
-      ],
-      "voice": "XEQBC9sleaE3f5ff82UR"
-    },
-    {
       "id": "juno.brief.03",
       "speaker": "Juno",
       "text": "“Give me an overview of the copilot-app-for-beginners course repository. Focus on the learning path and the samples/book-app-web folder.”",
@@ -7158,105 +7079,6 @@
           "word": "folder",
           "start": 8.945,
           "end": 9.195
-        }
-      ],
-      "voice": "XEQBC9sleaE3f5ff82UR"
-    },
-    {
-      "id": "juno.brief.04",
-      "speaker": "Juno",
-      "text": "You’ve been running commands in Terminal all morning. This one’s different. It’s a request for the agent.",
-      "duration": 7.008,
-      "files": {
-        "webm": "juno.brief.04.webm",
-        "m4a": "juno.brief.04.m4a"
-      },
-      "hash": "fc4d7d4ae7c27343",
-      "words": [
-        {
-          "word": "You’ve",
-          "start": 0,
-          "end": 0.192
-        },
-        {
-          "word": "been",
-          "start": 0.192,
-          "end": 0.36
-        },
-        {
-          "word": "running",
-          "start": 0.36,
-          "end": 0.693
-        },
-        {
-          "word": "commands",
-          "start": 0.693,
-          "end": 1.173
-        },
-        {
-          "word": "in",
-          "start": 1.173,
-          "end": 1.351
-        },
-        {
-          "word": "Terminal",
-          "start": 1.351,
-          "end": 1.98
-        },
-        {
-          "word": "all",
-          "start": 1.98,
-          "end": 2.23
-        },
-        {
-          "word": "morning",
-          "start": 2.23,
-          "end": 3.024
-        },
-        {
-          "word": "This",
-          "start": 3.024,
-          "end": 3.66
-        },
-        {
-          "word": "one’s",
-          "start": 3.66,
-          "end": 3.976
-        },
-        {
-          "word": "different",
-          "start": 3.976,
-          "end": 4.827
-        },
-        {
-          "word": "It’s",
-          "start": 4.827,
-          "end": 5.48
-        },
-        {
-          "word": "a",
-          "start": 5.48,
-          "end": 5.59
-        },
-        {
-          "word": "request",
-          "start": 5.59,
-          "end": 6.1
-        },
-        {
-          "word": "for",
-          "start": 6.1,
-          "end": 6.2
-        },
-        {
-          "word": "the",
-          "start": 6.2,
-          "end": 6.413
-        },
-        {
-          "word": "agent",
-          "start": 6.413,
-          "end": 6.663
         }
       ],
       "voice": "XEQBC9sleaE3f5ff82UR"
@@ -7421,110 +7243,6 @@
           "word": "Captain",
           "start": 9.25,
           "end": 9.5
-        }
-      ],
-      "voice": "XEQBC9sleaE3f5ff82UR"
-    },
-    {
-      "id": "juno.pipes.01",
-      "speaker": "Juno",
-      "text": "It’s a request for the agent, not a command. Pick the fitting on the rail that carries it.",
-      "duration": 5.908,
-      "files": {
-        "webm": "juno.pipes.01.webm",
-        "m4a": "juno.pipes.01.m4a"
-      },
-      "hash": "24242351c3962861",
-      "words": [
-        {
-          "word": "It’s",
-          "start": 0,
-          "end": 0.14
-        },
-        {
-          "word": "a",
-          "start": 0.14,
-          "end": 0.23
-        },
-        {
-          "word": "request",
-          "start": 0.23,
-          "end": 0.76
-        },
-        {
-          "word": "for",
-          "start": 0.76,
-          "end": 0.92
-        },
-        {
-          "word": "the",
-          "start": 0.92,
-          "end": 1.12
-        },
-        {
-          "word": "agent",
-          "start": 1.12,
-          "end": 1.88
-        },
-        {
-          "word": "not",
-          "start": 1.88,
-          "end": 2.04
-        },
-        {
-          "word": "a",
-          "start": 2.04,
-          "end": 2.15
-        },
-        {
-          "word": "command",
-          "start": 2.15,
-          "end": 3.008
-        },
-        {
-          "word": "Pick",
-          "start": 3.008,
-          "end": 3.86
-        },
-        {
-          "word": "the",
-          "start": 3.86,
-          "end": 3.97
-        },
-        {
-          "word": "fitting",
-          "start": 3.97,
-          "end": 4.373
-        },
-        {
-          "word": "on",
-          "start": 4.373,
-          "end": 4.5
-        },
-        {
-          "word": "the",
-          "start": 4.5,
-          "end": 4.624
-        },
-        {
-          "word": "rail",
-          "start": 4.624,
-          "end": 4.896
-        },
-        {
-          "word": "that",
-          "start": 4.896,
-          "end": 5.02
-        },
-        {
-          "word": "carries",
-          "start": 5.02,
-          "end": 5.52
-        },
-        {
-          "word": "it",
-          "start": 5.52,
-          "end": 5.77
         }
       ],
       "voice": "XEQBC9sleaE3f5ff82UR"
@@ -31436,58 +31154,68 @@
     {
       "id": "tb.ines.order.1",
       "speaker": "Ines",
-      "text": "First order: Copilot needs the Book App's source folder.",
-      "duration": 3.808,
+      "text": "First order: ask how the Book App's search box filters books.",
+      "duration": 4.308,
       "files": {
         "webm": "tb.ines.order.1.webm",
         "m4a": "tb.ines.order.1.m4a"
       },
-      "hash": "6d46c66d6901bcf3",
+      "hash": "fa80159014804b56",
       "words": [
         {
           "word": "First",
           "start": 0,
-          "end": 0.387
+          "end": 0.32
         },
         {
           "word": "order",
-          "start": 0.387,
+          "start": 0.32,
           "end": 1.02
         },
         {
-          "word": "Copilot",
+          "word": "ask",
           "start": 1.02,
-          "end": 1.96
+          "end": 1.72
         },
         {
-          "word": "needs",
-          "start": 1.96,
-          "end": 2.18
+          "word": "how",
+          "start": 1.72,
+          "end": 1.86
         },
         {
           "word": "the",
-          "start": 2.18,
-          "end": 2.288
+          "start": 1.86,
+          "end": 1.968
         },
         {
           "word": "Book",
-          "start": 2.288,
-          "end": 2.54
+          "start": 1.968,
+          "end": 2.2
         },
         {
           "word": "App's",
-          "start": 2.54,
-          "end": 2.949
+          "start": 2.2,
+          "end": 2.446
         },
         {
-          "word": "source",
-          "start": 2.949,
-          "end": 3.189
+          "word": "search",
+          "start": 2.446,
+          "end": 2.82
         },
         {
-          "word": "folder",
-          "start": 3.189,
-          "end": 3.439
+          "word": "box",
+          "start": 2.82,
+          "end": 3.18
+        },
+        {
+          "word": "filters",
+          "start": 3.18,
+          "end": 3.68
+        },
+        {
+          "word": "books",
+          "start": 3.68,
+          "end": 3.93
         }
       ],
       "voice": "EoMKQ1XHxZPJ6KVTvPL3"
@@ -31495,58 +31223,63 @@
     {
       "id": "tb.ines.order.2",
       "speaker": "Ines",
-      "text": "Next: get a recap of your last day's work.",
-      "duration": 3.208,
+      "text": "Next: catch up on what you did yesterday, before standup.",
+      "duration": 4.408,
       "files": {
         "webm": "tb.ines.order.2.webm",
         "m4a": "tb.ines.order.2.m4a"
       },
-      "hash": "b89f1182469e0a2b",
+      "hash": "4e1c365e45d231be",
       "words": [
         {
           "word": "Next",
           "start": 0,
-          "end": 0.66
+          "end": 0.613
         },
         {
-          "word": "get",
-          "start": 0.66,
-          "end": 1
+          "word": "catch",
+          "start": 0.613,
+          "end": 1.333
         },
         {
-          "word": "a",
-          "start": 1,
-          "end": 1.12
+          "word": "up",
+          "start": 1.333,
+          "end": 1.493
         },
         {
-          "word": "recap",
-          "start": 1.12,
-          "end": 1.547
-        },
-        {
-          "word": "of",
-          "start": 1.547,
+          "word": "on",
+          "start": 1.493,
           "end": 1.632
         },
         {
-          "word": "your",
+          "word": "what",
           "start": 1.632,
-          "end": 1.824
+          "end": 1.8
         },
         {
-          "word": "last",
-          "start": 1.824,
-          "end": 2.12
+          "word": "you",
+          "start": 1.8,
+          "end": 1.96
         },
         {
-          "word": "day's",
-          "start": 2.12,
-          "end": 2.496
+          "word": "did",
+          "start": 1.96,
+          "end": 2.152
         },
         {
-          "word": "work",
-          "start": 2.496,
-          "end": 2.746
+          "word": "yesterday",
+          "start": 2.152,
+          "end": 2.88
+        },
+        {
+          "word": "before",
+          "start": 2.88,
+          "end": 3.44
+        },
+        {
+          "word": "standup",
+          "start": 3.44,
+          "end": 3.69
         }
       ],
       "voice": "EoMKQ1XHxZPJ6KVTvPL3"
@@ -31554,58 +31287,68 @@
     {
       "id": "tb.ines.order.3",
       "speaker": "Ines",
-      "text": "Now: attach the bug report about the empty state.",
-      "duration": 3.208,
+      "text": "Now: fix the bug the testers reported about the empty state.",
+      "duration": 3.608,
       "files": {
         "webm": "tb.ines.order.3.webm",
         "m4a": "tb.ines.order.3.m4a"
       },
-      "hash": "767ed624cb782801",
+      "hash": "081b1de88ec0eae4",
       "words": [
         {
           "word": "Now",
           "start": 0,
-          "end": 0.64
+          "end": 0.62
         },
         {
-          "word": "attach",
-          "start": 0.64,
-          "end": 0.9
+          "word": "fix",
+          "start": 0.62,
+          "end": 0.82
         },
         {
           "word": "the",
-          "start": 0.9,
-          "end": 1
+          "start": 0.82,
+          "end": 0.94
         },
         {
           "word": "bug",
-          "start": 1,
-          "end": 1.189
-        },
-        {
-          "word": "report",
-          "start": 1.189,
-          "end": 1.64
-        },
-        {
-          "word": "about",
-          "start": 1.64,
-          "end": 1.88
+          "start": 0.94,
+          "end": 1.14
         },
         {
           "word": "the",
-          "start": 1.88,
-          "end": 2.067
+          "start": 1.14,
+          "end": 1.25
+        },
+        {
+          "word": "testers",
+          "start": 1.25,
+          "end": 1.644
+        },
+        {
+          "word": "reported",
+          "start": 1.644,
+          "end": 2.04
+        },
+        {
+          "word": "about",
+          "start": 2.04,
+          "end": 2.26
+        },
+        {
+          "word": "the",
+          "start": 2.26,
+          "end": 2.387
         },
         {
           "word": "empty",
-          "start": 2.067,
-          "end": 2.467
+          "start": 2.387,
+          "end": 2.8
         },
         {
           "word": "state",
-          "start": 2.467,
-          "end": 2.717
+          "start": 2.8,
+          "end": 3.05
         }
       ],
       "voice": "EoMKQ1XHxZPJ6KVTvPL3"
@@ -31613,22 +31356,27 @@
     {
       "id": "tb.ines.order.4",
       "speaker": "Ines",
-      "text": "And: use what Rook's crew's session found.",
+      "text": "And: build on what Rook's crew found this morning.",
       "duration": 2.968,
       "files": {
         "webm": "tb.ines.order.4.webm",
         "m4a": "tb.ines.order.4.m4a"
       },
-      "hash": "ee4a97731afde272",
+      "hash": "2cc466cecd917167",
       "words": [
         {
           "word": "And",
           "start": 0,
-          "end": 0.9
+          "end": 0.787
         },
         {
-          "word": "use",
-          "start": 0.9,
+          "word": "build",
+          "start": 0.787,
+          "end": 1.147
+        },
+        {
+          "word": "on",
+          "start": 1.147,
           "end": 1.232
         },
         {
@@ -31639,22 +31387,27 @@
         {
           "word": "Rook's",
           "start": 1.4,
-          "end": 1.648
+          "end": 1.728
         },
         {
-          "word": "crew's",
-          "start": 1.648,
-          "end": 1.97
-        },
-        {
-          "word": "session",
-          "start": 1.97,
-          "end": 2.387
+          "word": "crew",
+          "start": 1.728,
+          "end": 1.96
         },
         {
           "word": "found",
-          "start": 2.387,
-          "end": 2.637
+          "start": 1.96,
+          "end": 2.192
+        },
+        {
+          "word": "this",
+          "start": 2.192,
+          "end": 2.39
+        },
+        {
+          "word": "morning",
+          "start": 2.39,
+          "end": 2.64
         }
       ],
       "voice": "EoMKQ1XHxZPJ6KVTvPL3"
@@ -36160,93 +35913,123 @@
     {
       "id": "kh.lyra.retake",
       "speaker": "Lyra",
-      "text": "Listen to my take. One note rings wrong. Find the bar, and I'll play it again.",
-      "duration": 5.208,
+      "text": "Here’s my chart, and here’s my take. One bar doesn’t match. Find it, fix only that bar, and we’ll play it back.",
+      "duration": 8.408,
       "files": {
         "webm": "kh.lyra.retake.webm",
         "m4a": "kh.lyra.retake.m4a"
       },
-      "hash": "b027b063cf1b851a",
+      "hash": "9fd66aa8337dfd15",
       "words": [
         {
-          "word": "Listen",
+          "word": "Here’s",
           "start": 0,
-          "end": 0.187
-        },
-        {
-          "word": "to",
-          "start": 0.187,
-          "end": 0.293
+          "end": 0.267
         },
         {
           "word": "my",
-          "start": 0.293,
-          "end": 0.48
+          "start": 0.267,
+          "end": 0.387
         },
         {
-          "word": "take",
-          "start": 0.48,
-          "end": 1.45
-        },
-        {
-          "word": "One",
-          "start": 1.45,
-          "end": 1.888
-        },
-        {
-          "word": "note",
-          "start": 1.888,
-          "end": 2.12
-        },
-        {
-          "word": "rings",
-          "start": 2.12,
-          "end": 2.373
-        },
-        {
-          "word": "wrong",
-          "start": 2.373,
-          "end": 2.912
-        },
-        {
-          "word": "Find",
-          "start": 2.912,
-          "end": 3.4
-        },
-        {
-          "word": "the",
-          "start": 3.4,
-          "end": 3.58
-        },
-        {
-          "word": "bar",
-          "start": 3.58,
-          "end": 3.86
+          "word": "chart",
+          "start": 0.387,
+          "end": 0.9
         },
         {
           "word": "and",
-          "start": 3.86,
-          "end": 3.96
+          "start": 0.9,
+          "end": 0.992
         },
         {
-          "word": "I'll",
-          "start": 3.96,
-          "end": 4.112
+          "word": "here’s",
+          "start": 0.992,
+          "end": 1.253
         },
         {
-          "word": "play",
-          "start": 4.112,
-          "end": 4.293
+          "word": "my",
+          "start": 1.253,
+          "end": 1.44
+        },
+        {
+          "word": "take",
+          "start": 1.44,
+          "end": 2.08
+        },
+        {
+          "word": "One",
+          "start": 2.08,
+          "end": 3.12
+        },
+        {
+          "word": "bar",
+          "start": 3.12,
+          "end": 3.4
+        },
+        {
+          "word": "doesn’t",
+          "start": 3.4,
+          "end": 3.747
+        },
+        {
+          "word": "match",
+          "start": 3.747,
+          "end": 4.384
+        },
+        {
+          "word": "Find",
+          "start": 4.384,
+          "end": 5.36
         },
         {
           "word": "it",
-          "start": 4.293,
-          "end": 4.453
+          "start": 5.36,
+          "end": 5.9
         },
         {
-          "word": "again",
-          "start": 4.453,
-          "end": 4.703
+          "word": "fix",
+          "start": 5.9,
+          "end": 6.128
+        },
+        {
+          "word": "only",
+          "start": 6.128,
+          "end": 6.368
+        },
+        {
+          "word": "that",
+          "start": 6.368,
+          "end": 6.66
+        },
+        {
+          "word": "bar",
+          "start": 6.66,
+          "end": 7.3
+        },
+        {
+          "word": "and",
+          "start": 7.3,
+          "end": 7.387
+        },
+        {
+          "word": "we’ll",
+          "start": 7.387,
+          "end": 7.568
+        },
+        {
+          "word": "play",
+          "start": 7.568,
+          "end": 7.787
+        },
+        {
+          "word": "it",
+          "start": 7.787,
+          "end": 7.92
+        },
+        {
+          "word": "back",
+          "start": 7.92,
+          "end": 8.17
         }
       ],
       "voice": "AyCt0WmAXUcPJR11zeeP"
@@ -78040,6 +77823,421 @@
         }
       ],
       "voice": "en-AU-CarlyNeural"
+    },
+    {
+      "id": "juno.brief.git",
+      "speaker": "Juno",
+      "text": "Two jobs for you. First, check the ship’s Git: git --version.",
+      "duration": 6.508,
+      "files": {
+        "webm": "juno.brief.git.webm",
+        "m4a": "juno.brief.git.m4a"
+      },
+      "hash": "5efad2b8e99754ce",
+      "words": [
+        {
+          "word": "Two",
+          "start": 0,
+          "end": 0.224
+        },
+        {
+          "word": "jobs",
+          "start": 0.224,
+          "end": 0.52
+        },
+        {
+          "word": "for",
+          "start": 0.52,
+          "end": 0.68
+        },
+        {
+          "word": "you",
+          "start": 0.68,
+          "end": 1.04
+        },
+        {
+          "word": "First",
+          "start": 1.04,
+          "end": 2.213
+        },
+        {
+          "word": "check",
+          "start": 2.213,
+          "end": 2.5
+        },
+        {
+          "word": "the",
+          "start": 2.5,
+          "end": 2.624
+        },
+        {
+          "word": "ship’s",
+          "start": 2.624,
+          "end": 3.06
+        },
+        {
+          "word": "Git",
+          "start": 3.06,
+          "end": 4.01
+        },
+        {
+          "word": "git",
+          "start": 4.01,
+          "end": 5.4
+        },
+        {
+          "word": "version",
+          "start": 5.4,
+          "end": 5.65
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
+    },
+    {
+      "id": "juno.brief.then",
+      "speaker": "Juno",
+      "text": "Then this one, from your project session:",
+      "duration": 2.408,
+      "files": {
+        "webm": "juno.brief.then.webm",
+        "m4a": "juno.brief.then.m4a"
+      },
+      "hash": "3f16873476cf45bf",
+      "words": [
+        {
+          "word": "Then",
+          "start": 0,
+          "end": 0.32
+        },
+        {
+          "word": "this",
+          "start": 0.32,
+          "end": 0.7
+        },
+        {
+          "word": "one",
+          "start": 0.7,
+          "end": 1.024
+        },
+        {
+          "word": "from",
+          "start": 1.024,
+          "end": 1.312
+        },
+        {
+          "word": "your",
+          "start": 1.312,
+          "end": 1.48
+        },
+        {
+          "word": "project",
+          "start": 1.48,
+          "end": 1.81
+        },
+        {
+          "word": "session",
+          "start": 1.81,
+          "end": 2.06
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
+    },
+    {
+      "id": "juno.pipes.02",
+      "speaker": "Juno",
+      "text": "One job’s a command, Captain, and one’s a request. Each fitting on the rail carries one of them.",
+      "duration": 6.008,
+      "files": {
+        "webm": "juno.pipes.02.webm",
+        "m4a": "juno.pipes.02.m4a"
+      },
+      "hash": "d7ec377996ecfd8b",
+      "words": [
+        {
+          "word": "One",
+          "start": 0,
+          "end": 0.3
+        },
+        {
+          "word": "job’s",
+          "start": 0.3,
+          "end": 0.6
+        },
+        {
+          "word": "a",
+          "start": 0.6,
+          "end": 0.71
+        },
+        {
+          "word": "command",
+          "start": 0.71,
+          "end": 1.33
+        },
+        {
+          "word": "Captain",
+          "start": 1.33,
+          "end": 2.04
+        },
+        {
+          "word": "and",
+          "start": 2.04,
+          "end": 2.22
+        },
+        {
+          "word": "one’s",
+          "start": 2.22,
+          "end": 2.64
+        },
+        {
+          "word": "a",
+          "start": 2.64,
+          "end": 2.84
+        },
+        {
+          "word": "request",
+          "start": 2.84,
+          "end": 3.472
+        },
+        {
+          "word": "Each",
+          "start": 3.472,
+          "end": 3.96
+        },
+        {
+          "word": "fitting",
+          "start": 3.96,
+          "end": 4.267
+        },
+        {
+          "word": "on",
+          "start": 4.267,
+          "end": 4.34
+        },
+        {
+          "word": "the",
+          "start": 4.34,
+          "end": 4.464
+        },
+        {
+          "word": "rail",
+          "start": 4.464,
+          "end": 4.78
+        },
+        {
+          "word": "carries",
+          "start": 4.78,
+          "end": 5.24
+        },
+        {
+          "word": "one",
+          "start": 5.24,
+          "end": 5.387
+        },
+        {
+          "word": "of",
+          "start": 5.387,
+          "end": 5.488
+        },
+        {
+          "word": "them",
+          "start": 5.488,
+          "end": 5.738
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
+    },
+    {
+      "id": "juno.git.ok",
+      "speaker": "Juno",
+      "text": "The engine room answers. Terminal ran it right away. Now the request.",
+      "duration": 5.208,
+      "files": {
+        "webm": "juno.git.ok.webm",
+        "m4a": "juno.git.ok.m4a"
+      },
+      "hash": "b8a5ebb640e81176",
+      "words": [
+        {
+          "word": "The",
+          "start": 0,
+          "end": 0.126
+        },
+        {
+          "word": "engine",
+          "start": 0.126,
+          "end": 0.448
+        },
+        {
+          "word": "room",
+          "start": 0.448,
+          "end": 0.72
+        },
+        {
+          "word": "answers",
+          "start": 0.72,
+          "end": 1.467
+        },
+        {
+          "word": "Terminal",
+          "start": 1.467,
+          "end": 2.38
+        },
+        {
+          "word": "ran",
+          "start": 2.38,
+          "end": 2.613
+        },
+        {
+          "word": "it",
+          "start": 2.613,
+          "end": 2.773
+        },
+        {
+          "word": "right",
+          "start": 2.773,
+          "end": 3.088
+        },
+        {
+          "word": "away",
+          "start": 3.088,
+          "end": 3.6
+        },
+        {
+          "word": "Now",
+          "start": 3.6,
+          "end": 4.36
+        },
+        {
+          "word": "the",
+          "start": 4.36,
+          "end": 4.55
+        },
+        {
+          "word": "request",
+          "start": 4.55,
+          "end": 4.8
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
+    },
+    {
+      "id": "juno.git.tube",
+      "speaker": "Juno",
+      "text": "That went up to the crew as a request, Captain. A command you run yourself goes down the hatch, to Terminal.",
+      "duration": 6.608,
+      "files": {
+        "webm": "juno.git.tube.webm",
+        "m4a": "juno.git.tube.m4a"
+      },
+      "hash": "10d8376e52e6049f",
+      "words": [
+        {
+          "word": "That",
+          "start": 0,
+          "end": 0.288
+        },
+        {
+          "word": "went",
+          "start": 0.288,
+          "end": 0.533
+        },
+        {
+          "word": "up",
+          "start": 0.533,
+          "end": 0.667
+        },
+        {
+          "word": "to",
+          "start": 0.667,
+          "end": 0.76
+        },
+        {
+          "word": "the",
+          "start": 0.76,
+          "end": 0.912
+        },
+        {
+          "word": "crew",
+          "start": 0.912,
+          "end": 1.093
+        },
+        {
+          "word": "as",
+          "start": 1.093,
+          "end": 1.24
+        },
+        {
+          "word": "a",
+          "start": 1.24,
+          "end": 1.34
+        },
+        {
+          "word": "request",
+          "start": 1.34,
+          "end": 1.89
+        },
+        {
+          "word": "Captain",
+          "start": 1.89,
+          "end": 2.76
+        },
+        {
+          "word": "A",
+          "start": 2.76,
+          "end": 2.86
+        },
+        {
+          "word": "command",
+          "start": 2.86,
+          "end": 3.32
+        },
+        {
+          "word": "you",
+          "start": 3.32,
+          "end": 3.52
+        },
+        {
+          "word": "run",
+          "start": 3.52,
+          "end": 3.822
+        },
+        {
+          "word": "yourself",
+          "start": 3.822,
+          "end": 4.384
+        },
+        {
+          "word": "goes",
+          "start": 4.384,
+          "end": 4.688
+        },
+        {
+          "word": "down",
+          "start": 4.688,
+          "end": 4.9
+        },
+        {
+          "word": "the",
+          "start": 4.9,
+          "end": 5.027
+        },
+        {
+          "word": "hatch",
+          "start": 5.027,
+          "end": 5.547
+        },
+        {
+          "word": "to",
+          "start": 5.547,
+          "end": 5.813
+        },
+        {
+          "word": "Terminal",
+          "start": 5.813,
+          "end": 6.063
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
     },
     {
       "id": "b4.juno.sails",

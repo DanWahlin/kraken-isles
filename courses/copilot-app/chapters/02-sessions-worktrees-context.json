@@ -1852,7 +1852,7 @@
   },
   "cited": {
     "P2.3.order.1.#": {
-      "text": "`#` brings issues and pull requests. A folder comes with `@`, like `@samples/book-app-web/src`.",
+      "text": "`#` brings issues and pull requests. The search code is in the repository’s files: bring its folder with `@`, like `@samples/book-app-web/src`.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "context-syntax",
@@ -1860,7 +1860,7 @@
       }
     },
     "P2.3.order.1./": {
-      "text": "`/` runs a command. To bring a folder, type `@`.",
+      "text": "`/` runs a command. Copilot needs the search code: bring its folder with `@`.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "context-syntax",
@@ -1868,7 +1868,7 @@
       }
     },
     "P2.3.order.1.&": {
-      "text": "`&` points at another session, not a folder. Folders come with `@`.",
+      "text": "`&` points at another session. The search code is in the repository’s files: bring them with `@`.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "context-syntax",
@@ -1900,7 +1900,7 @@
       }
     },
     "P2.3.order.3.@": {
-      "text": "`@` brings files or folders. A bug report is an issue, and issues come with `#`.",
+      "text": "`@` brings files or folders. The testers’ bug report is an issue, and issues come with `#`.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "context-syntax",
@@ -1924,7 +1924,7 @@
       }
     },
     "P2.3.order.4.@": {
-      "text": "`@` is for files and folders. Another session comes with `&`, when the prompt box offers it.",
+      "text": "`@` is for files and folders. Rook’s crew worked in its own session: point at it with `&`, when the prompt box offers it.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "context-syntax",

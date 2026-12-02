@@ -86,6 +86,11 @@ export interface MarketJobData {
   brief: string;
   /** A key of `quotes`: what the course says about a job like this. */
   why: string;
+  /**
+   * A sample of what the hire hands back, by outcome (the game's, not real model output): the work
+   * itself, so a hire that fell short or overspent shows it, not only its stamp.
+   */
+  delivered?: Readonly<Partial<Record<OutcomeId, string>>>;
 }
 
 /** A job size: its label, what a right-sized hire gets back, and the course sentences every such job shows. */

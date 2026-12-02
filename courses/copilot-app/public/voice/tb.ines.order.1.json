@@ -1,52 +1,62 @@
 {
   "id": "tb.ines.order.1",
   "speaker": "Ines",
-  "text": "First order: Copilot needs the Book App's source folder.",
+  "text": "First order: ask how the Book App's search box filters books.",
   "words": [
     {
       "word": "First",
       "start": 0,
-      "end": 0.387
+      "end": 0.32
     },
     {
       "word": "order",
-      "start": 0.387,
+      "start": 0.32,
       "end": 1.02
     },
     {
-      "word": "Copilot",
+      "word": "ask",
       "start": 1.02,
-      "end": 1.96
+      "end": 1.72
     },
     {
-      "word": "needs",
-      "start": 1.96,
-      "end": 2.18
+      "word": "how",
+      "start": 1.72,
+      "end": 1.86
     },
     {
       "word": "the",
-      "start": 2.18,
-      "end": 2.288
+      "start": 1.86,
+      "end": 1.968
     },
     {
       "word": "Book",
-      "start": 2.288,
-      "end": 2.54
+      "start": 1.968,
+      "end": 2.2
     },
     {
       "word": "App's",
-      "start": 2.54,
-      "end": 2.949
+      "start": 2.2,
+      "end": 2.446
     },
     {
-      "word": "source",
-      "start": 2.949,
-      "end": 3.189
+      "word": "search",
+      "start": 2.446,
+      "end": 2.82
     },
     {
-      "word": "folder",
-      "start": 3.189,
-      "end": 3.439
+      "word": "box",
+      "start": 2.82,
+      "end": 3.18
+    },
+    {
+      "word": "filters",
+      "start": 3.18,
+      "end": 3.68
+    },
+    {
+      "word": "books",
+      "start": 3.68,
+      "end": 3.93
     }
   ]
 }

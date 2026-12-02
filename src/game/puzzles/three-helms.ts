@@ -695,6 +695,14 @@ export function createThreeHelms(host: HelmsHost, buoys: HelmBuoysSite, quiet?: 
       hear: (mode: HelmMode) => hear(mode),
       /** Picks on the open card (tests), as a tap would. */
       choose: (id: string) => void choose(id),
+      /** The right pick on the open card, or null (tests pick it by key or click, like a player). */
+      right: () => {
+        if (!run || !view.open) return null;
+        if (kind === 'order') return run.mode;
+        if (kind === 'heading') return MERIDIAN_HELMS.steer.headings![run.leg]![0].id;
+        if (kind === 'review') return run.revised ? 'accept' : 'amend';
+        return null;
+      },
       /** Finishes every helm at once (tests): all three sailed and the quest solved. */
       solve: () => {
         token++;

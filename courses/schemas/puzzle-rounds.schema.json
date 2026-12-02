@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A course pack's rounds puzzle (courses/<id>/puzzles/<name>.json)",
+  "description": "Rounds on a choice card, each with one option that fits: Rook's dispatch board (which session is set up for the order) and Lyra's re-take (which bar doesn't match the chart, the focused fix, the play-back). A wrong pick stays on the card, dimmed, with why it doesn't fit; the right one shows what it does, and the player moves on when they've read it. `text` has `eyebrow`, `title`, `next`, `done`, `hint1`, `hint2` and `bridge` (where the same thing is in the real tool, shown with the last round's result). Every puzzle file has an `id`, its `mechanic`, and may set `disabled` (the site stays as scenery), `text` (its words by key, `{name}` filled in by the game) and `lines` (its voice line ids by what they're for). docs/specs/COURSE-PACKS.md §4.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "mechanic", "items"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mechanic": {
+      "const": "rounds"
+    },
+    "quest": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][\\w.:-]*$",
+      "description": "The quest the puzzle plays in (a quest of this course): the steps its mechanic sets and waits on (PUZZLE_STEPS, src/course/puzzles.ts) are that quest's."
+    },
+    "steps": {
+      "type": "object",
+      "description": "The mechanic's steps (PUZZLE_STEPS) that the quest calls something else: game step → the quest's step.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "The course turns this puzzle off: its site stays as scenery and its cue does nothing."
+    },
+    "text": {
+      "type": "object",
+      "description": "The puzzle's words by key (labels, hints, readouts, signs).",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "lines": {
+      "type": "object",
+      "description": "Voice line ids (voice/lines.json) by what they're for.",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[\\w.-]+$"
+      }
+    },
+    "chapter": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The chapter its options' `section` anchors are in."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "options"],
+        "properties": {
+          "order": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "pattern": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "bars"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bars": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  }
+                },
+                "play": {
+                  "const": true,
+                  "description": "The row the island plays as the round opens."
+                }
+              }
+            },
+            "description": "Rows of bars to compare (a chart and a take), drawn lined up by bar, each bar its beats. The row with `play` is what the island plays as the round opens, so the round works with the sound on or off."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "says"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The setup's name on its card (`code` and `**bold**` render)."
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "value"],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "description": "The setup's details, drawn like the real tool's (a session's base branch, what's attached)."
+                },
+                "right": {
+                  "const": true,
+                  "description": "The setup that fits the order: exactly one per order."
+                },
+                "says": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "What happens when the order goes here: where it landed and why it does or doesn't fit."
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The section of the file's `chapter` that `says` follows (its anchor)."
+                }
+              }
+            }
+          },
+          "ordered": {
+            "type": "boolean",
+            "description": "Keeps the options in the file's order (a tune's bars); otherwise the game shuffles them."
+          }
+        }
+      },
+      "description": "The rounds, in the order they're played."
+    }
+  }
+}

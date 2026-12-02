@@ -52,3 +52,6 @@ videos/
 
 # Screenshots the browser test tools write by default (tools/wayfindtest.mjs, tools/thousandboughtest.mjs)
 tmp/
+
+# Playtest reports (npm run playtest)
+playtest-results/

@@ -1,20 +1,180 @@
 {
-  "$schema": "../../schemas/puzzle-ceremony.schema.json",
+  "$schema": "../../schemas/puzzle-rounds.schema.json",
   "id": "Q3.1.retake",
-  "mechanic": "ceremony",
+  "mechanic": "rounds",
   "quest": "Q3.1",
-  "$comment": "The Bard's re-take on the tavern porch (Q3.1, docs/specs/ISLAND-03-keelhaven.md §7): Lyra plays a take, plays it back with one wrong note, the player picks the bar to fix, and she records it again; Salty Sway joins the Songbook. Her talk is the island's lyra script (03 · From the Studio).",
+  "chapter": "03-development-workflows",
+  "$comment": "The Bard's re-take on the tavern porch (Q3.1, docs/specs/ISLAND-03-keelhaven.md §7), played in Lyra's talk (the island's `kh-retake` cue): the course's record, play back, re-take loop (03 · From the Studio). Lyra's chart and her take are drawn as rows of bars lined up by bar, each bar its beats (`pattern`), and the island strums the row marked `play` as the round opens, so the puzzle works with the sound off. Find the bar that doesn't match, fix only that bar (03 · Trust the Evidence: the diff is focused), play it back and check it against the chart, then a second verse with a different fault. `bridge` is where the same check is in the app: the review panel's Changes tab. Its talk is the island's lyra script (03 · From the Studio).",
+  "items": [
+    {
+      "order": "Here’s Lyra’s chart, and here’s her take. Which bar doesn’t match the chart?",
+      "pattern": [
+        {
+          "label": "Chart",
+          "bars": [4, 4, 4]
+        },
+        {
+          "label": "Take",
+          "bars": [4, 3, 4],
+          "play": true
+        }
+      ],
+      "ordered": true,
+      "options": [
+        {
+          "id": "bar1",
+          "label": "Bar 1",
+          "says": "Bar 1 has four beats, just like the chart. Count each bar of the take against the chart.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        },
+        {
+          "id": "bar2",
+          "label": "Bar 2",
+          "right": true,
+          "says": "Found it. Bar 2 has three beats, and the chart has four.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        },
+        {
+          "id": "bar3",
+          "label": "Bar 3",
+          "says": "Bar 3 has four beats, just like the chart. Count each bar of the take against the chart.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        }
+      ]
+    },
+    {
+      "order": "How should Lyra fix it?",
+      "pattern": [
+        {
+          "label": "Take",
+          "bars": [4, 3, 4]
+        }
+      ],
+      "options": [
+        {
+          "id": "add",
+          "label": "Add the missing beat to bar 2",
+          "right": true,
+          "says": "Lyra adds the beat, and only that. Bars 1 and 3 were already right, so the change stays focused.",
+          "section": "core-concept-trust-the-evidence"
+        },
+        {
+          "id": "all",
+          "label": "Record the whole take again",
+          "says": "Bars 1 and 3 were already right. Change only what’s wrong, so the change stays focused and easy to check.",
+          "section": "core-concept-trust-the-evidence"
+        },
+        {
+          "id": "loud",
+          "label": "Play bar 2 louder",
+          "says": "Louder doesn’t add the missing beat. Bar 2 would still have three.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        }
+      ]
+    },
+    {
+      "order": "Lyra plays it back. Does it match the chart now?",
+      "pattern": [
+        {
+          "label": "Chart",
+          "bars": [4, 4, 4]
+        },
+        {
+          "label": "New take",
+          "bars": [4, 4, 4],
+          "play": true
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, every bar matches",
+          "right": true,
+          "says": "A clean take. That’s the inner loop: make a change, then inspect the evidence.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        },
+        {
+          "id": "more",
+          "label": "No, keep changing it",
+          "says": "Count again: every bar has four beats, like the chart. The evidence says it’s right, so it’s done.",
+          "section": "core-concept-trust-the-evidence"
+        }
+      ]
+    },
+    {
+      "order": "The second verse is in three. Which bar doesn’t match the chart?",
+      "pattern": [
+        {
+          "label": "Chart",
+          "bars": [3, 3, 3]
+        },
+        {
+          "label": "Take",
+          "bars": [3, 3, 4],
+          "play": true
+        }
+      ],
+      "ordered": true,
+      "options": [
+        {
+          "id": "bar1",
+          "label": "Bar 1",
+          "says": "Bar 1 has three beats, just like the chart. Count each bar of the take against the chart.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        },
+        {
+          "id": "bar2",
+          "label": "Bar 2",
+          "says": "Bar 2 has three beats, just like the chart. Count each bar of the take against the chart.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        },
+        {
+          "id": "bar3",
+          "label": "Bar 3",
+          "right": true,
+          "says": "Found it. Bar 3 has four beats, one more than the chart.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        }
+      ]
+    },
+    {
+      "order": "How should Lyra fix this one?",
+      "pattern": [
+        {
+          "label": "Take",
+          "bars": [3, 3, 4]
+        }
+      ],
+      "options": [
+        {
+          "id": "slow",
+          "label": "Slow the whole verse down",
+          "says": "Slower doesn’t change the count. Bar 3 would still have one beat too many.",
+          "section": "from-the-studio-from-take-to-final-mix"
+        },
+        {
+          "id": "all",
+          "label": "Record the whole verse again",
+          "says": "Bars 1 and 2 were already right. Change only what’s wrong, so the change stays focused and easy to check.",
+          "section": "core-concept-trust-the-evidence"
+        },
+        {
+          "id": "drop",
+          "label": "Drop the extra beat from bar 3",
+          "right": true,
+          "says": "A focused fix. Lyra plays it back, and every bar matches the chart.",
+          "section": "core-concept-trust-the-evidence"
+        }
+      ]
+    }
+  ],
   "text": {
-    "playBack": "Play back",
-    "recordAgain": "Record again",
-    "pick": "Which bar rang wrong?",
-    "bar1": "Bar 1",
-    "bar2": "Bar 2",
-    "bar3": "Bar 3",
-    "wrongBar": "That bar’s fine. Listen to the play-back again.",
-    "found": "That one. Adjust it, and record again.",
-    "clean": "A clean take.",
-    "hint1": "Listen to the play-back: one bar rings wrong.",
-    "hint2": "Watch the music line: the wrong note shows a red ripple."
+    "eyebrow": "Lyra’s re-take",
+    "title": "The second take",
+    "next": "Play on",
+    "done": "Back to Lyra",
+    "bridge": "In the app, the review panel’s **Changes** tab is your play-back. Check that the diff is focused on what you meant to change.",
+    "hint1": "Count the beats in each bar of the take, and compare them with the chart.",
+    "hint2": "Find the bar whose count differs from the chart. Then change only that bar."
   }
 }

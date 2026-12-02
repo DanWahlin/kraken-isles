@@ -96,8 +96,7 @@ export function createInkwellContent(host: IslandContentHost): InkwellContent {
               await strum(volume, gap);
           },
           wrong: 'lost',
-          fix: ['pin', 'pin', 'lever'],
-          again: ['board', 'playBoard'],
+          fix: ['pin', 'lever'],
           right: 'together',
         }),
       );
