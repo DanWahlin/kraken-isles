@@ -447,7 +447,8 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
 - **What it reports:** stuck moments (walking into something, standing about, walking without getting nearer, a move
   the model was unsure of, a wrong answer), each with a still image (`tools/lib/explorer-trail.mjs`).
 - **Prerequisites:** a dev server with HMR off (`npx vite --config tools/vite.nohmr.config.mjs`), and
-  `DECISION_ENDPOINT`, `DECISION_KEY` and `DECISION_MODEL` in the environment or `~/.env`. The key is sent only in the
+  `AI_DECISION_ENDPOINT`, `AI_DECISION_KEY` and `AI_DECISION_MODEL` in the environment, the project's `.env`
+  (git-ignored) or `~/.env`, read in that order. The key is sent only in the
   `api-key` header and is never logged.
 - **Run:** `npm run explore -- --island=tidewheel --minutes=10 [--base=http://localhost:5301] [--watch] [--tier=high]
   [--webgl] [--out=tmp/explorer/<island>]`.

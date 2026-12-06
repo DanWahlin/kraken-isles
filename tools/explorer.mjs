@@ -17,7 +17,8 @@
 //     [--base=http://localhost:5301] [--out=tmp/explorer/<island>] [--watch[=port]] [--tick=300]
 //     [--idle=20] [--verbose] [--webgl] [--tier=high]
 // It needs a dev server (HMR off: `npx vite --config tools/vite.nohmr.config.mjs`) and the model's
-// settings (DECISION_ENDPOINT, DECISION_KEY, DECISION_MODEL) in the environment or `~/.env`.
+// settings (AI_DECISION_ENDPOINT, AI_DECISION_KEY, AI_DECISION_MODEL) in the environment, the project's
+// `.env` or `~/.env`.
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { collectLogs, launchChrome, parseFlags, watchPage } from './lib/browser.mjs';
 import { DecisionError, createDecision, decisionSettings } from './lib/decision.mjs';

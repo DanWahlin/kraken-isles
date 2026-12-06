@@ -2,14 +2,20 @@
 // typed questions about a state (text or JSON) with a choice, a score or a yes/no probability, and
 // no prose. tools/explorer.mjs asks it for a first-time player's next move a few times a second.
 //   https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
-// The settings come from the environment or `~/.env`: DECISION_ENDPOINT (…/providers/microsoft/v1/systemone),
-// DECISION_KEY and DECISION_MODEL (the deployment's name). The key goes in the `api-key` header only:
+// The settings come from the environment, then the project's `.env`, then `~/.env`: AI_DECISION_ENDPOINT
+// (…/providers/microsoft/v1/systemone), AI_DECISION_KEY and AI_DECISION_MODEL (the deployment's name). The key goes in the `api-key` header only:
 // it is never logged, and no error this module throws contains it.
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const NAMES = ['DECISION_ENDPOINT', 'DECISION_KEY', 'DECISION_MODEL'];
+const NAMES = ['AI_DECISION_ENDPOINT', 'AI_DECISION_KEY', 'AI_DECISION_MODEL'];
+/** The project's `.env` (git-ignored), then the user's. */
+const ENV_FILES = [
+  join(dirname(fileURLToPath(import.meta.url)), '..', '..', '.env'),
+  join(homedir(), '.env'),
+];
 
 /** `KEY=value` lines (quotes and an `export ` prefix dropped; `#` lines skipped) as an object. */
 export function parseEnv(text) {
@@ -27,15 +33,22 @@ export function parseEnv(text) {
 }
 
 /**
- * The deployment's settings: `{ endpoint, key, model }`, from `env` first and then the file at `path`.
- * Throws (naming what is missing, never a value) if one isn't set.
+ * The deployment's settings: `{ endpoint, key, model }`, from `env` first and then the first file in
+ * `paths` that has them. Throws (naming what is missing, never a value) if one isn't set.
  */
-export function decisionSettings({ env = process.env, path = join(homedir(), '.env') } = {}) {
-  const file = NAMES.every((n) => env[n]) || !existsSync(path) ? {} : parseEnv(readFileSync(path, 'utf8'));
-  const get = (n) => env[n] || file[n] || '';
+export function decisionSettings({ env = process.env, paths = ENV_FILES } = {}) {
+  const files = NAMES.every((n) => env[n])
+    ? []
+    : paths.filter((p) => existsSync(p)).map((p) => parseEnv(readFileSync(p, 'utf8')));
+  const get = (n) => env[n] || files.find((f) => f[n])?.[n] || '';
   const missing = NAMES.filter((n) => !get(n));
-  if (missing.length) throw new DecisionError(`not set (environment or ${path}): ${missing.join(', ')}`);
-  return { endpoint: get('DECISION_ENDPOINT'), key: get('DECISION_KEY'), model: get('DECISION_MODEL') };
+  if (missing.length)
+    throw new DecisionError(`not set (environment, ${paths.join(' or ')}): ${missing.join(', ')}`);
+  return {
+    endpoint: get('AI_DECISION_ENDPOINT'),
+    key: get('AI_DECISION_KEY'),
+    model: get('AI_DECISION_MODEL'),
+  };
 }
 
 /** A call that failed: `status` (the HTTP status, 0 if there was none) and the service's `code`. */

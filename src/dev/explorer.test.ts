@@ -148,21 +148,22 @@ describe('the decision client', () => {
     await expect(client(html).ask('s', {})).rejects.toThrow(/not JSON with an answers object/);
   });
 
-  it('needs all three settings, from the environment or a file, and never names a value', () => {
+  it('needs all three settings, from the environment or the first .env that has them, and never names a value', () => {
     expect(
-      parseEnv('# a note\nexport DECISION_MODEL="Decision-1"\nDECISION_KEY=abc=def\n\nBAD LINE\n'),
+      parseEnv('# a note\nexport AI_DECISION_MODEL="Decision-1"\nAI_DECISION_KEY=abc=def\n\nBAD LINE\n'),
     ).toEqual({
-      DECISION_MODEL: 'Decision-1',
-      DECISION_KEY: 'abc=def',
+      AI_DECISION_MODEL: 'Decision-1',
+      AI_DECISION_KEY: 'abc=def',
     });
-    const env = { DECISION_ENDPOINT: 'https://e.test', DECISION_KEY: 'k', DECISION_MODEL: 'm' };
-    expect(decisionSettings({ env, path: '/nowhere/.env' })).toEqual({
+    const env = { AI_DECISION_ENDPOINT: 'https://e.test', AI_DECISION_KEY: 'k', AI_DECISION_MODEL: 'm' };
+    expect(decisionSettings({ env, paths: ['/nowhere/.env'] })).toEqual({
       endpoint: 'https://e.test',
       key: 'k',
       model: 'm',
     });
-    const missing = () => decisionSettings({ env: { DECISION_KEY: 'secret-value' }, path: '/nowhere/.env' });
-    expect(missing).toThrow(/DECISION_ENDPOINT, DECISION_MODEL/);
+    const missing = () =>
+      decisionSettings({ env: { AI_DECISION_KEY: 'secret-value' }, paths: ['/nowhere/.env'] });
+    expect(missing).toThrow(/AI_DECISION_ENDPOINT, AI_DECISION_MODEL/);
     expect(missing).not.toThrow(/secret-value/);
     expect(() => createDecision({ endpoint: '', key: 'k', model: 'm' })).toThrow(DecisionError);
   });

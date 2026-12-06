@@ -40,7 +40,8 @@ export class DecisionError extends Error {
 export function parseEnv(text: string): Record<string, string>;
 export function decisionSettings(from?: {
   env?: Record<string, string | undefined>;
-  path?: string;
+  /** `.env` files to read, in order (default: the project's, then `~/.env`). */
+  paths?: readonly string[];
 }): DecisionSettings;
 export function choiceQuestion(instructions: string, options: Record<string, string>): Question;
 export function readAnswer(payload: unknown, name: string, options?: readonly string[]): Answer;
