@@ -153,17 +153,17 @@
           "prompt": "The proof board shows the new profile. What do you check?",
           "options": [
             {
-              "id": "tools",
-              "text": "That `tools` holds only `read` and `search`",
-              "right": true,
-              "result": "Read and search: nothing else on the belt."
-            },
-            {
               "id": "long",
               "text": "That it’s long enough",
               "reason": "Length isn’t the check. The tools list is.",
               "backTo": "proof",
               "cite": "explainer"
+            },
+            {
+              "id": "tools",
+              "text": "That `tools` holds only `read` and `search`",
+              "right": true,
+              "result": "Read and search: nothing else on the belt."
             },
             {
               "id": "skill",
@@ -189,12 +189,6 @@
           "line": "gc.fergus.door",
           "options": [
             {
-              "id": "restart",
-              "text": "Wait for work in every session to finish, quit the app, and open it again",
-              "right": true,
-              "result": "The app loads custom agents when it starts."
-            },
-            {
               "id": "window",
               "text": "Close the window",
               "reason": "Closing a window isn’t the same as quitting the app.",
@@ -207,6 +201,12 @@
               "reason": "Don’t start from `main` again to reload uncommitted files.",
               "backTo": "door",
               "cite": "missing"
+            },
+            {
+              "id": "restart",
+              "text": "Wait for work in every session to finish, quit the app, and open it again",
+              "right": true,
+              "result": "The app loads custom agents when it starts."
             }
           ],
           "hints": [
@@ -272,17 +272,17 @@
           "line": "gc.fergus.tests",
           "options": [
             {
-              "id": "default",
-              "text": "Switch back to the default agent, and run them there",
-              "right": true,
-              "result": "The guild’s own crew runs the tests. Rory’s belt stays as it is."
-            },
-            {
               "id": "shell",
               "text": "Give Rory the hammer: add shell access",
               "reason": "Don’t add shell access just to make the read-only agent run tests.",
               "backTo": "testBench",
               "cite": "cantTest"
+            },
+            {
+              "id": "default",
+              "text": "Switch back to the default agent, and run them there",
+              "right": true,
+              "result": "The guild’s own crew runs the tests. Rory’s belt stays as it is."
             },
             {
               "id": "claim",

@@ -131,17 +131,17 @@
           "prompt": "Where do you confirm that the plugin is installed and on?",
           "options": [
             {
-              "id": "installed",
-              "text": "**Customize**, then the **Installed** tab: it appears under **Plugins**, with its toggle on",
-              "right": true,
-              "result": "It’s on the roll, with its toggle on."
-            },
-            {
               "id": "panel",
               "text": "In the review panel: the board is open already",
               "reason": "Not yet. The session has not reloaded its canvas extensions.",
               "backTo": "roll",
               "cite": "ex1"
+            },
+            {
+              "id": "installed",
+              "text": "**Customize**, then the **Installed** tab: it appears under **Plugins**, with its toggle on",
+              "right": true,
+              "result": "It’s on the roll, with its toggle on."
             },
             {
               "id": "changes",
@@ -167,12 +167,6 @@
           "prompt": "Back in your session, the new canvas isn’t offered yet. What do you submit?",
           "options": [
             {
-              "id": "restart",
-              "text": "The prompt `Restart canvas extensions`",
-              "right": true,
-              "result": "The bell rings. The extensions reload, and the new one is picked up."
-            },
-            {
               "id": "skills",
               "text": "`/skills reload`",
               "reason": "That reloads skills. For a canvas, submit the prompt `Restart canvas extensions`.",
@@ -185,6 +179,12 @@
               "reason": "It is installed. This reloads the extensions and picks up the newly installed one.",
               "backTo": "bell",
               "cite": "ex1"
+            },
+            {
+              "id": "restart",
+              "text": "The prompt `Restart canvas extensions`",
+              "right": true,
+              "result": "The bell rings. The extensions reload, and the new one is picked up."
             }
           ],
           "hints": [
@@ -241,17 +241,17 @@
           "prompt": "Calla wants a plan for one issue: search ignores accents. The board loads the repository’s issues by status. Which do you drag to **Plan**?",
           "options": [
             {
+              "id": "search",
+              "text": "**#4** Search ignores accents",
+              "right": true,
+              "result": "One card on **Plan**, and a runner goes out with it, to plan issue #4."
+            },
+            {
               "id": "streak",
               "text": "**#7** Add a reading streak",
               "reason": "That’s not the issue Calla asked about. Each card that you move to **Plan** starts a new agent run, so move only the one you want planned.",
               "backTo": "card",
               "cite": "ex1"
-            },
-            {
-              "id": "search",
-              "text": "**#4** Search ignores accents",
-              "right": true,
-              "result": "One card on **Plan**, and a runner goes out with it, to plan issue #4."
             },
             {
               "id": "all",

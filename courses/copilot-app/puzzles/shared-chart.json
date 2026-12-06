@@ -161,17 +161,17 @@
           "prompt": "The plan is ready in the **Plan** tab, and you have recorded no baseline. How do you approve it?",
           "options": [
             {
-              "id": "exit",
-              "text": "In the **Review plan** box, select **Exit plan mode and I will prompt myself**, and confirm that the mode is **Interactive**",
-              "right": true,
-              "result": "The canvas still records your approval. The status shows **Approved**."
-            },
-            {
               "id": "approve",
               "text": "Select **Approve and implement this plan**",
               "reason": "Do not select it: the agent would start to change the app before you record a baseline.",
               "backTo": "planDesk",
               "cite": "ex3"
+            },
+            {
+              "id": "exit",
+              "text": "In the **Review plan** box, select **Exit plan mode and I will prompt myself**, and confirm that the mode is **Interactive**",
+              "right": true,
+              "result": "The canvas still records your approval. The status shows **Approved**."
             },
             {
               "id": "canvas",
@@ -252,12 +252,6 @@
           "prompt": "Four bell pulls: **Run baseline**, **Implement**, **Browser validation**, **Run final checks**. Which do you pull?",
           "options": [
             {
-              "id": "baseline",
-              "text": "**Run baseline**",
-              "right": true,
-              "result": "The bell rings. The action runs in **Autopilot** mode, and the session returns to **Interactive** mode when it ends."
-            },
-            {
               "id": "implement",
               "text": "**Implement**",
               "reason": "Record the state of the app before any change. **Implement** runs after a passing baseline.",
@@ -270,6 +264,12 @@
               "reason": "There is nothing to compare a final total with yet. **Run final checks** is available after **Implement**.",
               "backTo": "bells",
               "cite": "ex3"
+            },
+            {
+              "id": "baseline",
+              "text": "**Run baseline**",
+              "right": true,
+              "result": "The bell rings. The action runs in **Autopilot** mode, and the session returns to **Interactive** mode when it ends."
             }
           ],
           "hints": ["Which stage is the marker on?", "Before any change.", "Pull **Run baseline**."],
@@ -285,12 +285,6 @@
           "caption": "The tool call’s output beside the canvas’s Baseline evidence.",
           "prompt": "The surveyor is back: the canvas shows a test total and a build result. What do you do with them?",
           "options": [
-            {
-              "id": "compare",
-              "text": "Expand the tool calls for this action in the chat, and confirm that the total and the build result on the canvas match that output",
-              "right": true,
-              "result": "They match. The Baseline stage and its two checklist items show as complete."
-            },
             {
               "id": "trust",
               "text": "Nothing: the stage went green",
@@ -311,6 +305,12 @@
               "reason": "If the session does not return to **Interactive** mode after an action, change the mode in the prompt box.",
               "backTo": "rack",
               "cite": "tsAutopilot"
+            },
+            {
+              "id": "compare",
+              "text": "Expand the tool calls for this action in the chat, and confirm that the total and the build result on the canvas match that output",
+              "right": true,
+              "result": "They match. The Baseline stage and its two checklist items show as complete."
             }
           ],
           "hints": [
@@ -330,17 +330,17 @@
           "prompt": "You pull **Implement**, and the stage completes with a **Diff** row in the evidence. What next?",
           "options": [
             {
-              "id": "changes",
-              "text": "Select the **Changes** pill, and confirm that the changes are limited to the approved feature",
-              "right": true,
-              "result": "Changes in `samples/book-app-web`, and nothing outside the feature."
-            },
-            {
               "id": "skip",
               "text": "Go on: a green stage is proof enough",
               "reason": "The stage records that the action ran. You confirm that the changes are limited to the approved feature.",
               "backTo": "build",
               "cite": "ex3"
+            },
+            {
+              "id": "changes",
+              "text": "Select the **Changes** pill, and confirm that the changes are limited to the approved feature",
+              "right": true,
+              "result": "Changes in `samples/book-app-web`, and nothing outside the feature."
             },
             {
               "id": "more",
@@ -368,12 +368,6 @@
           "prompt": "You pull **Browser validation**, and the agent checks the feature in the **Browser** tab. One check it could not run is recorded as a note. What do you do?",
           "options": [
             {
-              "id": "look",
-              "text": "Check the states myself at `http://127.0.0.1:5173`, then stop the dev server",
-              "right": true,
-              "result": "**Clear filters** shows only when a filter is active, and it resets all three. The server is stopped."
-            },
-            {
               "id": "fail",
               "text": "Mark the stage failed, and stop",
               "reason": "Browser checks that the Browser tab can’t run are notes, not failures. **Run final checks** is available after **Implement**.",
@@ -386,6 +380,12 @@
               "reason": "When you finish the checks, stop the dev server.",
               "backTo": "glass",
               "cite": "ex3"
+            },
+            {
+              "id": "look",
+              "text": "Check the states myself at `http://127.0.0.1:5173`, then stop the dev server",
+              "right": true,
+              "result": "**Clear filters** shows only when a filter is active, and it resets all three. The server is stopped."
             }
           ],
           "hints": [

@@ -133,17 +133,17 @@
           "prompt": "The crate is on the board, sealed. What do you do before **Install**?",
           "options": [
             {
-              "id": "details",
-              "text": "Open its details and review the description, then compare them with the plugin’s repository",
-              "right": true,
-              "result": "The lading matches the maker’s mark: `GoogleChrome/modern-web-guidance`. Its skill uses `npx` to run a documentation tool."
-            },
-            {
               "id": "label",
               "text": "Install it. The marketplace’s description is enough",
               "reason": "Read its contents, not only the marketplace description. Some plugins start processes, call services, or run hooks.",
               "backTo": "lading",
               "cite": "plugins"
+            },
+            {
+              "id": "details",
+              "text": "Open its details and review the description, then compare them with the plugin’s repository",
+              "right": true,
+              "result": "The lading matches the maker’s mark: `GoogleChrome/modern-web-guidance`. Its skill uses `npx` to run a documentation tool."
             },
             {
               "id": "known",
@@ -180,12 +180,6 @@
           "prompt": "The plugin is installed. How do you put its skill to work?",
           "options": [
             {
-              "id": "reload",
-              "text": "Submit `/skills reload`, type `/`, select the `modern-web-guidance` skill, then add the prompt",
-              "right": true,
-              "result": "The bell rings and the skill answers to its name. Its command can carry a plugin prefix."
-            },
-            {
               "id": "done",
               "text": "Nothing more: it’s installed, so it’s working",
               "reason": "Installation alone doesn’t prove that the skill ran. You still invoke it.",
@@ -198,6 +192,12 @@
               "reason": "Run `/skills reload` first. And closing a window isn’t the same as quitting the app.",
               "backTo": "bell",
               "cite": "tsMissing"
+            },
+            {
+              "id": "reload",
+              "text": "Submit `/skills reload`, type `/`, select the `modern-web-guidance` skill, then add the prompt",
+              "right": true,
+              "result": "The bell rings and the skill answers to its name. Its command can carry a plugin prefix."
             }
           ],
           "hints": [

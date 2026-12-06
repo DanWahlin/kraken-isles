@@ -59,6 +59,8 @@ export default tseslint.config(
       'playwright-report/',
       'test-results/',
       'coverage/',
+      // Superseded drafts kept for reference only (the live explorer is tools/explorer.mjs).
+      '.plans/explorer-drafts/',
       // The Basis Universal transcoder, copied unchanged from three.js.
       'public/basis/',
     ],

@@ -146,17 +146,17 @@
           "prompt": "Read the marks on the slate. Is the diff ready for Gate 1?",
           "options": [
             {
-              "id": "focused",
-              "text": "Yes: only the search fix and its test",
-              "right": true,
-              "result": "The diff is focused."
-            },
-            {
               "id": "polish",
               "text": "Not yet: add the book card’s polish while the hull’s in",
               "reason": "That isn’t this issue. The Changes tab should hold only the focused search fix and its test.",
               "backTo": "slate",
               "cite": "start"
+            },
+            {
+              "id": "focused",
+              "text": "Yes: only the search fix and its test",
+              "right": true,
+              "result": "The diff is focused."
             }
           ],
           "cite": "start",
@@ -174,12 +174,6 @@
           "prompt": "Your approval gate. Read the evidence: the slate shows the search fix and its test. Seal Gate 1, or send it back?",
           "options": [
             {
-              "id": "seal",
-              "text": "Seal it: the diff holds only the search fix and its test",
-              "right": true,
-              "result": "Your seal goes on Gate 1, and the lock opens."
-            },
-            {
               "id": "test",
               "text": "Send it back: a test file changed too",
               "reason": "The test is part of the job: the plan asked for a focused regression test. Send back only what isn’t.",
@@ -192,6 +186,12 @@
               "reason": "A confident response isn’t validated software. Seal on what the diff shows.",
               "backTo": "gate1",
               "cite": "evidence"
+            },
+            {
+              "id": "seal",
+              "text": "Seal it: the diff holds only the search fix and its test",
+              "right": true,
+              "result": "Your seal goes on Gate 1, and the lock opens."
             }
           ],
           "cite": "outer",
@@ -266,17 +266,17 @@
           "prompt": "Your hull’s through Lock 1, her pull request open. The Sea Gate is the merge. Open it?",
           "options": [
             {
-              "id": "shut",
-              "text": "Keep it shut: it’s practice, and main already has the fix",
-              "right": true,
-              "result": "The Sea Gate stays shut, and your hull waits above it: open, not merged."
-            },
-            {
               "id": "open",
               "text": "Open it: every lamp is green",
               "reason": "Not this one. Don’t merge this practice pull request: the correct search behavior is already on main.",
               "backTo": "seaGate",
               "cite": "start"
+            },
+            {
+              "id": "shut",
+              "text": "Keep it shut: it’s practice, and main already has the fix",
+              "right": true,
+              "result": "The Sea Gate stays shut, and your hull waits above it: open, not merged."
             }
           ],
           "hints": [
@@ -308,18 +308,18 @@
           "image": "ch03/app-pr-review-comment",
           "options": [
             {
-              "id": "whole",
-              "text": "A message that names the search term, the genre and the reading status",
-              "right": true,
-              "result": "It answers the whole comment.",
-              "line": "kh.arlo.03"
-            },
-            {
               "id": "half",
               "text": "A message that names the search term only",
               "reason": "That answers half the note.",
               "backTo": "barge",
               "cite": "comment"
+            },
+            {
+              "id": "whole",
+              "text": "A message that names the search term, the genre and the reading status",
+              "right": true,
+              "result": "It answers the whole comment.",
+              "line": "kh.arlo.03"
             },
             {
               "id": "page",
@@ -359,12 +359,6 @@
           "image": "ch03/app-pr-failing-check",
           "options": [
             {
-              "id": "fix",
-              "text": "Re-ballast the hull: count favorites for read and unread books, and leave the gauge alone",
-              "right": true,
-              "result": "The smallest fix, and the test stays as it is."
-            },
-            {
               "id": "file",
               "text": "File down the gauge (change the test’s expected count)",
               "reason": "The lamp turns green and the hull lists. Don’t weaken the failing test.",
@@ -379,6 +373,12 @@
               "backTo": "redLamp",
               "cite": "check",
               "line": "kh.arlo.rerun"
+            },
+            {
+              "id": "fix",
+              "text": "Re-ballast the hull: count favorites for read and unread books, and leave the gauge alone",
+              "right": true,
+              "result": "The smallest fix, and the test stays as it is."
             }
           ],
           "hints": [
@@ -473,18 +473,18 @@
           "prompt": "Both hulls are through, Gate 2 sealed. The Sea Gate is the merge. Open it?",
           "options": [
             {
-              "id": "shut",
-              "text": "Keep it shut: these are practice pull requests",
-              "right": true,
-              "result": "The hulls wait in the basin with a white pennant: done, and not merged.",
-              "line": "kh.arlo.08"
-            },
-            {
               "id": "open",
               "text": "Open it: Gate 2 is sealed",
               "reason": "Gate 2 says they’re ready. The course doesn’t ask you to merge these practice pull requests: they stay open.",
               "backTo": "seaGate",
               "cite": "practice"
+            },
+            {
+              "id": "shut",
+              "text": "Keep it shut: these are practice pull requests",
+              "right": true,
+              "result": "The hulls wait in the basin with a white pennant: done, and not merged.",
+              "line": "kh.arlo.08"
             }
           ],
           "hints": ["Does the course ask you to merge them?", "They’re practice.", "Keep it shut."],

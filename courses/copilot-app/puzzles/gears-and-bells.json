@@ -147,17 +147,17 @@
           "prompt": "The **Trigger** shows **Manual**. What do you change it to, so the summary is waiting each morning?",
           "options": [
             {
-              "id": "daily",
-              "text": "**Daily**",
-              "right": true,
-              "result": "The day gear meshes with the clock train."
-            },
-            {
               "id": "hourly",
               "text": "**Hourly**, to be sure it is fresh",
               "reason": "The course schedules it daily, before the workday starts. If a scheduled run is noisy, you run the schedule less often, not more.",
               "backTo": "gear",
               "cite": "tsNoisy"
+            },
+            {
+              "id": "daily",
+              "text": "**Daily**",
+              "right": true,
+              "result": "The day gear meshes with the clock train."
             },
             {
               "id": "manual",
@@ -234,17 +234,17 @@
               "cite": "ex2"
             },
             {
-              "id": "clear",
-              "text": "The default **09:00** is still selected too. Clear it, so only **08:00** remains, and keep **Minute** at **:00**",
-              "right": true,
-              "result": "The nine peg comes out. One peg in the ring, and one report a morning."
-            },
-            {
               "id": "minute",
               "text": "Set **Minute** to **:30** to split the difference",
               "reason": "The log shows a run at each selected hour. Keep **Minute** at **:00**, and clear the other hour.",
               "backTo": "pegs",
               "cite": "ex2"
+            },
+            {
+              "id": "clear",
+              "text": "The default **09:00** is still selected too. Clear it, so only **08:00** remains, and keep **Minute** at **:00**",
+              "right": true,
+              "result": "The nine peg comes out. One peg in the ring, and one report a morning."
             }
           ],
           "hints": [
@@ -350,12 +350,6 @@
           "prompt": "After a few runs, the summary is too long and noisy. What do you do?",
           "options": [
             {
-              "id": "tighten",
-              "text": "Tighten the prompt: for example, limit it to pull requests with failing checks, then save again",
-              "right": true,
-              "result": "A shorter page in the log, and every line worth reading."
-            },
-            {
               "id": "stop",
               "text": "Stop reading it",
               "reason": "A human reviews the result. If the result is noisy, you know where to narrow the prompt.",
@@ -368,6 +362,12 @@
               "reason": "Narrow the prompt, run the schedule less often, or add a label or branch filter to reduce the output.",
               "backTo": "log",
               "cite": "tsNoisy"
+            },
+            {
+              "id": "tighten",
+              "text": "Tighten the prompt: for example, limit it to pull requests with failing checks, then save again",
+              "right": true,
+              "result": "A shorter page in the log, and every line worth reading."
             }
           ],
           "hints": [

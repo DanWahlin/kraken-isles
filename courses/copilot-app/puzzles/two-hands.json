@@ -178,17 +178,17 @@
           "prompt": "The canvas is open, with its proposal, checklist and notes. What do you do on it?",
           "options": [
             {
-              "id": "mark",
-              "text": "Enter a short feature proposal, mark **Plan** complete, and add a next decision",
-              "right": true,
-              "result": "Your marks are on the slate."
-            },
-            {
               "id": "all",
               "text": "Mark Plan, Implement and Validate complete, so the board looks done",
               "reason": "Nothing has been implemented or validated. The board should show the state the work is in.",
               "backTo": "slate",
               "cite": "ex2"
+            },
+            {
+              "id": "mark",
+              "text": "Enter a short feature proposal, mark **Plan** complete, and add a next decision",
+              "right": true,
+              "result": "Your marks are on the slate."
             },
             {
               "id": "chat",
@@ -214,12 +214,6 @@
           "prompt": "You submit the prompt `Summarize the current Session Board state.` What do you check?",
           "options": [
             {
-              "id": "match",
-              "text": "That the agent’s answer matches my updates",
-              "right": true,
-              "result": "Juno reads the slate back, mark for mark, and pins a note beside yours."
-            },
-            {
               "id": "any",
               "text": "Only that it answered at all",
               "reason": "Confirm that the agent’s answer matches your updates.",
@@ -232,6 +226,12 @@
               "reason": "The board does not run tests or edit the app.",
               "backTo": "mate",
               "cite": "ex2"
+            },
+            {
+              "id": "match",
+              "text": "That the agent’s answer matches my updates",
+              "right": true,
+              "result": "Juno reads the slate back, mark for mark, and pins a note beside yours."
             }
           ],
           "hints": [
