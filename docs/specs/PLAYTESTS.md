@@ -433,6 +433,30 @@ The oracle counts the cases of one run, all personas together (not the runner's 
 - Trends: nightly runs add a line to `history.jsonl`: pass rate, time for each island, hitch counts, and where the
   walker got stuck (a map of stuck places for each island, which is also useful level-design data).
 
+### 16.1 Unscripted explorer (`npm run explore`)
+
+The playtest suite knows each puzzle's answers, so it proves an island can be finished. The explorer
+(`tools/explorer.mjs`) does not. It shows where a first-time player hesitates. It is optional and is not a CI gate.
+
+- **How it plays:** a few times a second it reads only what a player can see (the tracker's task, the compass, the
+  prompt, an open talk, question or card and its buttons, what is near). It asks a decision model
+  (`tools/lib/decision.mjs`, a Microsoft Foundry Microsoft-Decision-1 deployment) for the next move, then presses real
+  keys and clicks. It never reads the pack's answers, never teleports, and never calls the debug hooks that move a
+  quest on. Before play it marks the earlier islands done and puts the ship at the island's quay, as the scripted runs
+  do.
+- **What it reports:** stuck moments (walking into something, standing about, walking without getting nearer, a move
+  the model was unsure of, a wrong answer), each with a still image (`tools/lib/explorer-trail.mjs`).
+- **Prerequisites:** a dev server with HMR off (`npx vite --config tools/vite.nohmr.config.mjs`), and
+  `DECISION_ENDPOINT`, `DECISION_KEY` and `DECISION_MODEL` in the environment or `~/.env`. The key is sent only in the
+  `api-key` header and is never logged.
+- **Run:** `npm run explore -- --island=tidewheel --minutes=10 [--base=http://localhost:5301] [--watch] [--tier=high]
+  [--webgl] [--out=tmp/explorer/<island>]`.
+- **Output:** `tmp/explorer/<island>/`: `summary.md`, `report.json`, `trail.jsonl` and `stills/`.
+- **Cost and repeatability:** each run makes many model calls, and two runs can differ. Use it to find where players get
+  lost, then fix the island and confirm with `npm run playtest`.
+- **Tests:** `src/dev/explorer.test.ts` covers the model client (with a mocked fetch) and the trail's steering, stuck
+  watch, episodes and summary.
+
 ## 17. Risks
 
 | Risk                                            | Mitigation                                                                                   |

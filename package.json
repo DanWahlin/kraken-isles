@@ -13,6 +13,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "playtest": "tsx tools/playtest/run.ts",
+    "explore": "node tools/explorer.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
