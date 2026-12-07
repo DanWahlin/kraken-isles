@@ -8,6 +8,7 @@ import { board, quiet, targetsFor, use } from '../act';
 import type { Game } from '../game';
 import { askHints, followThrough, force, hooksOf, standBy, stillOwned, tick } from './common';
 import type { SolveContext, Solver } from './types';
+import { sail } from '../helm';
 
 type Spot = { x: number; y: number; z: number };
 type WordsState = { running: boolean; job: number; right: 'tube' | 'hatch' };
@@ -112,11 +113,22 @@ async function atBuoy(g: Game): Promise<boolean> {
 async function nearBuoy(g: Game): Promise<boolean> {
   const mark = await buoy(g);
   if (!mark) return false;
+  if (g.real) {
+    // Sail up to it with the helm until its prompt shows.
+    return sail(g, g.report.at, {
+      label: 'the next buoy',
+      to: { x: mark.x, z: mark.z },
+      dock: false,
+      until: (p) => !!p.prompt && Math.hypot(p.x - mark.x, p.z - mark.z) < NEAR_BUOY + 10,
+      ms: 180_000,
+    });
+  }
   const { dx, dz } = mark;
   const k = NEAR_BUOY / Math.max(1, mark.far);
   const x = mark.x + dx * k;
   const z = mark.z + dz * k;
   g.act('sailTo', { x: +x.toFixed(1), z: +z.toFixed(1) });
+  g.shortcut('sailTo');
   await g.D(`d.sailTo(${x}, ${z}, ${Math.atan2(mark.x - x, mark.z - z)})`);
   return g.waitFor(`!!document.querySelector('.hud-prompt.show')`, 5000);
 }

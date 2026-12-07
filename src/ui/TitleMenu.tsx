@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { GameBridge } from './bridge';
 import { SoundButton } from './SoundButton';
 import { TitleHint } from './components/TitleHint';
 import { focusable, initialFocusable } from './hooks/focus';
+import { titleMenuPad, useMenuPad } from './hooks/menu-pad';
 import { useBridgeState } from './hooks/useBridgeState';
 import { CaptainSelect } from './screens/CaptainSelect';
 import { CourseSelect } from './screens/CourseSelect';
@@ -21,6 +22,11 @@ interface TitleMenuProps {
 export function TitleMenu({ bridge }: TitleMenuProps) {
   const state = useBridgeState(bridge);
   const rootRef = useRef<HTMLDivElement>(null);
+  // A gamepad drives the menus as the arrows, Enter and Esc do: the d-pad moves, A presses, B is Esc.
+  const padBack = useCallback(() => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+  }, []);
+  useMenuPad(padBack, titleMenuPad(state.screen));
 
   useEffect(() => {
     const root = rootRef.current;

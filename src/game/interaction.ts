@@ -85,10 +85,20 @@ export class Interactions {
     x: number,
     z: number,
     r: number,
-  ): { id: string; x: number; y: number; z: number; d: number; radius: number; on: boolean }[] {
+  ): {
+    id: string;
+    label: string;
+    x: number;
+    y: number;
+    z: number;
+    d: number;
+    radius: number;
+    on: boolean;
+  }[] {
     return this.items
       .map((it) => ({
         id: it.id,
+        label: it.label(),
         x: it.x,
         y: it.y,
         z: it.z,

@@ -1,6 +1,6 @@
 # Kraken Isles player playtest suite: plan
 
-Status: approved. P0 and P1 are in progress.
+Status: approved. P0 and P1 are done. P2 (the real driver) is in progress: see §15.
 
 ## 0. Summary
 
@@ -52,8 +52,9 @@ Non-goals:
 | ------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `tools/usertest.mjs`                  | Real clicks and keys from the title to the first objective (30 checks) | One player type. Anchorage start only.                         |
 | `tools/lib/island-play.mjs` + 8 island scripts | Plays each island's chapter                            | Uses teleports and quest writes. Hardcodes copilot-app ids (`Q5.1`, NPC ids, `T${n}.x`, `C${n}.`, `B${n}.`, `priorCount`, `wrongFirst` pairs). Eight separate entry points. |
-| `tools/battletest.mjs`                | Real Space and R in battles; `--only=play|skip`                 | Separate tool. No personas. No break-off or Calm seas journey.       |
-| `tools/wayfindtest.mjs`               | Walks compass legs with the real walker along `graph.route`     | Not used to play quests.                                             |
+| `tools/battletest.mjs`                | Real Space and R in battles; `--only=play|skip`; battle measurement (programs, the kraken's beat) | Plays its waves with `tools/lib/battle-play.mjs`, the method the runner's battle driver shares. |
+| `tools/wayfindtest.mjs`               | Walks compass legs with a simulated walker along `graph.route`  | In-page simulation; the runner's `--reach` walks the real captain.  |
+| `npm run playtest -- --layer=2`, `--journey`, `--reach`, `--battles`, `--gamepad` | L2: the walker, the helm, the chart, battles, quiz buttons and a scripted pad (P2, §6.4) | See §15 for what passes. |
 | `tools/clitest.mjs`, `tests/e2e/courses.spec.ts` | Second course smoke test to Anchorage              | Anchorage only.                                                      |
 | `tools/cardtest.mjs`                  | Cards on screen at 1280×720, 1920×1080, 390×844 and reduced motion | Not part of a play journey.                                      |
 | `files/simulate-voyages.mjs` (session scratch) | Four personas with real UI at Anchorage                | Scratch file. Not in the repo.                                       |
@@ -116,6 +117,9 @@ The files that exist now (P0 and P1). The runner is TypeScript and runs with `ts
 tools/playtest/
   run.ts                  CLI: npm run playtest -- --course=<id> [--island=<id>|all] [--persona=<id>[,<id>…]|all]
                           [--seed=7] [--backend=webgpu|webgl] [--tier=<tier>] [--headed] [--reduced] [--allparts] [--base=<url>]
+                          [--layer=1|2] [--input=keys|pad]
+                          modes (L2): --journey[=<islands>] [--chart] [--battle=win|breakoff|skip] · --reach
+                          · --battles[=win,breakoff,kraken,skip] · --gamepad
   course-model.test.ts    L0: each listed course's voyage graph (targets, quest order, puzzles, battles, a solver for each mechanic)
   lib/course-model.ts     pack → voyage graph (islands, quests, steps, targets, puzzles, cards, battles)
   lib/game.ts             the play page in Chrome: open, probes, the event log, the hitch probe, the action hash
@@ -124,7 +128,14 @@ tools/playtest/
   lib/play-island.ts      one island by one persona, start to finish, and its oracles
   lib/personas.ts         the personas (data)
   lib/solvers/            one file for each puzzle mechanic; index.ts selects one by the puzzle's hooks
-  lib/report.ts           trace.jsonl, screenshots, summary.json, junit.xml
+  lib/report.ts           trace.jsonl, screenshots, summary.json, junit.xml, the walker's stuck places
+  lib/walker.ts           L2: walk a route (the compass's, or the same routes to any spot) with the mouse and WASD
+  lib/helm.ts             L2: sail the sea lanes with the helm keys, dock at the destination's prompt
+  lib/battle.ts           L2: a battle by plan (win, breakoff into Calm seas, skip), with tools/lib/battle-play.mjs
+  lib/passage.ts          L2: board, sail to the next island, its battle, dock (from a fixture)
+  lib/journey.ts          L2: the title, New Voyage, the opening, islands, passages and a chart jump, no shortcuts
+  lib/reach.ts            L2: the compass reach check (§10 Reach)
+  lib/gamepad.ts          L2: the menus on a scripted pad (`Game` maps keys to the pad with `--input=pad`)
   courses/<id>.json       test-only notes for a course (cards to put off, quizzes to answer wrong once, the fork form)
 ```
 
@@ -175,6 +186,31 @@ The loop for each cell:
 | Touch      | Playwright `hasTouch` and taps for UI and cards at 390×844. Gameplay touch comes with Phase 2b.                                                    |
 
 L2, L3 and L4 use only these inputs. They may read probes. They may not write state.
+
+**What the L2 driver does now (P2).** Every part above but touch is in the runner:
+
+- **Walker** (`lib/walker.ts`): each tick reads the next waypoint (`debug.compass().leg`, or `debug.route(x, y, z)`
+  for a spot the compass isn't on), turns the camera with a right-button mouse drag and holds W (Shift on a long leg,
+  short steps near the end). A talk, card or scene on the way goes to the drive loop. Up or down a level, it takes a
+  ride's prompt (a lift, the lighthouse stair), and looks for one nearby when the route runs into a wall. When it stops
+  getting nearer it eases off the keys, slides along the obstacle (W with A or D), goes round a round one (a
+  lighthouse's lamp room), and only then pushes for the game's Unstuck offer and takes it (E, or the pause menu's
+  Unstuck). Each stuck place goes to the case's `stuck` list and the run's `summary.json`. `goTo` stands at a
+  solver's spot facing a heading, or walks at a thing until it takes the focus.
+- **Helm** (`lib/helm.ts`): raises the sails (W), steers with A and D along `debug.seaRoute()` (the compass's sea
+  lanes), bears away when head to wind, takes the at-sea Unstuck, and docks with E only at the destination's own dock
+  prompt (`dockLabel`). A battle on the way goes to the battle driver.
+- **Chart** (`chartJump` in `lib/journey.ts`): M, the island on the archipelago, "Travel to …".
+- **Dialogue and quizzes**: E through lines; L2 answers each quiz with its own buttons (an option; each box then
+  Check; each ordering item moved with its arrows, read back from the screen, then Check; each pair then Check), with
+  a player's beat before Check, and "Try again" after a wrong answer.
+- **Battle** (`lib/battle.ts`): the briefing (Enter), R for the helmsman, Space when she bears, the question with the
+  arrows and E, the reward. `breakoff` holds fire until the hull breaks off, twice, then clicks "Try calm seas".
+  Fighting to win, a break-off is a note (the battle's own rules start the wave again).
+- **Gamepad** (`--input=pad`): an init script makes `navigator.getGamepads` return a scripted standard pad. `Game`
+  maps each key with a pad input to it (WASD → left stick, E/Space/Enter → A, R → Y, Q → X, M → Back, Esc → Start,
+  arrows → d-pad, the mouse look → right stick); a key with none is pressed on the keyboard and listed. A choice card
+  is picked with the d-pad and A; a battle's question with the stick and A.
 
 ### 6.5 Probes
 
@@ -232,6 +268,11 @@ These rules come from failures in the first island runs. Each one is in the runn
   every 500 ms and never got to its "done" check.
 - **Circuit stations take time:** a station can take many picks (a sounding's planks, a petition's tiles), each
   with its message. The driver gives each station 30 s before it fails as stuck, not 2 s.
+- **L2 (P2) rules:** dock only at the destination's own prompt (the island you leave still offers its own pier as
+  you sail out). Let a quiz panel render before Check (it takes the new answer on its next render: an E a frame after
+  the last click checks the old one). A starfish or spot with no height is on the ground under it. Don't push into a
+  wall for 4 s while trying to use the thing behind it: the game's Unstuck offer then takes the E until you've walked
+  4 m away (`src/game/session/unstuck.ts`; the walker eases off the keys before that).
 - **A circuit is not a ceremony:** a puzzle that names no steps plays every step of its quest except `done`.
   A circuit names its steps only through its laps, so that rule gave it the quest's `start`. The solver found no
   lap and fell to the follow-through, which answered only the first station and then waited 90 s. The ceremony
@@ -366,6 +407,9 @@ All of these are read-only or attributes. None changes gameplay. They are availa
 4. `debug.targets()`: interactable ids near the player, with positions and "in reach".
 5. `data-choice` (or `data-id`) on every option button in puzzles, quizzes and cards. `SeaChoice.tsx` and
    `ChannelRouting.tsx` have `data-choice` now. Add it to the other puzzle UIs.
+6. For the L2 walker and helm (P2): `debug.compass().leg` (the gold marker's next waypoint), `debug.route(x, y, z)`
+   (the next waypoint on foot to any spot, by the compass's walking routes), `debug.seaRoute(x, z)` (the same at sea)
+   and a `label` on each of `debug.near()`'s interactions (so the walker can find a lift or a stair's prompt).
 
 ## 13. Course neutrality
 

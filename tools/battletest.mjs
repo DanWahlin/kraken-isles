@@ -23,6 +23,14 @@
 //   raider; no ship's sails may jump (`sailJumps`). --nokraken plays it without (a census without it).
 import { collectLogs, launchChrome, parseFlags, waitForTitle, watchPage } from './lib/browser.mjs';
 import { passLearningPauses } from './lib/learning-cards.mjs';
+import {
+  answerQuestion,
+  battleSnap,
+  fightWave,
+  pickBonus,
+  tapKey,
+  waitPhase as waitFor,
+} from './lib/battle-play.mjs';
 
 const opt = parseFlags();
 const base = opt.base || 'http://localhost:5301';
@@ -186,15 +194,8 @@ async function sailToward(page, x, z, ms, done = async () => false) {
   if (key) await page.keyboard.up(key);
 }
 
-/** A held key long enough for a frame's poll to see it (the helm keys are read while held). */
-async function tap(page, code) {
-  await page.keyboard.down(code);
-  await page.waitForTimeout(110);
-  await page.keyboard.up(code);
-  await page.waitForTimeout(120);
-}
-
-const snap = (page) => S(page, 's.debug.battleRun()?.battle.snapshot({ bears: [0, 0], stores: {} }) ?? null');
+const tap = tapKey;
+const snap = (page) => battleSnap((js) => S(page, js));
 /** Programs, draws and triangles while the battle's on screen (PLAN §12.1, §15.4). */
 const samples = [];
 async function sample(page, label) {
@@ -263,15 +264,7 @@ async function boardAndSailOut(page) {
   return Date.now() - t0;
 }
 
-async function waitPhase(page, phases, ms = 60_000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < ms) {
-    const s = await snap(page);
-    if (s && phases.includes(s.phase)) return s;
-    await page.waitForTimeout(200);
-  }
-  return snap(page);
-}
+const waitPhase = (page, phases, ms) => waitFor(page, (js) => S(page, js), phases, ms);
 
 // ---- Battle 3's kraken -----------------------------------------------------------------------
 const K = (page, js) => S(page, `(() => { const k = s.debug.battleRun().kraken; return ${js}; })()`);
@@ -471,48 +464,36 @@ async function play() {
     await waitPhase(page, ['fight']);
     await checkSea(page, `wave ${wave + 1}`, true);
     // Your helmsman brings her round (R) and you fire when she bears (Space).
-    await page.keyboard.press('KeyR');
-    let fired = false;
-    let hit = false;
-    let struck = false;
     const t0 = Date.now();
     // Battle 3's kraken through wave 2: a while to see it work before the raiders are hurried.
     const kraken = BATTLE === 3 && wave === 1 && !opt.nokraken;
     const kr = kraken ? krakenWave(page, t0) : null;
-    while (Date.now() - t0 < 150_000) {
-      const s = await snap(page);
-      if (!s || s.phase !== 'fight') break;
-      const holding = kr ? await kr.step() : false;
-      if (!s.assist && !holding) await page.keyboard.press('KeyR');
+    const { fired, hit, struck } = await fightWave(page, (js) => S(page, js), {
+      step: kr ? () => kr.step() : undefined,
       // Hurry the raiders along a little (each still has to be hit to strike).
-      if (!kr || kr.done())
-        await S(
-          page,
-          's.debug.battleRun().battle.raiders().forEach((r, i) => s.debug.battleRun().battle.debugHull(i, 14))',
-        );
-      if (s.bears[0] || s.bears[1]) {
-        const before = await S(page, 's.debug.battleRun().battle.raiders().map((r) => r.hull)');
-        await page.keyboard.press('Space');
-        if (!fired) {
-          await page.waitForTimeout(450);
-          await shot(page, `wave${wave + 1}-broadside`);
-          await sample(page, `wave ${wave + 1} broadside`);
-          fired = true;
-        }
-        await page.waitForTimeout(1300);
-        const after = await S(page, 's.debug.battleRun().battle.raiders()');
-        if (!hit && after.some((r, i) => r.hull < before[i])) {
-          hit = true;
-          if (wave === 0) await shot(page, 'hit');
-        }
-        if (!struck && after.some((r) => r.state === 'struck')) {
-          struck = true;
-          await page.waitForTimeout(1600);
-          await shot(page, `wave${wave + 1}-strike`);
-          await sample(page, `wave ${wave + 1} strike`);
-        }
-      } else await page.waitForTimeout(400);
-    }
+      hurry: async () => {
+        if (!kr || kr.done())
+          await S(
+            page,
+            's.debug.battleRun().battle.raiders().forEach((r, i) => s.debug.battleRun().battle.debugHull(i, 14))',
+          );
+      },
+      onFire: async (first) => {
+        if (!first) return;
+        await page.waitForTimeout(450);
+        await shot(page, `wave${wave + 1}-broadside`);
+        await sample(page, `wave ${wave + 1} broadside`);
+      },
+      onHit: async (first) => {
+        if (first && wave === 0) await shot(page, 'hit');
+      },
+      onStrike: async (first) => {
+        if (!first) return;
+        await page.waitForTimeout(1600);
+        await shot(page, `wave${wave + 1}-strike`);
+        await sample(page, `wave ${wave + 1} strike`);
+      },
+    });
     if (kr) res.kraken = { ...(res.kraken ?? {}), wave2: await krakenLog(page) };
     const s = await waitPhase(page, ['lull', 'question'], 30_000);
     if (BATTLE === 3 && !opt.nokraken && wave === waves - 1) await krakenRetreat(page, res);
@@ -534,33 +515,12 @@ async function play() {
     await page.waitForTimeout(900);
     await shot(page, `wave${wave + 1}-question`);
     // Answer with the keyboard: the stick/arrows move between choices and E presses one.
-    const right = await S(
-      page,
-      `(() => {
-      const quiz = s.debug.battleRun().hud;
-      const opts = [...document.querySelectorAll('.bh-options .bh-choice')];
-      return opts.length;
-    })()`,
-    );
-    const answerIdx = await page.evaluate(async (wi) => {
-      const run = window.__flow.debugSession.debug.battleRun();
-      const { QUIZZES } = await import('/src/learn/content/index.ts');
-      const { quizOptions } = await import('/src/learn/option-order.ts');
-      const quiz = QUIZZES.get(run.plan.waves[wi].quiz);
-      // The answers show shuffled (per quiz and voyage): find the right one where it shows.
-      return quizOptions(quiz).findIndex((o) => o.id === quiz.answer);
-    }, wave);
-    for (let k = 0; k < answerIdx; k++) await tap(page, 'ArrowDown');
-    await page.keyboard.press('KeyE');
-    await page.waitForTimeout(700);
-    const picked = await page.$('.bh-choice.right');
-    if (!picked) fail(`the right answer wasn't marked right on wave ${wave + 1} (${right} options)`);
+    const right = await page.evaluate(() => document.querySelectorAll('.bh-options .bh-choice').length);
+    if (!(await answerQuestion(page, (js) => S(page, js), wave)))
+      fail(`the right answer wasn't marked right on wave ${wave + 1} (${right} options)`);
     await shot(page, `wave${wave + 1}-bonus`);
     // The bonus pick: double-shotted first, quick repairs after.
-    if (wave % 2 === 1) await tap(page, 'ArrowDown');
-    await page.waitForTimeout(150);
-    await page.keyboard.press('KeyE');
-    await page.waitForTimeout(800);
+    await pickBonus(page, wave);
     if (BATTLE === 3 && !opt.nokraken && wave === 0) await krakenBeat(page, res);
   }
   const won = await waitPhase(page, ['won'], 20_000);

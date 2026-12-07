@@ -8,6 +8,8 @@
 import type { CourseModel, IslandModel } from './course-model';
 import type { Driver } from './drive';
 import type { Game, LearnState, Target } from './game';
+import { berthOf, sail } from './helm';
+import { approach, walk, type WalkProbe } from './walker';
 
 const TAU = Math.PI * 2;
 const SIDES = [0, 1, -1, 2, -2, 3, -3, 4];
@@ -43,7 +45,22 @@ export async function talk(g: Game, island: string, id: string): Promise<boolean
     fail(g, island, `${id} stands ${(n.y - n.ground).toFixed(2)} m off the ground`);
   const first = n.name.split(' ')[0]!;
   const short = n.name.split(' ').at(-2) ?? first;
+  const named = (prompt: string) =>
+    prompt.includes('Talk to') && (prompt.includes(first) || prompt.includes(short));
   let ok = false;
+  if (g.real) {
+    if ((await g.state()).mode === 'sail') await ashore(g, island);
+    ok = await approach(g, island, n.name, n, (p) => named(p.prompt) && Math.abs(p.y - n.y) < 1.5);
+    g.act('talk', { id, ok });
+    if (ok) await g.tap('KeyE');
+    else fail(g, island, `walked to ${id} but got no talk prompt`);
+    const began = await g.waitFor(
+      'window.__dev.state().dialogue || !!window.__dev.learn.getState().quiz || !!window.__dev.learn.getState().forkForm',
+      4000,
+    );
+    if (ok && !began) fail(g, island, `E at ${id} didn't start a conversation`);
+    return ok && began;
+  }
   for (const reach of [2.0, 2.8]) {
     for (const k of SIDES) {
       const a = n.h + (k * Math.PI) / 4;
@@ -92,6 +109,15 @@ export async function use(
   t: Target,
   opts: { key?: string; quiet?: boolean } = {},
 ): Promise<boolean> {
+  if (g.real) {
+    if ((await g.state()).mode === 'sail') await ashore(g, island);
+    const ok = await approach(g, island, t.id, t, (p: WalkProbe) => p.focus === t.id);
+    if (ok) {
+      g.act('use', { id: t.id, key: opts.key ?? 'KeyE' });
+      await g.tap(opts.key ?? 'KeyE');
+    } else if (!opts.quiet) fail(g, island, `walked to ${t.id} but it never took the focus`);
+    return ok;
+  }
   const reaches = [Math.min(1.1, t.radius * 0.5), Math.min(1.8, t.radius * 0.8)];
   for (const y of [undefined, t.y + 0.3]) {
     for (const r of reaches) {
@@ -160,7 +186,12 @@ export async function circuit(
       fail(g, island, `${puzzle} ${st.at}: no usable station`);
       break;
     }
-    await g.teleport(spot.x, spot.z, undefined, spot.y + 0.3);
+    if (g.real) {
+      const at = spot;
+      await approach(g, island, `${puzzle} ${st.at}`, at, (p) => p.focus === at.id, {
+        busy: async () => void (await d.settle(`${puzzle} ${st.at} on the way`)),
+      });
+    } else await g.teleport(spot.x, spot.z, undefined, spot.y + 0.3);
     if (!(await g.waitFor(`!!document.querySelector('.hud-prompt.show')`, 8000)))
       fail(g, island, `${puzzle} ${st.at}: no prompt at the station`);
     g.act('station', { puzzle, at: st.at, kind: st.kind });
@@ -182,10 +213,27 @@ export async function circuit(
  * Arrives at an island as a player who finished the islands before it: their quests done, the
  * chart's travel to its quay, the arrival flight (held at a few moments for shots), and the welcome.
  */
-export async function arrive(g: Game, model: CourseModel, isle: IslandModel, d: Driver): Promise<void> {
+export async function arrive(
+  g: Game,
+  model: CourseModel,
+  isle: IslandModel,
+  d: Driver,
+  opts: { fixture?: boolean } = {},
+): Promise<void> {
   const before = model.islands.slice(0, model.islands.indexOf(isle));
-  const prior = before.flatMap((i) => i.quests.map((q) => q.id));
-  await g.D(`(${JSON.stringify(prior)}).forEach((id) => d.quest(id, 'done'))`);
+  // A journey has sailed here and docked: no fixture.
+  const prior = opts.fixture === false ? [] : before.flatMap((i) => i.quests.map((q) => q.id));
+  if (opts.fixture === false && (await g.island()) !== isle.id) {
+    fail(g, isle.id, `the journey isn't at ${isle.id} (it's at ${await g.island()})`);
+    return;
+  }
+  // L2 starts a later island from a fixture (its islands before done, the travel there), as L3's saves
+  // will: the island itself is then played with real input only.
+  if (prior.length) {
+    if (g.real) g.report.trace('fixture', { done: prior.length, to: isle.id });
+    else g.shortcut('quests before the island');
+    await g.D(`(${JSON.stringify(prior)}).forEach((id) => d.quest(id, 'done'))`);
+  }
   await g.wait(800);
   if ((await g.island()) !== isle.id) {
     const quay = await g.js<{ x: number; z: number; heading: number } | null>(
@@ -196,6 +244,8 @@ export async function arrive(g: Game, model: CourseModel, isle: IslandModel, d: 
       return;
     }
     g.act('travel', { to: isle.id });
+    if (g.real) g.report.trace('fixture', { travel: isle.id });
+    else g.shortcut('travel');
     await g.js(`window.__dev.session().travel(${quay.x}, ${quay.z}, ${quay.heading})`);
     if (!(await g.waitFor(`window.__dev.session().island === ${JSON.stringify(isle.id)}`, 120_000)))
       fail(g, isle.id, `travel never reached ${isle.id}`);
@@ -203,14 +253,7 @@ export async function arrive(g: Game, model: CourseModel, isle: IslandModel, d: 
   }
   if (!(await g.waitFor('window.__dev.settled?.().ok !== false', 120_000)))
     g.report.note(`${isle.id}: the world hadn't settled 120 s after arriving`);
-  for (const t of [1.5, 8, 13, 18, 23]) {
-    await g.D(`d.holdArrival(${t})`);
-    await g.wait(900);
-    if ((await g.D<string | null>('d.arrival()?.phase ?? null')) !== 'flying') break;
-    await g.shot(`arrival-${t}`);
-  }
-  await g.D('d.holdArrival(null)');
-  if ((await g.D<string | null>('d.arrival()?.phase ?? null')) === 'flying') await g.D('d.skipArrival()');
+  await flight(g);
   // The first island is built with the world; a later one's people come with its stream.
   if (!(await g.waitFor(`window.__dev.session().debug.cast(${before.length === 0}).length > 0`, 90_000)))
     fail(g, isle.id, `${isle.id}'s cast never came`);
@@ -219,11 +262,35 @@ export async function arrive(g: Game, model: CourseModel, isle: IslandModel, d: 
   await d.run('welcome', (s) => !s.dialogue && !s.welcome, 90_000);
 }
 
+/**
+ * The arrival flight: L1 holds it at a few moments for shots, then skips it; L2 watches it to the
+ * end as a first-timer does, with a shot every few seconds.
+ */
+export async function flight(g: Game): Promise<void> {
+  const phase = () => g.D<string | null>('d.arrival()?.phase ?? null');
+  if (g.real) {
+    for (let i = 0; i < 80 && (await phase()) === 'flying'; i++) {
+      if (i % 12 === 3) await g.shot(`arrival-${i}`);
+      await g.wait(500);
+    }
+    return;
+  }
+  for (const t of [1.5, 8, 13, 18, 23]) {
+    await g.D(`d.holdArrival(${t})`);
+    await g.wait(900);
+    if ((await phase()) !== 'flying') break;
+    await g.shot(`arrival-${t}`);
+  }
+  await g.D('d.holdArrival(null)');
+  if ((await phase()) === 'flying') await g.D('d.skipArrival()');
+}
+
 /** Opens the island's chests (walked up to, E), reads its bottles, and picks up its starfish. */
 export async function collect(g: Game, model: CourseModel, isle: IslandModel, d: Driver): Promise<void> {
   const ours = model.chests.filter((c) => c.chapter === isle.chapter);
   const chestIds = new Set(ours.filter((c) => c.kind === 'chest').map((c) => c.id));
   const bottleIds = new Set(ours.filter((c) => c.kind === 'bottle').map((c) => c.id));
+  if (g.real) return collectOnFoot(g, isle, d, chestIds, bottleIds);
   type Chest = { id: string; x: number; z: number; h: number; opened: boolean };
   const chests = (await g.D<Chest[]>('d.chests()')).filter((c) => chestIds.has(c.id));
   for (const c of chests) {
@@ -288,9 +355,72 @@ export async function collect(g: Game, model: CourseModel, isle: IslandModel, d:
   }
 }
 
-/** Takes the captain back to the island's quay by the chart's travel when they're aboard (a christening sails off). */
-export async function ashore(g: Game, island: string): Promise<boolean> {
+/** L2's collecting: walks up to each chest and bottle until its prompt shows (E), and onto each starfish. */
+async function collectOnFoot(
+  g: Game,
+  isle: IslandModel,
+  d: Driver,
+  chestIds: ReadonlySet<string>,
+  bottleIds: ReadonlySet<string>,
+): Promise<void> {
+  const busy = async () => void (await d.settle('collecting'));
+  const open = (id: string) => g.js<boolean>(`window.__dev.learn.isChestOpen(${JSON.stringify(id)})`);
+  const things = [
+    ...[...chestIds].map((id) => ({ id, kind: 'chest' })),
+    ...[...bottleIds].map((id) => ({ id, kind: 'bottle' })),
+  ];
+  for (const t of things) {
+    if (await open(t.id)) continue;
+    const [it] = await g.targets([`${t.kind}:${t.id}`]);
+    if (!it) {
+      g.report.note(`${t.kind} ${t.id} isn't here (a step gives it later, or it's elsewhere)`);
+      continue;
+    }
+    const ok = await approach(g, isle.id, `${t.kind} ${t.id}`, it, (p) => p.focus === it.id, { busy });
+    if (!ok) {
+      fail(g, isle.id, `${t.kind} ${t.id}: walked there, no prompt`);
+      continue;
+    }
+    g.act(t.kind, { id: t.id });
+    await g.tap('KeyE');
+    if (!(await g.waitFor('!!window.__dev.learn.getState().reveal', 8000)))
+      fail(g, isle.id, `${t.kind} ${t.id}: E didn't open it`);
+    await d.run(`${t.kind} ${t.id}`, quiet, 30_000);
+  }
+  type Star = { id: string; island: string; x: number; y: number; z: number };
+  const stars = (await g.D<Star[]>('d.starfish()')).filter((s) => s.island === isle.id);
+  const found = () => g.js<string[]>('[...window.__dev.learn.progress.data.starfish]');
+  for (const sf of stars) {
+    if ((await found()).includes(sf.id)) continue;
+    await walk(g, isle.id, { label: `starfish ${sf.id}`, to: sf, within: 0.3, busy });
+    let got = false;
+    for (let k = 0; k < 20 && !got; k++) {
+      got = (await found()).includes(sf.id);
+      if (!got) await g.wait(200);
+    }
+    g.act('starfish', { id: sf.id, got });
+    if (!got) fail(g, isle.id, `starfish ${sf.id}: walking onto it didn't pick it up`);
+    await d.settle(`starfish ${sf.id}`, 15_000);
+  }
+}
+
+/**
+ * Takes the captain back ashore when they're aboard (a christening sails off): L1 by the chart's
+ * travel to the island's quay, L2 by sailing back to its berth and docking.
+ */
+export async function ashore(g: Game, island: string, d?: Driver): Promise<boolean> {
   if ((await g.js<string>('window.__dev.session().mode')) === 'walk') return true;
+  if (g.real) {
+    const b = await berthOf(g, island);
+    const ok = await sail(g, island, {
+      label: `${island}'s berth`,
+      to: b,
+      busy: d ? async () => void (await d.settle('at sea')) : undefined,
+    });
+    if (!ok || (await g.island()) !== island) fail(g, island, `sailing back didn't put the captain ashore`);
+    await g.waitFor('!window.__dev.state().dialogue', 30_000);
+    return ok;
+  }
   const quay = await g.js<{ x: number; z: number; heading: number } | null>(
     `window.__dev.session().islandQuay(${JSON.stringify(island)})`,
   );
@@ -314,6 +444,21 @@ export async function board(g: Game, island: string): Promise<boolean> {
   if (!p.down) {
     fail(g, island, 'the gangway is still up');
     return false;
+  }
+  if (g.real) {
+    // The compass is on the ship: follow it to the gangway's prompt, and E.
+    const ok = await walk(g, island, {
+      label: 'the gangway',
+      to: 'compass',
+      until: (q) => q.mode === 'sail' || /Board/.test(q.prompt),
+    });
+    if (ok && (await g.js<string>('window.__dev.session().mode')) !== 'sail') {
+      g.act('board', {});
+      await g.tap('KeyE');
+    }
+    const aboard = await g.waitFor(`window.__dev.state()?.mode === 'sail'`, 15_000);
+    if (!aboard) fail(g, island, 'walking to the gangway and E did not board');
+    return aboard;
   }
   const yaw = Math.atan2(p.top.x - p.foot.x, p.top.z - p.foot.z);
   await g.teleport(p.foot.x - Math.sin(yaw) * 0.8, p.foot.z - Math.cos(yaw) * 0.8, yaw);

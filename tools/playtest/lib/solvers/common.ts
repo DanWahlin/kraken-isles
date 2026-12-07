@@ -2,6 +2,7 @@
 import { quiet, talk, targetsFor, use } from '../act';
 import type { IslandModel, PuzzleRef } from '../course-model';
 import type { Game } from '../game';
+import { approach } from '../walker';
 import type { SolveContext } from './types';
 
 const SIDES = [0, 1, -1, 2, -2, 3, -3, 4];
@@ -77,6 +78,10 @@ export async function standBy(
   ok: (focus: string | null) => boolean,
   opts: { reach?: number[]; pitch?: number; y?: number } = {},
 ): Promise<boolean> {
+  if (g.real) {
+    const y = opts.y ?? (await g.state()).y;
+    return approach(g, g.report.at, 'a thing to use', { x, y, z }, (p) => ok(p.focus));
+  }
   for (const r of opts.reach ?? [1.3, 1.9]) {
     for (const k of SIDES) {
       const a = (k * Math.PI) / 4;

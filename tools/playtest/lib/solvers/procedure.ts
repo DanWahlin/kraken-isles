@@ -7,6 +7,7 @@ import { quiet, talk } from '../act';
 import type { Game } from '../game';
 import { courseStep, followThrough, force, hooksOf, npcFor, puzzleWith, stepNow, tick } from './common';
 import type { SolveContext, Solver } from './types';
+import { goTo } from '../walker';
 
 type P = { x: number; z: number };
 type Spots = { capstan: P; dry: P; yes: P; yours: string };
@@ -26,7 +27,16 @@ async function at(ctx: SolveContext, spots: Spots, part: Part): Promise<boolean>
   const { g, isle, puzzle } = ctx;
   tick(ctx);
   const p = spots[part];
-  await g.teleport(p.x, p.z, Math.PI);
+  await goTo(
+    g,
+    isle.id,
+    p.x,
+    p.z,
+    Math.PI,
+    undefined,
+    `the crane's ${part}`,
+    (f) => !!f?.endsWith(`:${part}`),
+  );
   await g.look(Math.PI + LOOK[part], 0.3);
   await g.wait(700);
   const focus = (await g.state()).focus;
@@ -86,7 +96,16 @@ export const crane: Solver = async (ctx) => {
       g.report.fail(isle.id, `${puzzle.name}: no lever to open the gate`);
       return force(ctx);
     }
-    await g.teleport(lever.x + 1.1, lever.z, -Math.PI / 2);
+    await goTo(
+      g,
+      isle.id,
+      lever.x + 1.1,
+      lever.z,
+      -Math.PI / 2,
+      undefined,
+      'the lever',
+      (f) => !!f?.endsWith(':lever'),
+    );
     await g.look(-Math.PI / 2 + 0.5, 0.3);
     await g.wait(700);
     const focus = (await g.state()).focus;

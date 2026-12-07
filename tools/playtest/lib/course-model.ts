@@ -119,6 +119,8 @@ export interface BattleModel {
   name: string;
   chapter: string;
   waves: readonly { quiz: string; raiders: readonly string[] }[];
+  /** The kraken comes in this battle (a `kraken` part in its hooks). */
+  kraken: boolean;
 }
 
 export interface CourseModel {
@@ -204,6 +206,7 @@ export function courseModel(pack: CoursePack): CourseModel {
     name,
     chapter: chapterOf(b.chapter) ?? b.chapter,
     waves: b.waves.map((w) => ({ quiz: w.quiz, raiders: [...w.raiders] })),
+    kraken: !!(b as { kraken?: unknown }).kraken,
   }));
 
   return {

@@ -7,7 +7,7 @@
 import { answerCard, cardOpen, cardState, type CardState } from '../../lib/learning-cards.mjs';
 import { answerSetupForm, type SetupPlan } from '../../lib/setup-forms.mjs';
 import type { StationRef } from './course-model';
-import type { Game, LearnState } from './game';
+import { PAD, type Game, type LearnState } from './game';
 
 export interface DrivePlan {
   /** Quizzes answered wrong once before the right answer. */
@@ -39,6 +39,8 @@ type ChoiceCard = {
   title: string;
   detail?: string[];
   options: { id: string; tried?: boolean }[];
+  /** The option the d-pad is on. */
+  focus?: number;
 } | null;
 
 /** The circuit's own buttons (`·` ids are never a pack's). */
@@ -48,6 +50,30 @@ const HOIST = '·hoist';
 const SEAL = '·seal';
 
 const ONE_ANSWER = new Set(['mc', 'scenario']);
+
+/**
+ * The ordering card's items as they show now, by id: each row's text matched to the quiz item it
+ * shares the most words with (the rows show the items' text with the player's own names filled in).
+ */
+const ORDER_SHOWN = `(() => {
+  const q = window.__dev.learn.getState().quiz.quiz;
+  const words = (s) => new Set(s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean));
+  const rows = [...document.querySelectorAll('.ci-quiz .ci-order-item .ci-order-text')].map((e) => words(e.textContent ?? ''));
+  const left = new Set(q.items.map((i) => i.id));
+  return rows.map((r) => {
+    let best = null, score = -1;
+    for (const it of q.items) {
+      if (!left.has(it.id)) continue;
+      const w = words(it.text);
+      let n = 0;
+      for (const x of w) if (r.has(x)) n++;
+      const sc = n / Math.max(1, new Set([...w, ...r]).size);
+      if (sc > score) { score = sc; best = it.id; }
+    }
+    left.delete(best);
+    return best;
+  });
+})()`;
 
 export class Driver {
   /** Where each one-answer quiz's right answer showed (the shuffle's check, §10). */
@@ -184,7 +210,12 @@ export class Driver {
     const wrongKey = `${q.id}@${this.trialRound}`;
     const wrongFirst = failing || this.plan.wrongAll || this.plan.wrongOnce.has(q.id);
     if (q.correct) await g.tap('KeyE');
-    else if (q.type === 'hotspot') {
+    else if (q.correct === false && g.real) {
+      // A wrong answer stands until "Try again" (E): a player presses it before the next go.
+      g.act('quiz', { id: q.id, pick: 'try again' });
+      await g.tap('KeyE');
+      await g.wait(400);
+    } else if (q.type === 'hotspot') {
       g.act('quiz', { id: q.id, pick: 'hotspot' });
       await this.clickHotspot();
     } else if (wrongFirst && ONE_ANSWER.has(q.type) && !this.wrongDone.has(wrongKey)) {
@@ -198,15 +229,90 @@ export class Driver {
         b?.click();
         return !!b;
       })()`);
-      if (!clicked) await g.js('window.__dev.answer()');
+      if (!clicked) await this.answerRight();
       await g.wait(900);
       await this.shot(`quiz-${q.id}-wrong`);
       // A wrong answer in a failing trial moves on by itself; elsewhere the quiz asks again.
     } else {
       g.act('quiz', { id: q.id, pick: 'right' });
-      await g.js('window.__dev.answer()');
+      await this.answerRight();
     }
     return false;
+  }
+
+  /**
+   * The right answer: the page's test hook in L1; in L2 the quiz's own buttons, clicked as a player
+   * does (an option; each right box then Check; each item moved with its arrows then Check; each
+   * left then its match then Check). Where each shows is read from the game's shuffles.
+   */
+  private async answerRight(): Promise<void> {
+    const g = this.game;
+    if (!g.real) {
+      await g.js('window.__dev.answer()');
+      return;
+    }
+    type Plan =
+      | { type: 'one'; index: number }
+      | { type: 'multi'; indexes: number[] }
+      | { type: 'ordering'; want: string[] }
+      | { type: 'matching'; pairs: [number, number][] }
+      | { type: 'other' };
+    const plan = await g.js<Plan>(`(async () => {
+      const a = window.__dev.learn.getState().quiz;
+      const q = a.quiz;
+      const { quizOptions } = await import('/src/learn/option-order.ts');
+      const { shuffled } = await import('/src/learn/grade.ts');
+      if (q.type === 'mc' || q.type === 'scenario')
+        return { type: 'one', index: quizOptions(q).findIndex((o) => o.id === q.answer) };
+      if (q.type === 'multi') {
+        const shown = quizOptions(q);
+        return { type: 'multi', indexes: q.answers.map((id) => shown.findIndex((o) => o.id === id)) };
+      }
+      if (q.type === 'ordering') return { type: 'ordering', want: q.items.map((i) => i.id) };
+      if (q.type === 'matching') {
+        const rights = shuffled(q.pairs.map((p) => p.right), a.seed);
+        return { type: 'matching', pairs: q.pairs.map((p, i) => [i, rights.findIndex((r) => r.id === p.right.id)]) };
+      }
+      return { type: 'other' };
+    })()`);
+    const click = (sel: string, i: number) => g.page.locator(sel).nth(i).click({ timeout: 5000 });
+    try {
+      if (plan.type === 'one') await click('.ci-quiz .ci-options .ci-option', plan.index);
+      else if (plan.type === 'multi') {
+        // Each box set as it should be (a box already ticked stays ticked).
+        const on = await g.js<boolean[]>(
+          `[...document.querySelectorAll('.ci-quiz .ci-options .ci-option')].map((b) => b.getAttribute('aria-checked') === 'true')`,
+        );
+        for (let i = 0; i < on.length; i++)
+          if (on[i] !== plan.indexes.includes(i)) await click('.ci-quiz .ci-options .ci-option', i);
+        // A player's beat between the last click and Check (the panel takes the new answer on its next render).
+        await g.wait(250);
+        await g.tap('KeyE');
+      } else if (plan.type === 'ordering') {
+        // The list as it shows now, then the first item out of place moved up with its arrow.
+        for (let guard = 0; guard < 40; guard++) {
+          const order = await g.js<string[]>(ORDER_SHOWN);
+          const i = plan.want.findIndex((id, k) => order[k] !== id);
+          if (i < 0) break;
+          const j = order.indexOf(plan.want[i]!);
+          if (j <= i) break;
+          await click(`.ci-quiz .ci-order-item:nth-child(${j + 1}) .ci-order-btns button`, 0);
+        }
+        await g.wait(250);
+        await g.tap('KeyE');
+      } else if (plan.type === 'matching') {
+        for (const [l, r] of plan.pairs) {
+          await click('.ci-quiz .ci-match-left', l);
+          await click('.ci-quiz .ci-match-right', r);
+        }
+        await g.wait(250);
+        await g.tap('KeyE');
+      } else await g.js('window.__dev.answer()');
+    } catch (e) {
+      this.fail(
+        `quiz: couldn't answer through its buttons (${e instanceof Error ? e.message.split('\n')[0] : e})`,
+      );
+    }
   }
 
   private async clickHotspot(): Promise<void> {
@@ -220,7 +326,7 @@ export class Driver {
     if (box) await this.game.page.mouse.click(box.x, box.y);
     else {
       this.fail('hotspot quiz: no frame or right target to click');
-      await this.game.js('window.__dev.answer()');
+      await this.answerRight();
     }
   }
 
@@ -297,7 +403,17 @@ export class Driver {
     if (pick === null) return false;
     if (st) this.stationsPlayed.add(key);
     g.act('choice', { title: v.title, pick });
-    await g.tap(`Digit${ids.indexOf(pick) + 1}`);
+    if (g.pad) {
+      // The d-pad steps the focus to it (down: the next), then A picks it.
+      const want = ids.indexOf(pick);
+      for (
+        let k = 0;
+        k < ids.length && ((await g.isle<ChoiceCard>(this.island, 'card'))?.focus ?? 0) !== want;
+        k++
+      )
+        await g.padPress(PAD.DOWN);
+      await g.padPress(PAD.A);
+    } else await g.tap(`Digit${ids.indexOf(pick) + 1}`);
     return true;
   }
 

@@ -3,6 +3,7 @@
  * scenes that are a talk and a watch. The driver answers whatever they put on the screen.
  */
 import { board, quiet, talk } from '../act';
+import { goTo } from '../walker';
 import { courseStep, facing, followThrough, force, npcFor, standBy, stepNow, tick } from './common';
 import type { Solver } from './types';
 
@@ -24,7 +25,7 @@ export const palette: Solver = async (ctx) => {
     return force(ctx);
   }
   const h = sp.heading ?? sp.h ?? 0;
-  await g.teleport(sp.x, sp.z, h);
+  await goTo(g, isle.id, sp.x, sp.z, h, undefined, 'the paint stand', (f) => !!f?.endsWith(':stand'));
   await g.look(h + 0.25, 0.22);
   await g.wait(500);
   let focused = (await g.state()).focus?.endsWith(':stand') ?? false;

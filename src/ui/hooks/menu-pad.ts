@@ -19,14 +19,30 @@ function key(target: EventTarget, name: string): void {
 }
 
 /**
+ * The screens of the title menu (src/ui/TitleMenu.tsx) that its gamepad drives. Not `playing` (the
+ * game's input has the pad), `settings` (its screen has its own), `course` (the list reads the pad
+ * itself) or `voyage-loading` (the opening does).
+ */
+export function titleMenuPad(screen: string): boolean {
+  return (
+    screen === 'title' ||
+    screen === 'captain' ||
+    screen === 'paused' ||
+    screen === 'chart' ||
+    screen === 'controls' ||
+    screen === 'credits'
+  );
+}
+
+/**
  * A gamepad on a settings-style screen, as the keyboard works there: the d-pad's up and down move
  * between controls (the menu's ArrowUp/ArrowDown), left and right change the one you're on (a radio
  * group, a slider, a list), A presses it and B goes back. Buttons already held when the screen opens
  * wait for their release.
  */
-export function useMenuPad(back: () => void): void {
+export function useMenuPad(back: () => void, on = true): void {
   useEffect(() => {
-    if (typeof navigator === 'undefined' || !navigator.getGamepads) return;
+    if (!on || typeof navigator === 'undefined' || !navigator.getGamepads) return;
     let held = pressed();
     let raf = 0;
     const step = () => {
@@ -52,5 +68,5 @@ export function useMenuPad(back: () => void): void {
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [back]);
+  }, [back, on]);
 }

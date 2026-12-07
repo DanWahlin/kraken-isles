@@ -1441,7 +1441,18 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           aim: aim ? { id: aim.id, x: aim.x, y: aim.y, z: aim.z } : null,
           mark: mark ? { x: mark.x, z: mark.z, label: mark.label } : null,
           length: compass.mainLength,
+          leg: { x: compass.leg.x, y: compass.leg.y, z: compass.leg.z, level: compass.leg.level },
         };
+      },
+      route: (x, y, z) => {
+        const out = { x, y, z, length: Math.hypot(x - player.x, z - player.z), node: -1 };
+        wayfinder.walk(island)?.route(player.x, player.y, player.z, x, y, z, out);
+        return { x: out.x, y: out.y, z: out.z, length: out.length };
+      },
+      seaRoute: (x, z) => {
+        const out = { x, z, length: 0, node: -1 };
+        wayfinder.sea.route(dyn.pose.x, dyn.pose.z, x, z, out);
+        return { x: out.x, z: out.z, length: out.length };
       },
       targets: (ids) => interactions.matching(ids),
       events: (since) => events.list(since),
