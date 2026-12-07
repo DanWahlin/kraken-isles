@@ -14,6 +14,8 @@ export const MERIDIAN_WAYS: IslandWays = {
       { id: 'arm.gangway', x: 757, y: 2.4, z: -702 },
       { id: 'quay.corner', x: 760, y: 2.4, z: -760 },
       { id: 'lift.bottom', x: 766, y: 2.4, z: -764 },
+      // On the water side of the crate stack midway along the quay.
+      { id: 'quay.mid', x: 720.5, y: 2.4, z: -755 },
       { id: 'quay.stair', x: 667, y: 2.4, z: -762 },
       { id: 'shipyard', x: 592, y: 2.4, z: -762 },
       // Up the shipyard apron onto the mole, and out along it to the harbour light.
@@ -30,7 +32,7 @@ export const MERIDIAN_WAYS: IslandWays = {
       { id: 'lane.stair', x: 732, y: 10.8, z: -839.8 },
       { id: 'stair.top', x: 732, y: 28.6, z: -947.8 },
       { id: 'top.lane', x: 739, y: 28.6, z: -947.8 },
-      { id: 'lift.top', x: 801, y: 40.4, z: -781 },
+      { id: 'lift.top', x: 802, y: 40.4, z: -779.5 },
       // South of the lift, so the way on keeps clear of the narrow strip behind the Hall of Records' cabinets.
       { id: 'lift.apron', x: 800.5, y: 40, z: -787 },
       { id: 'bluff.w', x: 795, y: 40, z: -808 },
@@ -40,7 +42,8 @@ export const MERIDIAN_WAYS: IslandWays = {
       ['arm.s', 'arm.gangway'],
       ['arm.gangway', 'quay.corner'],
       ['quay.corner', 'lift.bottom'],
-      ['quay.corner', 'quay.stair'],
+      ['quay.corner', 'quay.mid'],
+      ['quay.mid', 'quay.stair'],
       ['quay.stair', 'shipyard'],
       ['shipyard', 'mole.apron'],
       ['mole.apron', 'mole.start'],

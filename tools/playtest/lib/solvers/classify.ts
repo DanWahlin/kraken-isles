@@ -73,7 +73,8 @@ export const letters: Solver = async (ctx) => {
   const openDesk = async () => {
     const desk = await g.puzzle<{ x: number; z: number }>(id, 'desk');
     if (!desk) return false;
-    if (!(await standBy(g, desk.x, desk.z, (f) => !!f))) return false;
+    // Pell stands beside it: only the desk's own focus will do.
+    if (!(await standBy(g, desk.x, desk.z, (f) => f === 'letters:desk'))) return false;
     await g.tap('KeyE');
     return g.waitFor(`!!window.__dev.session().debug.puzzle(${JSON.stringify(id)})?.state()?.open`, 4000);
   };
@@ -86,8 +87,10 @@ export const letters: Solver = async (ctx) => {
     if (!st.open) {
       if (++opens > 4) break;
       // Right after Pell's talk the desk can't take E yet: clear what's showing and try again.
-      if (!(await openDesk())) await d.run(`${puzzle.name} wait`, () => false, 2500);
-      else if (mode === 'hint' && opens === 1) {
+      if (!(await openDesk())) {
+        await d.settle(`${puzzle.name} desk`, 20_000);
+        await g.wait(1000);
+      } else if (mode === 'hint' && opens === 1) {
         await g.tap('KeyQ');
         await g.wait(600);
       }

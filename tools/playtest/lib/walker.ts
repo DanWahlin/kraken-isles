@@ -399,7 +399,12 @@ async function unstuck(g: Game, p: WalkProbe): Promise<string> {
     try {
       await button.first().click({ timeout: 4000 });
     } catch {
-      await g.tap('Escape');
+      // Escape toggles the menu: close it only while it's showing, so it isn't left open.
+      const paused = g.page.getByText('Paused', { exact: true });
+      for (let i = 0; i < 4 && (await paused.isVisible().catch(() => false)); i++) {
+        await g.tap('Escape');
+        await g.wait(500);
+      }
       return 'gave up';
     }
   }

@@ -44,6 +44,8 @@ export interface SailOptions {
   /** Plays out a talk or a card that takes the screen. */
   busy?: () => Promise<void>;
   ms?: number;
+  /** A time-out is a note, not a failure (the caller has another way there). */
+  soft?: boolean;
 }
 
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -143,10 +145,9 @@ export async function sail(g: Game, island: string, opts: SailOptions): Promise<
       }
       if (!limit) limit = Math.max(90_000, (p.leg.length / 4) * 1000 * 2 + 60_000);
       if (Date.now() - t0 > limit) {
-        g.report.fail(
-          island,
-          `sail to ${opts.label}: not there after ${Math.round(limit / 1000)} s (${p.leg.length.toFixed(0)} m to go at (${p.x.toFixed(0)}, ${p.z.toFixed(0)}))`,
-        );
+        const why = `sail to ${opts.label}: not there after ${Math.round(limit / 1000)} s (${p.leg.length.toFixed(0)} m to go at (${p.x.toFixed(0)}, ${p.z.toFixed(0)}))`;
+        if (opts.soft) g.report.note(why);
+        else g.report.fail(island, why);
         await g.shot(`adrift-${opts.label}`);
         return false;
       }

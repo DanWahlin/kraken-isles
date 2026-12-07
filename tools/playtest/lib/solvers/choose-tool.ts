@@ -121,6 +121,7 @@ async function nearBuoy(g: Game): Promise<boolean> {
       dock: false,
       until: (p) => !!p.prompt && Math.hypot(p.x - mark.x, p.z - mark.z) < NEAR_BUOY + 10,
       ms: 180_000,
+      soft: true,
     });
   }
   const { dx, dz } = mark;
@@ -199,7 +200,15 @@ export const helms: Solver = async (ctx) => {
         hinted = true;
         if (!(await hintToBuoy(ctx, id))) g.report.note(`${puzzle.name}: the third hint didn't sail her up`);
       }
-      if (!(await atBuoy(g)) && !(await nearBuoy(g))) {
+      let there = (await atBuoy(g)) || (await nearBuoy(g));
+      // Can't make it under sail (mark 1 lies upwind of the harbour mouth): ask Wingman, as a
+      // stuck player would, until the crew sails her up.
+      if (!there && g.real && !hinted) {
+        hinted = true;
+        g.report.note(`${puzzle.name}: couldn't sail to the buoy; took Wingman's third hint`);
+        there = (await hintToBuoy(ctx, id)) && (await atBuoy(g));
+      }
+      if (!there) {
         g.report.fail(isle.id, `${puzzle.name}: no prompt at the next buoy`);
         return force(ctx);
       }
