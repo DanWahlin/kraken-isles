@@ -8,12 +8,12 @@ import type { Game } from './game';
 import { windAt } from '../../../src/world/wind';
 
 /** Where the wind comes from (a heading; the game's wind never changes direction). */
-const WIND_FROM = (() => {
+export const WIND_FROM = (() => {
   const w = windAt(0, 0, 0, [0, 0]);
   return Math.atan2(-w[0]!, -w[1]!);
 })();
 /** Close-hauled: the no-go zone's 40° (the sail model and the HUD's wedge) and a margin. */
-const CLOSE_HAULED = (55 * Math.PI) / 180;
+export const CLOSE_HAULED = (55 * Math.PI) / 180;
 
 export interface ShipProbe {
   mode: string;

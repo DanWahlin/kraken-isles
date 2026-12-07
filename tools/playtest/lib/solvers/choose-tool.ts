@@ -8,7 +8,7 @@ import { board, quiet, targetsFor, use } from '../act';
 import type { Game } from '../game';
 import { askHints, followThrough, force, hooksOf, standBy, stillOwned, tick } from './common';
 import type { SolveContext, Solver } from './types';
-import { sail } from '../helm';
+import { CLOSE_HAULED, sail, WIND_FROM } from '../helm';
 
 type Spot = { x: number; y: number; z: number };
 type WordsState = { running: boolean; job: number; right: 'tube' | 'hatch' };
@@ -114,6 +114,11 @@ async function nearBuoy(g: Game): Promise<boolean> {
   const mark = await buoy(g);
   if (!mark) return false;
   if (g.real) {
+    // Dead upwind (mark 1 from the berth): a first-timer can't sail straight there, and tacking in
+    // the harbour mouth gets her nowhere; the caller asks Wingman instead.
+    const bearing = Math.atan2(-mark.dx, -mark.dz) - WIND_FROM;
+    const off = Math.atan2(Math.sin(bearing), Math.cos(bearing));
+    if (Math.abs(off) < CLOSE_HAULED) return false;
     // Sail up to it with the helm until its prompt shows.
     return sail(g, g.report.at, {
       label: 'the next buoy',
@@ -205,7 +210,9 @@ export const helms: Solver = async (ctx) => {
       // stuck player would, until the crew sails her up.
       if (!there && g.real && !hinted) {
         hinted = true;
-        g.report.note(`${puzzle.name}: couldn't sail to the buoy; took Wingman's third hint`);
+        g.report.note(
+          `${puzzle.name}: the buoy lies upwind or out of reach under sail; took Wingman's third hint`,
+        );
         there = (await hintToBuoy(ctx, id)) && (await atBuoy(g));
       }
       if (!there) {
