@@ -5,6 +5,15 @@
  * stuck fast it takes the game's Unstuck. A battle that starts on the way is handed to `battle`.
  */
 import type { Game } from './game';
+import { windAt } from '../../../src/world/wind';
+
+/** Where the wind comes from (a heading; the game's wind never changes direction). */
+const WIND_FROM = (() => {
+  const w = windAt(0, 0, 0, [0, 0]);
+  return Math.atan2(-w[0]!, -w[1]!);
+})();
+/** Close-hauled: the no-go zone's 40° (the sail model and the HUD's wedge) and a margin. */
+const CLOSE_HAULED = (55 * Math.PI) / 180;
 
 export interface ShipProbe {
   mode: string;
@@ -91,8 +100,9 @@ export async function sail(g: Game, island: string, opts: SailOptions): Promise<
   let limit = opts.ms ?? 0;
   let key: string | null = null;
   let slowSince = 0;
-  let tackUntil = 0;
-  let tackSide = 1;
+  let recoverUntil = 0;
+  let tackAt = 0;
+  let tackSide = 0;
   let best = Infinity;
   let bestAt = Date.now();
   let docking = 0;
@@ -164,23 +174,31 @@ export async function sail(g: Game, island: string, opts: SailOptions): Promise<
         best = p.leg.length;
         bestAt = Date.now();
       }
-      // Head to wind and stopped: bear away 60° off the course on one side (a stopped ship still turns,
-      // slowly), sail that heading a while, then come back on course; the next tack takes the other side.
+      // Upwind (the course inside the no-go zone and a margin), sail close-hauled on the tack nearest
+      // the course, and go about when that tack stops gaining. Stopped (in irons, or against
+      // something), bear away to a beam reach for a while to get her moving again.
       if (p.speed < 0.8 && p.trim > 0.5) slowSince ||= Date.now();
       else slowSince = 0;
       const now = Date.now();
       const want = Math.atan2(p.leg.x - p.x, p.leg.z - p.z);
-      if (
-        now >= tackUntil &&
-        ((slowSince && now - slowSince > 6000) || (now - bestAt > 25_000 && now > tackUntil + 10_000))
-      ) {
-        tackUntil = now + 20_000;
-        tackSide = -tackSide;
+      const off = wrap(want - WIND_FROM);
+      const upwind = Math.abs(off) < CLOSE_HAULED;
+      if (!upwind || !tackSide) tackSide = off >= 0 ? 1 : -1;
+      const stalled = slowSince && now - slowSince > 6000;
+      const stale = now - bestAt > 25_000;
+      if (now >= recoverUntil && (stalled || (stale && !upwind))) {
+        recoverUntil = now + 12_000;
         slowSince = 0;
+        bestAt = now;
+        g.act('bear away', { side: tackSide });
+      } else if (upwind && stale && now - tackAt > 20_000) {
+        tackSide = -tackSide;
+        tackAt = now;
         bestAt = now;
         g.act('tack', { side: tackSide });
       }
-      const course = now < tackUntil ? want + tackSide * (Math.PI / 3) : want;
+      let course = upwind ? WIND_FROM + tackSide * CLOSE_HAULED : want;
+      if (now < recoverUntil) course = WIND_FROM + tackSide * (Math.PI / 2);
       const d = wrap(course - p.heading);
       await steer(Math.abs(d) < 0.08 ? null : d > 0 ? 'KeyA' : 'KeyD');
       if (p.trim < 0.6) await trimUp(g);
