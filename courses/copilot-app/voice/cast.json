@@ -32,8 +32,8 @@
       "fallbackVoice": "en-GB-OllieMultilingualNeural"
     },
     "Bo": {
-      "voice": "en-GB-Ryan:DragonHDLatestNeural",
-      "fallbackVoice": "en-GB-RyanNeural"
+      "tts": "elevenlabs",
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     "Juno": {
       "tts": "elevenlabs",

@@ -5,6 +5,7 @@ import type { Solver } from './types';
 import { goTo } from '../walker';
 
 type Rack = { x: number; z: number; h?: number; heading?: number };
+const RACK = 'gear:rack';
 type RackState = { intro: boolean; next: number; staleShown: boolean; signedIn: boolean };
 
 /**
@@ -27,11 +28,13 @@ export const gear: Solver = async (ctx) => {
       g.report.fail(isle.id, `${puzzle.name}: no rack spot`);
       return force(ctx);
     }
-    await goTo(g, isle.id, rack.x, rack.z, rack.h ?? rack.heading, undefined, 'the gear rack', (f) => !!f);
+    // Bo stands beside his rack: only the rack's own focus will do.
+    const atRack = (f: string | null) => f === RACK;
+    await goTo(g, isle.id, rack.x, rack.z, rack.h ?? rack.heading, undefined, 'the gear rack', atRack);
     const h = rack.h ?? rack.heading ?? (await g.state()).heading;
     await g.look(h + 0.3, 0.2);
     await g.wait(400);
-    if (!(await g.state()).focus && !(await standBy(g, rack.x, rack.z, (f) => !!f))) {
+    if (!atRack((await g.state()).focus) && !(await standBy(g, rack.x, rack.z, atRack))) {
       g.report.fail(isle.id, `${puzzle.name}: the rack never takes focus`);
       return force(ctx);
     }

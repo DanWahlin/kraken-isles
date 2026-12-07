@@ -5,118 +5,113 @@
   "words": [
     {
       "word": "Your",
-      "start": 0.07,
-      "end": 0.23
+      "start": 0,
+      "end": 0.13
     },
     {
       "word": "project",
-      "start": 0.23,
-      "end": 0.63
+      "start": 0.13,
+      "end": 0.533
     },
     {
       "word": "shows",
-      "start": 0.63,
-      "end": 0.99
+      "start": 0.533,
+      "end": 0.84
     },
     {
       "word": "under",
-      "start": 0.99,
-      "end": 1.23
+      "start": 0.84,
+      "end": 1.102
     },
     {
       "word": "Sessions",
-      "start": 1.23,
-      "end": 2.19
+      "start": 1.102,
+      "end": 1.984
     },
     {
       "word": "Good",
-      "start": 2.19,
-      "end": 2.989
+      "start": 1.984,
+      "end": 2.32
     },
     {
       "word": "Point",
-      "start": 2.989,
-      "end": 3.349
+      "start": 2.32,
+      "end": 2.773
     },
     {
       "word": "to",
-      "start": 3.349,
-      "end": 3.51
+      "start": 2.773,
+      "end": 2.933
     },
     {
       "word": "it",
-      "start": 3.51,
-      "end": 3.63
+      "start": 2.933,
+      "end": 3.4
     },
     {
       "word": "and",
-      "start": 3.63,
-      "end": 3.829
+      "start": 3.4,
+      "end": 3.554
     },
     {
       "word": "select",
-      "start": 3.829,
-      "end": 4.11
+      "start": 3.554,
+      "end": 3.8
     },
     {
       "word": "the",
-      "start": 4.11,
-      "end": 4.23
-    },
-    {
-      "word": "plus",
-      "start": 4.23,
-      "end": 4.55
+      "start": 3.8,
+      "end": 4.336
     },
     {
       "word": "that",
-      "start": 4.55,
-      "end": 4.71
+      "start": 4.336,
+      "end": 4.46
     },
     {
       "word": "appears",
-      "start": 4.71,
-      "end": 5.11
+      "start": 4.46,
+      "end": 4.928
     },
     {
       "word": "next",
-      "start": 5.11,
-      "end": 5.39
+      "start": 4.928,
+      "end": 5.173
     },
     {
       "word": "to",
-      "start": 5.39,
-      "end": 5.51
+      "start": 5.173,
+      "end": 5.307
     },
     {
       "word": "it",
-      "start": 5.51,
-      "end": 5.79
+      "start": 5.307,
+      "end": 5.44
     },
     {
       "word": "to",
-      "start": 5.79,
-      "end": 5.91
+      "start": 5.44,
+      "end": 5.667
     },
     {
       "word": "start",
-      "start": 5.91,
-      "end": 6.23
+      "start": 5.667,
+      "end": 6.04
     },
     {
       "word": "a",
-      "start": 6.23,
-      "end": 6.31
+      "start": 6.04,
+      "end": 6.14
     },
     {
       "word": "project",
-      "start": 6.31,
-      "end": 6.71
+      "start": 6.14,
+      "end": 6.61
     },
     {
       "word": "session",
-      "start": 6.71,
-      "end": 6.96
+      "start": 6.61,
+      "end": 6.86
     }
   ]
 }

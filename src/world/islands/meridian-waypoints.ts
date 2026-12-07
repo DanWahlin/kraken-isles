@@ -31,6 +31,8 @@ export const MERIDIAN_WAYS: IslandWays = {
       { id: 'stair.top', x: 732, y: 28.6, z: -947.8 },
       { id: 'top.lane', x: 739, y: 28.6, z: -947.8 },
       { id: 'lift.top', x: 801, y: 40.4, z: -781 },
+      // South of the lift, so the way on keeps clear of the narrow strip behind the Hall of Records' cabinets.
+      { id: 'lift.apron', x: 800.5, y: 40, z: -787 },
       { id: 'bluff.w', x: 795, y: 40, z: -808 },
       { id: 'bluff.e', x: 816, y: 40, z: -799 },
     ],
@@ -53,9 +55,10 @@ export const MERIDIAN_WAYS: IslandWays = {
       ['lane.stair', 'stair.top'],
       ['stair.top', 'top.lane'],
       ['lift.bottom', 'lift.top', 'ride'],
-      ['lift.top', 'bluff.w'],
+      ['lift.top', 'lift.apron'],
+      ['lift.apron', 'bluff.w'],
+      ['lift.apron', 'bluff.e'],
       ['bluff.w', 'bluff.e'],
-      ['bluff.e', 'lift.top'],
     ],
   },
   sea: {

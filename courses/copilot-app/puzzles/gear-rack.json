@@ -83,8 +83,7 @@
         "quiz": "S0.1"
       },
       {
-        "text": "Here's a repair ticket from a spare kit. Read what each check printed, and tell me what to fix.",
-        "speaker": "Bo"
+        "say": "bo.gear.ticket"
       },
       {
         "quiz": "S0.6"

@@ -1,0 +1,102 @@
+{
+  "id": "bo.gear.ticket",
+  "speaker": "Bo",
+  "text": "Here's a repair ticket from a spare kit. Read what each check printed, and tell me what to fix.",
+  "words": [
+    {
+      "word": "Here's",
+      "start": 0,
+      "end": 0.28
+    },
+    {
+      "word": "a",
+      "start": 0.28,
+      "end": 0.377
+    },
+    {
+      "word": "repair",
+      "start": 0.377,
+      "end": 0.777
+    },
+    {
+      "word": "ticket",
+      "start": 0.777,
+      "end": 1.152
+    },
+    {
+      "word": "from",
+      "start": 1.152,
+      "end": 1.32
+    },
+    {
+      "word": "a",
+      "start": 1.32,
+      "end": 1.427
+    },
+    {
+      "word": "spare",
+      "start": 1.427,
+      "end": 1.86
+    },
+    {
+      "word": "kit",
+      "start": 1.86,
+      "end": 2.48
+    },
+    {
+      "word": "Read",
+      "start": 2.48,
+      "end": 3.152
+    },
+    {
+      "word": "what",
+      "start": 3.152,
+      "end": 3.328
+    },
+    {
+      "word": "each",
+      "start": 3.328,
+      "end": 3.587
+    },
+    {
+      "word": "check",
+      "start": 3.587,
+      "end": 3.99
+    },
+    {
+      "word": "printed",
+      "start": 3.99,
+      "end": 4.74
+    },
+    {
+      "word": "and",
+      "start": 4.74,
+      "end": 4.864
+    },
+    {
+      "word": "tell",
+      "start": 4.864,
+      "end": 5.173
+    },
+    {
+      "word": "me",
+      "start": 5.173,
+      "end": 5.312
+    },
+    {
+      "word": "what",
+      "start": 5.312,
+      "end": 5.467
+    },
+    {
+      "word": "to",
+      "start": 5.467,
+      "end": 5.64
+    },
+    {
+      "word": "fix",
+      "start": 5.64,
+      "end": 5.89
+    }
+  ]
+}

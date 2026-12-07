@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T21:07:29.785Z",
+  "generatedAt": "2026-12-07T17:42:25.184Z",
   "generator": "Rhubarb Lip Sync 1.14.0",
   "scope": "Every voiced islander (not Wingman)",
   "lines": {
@@ -423,97 +423,95 @@
       "v": "XCBCEBCBCXBEFBABCBABCBCBX"
     },
     "bo.deck.01": {
-      "h": "c9256d387b4938a2",
+      "h": "5256436c83272ee0",
       "e": "neutral",
       "t": [
-        0, 3, 4, 4, 10, 7, 6, 7, 7, 21, 7, 14, 14, 28, 7, 7, 21, 14, 27, 14, 21, 14, 37, 12, 7, 6, 28, 35, 7,
-        7, 7, 7, 8, 19, 7, 21, 8, 35, 14, 21, 29, 14, 7, 14, 7, 7, 12, 7, 6, 7, 7, 14, 7, 14, 7, 18
+        0, 5, 8, 11, 7, 7, 7, 7, 14, 7, 14, 28, 7, 74, 29, 16, 8, 12, 7, 28, 43, 10, 21, 7, 14, 8, 21, 7, 21,
+        8, 40, 14, 21, 7, 28, 7, 28, 14, 14, 7, 6, 7, 7, 14, 14, 21, 7
       ],
-      "v": "XCEABDBCBEFCBCBCBXBFBXAEBFBCHCBAHCBABCFBFBDBCABDBCBCBCX"
+      "v": "XFABDBCBEFBCBFBAEBFBCBHBAHCBABCFBFBDBABDBCBCBX"
     },
     "bo.deck.02": {
-      "h": "11b4edeefb72a26d",
+      "h": "de66f9fb37230f57",
       "e": "concerned",
       "t": [
-        0, 3, 19, 18, 6, 6, 14, 7, 7, 8, 16, 21, 7, 7, 7, 8, 11, 14, 7, 14, 16, 2, 8, 8, 7, 15, 4, 26, 52, 13,
-        7, 7, 28, 14, 7, 7, 7, 8, 10, 14, 18, 47, 7, 14, 28, 7, 14, 14, 16
+        0, 7, 17, 7, 7, 14, 7, 7, 8, 17, 42, 14, 7, 8, 20, 14, 7, 7, 15, 4, 4, 7, 6, 8, 15, 7, 28, 17, 9, 28,
+        7, 21, 7, 35, 7, 7, 8, 14, 56, 14, 14, 7, 14, 21, 7, 14, 56, 2
       ],
-      "v": "XCEBCFECACBHBCABHCBABABADCBXBEFBCBCBADBXBEFBGEBX"
+      "v": "XCECFECACBEFABEFCABDABADCBXBEFBCBCBADBCBEFBGEBX"
     },
     "bo.deck.03": {
-      "h": "a717163bc275a016",
+      "h": "2434bacc8a9ca92b",
       "e": "concerned",
       "t": [
-        0, 3, 4, 11, 7, 28, 14, 14, 12, 5, 5, 8, 10, 28, 7, 28, 7, 14, 14, 36, 16, 7, 7, 8, 18, 21, 7, 28, 7,
-        7, 21, 19, 14, 7, 8, 12, 7, 8, 10, 7, 7, 7, 14, 7, 7, 21, 15, 7, 7, 14, 14, 7, 7, 21, 7, 14, 7, 14,
-        35, 14
+        0, 11, 13, 7, 7, 28, 7, 7, 15, 6, 5, 10, 21, 28, 7, 21, 14, 21, 35, 28, 7, 7, 8, 20, 56, 7, 28, 40,
+        13, 8, 8, 14, 8, 7, 7, 14, 7, 7, 7, 7, 14, 14, 23, 16, 7, 14, 14, 7, 35, 14, 7, 28, 4
       ],
-      "v": "XBCBCBEABDAFBCBCBCXBECACBGBGBFBCBABDAHCGBGEFEBCBEFBCBCBGCBX"
+      "v": "XCBCBEBABDAFBCBCBXBECACBGFXCABEAHCBGEFBEBXBEFBCBGCBX"
     },
     "bo.deck.rack": {
-      "h": "9b79358bba3c3954",
+      "h": "b3eefb15c83a320e",
       "e": "neutral",
       "t": [
-        0, 3, 8, 7, 7, 14, 8, 4, 18, 63, 6, 12, 7, 7, 6, 6, 8, 15, 8, 6, 12, 14, 28, 7, 21, 7, 7, 7, 7, 28,
-        28, 14, 8, 15, 7, 17
+        0, 3, 6, 5, 28, 9, 15, 21, 54, 6, 6, 14, 7, 6, 6, 8, 18, 9, 5, 19, 7, 37, 11, 28, 7, 7, 7, 7, 49, 40,
+        21, 8, 13, 1
       ],
-      "v": "XBCBCACBXBCBCACAFACBCBFBCBCEFBEACHX"
+      "v": "XBCBACBXBCBCACAFACBCBFBCBCEFBEABX"
     },
     "bo.gear.brief.01": {
-      "h": "770679abf358c9d8",
+      "h": "dafa78cd5ef5828c",
       "e": "neutral",
       "t": [
-        0, 3, 14, 24, 6, 12, 20, 8, 21, 38, 8, 8, 16, 14, 32, 12, 14, 14, 7, 7, 8, 30, 7, 14, 14, 8, 29, 21,
-        8, 38, 16, 54, 9, 7, 28, 50, 11, 7, 7, 7, 8, 19, 7, 38, 7, 13, 7, 7, 21, 8, 19, 7, 13
+        0, 8, 12, 28, 7, 7, 49, 46, 9, 9, 19, 5, 25, 28, 7, 7, 21, 7, 7, 8, 26, 18, 5, 5, 8, 41, 28, 8, 16, 7,
+        21, 40, 16, 14, 7, 7, 21, 47, 10, 7, 7, 7, 14, 8, 15, 14, 36, 6, 13, 14, 28, 8, 25, 8
       ],
-      "v": "XCBCEFEHBEACGFBCDCBACHBCABEACAXCECABHCBAHCBCBCBEACHX"
+      "v": "XCBCEFBEACEFBCBEFBACHCBABEACBCABCEBCABCHCBAHCBCBCEABX"
     },
     "bo.gear.brief.02": {
-      "h": "f5a1212b97333f44",
+      "h": "2525ba6a60132844",
       "e": "neutral",
       "t": [
-        0, 1, 8, 8, 10, 5, 8, 16, 28, 14, 60, 6, 5, 49, 21, 7, 10, 7, 13, 14, 21, 14, 28, 28, 7, 12, 53, 15,
-        14, 8, 35, 7, 14, 7, 28, 10, 18, 16
+        0, 1, 14, 8, 14, 91, 32, 84, 7, 21, 7, 8, 5, 11, 14, 21, 19, 5, 60, 7, 32, 39, 21, 8, 32, 14, 14, 21,
+        35, 14, 8, 5
       ],
-      "v": "XBADCABCBXBCBECACBCBFCDBAXBFABGEBCAEX"
+      "v": "XCACBXBCECACBCBFECBABFABCGEBABX"
     },
     "bo.gear.lts": {
-      "h": "452e0ffd4e1b5c5c",
+      "h": "5ccabb3945cbd6ee",
       "e": "neutral",
       "t": [
-        0, 3, 14, 7, 7, 14, 7, 7, 14, 8, 21, 9, 6, 20, 31, 14, 21, 7, 7, 7, 14, 14, 21, 14, 7, 7, 7, 14, 7, 7,
-        7, 7, 7, 14, 21, 7, 7, 14, 7, 14, 7, 7, 7, 7, 8, 23, 21, 14
+        0, 4, 18, 7, 7, 7, 14, 7, 14, 8, 23, 9, 6, 27, 51, 18, 56, 12, 23, 14, 7, 21, 7, 21, 21, 7, 14, 7, 7,
+        7, 14, 14, 14, 21, 10, 22, 7, 21, 14, 7, 7, 7, 7, 8, 18, 28, 1
       ],
-      "v": "XBCBGEBCACABCXBEFBCBCBCBGEBCECBCEBCBCBCECEBACBX"
+      "v": "XBCBGEBCACABCXBECBCHBCBCBCECBCEFEFBCBCECEBACBX"
     },
     "bo.gear.brief.03": {
-      "h": "43da6504dc911eea",
+      "h": "4370cba6991b4be9",
       "e": "concerned",
       "t": [
-        0, 3, 6, 6, 14, 8, 11, 14, 8, 33, 21, 22, 21, 14, 7, 14, 27, 8, 21, 44, 11, 7, 7, 7, 7, 7, 7, 14, 7,
-        14, 8, 16, 14, 14, 7, 14, 42, 21, 7, 7, 21, 7, 21, 6, 6, 8, 21, 7, 7, 7, 28, 25, 5, 11, 7, 14, 14, 7,
-        14, 42, 12
+        0, 7, 7, 6, 14, 8, 13, 7, 7, 8, 41, 21, 20, 21, 35, 7, 35, 35, 14, 8, 7, 7, 7, 7, 7, 7, 7, 14, 21, 8,
+        24, 35, 32, 23, 14, 7, 7, 21, 7, 22, 6, 6, 8, 21, 7, 14, 49, 17, 6, 20, 35, 7, 14, 35, 5
       ],
-      "v": "XBCBACBABXBEBCBFEHXBGCEBCGEBCAEBEFEBEBCEBEABAEBGEBXBCBCBCBCX"
+      "v": "XBGCADCBABXBEBCFBXBGCEBCBGEBABECBEBCEBEABAEBEBXBCBCBCX"
     },
     "bo.gear.checked.02": {
-      "h": "888d52e90d8f3360",
+      "h": "1f09c923ccb37850",
       "e": "neutral",
       "t": [
-        0, 3, 7, 6, 8, 9, 35, 49, 23, 14, 8, 31, 7, 7, 14, 7, 14, 21, 7, 14, 21, 7, 42, 12, 21, 8, 11, 7, 24,
-        51, 6, 5, 42, 7, 21, 21, 14, 14, 7, 21, 7, 7, 7, 8, 42, 14, 7, 7, 21, 21, 7, 14, 14, 35, 14, 21, 7, 7,
-        19
+        0, 3, 8, 7, 8, 8, 42, 38, 24, 10, 4, 10, 28, 7, 7, 19, 5, 19, 11, 35, 7, 21, 14, 14, 52, 7, 13, 21, 8,
+        14, 7, 39, 12, 12, 10, 33, 7, 27, 7, 21, 21, 21, 14, 7, 21, 21, 20, 11, 8, 13, 21, 21, 7, 7, 21, 28,
+        7, 21, 14, 21, 7, 7, 21, 14, 14, 7, 14
       ],
-      "v": "XFCAEBXBCABCHDBCBEFBCBABABCAXBCBCBEBCBCBCBAFBEFBCEBEFGECBX"
+      "v": "XFBAEBXBDCABCHDCBCBEFBCBCABABCABXBDCBCBEBCBCBXBACFBEFBCEBEFBCEGECB"
     },
     "bo.signed.02": {
-      "h": "b9ebbf0543ad0a19",
+      "h": "ea5c80985ef00839",
       "e": "neutral",
       "t": [
-        0, 4, 4, 49, 15, 14, 7, 49, 7, 14, 14, 21, 47, 13, 21, 10, 33, 7, 22, 3, 8, 10, 5, 18, 14, 35, 10, 10,
-        21, 21, 43, 45, 28, 11, 11, 21, 7, 21, 7, 21, 14, 7, 13
+        0, 5, 7, 14, 21, 7, 31, 7, 13, 42, 7, 14, 7, 14, 54, 21, 46, 13, 37, 7, 21, 8, 30, 15, 5, 18, 28, 21,
+        15, 7, 21, 21, 54, 74, 12, 36, 9, 21, 49, 29
       ],
-      "v": "BCBXBEBCBCBXCBABCBABABCBCAGEBXBEABHCEBHCBX"
+      "v": "XBCBCBCFBCBCBXCBABCBABABCBCAGEBXBABCEBX"
     },
     "juno.brief.01": {
       "h": "441bc62f3157025b",
@@ -6729,6 +6727,15 @@
         14, 14, 7, 21, 7, 14, 7, 35, 61, 14, 7, 7, 7, 14, 21
       ],
       "v": "XBCBFCBCAFCBCBCBCABCBADCBFBFBCHGEFCECBCECBEX"
+    },
+    "bo.gear.ticket": {
+      "h": "124a1f44ba3f48f5",
+      "e": "neutral",
+      "t": [
+        0, 9, 35, 8, 21, 21, 14, 21, 8, 11, 8, 18, 49, 61, 31, 14, 56, 7, 7, 9, 50, 26, 14, 14, 7, 8, 8, 28,
+        14, 42, 5
+      ],
+      "v": "XBACBCBABACBXBFBCBABXBCHABFGBX"
     }
   }
 }
