@@ -164,24 +164,24 @@ export async function sail(g: Game, island: string, opts: SailOptions): Promise<
         best = p.leg.length;
         bestAt = Date.now();
       }
-      // Head to wind and stopped: bear away for a while, then come back on course.
+      // Head to wind and stopped: bear away 60° off the course on one side (a stopped ship still turns,
+      // slowly), sail that heading a while, then come back on course; the next tack takes the other side.
       if (p.speed < 0.8 && p.trim > 0.5) slowSince ||= Date.now();
       else slowSince = 0;
       const now = Date.now();
-      if ((slowSince && now - slowSince > 6000) || (now - bestAt > 25_000 && now > tackUntil + 10_000)) {
-        tackUntil = now + 7000;
+      const want = Math.atan2(p.leg.x - p.x, p.leg.z - p.z);
+      if (
+        now >= tackUntil &&
+        ((slowSince && now - slowSince > 6000) || (now - bestAt > 25_000 && now > tackUntil + 10_000))
+      ) {
+        tackUntil = now + 20_000;
         tackSide = -tackSide;
         slowSince = 0;
         bestAt = now;
         g.act('tack', { side: tackSide });
       }
-      if (now < tackUntil) {
-        await steer(tackSide > 0 ? 'KeyA' : 'KeyD');
-        await g.wait(150);
-        continue;
-      }
-      const want = Math.atan2(p.leg.x - p.x, p.leg.z - p.z);
-      const d = wrap(want - p.heading);
+      const course = now < tackUntil ? want + tackSide * (Math.PI / 3) : want;
+      const d = wrap(course - p.heading);
       await steer(Math.abs(d) < 0.08 ? null : d > 0 ? 'KeyA' : 'KeyD');
       if (p.trim < 0.6) await trimUp(g);
       await g.wait(150);

@@ -84,8 +84,10 @@ export const letters: Solver = async (ctx) => {
     const st = await state();
     if (!st || st.solved) break;
     if (!st.open) {
-      if (++opens > 3 || !(await openDesk())) break;
-      if (mode === 'hint' && opens === 1) {
+      if (++opens > 4) break;
+      // Right after Pell's talk the desk can't take E yet: clear what's showing and try again.
+      if (!(await openDesk())) await d.run(`${puzzle.name} wait`, () => false, 2500);
+      else if (mode === 'hint' && opens === 1) {
         await g.tap('KeyQ');
         await g.wait(600);
       }
