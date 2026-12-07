@@ -50,6 +50,11 @@ export async function padMenus(g: Game): Promise<boolean> {
     if (!(await expectScreen(g, want, `A on ${label.source}`))) return false;
     await g.shot(`pad-${want}`);
     await g.padPress(PAD.B);
+    // A press the menu missed (headless frames can stall around a screenshot): a player presses again.
+    if (!(await g.waitFor(`window.__flow.getState().screen === 'title'`, 3000))) {
+      g.report.note(`pad: B on ${want} needed a second press`);
+      await g.padPress(PAD.B);
+    }
     if (!(await expectScreen(g, 'title', `B on ${want}`))) return false;
   }
   if (!(await focusOn(g, /^New Voyage/))) {
