@@ -9,6 +9,7 @@ import type { Game } from '../game';
 import { askHints, followThrough, force, hooksOf, standBy, stillOwned, tick } from './common';
 import type { SolveContext, Solver } from './types';
 import { CLOSE_HAULED, sail, WIND_FROM } from '../helm';
+import { TAKE_RANGE } from '../../../../src/world/sites/helms-logic';
 
 type Spot = { x: number; y: number; z: number };
 type WordsState = { running: boolean; job: number; right: 'tube' | 'hatch' };
@@ -106,7 +107,7 @@ async function buoy(g: Game): Promise<{ x: number; z: number; dx: number; dz: nu
 /** True when the ship is in the buoy's reach and its prompt shows (E there hears the order, never docks). */
 async function atBuoy(g: Game): Promise<boolean> {
   const b = await buoy(g);
-  return !!b && b.far < NEAR_BUOY + 10 && !!(await g.prompt());
+  return !!b && b.far <= TAKE_RANGE && !!(await g.prompt());
 }
 
 /** Sets the ship short of the next buoy, facing it (the sea's teleport), and waits for its prompt. */
@@ -124,7 +125,7 @@ async function nearBuoy(g: Game): Promise<boolean> {
       label: 'the next buoy',
       to: { x: mark.x, z: mark.z },
       dock: false,
-      until: (p) => !!p.prompt && Math.hypot(p.x - mark.x, p.z - mark.z) < NEAR_BUOY + 10,
+      until: (p) => !!p.prompt && Math.hypot(p.x - mark.x, p.z - mark.z) <= TAKE_RANGE,
       ms: 180_000,
       soft: true,
     });
