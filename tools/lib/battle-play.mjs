@@ -62,7 +62,16 @@ export function rightIndex(page, S, wave) {
 export async function answerQuestion(page, S, wave, { wrong = false, hands = keyboardHands(page) } = {}) {
   const right = await rightIndex(page, S, wave);
   const pick = wrong ? (right === 0 ? 1 : 0) : right;
-  for (let k = 0; k < pick; k++) await hands.tap('ArrowDown');
+  // As a player does, watch the highlight: arrow to the answer from wherever the focus is.
+  const focused = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.bh-options .bh-choice')].indexOf(document.activeElement),
+    );
+  for (let k = 0; k < 10; k++) {
+    const at = await focused();
+    if (at === pick) break;
+    await hands.tap(at >= 0 && at > pick ? 'ArrowUp' : 'ArrowDown');
+  }
   await hands.press('KeyE');
   await page.waitForTimeout(700);
   return !!(await page.$('.bh-choice.right'));
