@@ -165,6 +165,8 @@ export const helms: Solver = async (ctx) => {
   const wronged = new Set<string>();
   const t0 = Date.now();
   let hinted = false;
+  /** The buoys (by how many runs were done) the crew was asked to sail her up to. */
+  const crewTo = new Set<number>();
   for (;;) {
     tick(ctx);
     const s = await state();
@@ -208,8 +210,8 @@ export const helms: Solver = async (ctx) => {
       let there = (await atBuoy(g)) || (await nearBuoy(g));
       // Can't make it under sail (mark 1 lies upwind of the harbour mouth): ask Wingman, as a
       // stuck player would, until the crew sails her up.
-      if (!there && g.real && !hinted) {
-        hinted = true;
+      if (!there && g.real && !crewTo.has(s.done.length)) {
+        crewTo.add(s.done.length);
         g.report.note(
           `${puzzle.name}: the buoy lies upwind or out of reach under sail; took Wingman's third hint`,
         );
