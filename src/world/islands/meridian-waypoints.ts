@@ -2,9 +2,10 @@ import type { IslandWays } from './waypoints';
 
 /**
  * Port Meridian's routes for the compass (src/game/wayfinding/): the east arm from the berth, the
- * quay round the harbour to the shipyard, the stair street up to the plaza and the tavern, and the
- * cliff lift (a ride) up to the citadel bluff. At sea: the coast round the island with the harbour
- * left open, the mole and the east arm walling it, and a lane in through the mouth to the berth.
+ * quay round the harbour to the shipyard, the stair street up to the plaza and the tavern, the town's
+ * stairs up the terraces behind it, and the cliff lift (a ride) up to the citadel bluff. At sea: the
+ * coast round the island with the harbour left open, the mole and the east arm walling it, and a
+ * lane in through the mouth to the berth.
  */
 export const MERIDIAN_WAYS: IslandWays = {
   walk: {
@@ -23,6 +24,12 @@ export const MERIDIAN_WAYS: IslandWays = {
       { id: 'plaza.w', x: 643, y: 7, z: -782 },
       { id: 'tavern.steps', x: 631, y: 7, z: -780.5 },
       { id: 'tavern', x: 624, y: 7, z: -784 },
+      // Up the plaza's east rim stair to the terrace lane, along it, and up the town's stair street.
+      { id: 'rim.e.foot', x: 676, y: 7, z: -821 },
+      { id: 'rim.e.top', x: 676, y: 10.8, z: -836 },
+      { id: 'lane.stair', x: 732, y: 10.8, z: -839.8 },
+      { id: 'stair.top', x: 732, y: 28.6, z: -947.8 },
+      { id: 'top.lane', x: 739, y: 28.6, z: -947.8 },
       { id: 'lift.top', x: 801, y: 40.4, z: -781 },
       { id: 'bluff.w', x: 795, y: 40, z: -808 },
       { id: 'bluff.e', x: 816, y: 40, z: -799 },
@@ -40,6 +47,11 @@ export const MERIDIAN_WAYS: IslandWays = {
       ['plaza', 'plaza.w'],
       ['plaza.w', 'tavern.steps'],
       ['tavern.steps', 'tavern'],
+      ['plaza', 'rim.e.foot'],
+      ['rim.e.foot', 'rim.e.top'],
+      ['rim.e.top', 'lane.stair'],
+      ['lane.stair', 'stair.top'],
+      ['stair.top', 'top.lane'],
       ['lift.bottom', 'lift.top', 'ride'],
       ['lift.top', 'bluff.w'],
       ['bluff.w', 'bluff.e'],

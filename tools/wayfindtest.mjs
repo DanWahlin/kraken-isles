@@ -93,7 +93,7 @@ if (only.includes('legs')) {
       const w = s.world;
       const spec = ISLAND_WAYS[id].walk;
       const byId = new Map(spec.nodes.map((n) => [n.id, n]));
-      const P = new s.player.constructor();
+      const P = new s.player.constructor(s.player.tune);
       const intent = { moveX: 0, moveY: 1, run: true, jump: false };
       const bad = [];
       for (const n of spec.nodes) {
@@ -148,7 +148,7 @@ if (only.includes('reach')) {
         .filter((t) => !/^(unstuck|ship:|pipe:|market@)/.test(t.id) && Math.abs(t.y - start.y) < 80);
       const stations = s.debug.island(id)?.stations?.() ?? [];
       targets.push(...stations);
-      const P = new s.player.constructor();
+      const P = new s.player.constructor(s.player.tune);
       const intent = { moveX: 0, moveY: 1, run: true, jump: false };
       const route = { x: 0, y: 0, z: 0, length: 0, node: -1 };
       const REACH = 2.0;

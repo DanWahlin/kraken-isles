@@ -36,14 +36,22 @@ export async function waitPhase(page, S, phases, ms = 60_000) {
   return battleSnap(S);
 }
 
-/** Where the wave's right answer shows on the question card (the answers show shuffled). */
+/**
+ * Where the wave's right answer shows on the question card. The answers show shuffled by the
+ * voyage's seed, which a fresh import of the shuffle doesn't see in a real voyage, so the card's own
+ * buttons are matched by their text; the shuffle is the fallback.
+ */
 export function rightIndex(page, S, wave) {
   return S(`(async () => {
     const run = s.debug.battleRun();
     const { QUIZZES } = await import('/src/learn/content/index.ts');
     const { quizOptions } = await import('/src/learn/option-order.ts');
     const quiz = QUIZZES.get(run.plan.waves[${Number(wave)}].quiz);
-    return quizOptions(quiz).findIndex((o) => o.id === quiz.answer);
+    const norm = (t) => t.replace(/[\`*_]/g, '').replace(/\\s+/g, ' ').trim();
+    const answer = norm(quiz.options.find((o) => o.id === quiz.answer).text);
+    const shown = [...document.querySelectorAll('.bh-options .bh-choice')].map((b) => norm(b.textContent));
+    const i = shown.indexOf(answer);
+    return i >= 0 ? i : quizOptions(quiz).findIndex((o) => o.id === quiz.answer);
   })()`);
 }
 

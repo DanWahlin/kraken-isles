@@ -2041,6 +2041,8 @@ function addTerraceStairStreet(buckets: Buckets, colliders: ColliderSet, stair: 
     for (let i = 0; i < stair.steps; i += 2) {
       const z = stair.z0 - tread * (i + 1);
       const h = stair.y0 + rise * (i + 1);
+      // No cheek where the stair crosses a terrace lane, so each lane opens onto the stair.
+      if (crossesTerraceLane(stair.x, z, tread + 0.08)) continue;
       addBox(buckets, 'stone', x, h + 0.02, z, 0.36, 0.72, tread * 2 + 0.08, 0, LIMESTONE_DARK);
       addBox(buckets, 'stone', x, h + 0.76, z, 0.44, 0.16, tread * 2 + 0.12, 0, LIMESTONE_LIGHT);
       colliders.boxes.push({ x, z, hx: 0.34, hz: tread + 0.08, rot: 0, height: 0.95 });
@@ -2048,6 +2050,13 @@ function addTerraceStairStreet(buckets: Buckets, colliders: ColliderSet, stair: 
       colliders.camera?.push({ x, z, hx: 0.24, hz: tread + 0.06, rot: 0, y0: h - rise * 2, y1: h + 0.94 });
     }
   }
+}
+
+/** Whether a cheek centred at z (half-length hz) on a stair at x overlaps a terrace lane. */
+function crossesTerraceLane(x: number, z: number, hz: number): boolean {
+  return TERRACE_ROWS.some(
+    (row) => x >= row.x0 && x <= row.x1 && Math.abs(z - row.laneZ) < hz + row.laneWidth * 0.5,
+  );
 }
 
 function addTerraceGardenPots(
