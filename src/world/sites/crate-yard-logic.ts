@@ -220,6 +220,40 @@ export function reachable(
   return seen;
 }
 
+/**
+ * The cells to walk from `from` to `to` round the crates (both ends included), or null when the
+ * crates wall it off: a breadth-first path, so the fewest cells.
+ */
+export function walkCells(
+  layout: YardLayout,
+  state: YardState,
+  from: readonly [number, number],
+  to: readonly [number, number],
+): [number, number][] | null {
+  const prev = new Map<string, string | null>([[key(from[0], from[1]), null]]);
+  const queue: [number, number][] = [[from[0], from[1]]];
+  while (queue.length) {
+    const [x, z] = queue.shift()!;
+    if (x === to[0] && z === to[1]) {
+      const out: [number, number][] = [];
+      for (let k: string | null = key(x, z); k; k = prev.get(k) ?? null) {
+        const [cx, cz] = k.split(',').map(Number) as [number, number];
+        out.unshift([cx, cz]);
+      }
+      return out;
+    }
+    for (const [dx, dz] of Object.values(DIRS)) {
+      const nx = x + dx,
+        nz = z + dz;
+      const k = key(nx, nz);
+      if (!inYard(layout, nx, nz) || prev.has(k) || crateAt(state, nx, nz) >= 0) continue;
+      prev.set(k, key(x, z));
+      queue.push([nx, nz]);
+    }
+  }
+  return null;
+}
+
 export interface SolveStep {
   /** Where to stand (a cell next to the crate) and which way to push. */
   from: [number, number];

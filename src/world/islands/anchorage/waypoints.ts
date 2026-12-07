@@ -24,6 +24,8 @@ export const ANCHORAGE_WAYS: IslandWays = {
       { id: 'mill.gate', x: -66.4, y: 1.9, z: -62.9 },
       { id: 'mill', x: -64, y: 2.6, z: -61 },
       { id: 'quay.w', x: -148, y: 2.4, z: -70 },
+      // Down off the quay's west end onto the strand (the first message bottle).
+      { id: 'strand.w', x: -155, y: 0.6, z: -50 },
       { id: 'lighthouse', x: -163, y: 4.5, z: -88.5 },
       { id: 'plaza', x: -112.5, y: 2.7, z: -51 },
       { id: 'street.s', x: -117, y: 3.3, z: -24 },
@@ -43,6 +45,7 @@ export const ANCHORAGE_WAYS: IslandWays = {
       ['mill.gate', 'mill'],
       ['quay.pier', 'quay.w'],
       ['quay.w', 'lighthouse'],
+      ['quay.w', 'strand.w'],
       ['quay.pier', 'plaza'],
       ['plaza', 'street.s'],
       ['street.s', 'lagoon'],

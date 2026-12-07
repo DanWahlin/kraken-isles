@@ -7,7 +7,7 @@ import { followThrough, force, standBy, tick } from './common';
 import type { SolveMode, Solver } from './types';
 import { goTo } from '../walker';
 
-type Pose = { x: number; z: number; heading: number; y?: number };
+type Pose = { x: number; z: number; heading: number; y?: number; via?: { x: number; z: number }[] };
 type Crates = { solved: boolean; moves: number };
 type Letters = { index: number; misses: number; solved: boolean; open: boolean };
 
@@ -16,6 +16,9 @@ export const crates: Solver = async (ctx) => {
   const { g, isle, puzzle, runtimeId: id, mode } = ctx;
   const state = () => g.puzzle<Crates>(id, 'state');
   const push = async (p: Pose) => {
+    // Round the crates cell by cell, as a player threads the yard (a teleport needs none of it).
+    if (g.real)
+      for (const c of p.via ?? []) await goTo(g, isle.id, c.x, c.z, undefined, p.y, 'a crate (round)');
     await goTo(g, isle.id, p.x, p.z, p.heading, p.y, 'a crate');
     await g.look(p.heading, 0.2);
     await g.wait(250);

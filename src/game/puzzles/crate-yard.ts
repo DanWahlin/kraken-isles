@@ -6,6 +6,7 @@ import {
   initialState,
   push,
   solve,
+  walkCells,
   solved as isSolved,
   undo,
   type PushRecord,
@@ -263,7 +264,13 @@ export function createCrateYard(
       /** Where to stand and face for the next push of the yard's own solution (a playtest pushes it with E). */
       next: () => {
         const step = solve(layout, state, standing())?.[0];
-        return step ? standFor(step.from, step.dir) : null;
+        if (!step) return null;
+        // The cells' centres to walk there round the crates, as a player would (the last is the stand).
+        const cells = walkCells(layout, state, standing(), step.from) ?? [step.from];
+        return {
+          ...standFor(step.from, step.dir),
+          via: cells.slice(1, -1).map(([x, z]) => site.cellCenter(x, z)),
+        };
       },
       /** Where to stand and face for a push a plate refuses (the wrong kind of crate). */
       refused: () => {
