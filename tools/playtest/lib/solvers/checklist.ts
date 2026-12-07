@@ -5,13 +5,23 @@ import type { Solver } from './types';
 import { goTo } from '../walker';
 
 type Rack = { x: number; z: number; h?: number; heading?: number };
+type RackState = { intro: boolean; next: number; staleShown: boolean; signedIn: boolean };
 
-/** The gear rack: stand at it, press E, and let each check play, while the quest waits on its checks. */
+/**
+ * The gear rack: stand at it, press E, and let each check play, while the quest waits on its checks.
+ * A press can land as a line ends and do nothing: those are counted apart, with a pause after each.
+ */
 export const gear: Solver = async (ctx) => {
   const { g, d, isle, puzzle, quest, runtimeId } = ctx;
   const checks = courseStep(puzzle, 'checks');
-  for (let i = 0; i < 8 && (await stepNow(g, quest)) === checks; i++) {
+  const progress = async () => {
+    const s = await g.puzzle<RackState>(runtimeId, 'state');
+    return s ? `${s.intro}:${s.next}:${s.staleShown}:${s.signedIn}` : '';
+  };
+  let presses = 0;
+  for (let idle = 0; presses < 24 && idle < 5 && (await stepNow(g, quest)) === checks; presses++) {
     tick(ctx);
+    const before = await progress();
     const rack = (await g.puzzle<{ rack: Rack }>(runtimeId, 'spots'))?.rack;
     if (!rack) {
       g.report.fail(isle.id, `${puzzle.name}: no rack spot`);
@@ -28,10 +38,14 @@ export const gear: Solver = async (ctx) => {
     await g.tap('KeyE');
     await g.wait(600);
     await g.waitFor(`!${hooksOf(runtimeId)}?.state()?.busy`, 30_000);
-    await d.run(`${puzzle.name} check ${i + 1}`, quiet, 30_000);
+    await d.run(`${puzzle.name} check ${presses + 1}`, quiet, 30_000);
+    if ((await progress()) === before) {
+      idle++;
+      await g.wait(1000);
+    } else idle = 0;
   }
   if ((await stepNow(g, quest)) === checks) {
-    g.report.fail(isle.id, `${puzzle.name}: ${quest} still at ${checks} after 8 presses`);
+    g.report.fail(isle.id, `${puzzle.name}: ${quest} still at ${checks} after ${presses} presses`);
     return force(ctx);
   }
   await followThrough(ctx);

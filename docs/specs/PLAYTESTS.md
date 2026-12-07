@@ -198,7 +198,8 @@ L2, L3 and L4 use only these inputs. They may read probes. They may not write st
   Unstuck). Each stuck place goes to the case's `stuck` list and the run's `summary.json`. `goTo` stands at a
   solver's spot facing a heading, or walks at a thing until it takes the focus.
 - **Helm** (`lib/helm.ts`): raises the sails (W), steers with A and D along `debug.seaRoute()` (the compass's sea
-  lanes), bears away when head to wind, takes the at-sea Unstuck, and docks with E only at the destination's own dock
+  lanes), bears away 60° off the course when stopped head to wind (holding it up to 20 s, the other side the next
+  time), takes the at-sea Unstuck, and docks with E only at the destination's own dock
   prompt (`dockLabel`). A battle on the way goes to the battle driver.
 - **Chart** (`chartJump` in `lib/journey.ts`): M, the island on the archipelago, "Travel to …".
 - **Dialogue and quizzes**: E through lines; L2 answers each quiz with its own buttons (an option; each box then
