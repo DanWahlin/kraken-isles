@@ -175,6 +175,8 @@ export interface Hitch {
   programs: number;
   geometries: number;
   textures: number;
+  /** What the game was doing (the engine's `stage`), when it says. */
+  stage?: string;
 }
 
 /** A new shader, geometry or texture: the draw it grew in, or `between draws`. */

@@ -305,7 +305,7 @@ export function explainHitches(hitches: readonly Hitch[], causes: readonly Hitch
       ? here.map(
           (c) => [`${c.object} (${c.material}${c.why ? `, ${c.why}` : ''}) in "${c.step}"`, grew(c)] as const,
         )
-      : [[`no draw seen at t=${h.t.toFixed(1)}`, grew(h)] as const];
+      : [[`no draw seen at t=${h.t.toFixed(1)}${h.stage ? ` (${h.stage})` : ''}`, grew(h)] as const];
     for (const [key, what] of keys) {
       const line = lines.get(key);
       if (line) line.n++;

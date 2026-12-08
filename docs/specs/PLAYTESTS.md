@@ -1,6 +1,8 @@
 # Kraken Isles player playtest suite: plan
 
-Status: approved. P0 and P1 are done. P2 (the real driver) is in progress: see §15.
+Status: approved. P0 and P1 are done. P2 (the real driver) is nearly done: the `--journey` first-timer passes the
+title, Anchorage and the first battle with no shortcuts and plays every Port Meridian puzzle; one hitch on the way
+(+2 geometry outside a draw) is still open. See §15.
 
 ## 0. Summary
 
