@@ -2,8 +2,8 @@
   "source": {
     "repo": "github/docs",
     "path": "data/tables/copilot",
-    "commit": "e0b0c900ea2465ce1697fdbef73debd206d0274e",
-    "fetchedAt": "2026-11-24T00:42:46.843Z"
+    "commit": "aa63ff5b39f345f56e80e018bbae6b6e668db174",
+    "fetchedAt": "2026-12-08T02:54:06.837Z"
   },
   "models": [
     {
@@ -140,15 +140,6 @@
       "taskArea": "Deep reasoning and debugging",
       "excelsAt": "Complex problem-solving challenges, sophisticated reasoning",
       "ga": true
-    },
-    {
-      "name": "Claude Opus 4.8 (fast mode) (preview)",
-      "provider": "anthropic",
-      "family": "Claude",
-      "category": "Powerful",
-      "taskArea": "Deep reasoning and debugging",
-      "excelsAt": "Complex problem-solving challenges, sophisticated reasoning",
-      "ga": false
     },
     {
       "name": "Claude Opus 5.5",
