@@ -17,6 +17,7 @@ import {
   sampleCourse,
 } from './helms-logic';
 import { REVIEW_OPTIONS } from '../../game/puzzles/three-helms';
+import { windAt } from '../wind';
 
 const COURSE = (short: string) =>
   readFileSync(join(__dirname, `../../../courses/copilot-app/public/course/${short}/README.md`), 'utf8');
@@ -142,6 +143,20 @@ describe('the Three Helms', () => {
     for (const course of runs)
       for (const p of course)
         for (const b of buoys) expect(Math.hypot(p.x - b.x, p.z - b.z)).toBeGreaterThan(14);
+  });
+
+  it('puts the first buoy on a reach from the harbour mouth, in deep water all the way (no tacking)', () => {
+    const { steer } = MERIDIAN_HELMS;
+    // Out of the berth along the east arm, and past its head: the harbour mouth.
+    const mouth = { x: BERTH_APPROACH.x, z: MERIDIAN.harbor.eastArm.z1 + 10 };
+    const w = windAt(0, 0, 0, [0, 0]);
+    const from = Math.atan2(-w[0]!, -w[1]!);
+    for (const start of [{ x: BERTH_APPROACH.x, z: BERTH_APPROACH.z }, mouth]) {
+      const d = Math.atan2(steer.buoy.x - start.x, steer.buoy.z - start.z) - from;
+      // The no-go zone is 40° each side of the wind (the sail model and the HUD); 55° sails.
+      expect(Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) * (180 / Math.PI)).toBeGreaterThan(55);
+    }
+    for (const p of sampleCourse([mouth, steer.buoy])) expect(shallowest(p.x, p.z)).toBeLessThan(-3.5);
   });
 
   it('keeps the buoys apart and outside the harbour mouth', () => {
