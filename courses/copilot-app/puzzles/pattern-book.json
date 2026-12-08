@@ -98,17 +98,17 @@
           "prompt": "The spine has two lines: `name` and `description`. Which one tells the readers when to fetch the book?",
           "options": [
             {
-              "id": "description",
-              "text": "The `description`",
-              "right": true,
-              "result": "The app reads the description to decide when to load the skill."
-            },
-            {
               "id": "name",
               "text": "The `name`, by itself",
               "reason": "The name identifies it. The description helps the app decide when to load it.",
               "backTo": "spine",
               "cite": "skillfile"
+            },
+            {
+              "id": "description",
+              "text": "The `description`",
+              "right": true,
+              "result": "The app reads the description to decide when to load the skill."
             },
             {
               "id": "never",
@@ -145,12 +145,6 @@
           "line": "gc.brigid.proof",
           "options": [
             {
-              "id": "two",
-              "text": "Only the two new rules were added to `SKILL.md`",
-              "right": true,
-              "result": "Two lines added. The frontmatter and every old rule are the same."
-            },
-            {
               "id": "claim",
               "text": "Accept it: Cuthbert says it’s done",
               "reason": "A statement isn’t evidence. Check **Changes**.",
@@ -163,6 +157,12 @@
               "reason": "This step edits only `SKILL.md`. Send the other edits back.",
               "backTo": "desk",
               "cite": "update"
+            },
+            {
+              "id": "two",
+              "text": "Only the two new rules were added to `SKILL.md`",
+              "right": true,
+              "result": "Two lines added. The frontmatter and every old rule are the same."
             }
           ],
           "hints": [

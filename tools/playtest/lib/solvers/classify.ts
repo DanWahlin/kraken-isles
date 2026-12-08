@@ -5,8 +5,9 @@
 import type { Game } from '../game';
 import { followThrough, force, standBy, tick } from './common';
 import type { SolveMode, Solver } from './types';
+import { goTo } from '../walker';
 
-type Pose = { x: number; z: number; heading: number; y?: number };
+type Pose = { x: number; z: number; heading: number; y?: number; via?: { x: number; z: number }[] };
 type Crates = { solved: boolean; moves: number };
 type Letters = { index: number; misses: number; solved: boolean; open: boolean };
 
@@ -15,7 +16,10 @@ export const crates: Solver = async (ctx) => {
   const { g, isle, puzzle, runtimeId: id, mode } = ctx;
   const state = () => g.puzzle<Crates>(id, 'state');
   const push = async (p: Pose) => {
-    await g.teleport(p.x, p.z, p.heading, p.y);
+    // Round the crates cell by cell, as a player threads the yard (a teleport needs none of it).
+    if (g.real)
+      for (const c of p.via ?? []) await goTo(g, isle.id, c.x, c.z, undefined, p.y, 'a crate (round)');
+    await goTo(g, isle.id, p.x, p.z, p.heading, p.y, 'a crate');
     await g.look(p.heading, 0.2);
     await g.wait(250);
     g.act('push', { x: Math.round(p.x * 10) / 10, z: Math.round(p.z * 10) / 10 });
@@ -69,7 +73,8 @@ export const letters: Solver = async (ctx) => {
   const openDesk = async () => {
     const desk = await g.puzzle<{ x: number; z: number }>(id, 'desk');
     if (!desk) return false;
-    if (!(await standBy(g, desk.x, desk.z, (f) => !!f))) return false;
+    // Pell stands beside it: only the desk's own focus will do.
+    if (!(await standBy(g, desk.x, desk.z, (f) => f === 'letters:desk'))) return false;
     await g.tap('KeyE');
     return g.waitFor(`!!window.__dev.session().debug.puzzle(${JSON.stringify(id)})?.state()?.open`, 4000);
   };
@@ -80,8 +85,12 @@ export const letters: Solver = async (ctx) => {
     const st = await state();
     if (!st || st.solved) break;
     if (!st.open) {
-      if (++opens > 3 || !(await openDesk())) break;
-      if (mode === 'hint' && opens === 1) {
+      if (++opens > 4) break;
+      // Right after Pell's talk the desk can't take E yet: clear what's showing and try again.
+      if (!(await openDesk())) {
+        await d.settle(`${puzzle.name} desk`, 20_000);
+        await g.wait(1000);
+      } else if (mode === 'hint' && opens === 1) {
         await g.tap('KeyQ');
         await g.wait(600);
       }

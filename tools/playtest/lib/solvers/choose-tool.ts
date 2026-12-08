@@ -8,6 +8,8 @@ import { board, quiet, targetsFor, use } from '../act';
 import type { Game } from '../game';
 import { askHints, followThrough, force, hooksOf, standBy, stillOwned, tick } from './common';
 import type { SolveContext, Solver } from './types';
+import { CLOSE_HAULED, sail, WIND_FROM } from '../helm';
+import { TAKE_RANGE } from '../../../../src/world/sites/helms-logic';
 
 type Spot = { x: number; y: number; z: number };
 type WordsState = { running: boolean; job: number; right: 'tube' | 'hatch' };
@@ -105,18 +107,35 @@ async function buoy(g: Game): Promise<{ x: number; z: number; dx: number; dz: nu
 /** True when the ship is in the buoy's reach and its prompt shows (E there hears the order, never docks). */
 async function atBuoy(g: Game): Promise<boolean> {
   const b = await buoy(g);
-  return !!b && b.far < NEAR_BUOY + 10 && !!(await g.prompt());
+  return !!b && b.far <= TAKE_RANGE && !!(await g.prompt());
 }
 
 /** Sets the ship short of the next buoy, facing it (the sea's teleport), and waits for its prompt. */
 async function nearBuoy(g: Game): Promise<boolean> {
   const mark = await buoy(g);
   if (!mark) return false;
+  if (g.real) {
+    // Dead upwind (mark 1 from the berth): a first-timer can't sail straight there, and tacking in
+    // the harbour mouth gets her nowhere; the caller asks Wingman instead.
+    const bearing = Math.atan2(-mark.dx, -mark.dz) - WIND_FROM;
+    const off = Math.atan2(Math.sin(bearing), Math.cos(bearing));
+    if (Math.abs(off) < CLOSE_HAULED) return false;
+    // Sail up to it with the helm until its prompt shows.
+    return sail(g, g.report.at, {
+      label: 'the next buoy',
+      to: { x: mark.x, z: mark.z },
+      dock: false,
+      until: (p) => !!p.prompt && Math.hypot(p.x - mark.x, p.z - mark.z) <= TAKE_RANGE,
+      ms: 180_000,
+      soft: true,
+    });
+  }
   const { dx, dz } = mark;
   const k = NEAR_BUOY / Math.max(1, mark.far);
   const x = mark.x + dx * k;
   const z = mark.z + dz * k;
   g.act('sailTo', { x: +x.toFixed(1), z: +z.toFixed(1) });
+  g.shortcut('sailTo');
   await g.D(`d.sailTo(${x}, ${z}, ${Math.atan2(mark.x - x, mark.z - z)})`);
   return g.waitFor(`!!document.querySelector('.hud-prompt.show')`, 5000);
 }
@@ -147,6 +166,8 @@ export const helms: Solver = async (ctx) => {
   const wronged = new Set<string>();
   const t0 = Date.now();
   let hinted = false;
+  /** The buoys (by how many runs were done) the crew was asked to sail her up to. */
+  const crewTo = new Set<number>();
   for (;;) {
     tick(ctx);
     const s = await state();
@@ -187,7 +208,17 @@ export const helms: Solver = async (ctx) => {
         hinted = true;
         if (!(await hintToBuoy(ctx, id))) g.report.note(`${puzzle.name}: the third hint didn't sail her up`);
       }
-      if (!(await atBuoy(g)) && !(await nearBuoy(g))) {
+      let there = (await atBuoy(g)) || (await nearBuoy(g));
+      // Can't make it under sail (mark 1 lies upwind of the harbour mouth): ask Wingman, as a
+      // stuck player would, until the crew sails her up.
+      if (!there && g.real && !crewTo.has(s.done.length)) {
+        crewTo.add(s.done.length);
+        g.report.note(
+          `${puzzle.name}: the buoy lies upwind or out of reach under sail; took Wingman's third hint`,
+        );
+        there = (await hintToBuoy(ctx, id)) && (await atBuoy(g));
+      }
+      if (!there) {
         g.report.fail(isle.id, `${puzzle.name}: no prompt at the next buoy`);
         return force(ctx);
       }

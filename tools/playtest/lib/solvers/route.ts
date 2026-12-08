@@ -18,6 +18,7 @@ import {
   tick,
 } from './common';
 import type { SolveContext, Solver } from './types';
+import { approach, goTo } from '../walker';
 
 type P = { x: number; z: number };
 type SluiceSpots = { top: number; lever: P; cells: (P & { turns: boolean })[] };
@@ -27,6 +28,11 @@ const SIDES = [0, 1, -1, 2, -2, 3, -3, 4];
 
 /** Stands at a channel cell, facing it, until the sluice focuses that cell. */
 async function atCell(g: Game, id: string, i: number, c: P, top: number): Promise<boolean> {
+  if (g.real)
+    return approach(g, g.report.at, `channel ${i}`, { x: c.x, y: top, z: c.z }, async (p) => {
+      if (p.focus !== 'mill:tile') return false;
+      return (await g.puzzle<SluiceState>(id, 'state'))?.focus === i;
+    });
   for (const r of [1.4, 1.0, 2.0]) {
     for (const k of SIDES) {
       const a = (k * Math.PI) / 4;
@@ -44,7 +50,16 @@ async function atCell(g: Game, id: string, i: number, c: P, top: number): Promis
 /** Walks to the mill's lever and pulls it (the hook pulls it, with a fail, when it never takes focus). */
 async function pullLever(ctx: SolveContext, lever: P): Promise<void> {
   const { g, isle, puzzle, runtimeId: id } = ctx;
-  await g.teleport(lever.x + 1.1, lever.z, -Math.PI / 2);
+  await goTo(
+    g,
+    isle.id,
+    lever.x + 1.1,
+    lever.z,
+    -Math.PI / 2,
+    undefined,
+    'the lever',
+    (f) => !!f?.endsWith(':lever'),
+  );
   await g.look(-Math.PI / 2 + 0.5, 0.3);
   await g.wait(700);
   const focus = (await g.state()).focus;

@@ -264,6 +264,43 @@
       }
     },
     {
+      "id": "S0.6",
+      "type": "scenario",
+      "situation": "Bo’s repair ticket. A spare kit’s captain, on Windows in PowerShell, ran the checks: `git version 2.49.0`, then `v26.13.1` for `node -v` (the download page marks v26 as **LTS**), then `npm -v` failed: `npm.ps1 cannot be loaded because running scripts is disabled on this system`, then `gh version 2.74.0`.",
+      "prompt": "What do you tell the captain?",
+      "options": [
+        {
+          "id": "node",
+          "text": "Install a newer Node.js",
+          "feedback": "Node.js printed `v26.13.1`, and the download page marks v26 as LTS, so it’s fine. Only npm failed."
+        },
+        {
+          "id": "npmcmd",
+          "text": "Use `npm.cmd` in place of `npm`, for example `npm.cmd -v`, then carry on"
+        },
+        {
+          "id": "all",
+          "text": "Reinstall all four tools",
+          "feedback": "Three of them printed a version. Fix only what failed: npm, and only because PowerShell won’t run `npm.ps1`."
+        },
+        {
+          "id": "go",
+          "text": "Ignore it and carry on to the setup script",
+          "feedback": "npm didn’t run, so the course’s npm commands won’t either. In PowerShell, use `npm.cmd` in place of `npm`."
+        }
+      ],
+      "answer": "npmcmd",
+      "explain": {
+        "correct": "Right. Read each result and fix only what failed. Here PowerShell won’t load `npm.ps1`, so use `npm.cmd` for every npm command in the course.",
+        "wrong": "Fix only the check that failed. Read its message."
+      },
+      "source": {
+        "chapter": "00-setup",
+        "anchor": "check-your-tools-in-terminal",
+        "hash": "8f3efb0f005a"
+      }
+    },
+    {
       "id": "S0.4",
       "type": "scenario",
       "situation": "In **Terminal**, `node -v` prints `v20.19.5`. The Node.js download page marks v26 as **LTS**.",

@@ -2,9 +2,10 @@ import type { IslandWays } from './waypoints';
 
 /**
  * Port Meridian's routes for the compass (src/game/wayfinding/): the east arm from the berth, the
- * quay round the harbour to the shipyard, the stair street up to the plaza and the tavern, and the
- * cliff lift (a ride) up to the citadel bluff. At sea: the coast round the island with the harbour
- * left open, the mole and the east arm walling it, and a lane in through the mouth to the berth.
+ * quay round the harbour to the shipyard, the stair street up to the plaza and the tavern, the town's
+ * stairs up the terraces behind it, and the cliff lift (a ride) up to the citadel bluff. At sea: the
+ * coast round the island with the harbour left open, the mole and the east arm walling it, and a
+ * lane in through the mouth to the berth.
  */
 export const MERIDIAN_WAYS: IslandWays = {
   walk: {
@@ -13,13 +14,27 @@ export const MERIDIAN_WAYS: IslandWays = {
       { id: 'arm.gangway', x: 757, y: 2.4, z: -702 },
       { id: 'quay.corner', x: 760, y: 2.4, z: -760 },
       { id: 'lift.bottom', x: 766, y: 2.4, z: -764 },
+      // On the water side of the crate stack midway along the quay.
+      { id: 'quay.mid', x: 720.5, y: 2.4, z: -755 },
       { id: 'quay.stair', x: 667, y: 2.4, z: -762 },
       { id: 'shipyard', x: 592, y: 2.4, z: -762 },
+      // Up the shipyard apron onto the mole, and out along it to the harbour light.
+      { id: 'mole.apron', x: 586, y: 2.5, z: -735 },
+      { id: 'mole.start', x: 578, y: 2.5, z: -708 },
+      { id: 'mole.end', x: 688, y: 2.5, z: -622 },
       { id: 'plaza', x: 667, y: 7, z: -790 },
       { id: 'plaza.w', x: 643, y: 7, z: -782 },
       { id: 'tavern.steps', x: 631, y: 7, z: -780.5 },
       { id: 'tavern', x: 624, y: 7, z: -784 },
-      { id: 'lift.top', x: 801, y: 40.4, z: -781 },
+      // Up the plaza's east rim stair to the terrace lane, along it, and up the town's stair street.
+      { id: 'rim.e.foot', x: 676, y: 7, z: -821 },
+      { id: 'rim.e.top', x: 676, y: 10.8, z: -836 },
+      { id: 'lane.stair', x: 732, y: 10.8, z: -839.8 },
+      { id: 'stair.top', x: 732, y: 28.6, z: -947.8 },
+      { id: 'top.lane', x: 739, y: 28.6, z: -947.8 },
+      { id: 'lift.top', x: 802, y: 40.4, z: -779.5 },
+      // South of the lift, so the way on keeps clear of the narrow strip behind the Hall of Records' cabinets.
+      { id: 'lift.apron', x: 800.5, y: 40, z: -787 },
       { id: 'bluff.w', x: 795, y: 40, z: -808 },
       { id: 'bluff.e', x: 816, y: 40, z: -799 },
     ],
@@ -27,16 +42,26 @@ export const MERIDIAN_WAYS: IslandWays = {
       ['arm.s', 'arm.gangway'],
       ['arm.gangway', 'quay.corner'],
       ['quay.corner', 'lift.bottom'],
-      ['quay.corner', 'quay.stair'],
+      ['quay.corner', 'quay.mid'],
+      ['quay.mid', 'quay.stair'],
       ['quay.stair', 'shipyard'],
+      ['shipyard', 'mole.apron'],
+      ['mole.apron', 'mole.start'],
+      ['mole.start', 'mole.end'],
       ['quay.stair', 'plaza'],
       ['plaza', 'plaza.w'],
       ['plaza.w', 'tavern.steps'],
       ['tavern.steps', 'tavern'],
+      ['plaza', 'rim.e.foot'],
+      ['rim.e.foot', 'rim.e.top'],
+      ['rim.e.top', 'lane.stair'],
+      ['lane.stair', 'stair.top'],
+      ['stair.top', 'top.lane'],
       ['lift.bottom', 'lift.top', 'ride'],
-      ['lift.top', 'bluff.w'],
+      ['lift.top', 'lift.apron'],
+      ['lift.apron', 'bluff.w'],
+      ['lift.apron', 'bluff.e'],
       ['bluff.w', 'bluff.e'],
-      ['bluff.e', 'lift.top'],
     ],
   },
   sea: {

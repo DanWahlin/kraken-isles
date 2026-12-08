@@ -7,6 +7,8 @@ export interface CompassLeg {
   x: number;
   z: number;
   length: number;
+  /** The height of the waypoint aimed at (at sea, 0): a level away from you when the next step is a ride. */
+  y: number;
   /** The target's a level above or below you (a deck, a terrace, the lighthouse). */
   level: 'up' | 'down' | null;
 }
@@ -52,6 +54,7 @@ export class CompassRoute {
   private tz = NaN;
   private nx = 0;
   private nz = 0;
+  private ny = 0;
   /** The route's length beyond the waypoint it aims at. */
   private rest = 0;
   private readonly walkOut: WalkRoute = { x: 0, y: 0, z: 0, length: 0, node: -1 };
@@ -80,12 +83,15 @@ export class CompassRoute {
       const r = this.walkOut;
       if (!g || !g.route(fx, fy, fz, tx, ty, tz, r)) {
         r.x = tx;
+        r.y = ty;
         r.z = tz;
         r.length = Math.hypot(tx - fx, tz - fz);
       }
       this.keep(key, fx, fy, fz, tx, tz, r.x, r.z, r.length);
+      this.ny = r.y;
     }
     this.write(fx, fz, out);
+    out.y = this.ny;
     const dy = ty - fy;
     out.level = dy > LEVEL_CUE ? 'up' : dy < -LEVEL_CUE ? 'down' : null;
   }
@@ -98,6 +104,7 @@ export class CompassRoute {
       this.keep(key, fx, 0, fz, tx, tz, r.x, r.z, r.length);
     }
     this.write(fx, fz, out);
+    out.y = 0;
     out.level = null;
   }
 

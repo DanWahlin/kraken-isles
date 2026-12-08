@@ -9,6 +9,7 @@ import {
   plateAt,
   push,
   reachable,
+  walkCells,
   solve,
   solved,
   undo,
@@ -138,5 +139,17 @@ describe('crate yard', () => {
       ].some(([a, b]) => reach.has(`${a},${b}`));
       expect(beside, `${x},${z}`).toBe(true);
     }
+  });
+
+  it('walks round the crates to a stand, never through one', () => {
+    const s = initialState(L);
+    const target: [number, number] = [4, 4];
+    const path = walkCells(L, s, L.entry, target)!;
+    expect(path[0]).toEqual([...L.entry]);
+    expect(path.at(-1)).toEqual(target);
+    for (const [x, z] of path) expect(crateAt(s, x, z)).toBe(-1);
+    for (let i = 1; i < path.length; i++)
+      expect(Math.abs(path[i]![0] - path[i - 1]![0]) + Math.abs(path[i]![1] - path[i - 1]![1])).toBe(1);
+    expect(walkCells(L, s, L.entry, L.crates[0]!.at)).toBeNull();
   });
 });

@@ -106,17 +106,17 @@
           "line": "kh.cass.03",
           "options": [
             {
-              "id": "pry",
-              "text": "Pry off the stray plank",
-              "right": true,
-              "result": "A confirmation shows first. The slate now shows only the tally gear.",
-              "line": "kh.cass.stray"
-            },
-            {
               "id": "revise",
               "text": "Ask the crew to revise it",
               "right": true,
               "result": "The crew takes the stray plank back. The slate now shows only the tally gear.",
+              "line": "kh.cass.stray"
+            },
+            {
+              "id": "pry",
+              "text": "Pry off the stray plank",
+              "right": true,
+              "result": "A confirmation shows first. The slate now shows only the tally gear.",
               "line": "kh.cass.stray"
             },
             {
@@ -159,13 +159,6 @@
           "line": "kh.cass.05",
           "options": [
             {
-              "id": "both",
-              "text": "Fantasy and Unread, with the search empty",
-              "right": true,
-              "result": "Only The Night Circus sails out, and the tally reads 1. With the bug, it read 5.",
-              "line": "kh.cass.06"
-            },
-            {
               "id": "unread",
               "text": "Unread alone",
               "reason": "All five unread books sail out, and the tally reads 5. This check can’t tell the bug from the fix.",
@@ -179,6 +172,13 @@
               "reason": "That’s a different issue: search case.",
               "backTo": "lookout",
               "cite": "validate"
+            },
+            {
+              "id": "both",
+              "text": "Fantasy and Unread, with the search empty",
+              "right": true,
+              "result": "Only The Night Circus sails out, and the tally reads 1. With the bug, it read 5.",
+              "line": "kh.cass.06"
             }
           ],
           "hints": [
@@ -196,18 +196,18 @@
           "prompt": "Is it ready?",
           "options": [
             {
-              "id": "evidence",
-              "text": "Seal it: the diff is focused, the tests and build pass, and the preview shows the fix",
-              "right": true,
-              "result": "Your seal goes on the post. Every lamp on the ring is green."
-            },
-            {
               "id": "claim",
               "text": "Seal it: Copilot says it’s done",
               "reason": "That’s a claim, not evidence.",
               "backTo": "post",
               "cite": "trust",
               "line": "kh.cass.claim"
+            },
+            {
+              "id": "evidence",
+              "text": "Seal it: the diff is focused, the tests and build pass, and the preview shows the fix",
+              "right": true,
+              "result": "Your seal goes on the post. Every lamp on the ring is green."
             }
           ],
           "hints": [
@@ -265,12 +265,6 @@
           "prompt": "Choose the gauge to bolt on.",
           "options": [
             {
-              "id": "new",
-              "text": "A new gauge at the old leak: Fantasy and Unread, only The Night Circus, tally 1",
-              "right": true,
-              "result": "The crew bolts it on."
-            },
-            {
               "id": "always",
               "text": "A gauge that never floods",
               "reason": "It passes with the bug too.",
@@ -285,6 +279,12 @@
               "backTo": "stack",
               "cite": "regression",
               "line": "kh.cass.gauge.lower"
+            },
+            {
+              "id": "new",
+              "text": "A new gauge at the old leak: Fantasy and Unread, only The Night Circus, tally 1",
+              "right": true,
+              "result": "The crew bolts it on."
             }
           ],
           "hints": [
@@ -357,18 +357,18 @@
           "prompt": "Is it ready?",
           "options": [
             {
-              "id": "evidence",
-              "text": "Seal it: the new test checks what the filters show, and the tests and build pass",
-              "right": true,
-              "result": "Your seal goes on the post."
-            },
-            {
               "id": "claim",
               "text": "Seal it: Copilot says the test is done",
               "reason": "That’s a claim, not evidence. Seal on a test that fails with the bug and passes with the fix.",
               "backTo": "post",
               "cite": "trust",
               "line": "kh.cass.claim"
+            },
+            {
+              "id": "evidence",
+              "text": "Seal it: the new test checks what the filters show, and the tests and build pass",
+              "right": true,
+              "result": "Your seal goes on the post."
             }
           ],
           "cite": "trust",

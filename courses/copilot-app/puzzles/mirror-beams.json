@@ -150,17 +150,17 @@
           "prompt": "The card reads `context7`, `HTTP`, and a URL. What does `HTTP` tell you?",
           "options": [
             {
-              "id": "hosted",
-              "text": "The app connects to a hosted server instead of starting a local process",
-              "right": true,
-              "result": "A far tower you reach, not one you build in your own yard. Select **Add server**."
-            },
-            {
               "id": "local",
               "text": "The app starts the server on your machine",
               "reason": "That’s what `HTTP` avoids: it connects to a hosted server.",
               "backTo": "card",
               "cite": "c7"
+            },
+            {
+              "id": "hosted",
+              "text": "The app connects to a hosted server instead of starting a local process",
+              "right": true,
+              "result": "A far tower you reach, not one you build in your own yard. Select **Add server**."
             },
             {
               "id": "dep",
@@ -252,12 +252,6 @@
           "prompt": "The line is up. What do you flash to Context7?",
           "options": [
             {
-              "id": "general",
-              "text": "How do nested labels compare with `htmlFor` and `id` when labeling an input? Summarize both patterns, with source links",
-              "right": true,
-              "result": "The question goes out in dots and dashes. No code went with it."
-            },
-            {
               "id": "file",
               "text": "The same question, with `BookFilters.tsx` attached so it can check it",
               "reason": "Do not send repository code or paths to Context7. General documentation questions don’t need repository code.",
@@ -270,6 +264,12 @@
               "reason": "That isn’t a question for a documentation service, and it asks for a change. Ask only the general question.",
               "backTo": "key",
               "cite": "c7"
+            },
+            {
+              "id": "general",
+              "text": "How do nested labels compare with `htmlFor` and `id` when labeling an input? Summarize both patterns, with source links",
+              "right": true,
+              "result": "The question goes out in dots and dashes. No code went with it."
             }
           ],
           "hints": [
@@ -323,17 +323,17 @@
           "prompt": "The Library’s guidance is on the table beside your own chart. How do you compare them?",
           "options": [
             {
-              "id": "local",
-              "text": "Compare the guidance with `@samples/book-app-web/src/components/BookFilters.tsx` locally. No edits, and no more external requests",
-              "right": true,
-              "result": "The comparison stays in the tent."
-            },
-            {
               "id": "send",
               "text": "Flash the file across and ask the Library to check it",
               "reason": "Keep this comparison local. The server supplied documentation; the agent compares it with local code.",
               "backTo": "key",
               "cite": "c7"
+            },
+            {
+              "id": "local",
+              "text": "Compare the guidance with `@samples/book-app-web/src/components/BookFilters.tsx` locally. No edits, and no more external requests",
+              "right": true,
+              "result": "The comparison stays in the tent."
             },
             {
               "id": "edit",

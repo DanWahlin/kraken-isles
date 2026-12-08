@@ -1788,7 +1788,7 @@
       },
       "covers": {
         "puzzles": ["gear-rack"],
-        "quizzes": ["S0.1", "S0.4", "N0.3", "T0.9"],
+        "quizzes": ["S0.1", "S0.4", "S0.6", "N0.3", "T0.9"],
         "appTasks": ["A0.5"]
       }
     },

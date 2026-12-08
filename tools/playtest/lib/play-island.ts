@@ -47,9 +47,10 @@ export async function playIsland(
   isle: IslandModel,
   persona: Persona,
   cfg: CourseConfig,
+  opts: { fixture?: boolean; label?: string } = {},
 ): Promise<CaseResult | null> {
   const { report } = g;
-  report.begin(isle.id, persona.id);
+  report.begin(isle.id, opts.label ?? persona.id);
   const plan: DrivePlan = {
     wrongOnce: new Set(persona.wrongOnce ? cfg.wrongOnce : []),
     wrongAll: persona.wrongAll,
@@ -63,11 +64,12 @@ export async function playIsland(
     failTrialFirst: persona.failTrialFirst,
   };
   const d = new Driver(g, isle.id, plan);
+  g.onBusy = async () => void (await d.settle('on the way'));
   const puzzles = model.puzzlesOn(isle.id);
   const feed = questFeed(g, isle);
   let lost = 0;
   try {
-    await arrive(g, model, isle, d);
+    await arrive(g, model, isle, d, { fixture: opts.fixture });
     // Arriving sets the islands before this one's quests: those events aren't this case's.
     await g.events();
     lost = g.lostEvents;
@@ -78,7 +80,7 @@ export async function playIsland(
     checkTrials(g, isle, plan, d);
     const sealed = plan.trials.length ? await g.isle<boolean>(isle.id, 'showing', 'sealed') : null;
     if (sealed === false) report.fail(isle.id, `the island doesn't show its seal after the trial`);
-    if (persona.optional || persona.collect) await ashore(g, isle.id);
+    if (persona.optional || persona.collect) await ashore(g, isle.id, d);
     if (persona.optional) await optionalQuests(g, model, isle, persona, d, puzzles);
     if (persona.collect) await collect(g, model, isle, d);
     const target = model.mainTarget(isle.id, await g.quests());
@@ -109,6 +111,10 @@ export async function playIsland(
     for (const line of explainHitches(hitches, causes)) report.fail(isle.id, `hitch: ${line}`);
   }
   for (const e of g.takeErrors()) report.fail(isle.id, `console: ${e.slice(0, 400)}`);
+  if (g.pad && g.keyboardFallbacks.size)
+    report.note(
+      `pad: keys with no pad input, pressed on the keyboard: ${[...g.keyboardFallbacks].map(([k, n]) => `${k} ×${n}`).join(', ')}`,
+    );
   report.trace('actions', { hash: g.actionHash(), count: g.actionCount });
   return report.end();
 }
@@ -299,7 +305,7 @@ export function explainHitches(hitches: readonly Hitch[], causes: readonly Hitch
       ? here.map(
           (c) => [`${c.object} (${c.material}${c.why ? `, ${c.why}` : ''}) in "${c.step}"`, grew(c)] as const,
         )
-      : [[`no draw seen at t=${h.t.toFixed(1)}`, grew(h)] as const];
+      : [[`no draw seen at t=${h.t.toFixed(1)}${h.stage ? ` (${h.stage})` : ''}`, grew(h)] as const];
     for (const [key, what] of keys) {
       const line = lines.get(key);
       if (line) line.n++;

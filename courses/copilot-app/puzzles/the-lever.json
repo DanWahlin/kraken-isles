@@ -147,17 +147,17 @@
           "prompt": "The new automation form shows the **Trigger** set to **Daily**. Which gear do you seat?",
           "options": [
             {
-              "id": "manual",
-              "text": "**Manual**",
-              "right": true,
-              "result": "The hand gear drops into mesh. It runs only when you start it."
-            },
-            {
               "id": "daily",
               "text": "**Daily**: leave it as it is",
               "reason": "Start with a manual automation so you can test the prompt safely before giving it a schedule or trigger.",
               "backTo": "gear",
               "cite": "manual"
+            },
+            {
+              "id": "manual",
+              "text": "**Manual**",
+              "right": true,
+              "result": "The hand gear drops into mesh. It runs only when you start it."
             },
             {
               "id": "issue",
@@ -183,12 +183,6 @@
           "prompt": "Below the trigger is **Run in the cloud**. What do you do with it?",
           "options": [
             {
-              "id": "off",
-              "text": "Make sure it is off, so the automation runs locally",
-              "right": true,
-              "result": "The shutter toward the rock light stays closed. This one runs here."
-            },
-            {
               "id": "on",
               "text": "Turn it on, so it runs when my computer is off",
               "reason": "Keep it local while you test it. A manual, local automation is the safest first step.",
@@ -201,6 +195,12 @@
               "reason": "It decides where the run happens. Make sure **Run in the cloud** is off, so the automation runs locally.",
               "backTo": "switch",
               "cite": "ex1"
+            },
+            {
+              "id": "off",
+              "text": "Make sure it is off, so the automation runs locally",
+              "right": true,
+              "result": "The shutter toward the rock light stays closed. This one runs here."
             }
           ],
           "hints": [

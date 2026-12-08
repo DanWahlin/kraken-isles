@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T21:03:49.854Z",
+  "generatedAt": "2026-12-07T17:39:18.903Z",
   "set": "testcove",
   "lines": [
     {
@@ -5714,1201 +5714,1176 @@
         "webm": "bo.deck.01.webm",
         "m4a": "bo.deck.01.m4a"
       },
-      "hash": "c9256d387b4938a2",
+      "hash": "5256436c83272ee0",
       "words": [
         {
           "word": "Your",
-          "start": 0.07,
-          "end": 0.23
+          "start": 0,
+          "end": 0.13
         },
         {
           "word": "project",
-          "start": 0.23,
-          "end": 0.63
+          "start": 0.13,
+          "end": 0.533
         },
         {
           "word": "shows",
-          "start": 0.63,
-          "end": 0.99
+          "start": 0.533,
+          "end": 0.84
         },
         {
           "word": "under",
-          "start": 0.99,
-          "end": 1.23
+          "start": 0.84,
+          "end": 1.102
         },
         {
           "word": "Sessions",
-          "start": 1.23,
-          "end": 2.19
+          "start": 1.102,
+          "end": 1.984
         },
         {
           "word": "Good",
-          "start": 2.19,
-          "end": 2.989
+          "start": 1.984,
+          "end": 2.32
         },
         {
           "word": "Point",
-          "start": 2.989,
-          "end": 3.349
+          "start": 2.32,
+          "end": 2.773
         },
         {
           "word": "to",
-          "start": 3.349,
-          "end": 3.51
+          "start": 2.773,
+          "end": 2.933
         },
         {
           "word": "it",
-          "start": 3.51,
-          "end": 3.63
+          "start": 2.933,
+          "end": 3.4
         },
         {
           "word": "and",
-          "start": 3.63,
-          "end": 3.829
+          "start": 3.4,
+          "end": 3.554
         },
         {
           "word": "select",
-          "start": 3.829,
-          "end": 4.11
+          "start": 3.554,
+          "end": 3.8
         },
         {
           "word": "the",
-          "start": 4.11,
-          "end": 4.23
-        },
-        {
-          "word": "plus",
-          "start": 4.23,
-          "end": 4.55
+          "start": 3.8,
+          "end": 4.336
         },
         {
           "word": "that",
-          "start": 4.55,
-          "end": 4.71
+          "start": 4.336,
+          "end": 4.46
         },
         {
           "word": "appears",
-          "start": 4.71,
-          "end": 5.11
+          "start": 4.46,
+          "end": 4.928
         },
         {
           "word": "next",
-          "start": 5.11,
-          "end": 5.39
+          "start": 4.928,
+          "end": 5.173
         },
         {
           "word": "to",
-          "start": 5.39,
-          "end": 5.51
+          "start": 5.173,
+          "end": 5.307
         },
         {
           "word": "it",
-          "start": 5.51,
-          "end": 5.79
+          "start": 5.307,
+          "end": 5.44
         },
         {
           "word": "to",
-          "start": 5.79,
-          "end": 5.91
+          "start": 5.44,
+          "end": 5.667
         },
         {
           "word": "start",
-          "start": 5.91,
-          "end": 6.23
+          "start": 5.667,
+          "end": 6.04
         },
         {
           "word": "a",
-          "start": 6.23,
-          "end": 6.31
+          "start": 6.04,
+          "end": 6.14
         },
         {
           "word": "project",
-          "start": 6.31,
-          "end": 6.71
+          "start": 6.14,
+          "end": 6.61
         },
         {
           "word": "session",
-          "start": 6.71,
-          "end": 6.96
+          "start": 6.61,
+          "end": 6.86
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.deck.02",
       "speaker": "Bo",
       "text": "Now, the workspace selector below the prompt box. Don’t trust the checkmark, it just shows the default.",
-      "duration": 6.308,
+      "duration": 6.708,
       "files": {
         "webm": "bo.deck.02.webm",
         "m4a": "bo.deck.02.m4a"
       },
-      "hash": "11b4edeefb72a26d",
+      "hash": "de66f9fb37230f57",
       "words": [
         {
           "word": "Now",
-          "start": 0.07,
-          "end": 0.43
+          "start": 0,
+          "end": 0.26
         },
         {
           "word": "the",
-          "start": 0.43,
-          "end": 0.59
+          "start": 0.26,
+          "end": 0.376
         },
         {
           "word": "workspace",
-          "start": 0.59,
-          "end": 1.15
+          "start": 0.376,
+          "end": 0.942
         },
         {
           "word": "selector",
-          "start": 1.15,
-          "end": 1.59
+          "start": 0.942,
+          "end": 1.52
         },
         {
           "word": "below",
-          "start": 1.59,
-          "end": 1.99
+          "start": 1.52,
+          "end": 1.94
         },
         {
           "word": "the",
-          "start": 1.99,
-          "end": 2.11
+          "start": 1.94,
+          "end": 2.057
         },
         {
           "word": "prompt",
-          "start": 2.11,
-          "end": 2.469
+          "start": 2.057,
+          "end": 2.52
         },
         {
           "word": "box",
-          "start": 2.469,
-          "end": 3.469
+          "start": 2.52,
+          "end": 3.22
         },
         {
           "word": "Don’t",
-          "start": 3.469,
-          "end": 3.75
+          "start": 3.22,
+          "end": 3.653
         },
         {
           "word": "trust",
-          "start": 3.75,
-          "end": 3.949
+          "start": 3.653,
+          "end": 3.94
         },
         {
           "word": "the",
-          "start": 3.949,
-          "end": 4.07
+          "start": 3.94,
+          "end": 4.067
         },
         {
           "word": "checkmark",
-          "start": 4.07,
-          "end": 4.75
+          "start": 4.067,
+          "end": 4.88
         },
         {
           "word": "it",
-          "start": 4.75,
-          "end": 4.91
+          "start": 4.88,
+          "end": 5.088
         },
         {
           "word": "just",
-          "start": 4.91,
-          "end": 5.19
+          "start": 5.088,
+          "end": 5.333
         },
         {
           "word": "shows",
-          "start": 5.19,
-          "end": 5.47
+          "start": 5.333,
+          "end": 5.62
         },
         {
           "word": "the",
-          "start": 5.47,
-          "end": 5.59
+          "start": 5.62,
+          "end": 5.75
         },
         {
           "word": "default",
-          "start": 5.59,
-          "end": 5.84
+          "start": 5.75,
+          "end": 6
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.deck.03",
       "speaker": "Bo",
       "text": "Then send a short prompt to create the session. It’s on the page I’ve just given you: name the top-level folders, and don’t change any files.",
-      "duration": 7.408,
+      "duration": 7.708,
       "files": {
         "webm": "bo.deck.03.webm",
         "m4a": "bo.deck.03.m4a"
       },
-      "hash": "a717163bc275a016",
+      "hash": "2434bacc8a9ca92b",
       "words": [
         {
           "word": "Then",
-          "start": 0.07,
-          "end": 0.23
+          "start": 0,
+          "end": 0.208
         },
         {
           "word": "send",
-          "start": 0.23,
-          "end": 0.51
+          "start": 0.208,
+          "end": 0.44
         },
         {
           "word": "a",
-          "start": 0.51,
-          "end": 0.55
+          "start": 0.44,
+          "end": 0.533
         },
         {
           "word": "short",
-          "start": 0.55,
-          "end": 0.91
+          "start": 0.533,
+          "end": 0.857
         },
         {
           "word": "prompt",
-          "start": 0.91,
-          "end": 1.23
+          "start": 0.857,
+          "end": 1.253
         },
         {
           "word": "to",
-          "start": 1.23,
-          "end": 1.31
+          "start": 1.253,
+          "end": 1.406
         },
         {
           "word": "create",
-          "start": 1.31,
-          "end": 1.67
+          "start": 1.406,
+          "end": 1.7
         },
         {
           "word": "the",
-          "start": 1.67,
+          "start": 1.7,
           "end": 1.83
         },
         {
           "word": "session",
           "start": 1.83,
-          "end": 2.55
+          "end": 2.64
         },
         {
           "word": "It’s",
-          "start": 2.55,
-          "end": 2.75
+          "start": 2.64,
+          "end": 2.907
         },
         {
           "word": "on",
-          "start": 2.75,
-          "end": 2.869
+          "start": 2.907,
+          "end": 2.98
         },
         {
           "word": "the",
-          "start": 2.869,
-          "end": 2.989
+          "start": 2.98,
+          "end": 3.104
         },
         {
           "word": "page",
-          "start": 2.989,
-          "end": 3.27
+          "start": 3.104,
+          "end": 3.4
         },
         {
           "word": "I’ve",
-          "start": 3.27,
-          "end": 3.429
+          "start": 3.4,
+          "end": 3.552
         },
         {
           "word": "just",
-          "start": 3.429,
-          "end": 3.59
+          "start": 3.552,
+          "end": 3.733
         },
         {
           "word": "given",
-          "start": 3.59,
-          "end": 3.869
+          "start": 3.733,
+          "end": 4.04
         },
         {
           "word": "you",
-          "start": 3.869,
-          "end": 4.19
+          "start": 4.04,
+          "end": 4.544
         },
         {
           "word": "name",
-          "start": 4.19,
-          "end": 4.55
+          "start": 4.544,
+          "end": 4.82
         },
         {
           "word": "the",
-          "start": 4.55,
-          "end": 4.67
+          "start": 4.82,
+          "end": 4.94
         },
         {
           "word": "top-level",
-          "start": 4.67,
-          "end": 5.11
+          "start": 4.94,
+          "end": 5.42
         },
         {
           "word": "folders",
-          "start": 5.11,
-          "end": 5.75
+          "start": 5.42,
+          "end": 5.94
         },
         {
           "word": "and",
-          "start": 5.75,
-          "end": 5.91
+          "start": 5.94,
+          "end": 6.28
         },
         {
           "word": "don’t",
-          "start": 5.91,
-          "end": 6.15
+          "start": 6.28,
+          "end": 6.537
         },
         {
           "word": "change",
-          "start": 6.15,
-          "end": 6.47
+          "start": 6.537,
+          "end": 6.94
         },
         {
           "word": "any",
-          "start": 6.47,
-          "end": 6.75
+          "start": 6.94,
+          "end": 7.2
         },
         {
           "word": "files",
-          "start": 6.75,
-          "end": 7
+          "start": 7.2,
+          "end": 7.45
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.deck.rack",
       "speaker": "Bo",
       "text": "Session made? Then step up to my rack, and we’ll check your tools in Terminal.",
-      "duration": 4.408,
+      "duration": 4.908,
       "files": {
         "webm": "bo.deck.rack.webm",
         "m4a": "bo.deck.rack.m4a"
       },
-      "hash": "9b79358bba3c3954",
+      "hash": "b3eefb15c83a320e",
       "words": [
         {
           "word": "Session",
-          "start": 0.07,
-          "end": 0.43
+          "start": 0,
+          "end": 0.416
         },
         {
           "word": "made",
-          "start": 0.43,
-          "end": 1.27
+          "start": 0.416,
+          "end": 0.992
         },
         {
           "word": "Then",
-          "start": 1.27,
-          "end": 1.55
+          "start": 0.992,
+          "end": 1.504
         },
         {
           "word": "step",
-          "start": 1.55,
-          "end": 1.83
+          "start": 1.504,
+          "end": 1.813
         },
         {
           "word": "up",
-          "start": 1.83,
-          "end": 1.91
+          "start": 1.813,
+          "end": 1.973
         },
         {
           "word": "to",
-          "start": 1.91,
-          "end": 2.029
+          "start": 1.973,
+          "end": 2.133
         },
         {
           "word": "my",
-          "start": 2.029,
-          "end": 2.23
+          "start": 2.133,
+          "end": 2.32
         },
         {
           "word": "rack",
-          "start": 2.23,
-          "end": 2.55
+          "start": 2.32,
+          "end": 2.76
         },
         {
           "word": "and",
-          "start": 2.55,
-          "end": 2.67
+          "start": 2.76,
+          "end": 2.907
         },
         {
           "word": "we’ll",
-          "start": 2.67,
-          "end": 2.869
+          "start": 2.907,
+          "end": 3.093
         },
         {
           "word": "check",
-          "start": 2.869,
-          "end": 3.15
+          "start": 3.093,
+          "end": 3.392
         },
         {
           "word": "your",
-          "start": 3.15,
-          "end": 3.309
+          "start": 3.392,
+          "end": 3.613
         },
         {
           "word": "tools",
-          "start": 3.309,
-          "end": 3.67
+          "start": 3.613,
+          "end": 4.16
         },
         {
           "word": "in",
-          "start": 3.67,
-          "end": 3.789
+          "start": 4.16,
+          "end": 4.382
         },
         {
           "word": "Terminal",
-          "start": 3.789,
-          "end": 4.039
+          "start": 4.382,
+          "end": 4.632
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.gear.brief.01",
       "speaker": "Bo",
       "text": "Next, your tools. Open View, then Toggle Panel, and pick the Terminal tab. No tab? Select + and then Terminal.",
-      "duration": 8.308,
+      "duration": 8.708,
       "files": {
         "webm": "bo.gear.brief.01.webm",
         "m4a": "bo.gear.brief.01.m4a"
       },
-      "hash": "770679abf358c9d8",
+      "hash": "dafa78cd5ef5828c",
       "words": [
         {
           "word": "Next",
-          "start": 0.07,
-          "end": 0.43
+          "start": 0,
+          "end": 0.448
         },
         {
           "word": "your",
-          "start": 0.43,
-          "end": 0.67
+          "start": 0.448,
+          "end": 0.72
         },
         {
           "word": "tools",
-          "start": 0.67,
-          "end": 0.91
+          "start": 0.72,
+          "end": 1.328
         },
         {
           "word": "Open",
-          "start": 0.91,
-          "end": 1.47
+          "start": 1.328,
+          "end": 1.904
         },
         {
           "word": "View",
-          "start": 1.47,
-          "end": 1.63
+          "start": 1.904,
+          "end": 2.368
         },
         {
           "word": "then",
-          "start": 1.63,
-          "end": 1.99
+          "start": 2.368,
+          "end": 2.617
         },
         {
           "word": "Toggle",
-          "start": 1.99,
-          "end": 2.909
+          "start": 2.617,
+          "end": 3.027
         },
         {
           "word": "Panel",
-          "start": 2.909,
-          "end": 3.389
+          "start": 3.027,
+          "end": 3.48
         },
         {
           "word": "and",
-          "start": 3.389,
-          "end": 3.63
+          "start": 3.48,
+          "end": 3.664
         },
         {
           "word": "pick",
-          "start": 3.63,
-          "end": 3.829
+          "start": 3.664,
+          "end": 3.94
         },
         {
           "word": "the",
-          "start": 3.829,
-          "end": 3.949
+          "start": 3.94,
+          "end": 4.062
         },
         {
           "word": "Terminal",
-          "start": 3.949,
-          "end": 4.43
+          "start": 4.062,
+          "end": 4.68
         },
         {
           "word": "tab",
-          "start": 4.43,
-          "end": 5.19
+          "start": 4.68,
+          "end": 5.36
         },
         {
           "word": "No",
-          "start": 5.19,
-          "end": 5.51
+          "start": 5.36,
+          "end": 5.78
         },
         {
           "word": "tab",
-          "start": 5.51,
-          "end": 6.11
+          "start": 5.78,
+          "end": 6.251
         },
         {
           "word": "Select",
-          "start": 6.11,
-          "end": 7.23
+          "start": 6.251,
+          "end": 7.44
         },
         {
           "word": "and",
-          "start": 7.23,
-          "end": 7.39
+          "start": 7.44,
+          "end": 7.712
         },
         {
           "word": "then",
-          "start": 7.39,
-          "end": 7.63
+          "start": 7.712,
+          "end": 7.902
         },
         {
           "word": "Terminal",
-          "start": 7.63,
-          "end": 7.88
+          "start": 7.902,
+          "end": 8.152000000000001
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.gear.brief.02",
       "speaker": "Bo",
       "text": "Commands run there. Run each check on my rack, one at a time. Each should print a version number.",
-      "duration": 6.308,
+      "duration": 6.808,
       "files": {
         "webm": "bo.gear.brief.02.webm",
         "m4a": "bo.gear.brief.02.m4a"
       },
-      "hash": "f5a1212b97333f44",
+      "hash": "2525ba6a60132844",
       "words": [
         {
           "word": "Commands",
-          "start": 0.07,
-          "end": 0.51
+          "start": 0,
+          "end": 0.56
         },
         {
           "word": "run",
-          "start": 0.51,
-          "end": 0.79
+          "start": 0.56,
+          "end": 0.853
         },
         {
           "word": "there",
-          "start": 0.79,
-          "end": 1.55
+          "start": 0.853,
+          "end": 1.38
         },
         {
           "word": "Run",
-          "start": 1.55,
-          "end": 1.83
+          "start": 1.38,
+          "end": 1.968
         },
         {
           "word": "each",
-          "start": 1.83,
-          "end": 2.07
+          "start": 1.968,
+          "end": 2.227
         },
         {
           "word": "check",
-          "start": 2.07,
-          "end": 2.389
+          "start": 2.227,
+          "end": 2.613
         },
         {
           "word": "on",
-          "start": 2.389,
-          "end": 2.469
+          "start": 2.613,
+          "end": 2.773
         },
         {
           "word": "my",
-          "start": 2.469,
-          "end": 2.75
+          "start": 2.773,
+          "end": 2.944
         },
         {
           "word": "rack",
-          "start": 2.75,
-          "end": 3.15
+          "start": 2.944,
+          "end": 3.44
         },
         {
           "word": "one",
-          "start": 3.15,
-          "end": 3.389
+          "start": 3.44,
+          "end": 3.733
         },
         {
           "word": "at",
-          "start": 3.389,
-          "end": 3.55
+          "start": 3.733,
+          "end": 3.88
         },
         {
           "word": "a",
-          "start": 3.55,
-          "end": 3.59
+          "start": 3.88,
+          "end": 4
         },
         {
           "word": "time",
-          "start": 3.59,
-          "end": 4.03
+          "start": 4,
+          "end": 4.576
         },
         {
           "word": "Each",
-          "start": 4.03,
-          "end": 4.75
+          "start": 4.576,
+          "end": 4.994
         },
         {
           "word": "should",
-          "start": 4.75,
-          "end": 4.99
+          "start": 4.994,
+          "end": 5.267
         },
         {
           "word": "print",
-          "start": 4.99,
-          "end": 5.23
+          "start": 5.267,
+          "end": 5.64
         },
         {
           "word": "a",
-          "start": 5.23,
-          "end": 5.27
+          "start": 5.64,
+          "end": 5.75
         },
         {
           "word": "version",
-          "start": 5.27,
-          "end": 5.67
+          "start": 5.75,
+          "end": 6.297
         },
         {
           "word": "number",
-          "start": 5.67,
-          "end": 5.92
+          "start": 6.297,
+          "end": 6.547
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.gear.lts",
       "speaker": "Bo",
       "text": "See that first number, Captain? It’s lower than the LTS version on the Node.js download page.",
-      "duration": 5.408,
+      "duration": 6.708,
       "files": {
         "webm": "bo.gear.lts.webm",
         "m4a": "bo.gear.lts.m4a"
       },
-      "hash": "452e0ffd4e1b5c5c",
+      "hash": "5ccabb3945cbd6ee",
       "words": [
         {
           "word": "See",
-          "start": 0.07,
-          "end": 0.19
+          "start": 0,
+          "end": 0.112
         },
         {
           "word": "that",
-          "start": 0.19,
-          "end": 0.39
+          "start": 0.112,
+          "end": 0.293
         },
         {
           "word": "first",
-          "start": 0.39,
-          "end": 0.67
+          "start": 0.293,
+          "end": 0.606
         },
         {
           "word": "number",
-          "start": 0.67,
-          "end": 0.99
+          "start": 0.606,
+          "end": 1.195
         },
         {
           "word": "Captain",
-          "start": 0.99,
-          "end": 1.59
+          "start": 1.195,
+          "end": 1.867
         },
         {
           "word": "It’s",
-          "start": 1.59,
-          "end": 1.87
+          "start": 1.867,
+          "end": 2.227
         },
         {
           "word": "lower",
-          "start": 1.87,
-          "end": 2.19
+          "start": 2.227,
+          "end": 2.624
         },
         {
           "word": "than",
-          "start": 2.19,
-          "end": 2.349
+          "start": 2.624,
+          "end": 2.92
         },
         {
           "word": "the",
-          "start": 2.349,
-          "end": 2.51
+          "start": 2.92,
+          "end": 3.16
         },
         {
-          "word": "L",
-          "start": 2.51,
-          "end": 2.59
-        },
-        {
-          "word": "T",
-          "start": 2.59,
-          "end": 2.829
-        },
-        {
-          "word": "S",
-          "start": 2.829,
-          "end": 2.989
+          "word": "LTS",
+          "start": 3.16,
+          "end": 3.74
         },
         {
           "word": "version",
-          "start": 2.989,
-          "end": 3.349
+          "start": 3.74,
+          "end": 4.213
         },
         {
           "word": "on",
-          "start": 3.349,
-          "end": 3.429
+          "start": 4.213,
+          "end": 4.34
         },
         {
           "word": "the",
-          "start": 3.429,
-          "end": 3.55
+          "start": 4.34,
+          "end": 4.48
         },
         {
-          "word": "Node",
-          "start": 3.55,
-          "end": 3.869
-        },
-        {
-          "word": "js",
-          "start": 3.869,
-          "end": 4.35
+          "word": "Node.js",
+          "start": 4.48,
+          "end": 5.582
         },
         {
           "word": "download",
-          "start": 4.35,
-          "end": 4.79
+          "start": 5.582,
+          "end": 6.176
         },
         {
           "word": "page",
-          "start": 4.79,
-          "end": 5.04
+          "start": 6.176,
+          "end": 6.426
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.gear.brief.03",
       "speaker": "Bo",
       "text": "If a command's missing, install just that tool. If Node's first number is lower, install the long-term support version, then run the checks again.",
-      "duration": 8.308,
+      "duration": 8.508,
       "files": {
         "webm": "bo.gear.brief.03.webm",
         "m4a": "bo.gear.brief.03.m4a"
       },
-      "hash": "43da6504dc911eea",
+      "hash": "4370cba6991b4be9",
       "words": [
         {
           "word": "If",
-          "start": 0.07,
-          "end": 0.19
+          "start": 0,
+          "end": 0.12
         },
         {
           "word": "a",
-          "start": 0.19,
-          "end": 0.27
+          "start": 0.12,
+          "end": 0.2
         },
         {
           "word": "command's",
-          "start": 0.27,
-          "end": 0.71
+          "start": 0.2,
+          "end": 0.69
         },
         {
           "word": "missing",
-          "start": 0.71,
-          "end": 1.23
+          "start": 0.69,
+          "end": 1.34
         },
         {
           "word": "install",
-          "start": 1.23,
-          "end": 1.71
+          "start": 1.34,
+          "end": 1.808
         },
         {
           "word": "just",
-          "start": 1.71,
-          "end": 1.99
+          "start": 1.808,
+          "end": 2.048
         },
         {
           "word": "that",
-          "start": 1.99,
-          "end": 2.19
+          "start": 2.048,
+          "end": 2.304
         },
         {
           "word": "tool",
-          "start": 2.19,
-          "end": 2.989
+          "start": 2.304,
+          "end": 2.8
         },
         {
           "word": "If",
-          "start": 2.989,
-          "end": 3.23
+          "start": 2.8,
+          "end": 3.184
         },
         {
           "word": "Node's",
-          "start": 3.23,
-          "end": 3.55
+          "start": 3.184,
+          "end": 3.56
         },
         {
           "word": "first",
-          "start": 3.55,
-          "end": 3.829
+          "start": 3.56,
+          "end": 3.806
         },
         {
           "word": "number",
-          "start": 3.829,
-          "end": 4.15
+          "start": 3.806,
+          "end": 4.133
         },
         {
           "word": "is",
-          "start": 4.15,
-          "end": 4.31
+          "start": 4.133,
+          "end": 4.293
         },
         {
           "word": "lower",
-          "start": 4.31,
-          "end": 4.83
+          "start": 4.293,
+          "end": 4.93
         },
         {
           "word": "install",
-          "start": 4.83,
-          "end": 5.35
+          "start": 4.93,
+          "end": 5.3
         },
         {
           "word": "the",
-          "start": 5.35,
-          "end": 5.47
+          "start": 5.3,
+          "end": 5.408
         },
         {
           "word": "long-term",
-          "start": 5.47,
-          "end": 5.99
+          "start": 5.408,
+          "end": 5.97
         },
         {
           "word": "support",
-          "start": 5.99,
-          "end": 6.43
+          "start": 5.97,
+          "end": 6.37
         },
         {
           "word": "version",
-          "start": 6.43,
-          "end": 7.03
+          "start": 6.37,
+          "end": 7.248
         },
         {
           "word": "then",
-          "start": 7.03,
-          "end": 7.23
+          "start": 7.248,
+          "end": 7.48
         },
         {
           "word": "run",
-          "start": 7.23,
-          "end": 7.43
+          "start": 7.48,
+          "end": 7.62
         },
         {
           "word": "the",
-          "start": 7.43,
-          "end": 7.55
+          "start": 7.62,
+          "end": 7.726
         },
         {
           "word": "checks",
-          "start": 7.55,
-          "end": 7.83
+          "start": 7.726,
+          "end": 8.053
         },
         {
           "word": "again",
-          "start": 7.83,
-          "end": 8.08
+          "start": 8.053,
+          "end": 8.303
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.gear.checked.02",
       "speaker": "Bo",
       "text": "One more thing. GitHub CLI has its own sign-in, separate from the app. Run gh auth status, and make sure it shows the account that owns your fork.",
-      "duration": 9.308,
+      "duration": 10.508,
       "files": {
         "webm": "bo.gear.checked.02.webm",
         "m4a": "bo.gear.checked.02.m4a"
       },
-      "hash": "888d52e90d8f3360",
+      "hash": "1f09c923ccb37850",
       "words": [
         {
           "word": "One",
-          "start": 0.07,
-          "end": 0.27
+          "start": 0,
+          "end": 0.144
         },
         {
           "word": "more",
-          "start": 0.27,
-          "end": 0.43
+          "start": 0.144,
+          "end": 0.44
         },
         {
           "word": "thing",
-          "start": 0.43,
-          "end": 1.27
+          "start": 0.44,
+          "end": 1.143
         },
         {
           "word": "GitHub",
-          "start": 1.27,
-          "end": 1.71
+          "start": 1.143,
+          "end": 1.68
         },
         {
           "word": "CLI",
-          "start": 1.71,
-          "end": 2.309
+          "start": 1.68,
+          "end": 2.32
         },
         {
           "word": "has",
-          "start": 2.309,
-          "end": 2.51
+          "start": 2.32,
+          "end": 2.62
         },
         {
           "word": "its",
-          "start": 2.51,
-          "end": 2.67
+          "start": 2.62,
+          "end": 2.88
         },
         {
           "word": "own",
-          "start": 2.67,
-          "end": 2.869
+          "start": 2.88,
+          "end": 3.2
         },
         {
           "word": "sign-in",
-          "start": 2.869,
-          "end": 3.429
+          "start": 3.2,
+          "end": 3.884
         },
         {
           "word": "separate",
-          "start": 3.429,
-          "end": 3.829
+          "start": 3.884,
+          "end": 4.272
         },
         {
           "word": "from",
-          "start": 3.829,
-          "end": 3.989
+          "start": 4.272,
+          "end": 4.44
         },
         {
           "word": "the",
-          "start": 3.989,
-          "end": 4.15
+          "start": 4.44,
+          "end": 4.62
         },
         {
-          "word": "app.",
-          "start": 4.15,
-          "end": 4.83
+          "word": "app",
+          "start": 4.62,
+          "end": 5.06
         },
         {
           "word": "Run",
-          "start": 4.83,
-          "end": 5.15
+          "start": 5.06,
+          "end": 5.8
         },
         {
-          "word": "G",
-          "start": 5.15,
-          "end": 5.51
-        },
-        {
-          "word": "H",
-          "start": 5.51,
-          "end": 5.75
+          "word": "gh",
+          "start": 5.8,
+          "end": 6.32
         },
         {
           "word": "auth",
-          "start": 5.75,
-          "end": 6.03
+          "start": 6.32,
+          "end": 6.731
         },
         {
           "word": "status",
-          "start": 6.03,
-          "end": 6.55
+          "start": 6.731,
+          "end": 7.56
         },
         {
           "word": "and",
-          "start": 6.55,
-          "end": 6.75
+          "start": 7.56,
+          "end": 7.728
         },
         {
           "word": "make",
-          "start": 6.75,
-          "end": 6.91
+          "start": 7.728,
+          "end": 7.952
         },
         {
           "word": "sure",
-          "start": 6.91,
-          "end": 7.19
+          "start": 7.952,
+          "end": 8.107
         },
         {
           "word": "it",
-          "start": 7.19,
-          "end": 7.27
+          "start": 8.107,
+          "end": 8.213
         },
         {
           "word": "shows",
-          "start": 7.27,
-          "end": 7.55
+          "start": 8.213,
+          "end": 8.52
         },
         {
           "word": "the",
-          "start": 7.55,
-          "end": 7.71
+          "start": 8.52,
+          "end": 8.69
         },
         {
           "word": "account",
-          "start": 7.71,
-          "end": 8.029
+          "start": 8.69,
+          "end": 9.088
         },
         {
           "word": "that",
-          "start": 8.029,
-          "end": 8.229
+          "start": 9.088,
+          "end": 9.344
         },
         {
           "word": "owns",
-          "start": 8.229,
-          "end": 8.469
+          "start": 9.344,
+          "end": 9.648
         },
         {
           "word": "your",
-          "start": 8.469,
-          "end": 8.629
+          "start": 9.648,
+          "end": 9.936
         },
         {
           "word": "fork",
-          "start": 8.629,
-          "end": 8.879
+          "start": 9.936,
+          "end": 10.186
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "bo.signed.02",
       "speaker": "Bo",
       "text": "Deck's ready, and your gear checks out. Next, the practice items, but Actions come first. Suri's at her mill, along the quay.",
-      "duration": 7.608,
+      "duration": 8.708,
       "files": {
         "webm": "bo.signed.02.webm",
         "m4a": "bo.signed.02.m4a"
       },
-      "hash": "b9ebbf0543ad0a19",
+      "hash": "ea5c80985ef00839",
       "words": [
         {
           "word": "Deck's",
-          "start": 0.07,
-          "end": 0.31
+          "start": 0,
+          "end": 0.373
         },
         {
           "word": "ready",
-          "start": 0.31,
-          "end": 0.71
+          "start": 0.373,
+          "end": 0.82
         },
         {
           "word": "and",
-          "start": 0.71,
-          "end": 0.87
+          "start": 0.82,
+          "end": 0.912
         },
         {
           "word": "your",
-          "start": 0.87,
-          "end": 1.07
+          "start": 0.912,
+          "end": 1.088
         },
         {
           "word": "gear",
-          "start": 1.07,
-          "end": 1.39
+          "start": 1.088,
+          "end": 1.326
         },
         {
           "word": "checks",
-          "start": 1.39,
-          "end": 1.67
+          "start": 1.326,
+          "end": 1.66
         },
         {
           "word": "out",
-          "start": 1.67,
-          "end": 2.389
+          "start": 1.66,
+          "end": 2.096
         },
         {
           "word": "Next",
-          "start": 2.389,
-          "end": 2.75
+          "start": 2.096,
+          "end": 2.98
         },
         {
           "word": "the",
-          "start": 2.75,
-          "end": 2.869
+          "start": 2.98,
+          "end": 3.093
         },
         {
           "word": "practice",
-          "start": 2.869,
-          "end": 3.309
+          "start": 3.093,
+          "end": 3.6
         },
         {
           "word": "items",
-          "start": 3.309,
-          "end": 3.71
+          "start": 3.6,
+          "end": 4.16
         },
         {
           "word": "but",
-          "start": 3.71,
-          "end": 3.869
+          "start": 4.16,
+          "end": 4.46
         },
         {
           "word": "Actions",
-          "start": 3.869,
-          "end": 4.31
+          "start": 4.46,
+          "end": 4.928
         },
         {
           "word": "come",
-          "start": 4.31,
-          "end": 4.59
+          "start": 4.928,
+          "end": 5.2
         },
         {
           "word": "first",
-          "start": 4.59,
-          "end": 5.47
+          "start": 5.2,
+          "end": 6.08
         },
         {
           "word": "Suri's",
-          "start": 5.47,
-          "end": 5.95
+          "start": 6.08,
+          "end": 6.747
         },
         {
           "word": "at",
-          "start": 5.95,
-          "end": 6.07
+          "start": 6.747,
+          "end": 6.86
         },
         {
           "word": "her",
-          "start": 6.07,
-          "end": 6.27
+          "start": 6.86,
+          "end": 7.104
         },
         {
           "word": "mill",
-          "start": 6.27,
-          "end": 6.63
+          "start": 7.104,
+          "end": 7.593
         },
         {
           "word": "along",
-          "start": 6.63,
-          "end": 6.95
+          "start": 7.593,
+          "end": 7.78
         },
         {
           "word": "the",
-          "start": 6.95,
-          "end": 7.11
+          "start": 7.78,
+          "end": 7.904
         },
         {
           "word": "quay",
-          "start": 7.11,
-          "end": 7.36
+          "start": 7.904,
+          "end": 8.154
         }
       ],
-      "voice": "en-GB-Ryan:DragonHDLatestNeural"
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "juno.brief.01",
@@ -78483,6 +78458,115 @@
         }
       ],
       "voice": "XEQBC9sleaE3f5ff82UR"
+    },
+    {
+      "id": "bo.gear.ticket",
+      "speaker": "Bo",
+      "text": "Here's a repair ticket from a spare kit. Read what each check printed, and tell me what to fix.",
+      "duration": 6.308,
+      "files": {
+        "webm": "bo.gear.ticket.webm",
+        "m4a": "bo.gear.ticket.m4a"
+      },
+      "hash": "124a1f44ba3f48f5",
+      "words": [
+        {
+          "word": "Here's",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "word": "a",
+          "start": 0.28,
+          "end": 0.377
+        },
+        {
+          "word": "repair",
+          "start": 0.377,
+          "end": 0.777
+        },
+        {
+          "word": "ticket",
+          "start": 0.777,
+          "end": 1.152
+        },
+        {
+          "word": "from",
+          "start": 1.152,
+          "end": 1.32
+        },
+        {
+          "word": "a",
+          "start": 1.32,
+          "end": 1.427
+        },
+        {
+          "word": "spare",
+          "start": 1.427,
+          "end": 1.86
+        },
+        {
+          "word": "kit",
+          "start": 1.86,
+          "end": 2.48
+        },
+        {
+          "word": "Read",
+          "start": 2.48,
+          "end": 3.152
+        },
+        {
+          "word": "what",
+          "start": 3.152,
+          "end": 3.328
+        },
+        {
+          "word": "each",
+          "start": 3.328,
+          "end": 3.587
+        },
+        {
+          "word": "check",
+          "start": 3.587,
+          "end": 3.99
+        },
+        {
+          "word": "printed",
+          "start": 3.99,
+          "end": 4.74
+        },
+        {
+          "word": "and",
+          "start": 4.74,
+          "end": 4.864
+        },
+        {
+          "word": "tell",
+          "start": 4.864,
+          "end": 5.173
+        },
+        {
+          "word": "me",
+          "start": 5.173,
+          "end": 5.312
+        },
+        {
+          "word": "what",
+          "start": 5.312,
+          "end": 5.467
+        },
+        {
+          "word": "to",
+          "start": 5.467,
+          "end": 5.64
+        },
+        {
+          "word": "fix",
+          "start": 5.64,
+          "end": 5.89
+        }
+      ],
+      "voice": "MnTN9XubPKNlI4AwhLj5"
     },
     {
       "id": "b4.juno.sails",

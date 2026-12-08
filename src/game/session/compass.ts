@@ -45,8 +45,8 @@ export function createSessionCompass(host: CompassHost) {
   const compassDir = new Vector3();
   const mainRoute = new CompassRoute();
   const optionalRoute = new CompassRoute();
-  const mainLeg: CompassLeg = { x: 0, z: 0, length: 0, level: null };
-  const optionalLeg: CompassLeg = { x: 0, z: 0, length: 0, level: null };
+  const mainLeg: CompassLeg = { x: 0, y: 0, z: 0, length: 0, level: null };
+  const optionalLeg: CompassLeg = { x: 0, y: 0, z: 0, length: 0, level: null };
   const mainMarker: CompassTarget = { bearing: 0, label: '', distance: 0, level: null };
   const optionalMarker: CompassTarget = { bearing: 0, label: '', distance: 0, level: null };
   /** What the gold marker's on ashore (for Unstuck's facing and Wingman's nudge), or null. */
@@ -163,6 +163,10 @@ export function createSessionCompass(host: CompassHost) {
     /** The length (m) of the route to the gold marker. */
     get mainLength(): number {
       return mainLeg.length;
+    },
+    /** The gold marker's next waypoint (read-only: the debug hooks' walker follows it). */
+    get leg(): Readonly<CompassLeg> {
+      return mainLeg;
     },
   };
 }

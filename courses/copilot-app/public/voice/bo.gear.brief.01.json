@@ -5,98 +5,98 @@
   "words": [
     {
       "word": "Next",
-      "start": 0.07,
-      "end": 0.43
+      "start": 0,
+      "end": 0.448
     },
     {
       "word": "your",
-      "start": 0.43,
-      "end": 0.67
+      "start": 0.448,
+      "end": 0.72
     },
     {
       "word": "tools",
-      "start": 0.67,
-      "end": 0.91
+      "start": 0.72,
+      "end": 1.328
     },
     {
       "word": "Open",
-      "start": 0.91,
-      "end": 1.47
+      "start": 1.328,
+      "end": 1.904
     },
     {
       "word": "View",
-      "start": 1.47,
-      "end": 1.63
+      "start": 1.904,
+      "end": 2.368
     },
     {
       "word": "then",
-      "start": 1.63,
-      "end": 1.99
+      "start": 2.368,
+      "end": 2.617
     },
     {
       "word": "Toggle",
-      "start": 1.99,
-      "end": 2.909
+      "start": 2.617,
+      "end": 3.027
     },
     {
       "word": "Panel",
-      "start": 2.909,
-      "end": 3.389
+      "start": 3.027,
+      "end": 3.48
     },
     {
       "word": "and",
-      "start": 3.389,
-      "end": 3.63
+      "start": 3.48,
+      "end": 3.664
     },
     {
       "word": "pick",
-      "start": 3.63,
-      "end": 3.829
+      "start": 3.664,
+      "end": 3.94
     },
     {
       "word": "the",
-      "start": 3.829,
-      "end": 3.949
+      "start": 3.94,
+      "end": 4.062
     },
     {
       "word": "Terminal",
-      "start": 3.949,
-      "end": 4.43
+      "start": 4.062,
+      "end": 4.68
     },
     {
       "word": "tab",
-      "start": 4.43,
-      "end": 5.19
+      "start": 4.68,
+      "end": 5.36
     },
     {
       "word": "No",
-      "start": 5.19,
-      "end": 5.51
+      "start": 5.36,
+      "end": 5.78
     },
     {
       "word": "tab",
-      "start": 5.51,
-      "end": 6.11
+      "start": 5.78,
+      "end": 6.251
     },
     {
       "word": "Select",
-      "start": 6.11,
-      "end": 7.23
+      "start": 6.251,
+      "end": 7.44
     },
     {
       "word": "and",
-      "start": 7.23,
-      "end": 7.39
+      "start": 7.44,
+      "end": 7.712
     },
     {
       "word": "then",
-      "start": 7.39,
-      "end": 7.63
+      "start": 7.712,
+      "end": 7.902
     },
     {
       "word": "Terminal",
-      "start": 7.63,
-      "end": 7.88
+      "start": 7.902,
+      "end": 8.152000000000001
     }
   ]
 }

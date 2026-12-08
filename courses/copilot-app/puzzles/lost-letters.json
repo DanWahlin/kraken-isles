@@ -83,21 +83,27 @@
     {
       "id": "second-login",
       "from": "Captain Ivo Brask",
-      "text": "I sail for two fleets now, and the second one gave me its own GitHub login. How do I get both into the app?",
+      "text": "I write code for my own ship and for the harbour guild, and each gave me its own GitHub sign-in. I keep signing out of one to use the other. Can the app hold both at once?",
       "answer": "accounts",
       "cite": "settings",
-      "need": "This captain needs a second GitHub sign-in in the app."
+      "need": "This captain needs a second GitHub sign-in in the app.",
+      "wrong": {
+        "sessions": {
+          "text": "**Sessions** manages sessions, chats and how the agent replies. Keeping two GitHub sign-ins side by side is something else.",
+          "cite": "settings"
+        }
+      }
     },
     {
       "id": "small-text",
       "from": "Captain Aldous Hask",
-      "text": "My eyes aren’t what they were. The words in the app are too small, and I’d like the whole thing bigger.",
+      "text": "I put the app up on the big screen in the guild hall, and nobody past the second row can read it. Can I make everything in it larger?",
       "answer": "accessibility",
       "cite": "settings",
-      "need": "This captain needs the app bigger on the screen, so it’s easier to read.",
+      "need": "This captain needs everything in the app larger on the screen.",
       "wrong": {
         "themes": {
-          "text": "**Themes** changes how the app looks, not how big it is. Making everything bigger helps the captain read it.",
+          "text": "**Themes** changes how the app looks, not how big it is. The back rows need everything larger.",
           "cite": "settings"
         }
       }

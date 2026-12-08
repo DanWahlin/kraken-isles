@@ -5,78 +5,78 @@
   "words": [
     {
       "word": "Session",
-      "start": 0.07,
-      "end": 0.43
+      "start": 0,
+      "end": 0.416
     },
     {
       "word": "made",
-      "start": 0.43,
-      "end": 1.27
+      "start": 0.416,
+      "end": 0.992
     },
     {
       "word": "Then",
-      "start": 1.27,
-      "end": 1.55
+      "start": 0.992,
+      "end": 1.504
     },
     {
       "word": "step",
-      "start": 1.55,
-      "end": 1.83
+      "start": 1.504,
+      "end": 1.813
     },
     {
       "word": "up",
-      "start": 1.83,
-      "end": 1.91
+      "start": 1.813,
+      "end": 1.973
     },
     {
       "word": "to",
-      "start": 1.91,
-      "end": 2.029
+      "start": 1.973,
+      "end": 2.133
     },
     {
       "word": "my",
-      "start": 2.029,
-      "end": 2.23
+      "start": 2.133,
+      "end": 2.32
     },
     {
       "word": "rack",
-      "start": 2.23,
-      "end": 2.55
+      "start": 2.32,
+      "end": 2.76
     },
     {
       "word": "and",
-      "start": 2.55,
-      "end": 2.67
+      "start": 2.76,
+      "end": 2.907
     },
     {
       "word": "we’ll",
-      "start": 2.67,
-      "end": 2.869
+      "start": 2.907,
+      "end": 3.093
     },
     {
       "word": "check",
-      "start": 2.869,
-      "end": 3.15
+      "start": 3.093,
+      "end": 3.392
     },
     {
       "word": "your",
-      "start": 3.15,
-      "end": 3.309
+      "start": 3.392,
+      "end": 3.613
     },
     {
       "word": "tools",
-      "start": 3.309,
-      "end": 3.67
+      "start": 3.613,
+      "end": 4.16
     },
     {
       "word": "in",
-      "start": 3.67,
-      "end": 3.789
+      "start": 4.16,
+      "end": 4.382
     },
     {
       "word": "Terminal",
-      "start": 3.789,
-      "end": 4.039
+      "start": 4.382,
+      "end": 4.632
     }
   ]
 }

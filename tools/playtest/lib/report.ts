@@ -23,6 +23,20 @@ export interface CaseResult {
   steps: string[];
   /** Puzzles the run played, by the course's file name. */
   puzzles: string[];
+  /** Where the walker got stuck (L2), and how it got going again. */
+  stuck: StuckPlace[];
+}
+
+/** A place the walker stopped getting anywhere (§16's map of stuck places). */
+export interface StuckPlace {
+  island: string;
+  /** What it was walking to. */
+  target: string;
+  x: number;
+  y: number;
+  z: number;
+  /** How it got going again: `side step`, `unstuck` (the game's hop), or `gave up`. */
+  how: string;
 }
 
 export class Report {
@@ -48,6 +62,7 @@ export class Report {
       notes: [],
       steps: [],
       puzzles: [],
+      stuck: [],
     };
     this.started = Date.now();
     this.cases.push(this.current);
@@ -86,6 +101,19 @@ export class Report {
   reached(quest: string, step: string): void {
     const key = `${quest}:${step}`;
     if (this.current && !this.current.steps.includes(key)) this.current.steps.push(key);
+  }
+
+  /** The island of the case under way (for a failure's `at`). */
+  get at(): string {
+    return this.current?.island ?? 'setup';
+  }
+
+  stuck(place: StuckPlace): void {
+    (this.current ?? this.orphan()).stuck.push(place);
+    this.trace('stuck', { ...place });
+    console.log(
+      `  ↯ stuck by ${place.target} at (${place.x.toFixed(1)}, ${place.y.toFixed(1)}, ${place.z.toFixed(1)}) on ${place.island}: ${place.how}`,
+    );
   }
 
   played(puzzle: string): void {

@@ -5,98 +5,83 @@
   "words": [
     {
       "word": "See",
-      "start": 0.07,
-      "end": 0.19
+      "start": 0,
+      "end": 0.112
     },
     {
       "word": "that",
-      "start": 0.19,
-      "end": 0.39
+      "start": 0.112,
+      "end": 0.293
     },
     {
       "word": "first",
-      "start": 0.39,
-      "end": 0.67
+      "start": 0.293,
+      "end": 0.606
     },
     {
       "word": "number",
-      "start": 0.67,
-      "end": 0.99
+      "start": 0.606,
+      "end": 1.195
     },
     {
       "word": "Captain",
-      "start": 0.99,
-      "end": 1.59
+      "start": 1.195,
+      "end": 1.867
     },
     {
       "word": "It’s",
-      "start": 1.59,
-      "end": 1.87
+      "start": 1.867,
+      "end": 2.227
     },
     {
       "word": "lower",
-      "start": 1.87,
-      "end": 2.19
+      "start": 2.227,
+      "end": 2.624
     },
     {
       "word": "than",
-      "start": 2.19,
-      "end": 2.349
+      "start": 2.624,
+      "end": 2.92
     },
     {
       "word": "the",
-      "start": 2.349,
-      "end": 2.51
+      "start": 2.92,
+      "end": 3.16
     },
     {
-      "word": "L",
-      "start": 2.51,
-      "end": 2.59
-    },
-    {
-      "word": "T",
-      "start": 2.59,
-      "end": 2.829
-    },
-    {
-      "word": "S",
-      "start": 2.829,
-      "end": 2.989
+      "word": "LTS",
+      "start": 3.16,
+      "end": 3.74
     },
     {
       "word": "version",
-      "start": 2.989,
-      "end": 3.349
+      "start": 3.74,
+      "end": 4.213
     },
     {
       "word": "on",
-      "start": 3.349,
-      "end": 3.429
+      "start": 4.213,
+      "end": 4.34
     },
     {
       "word": "the",
-      "start": 3.429,
-      "end": 3.55
+      "start": 4.34,
+      "end": 4.48
     },
     {
-      "word": "Node",
-      "start": 3.55,
-      "end": 3.869
-    },
-    {
-      "word": "js",
-      "start": 3.869,
-      "end": 4.35
+      "word": "Node.js",
+      "start": 4.48,
+      "end": 5.582
     },
     {
       "word": "download",
-      "start": 4.35,
-      "end": 4.79
+      "start": 5.582,
+      "end": 6.176
     },
     {
       "word": "page",
-      "start": 4.79,
-      "end": 5.04
+      "start": 6.176,
+      "end": 6.426
     }
   ]
 }

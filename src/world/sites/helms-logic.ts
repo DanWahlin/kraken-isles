@@ -128,7 +128,9 @@ export const BALK_RUN = 16;
 export const MERIDIAN_HELMS: Readonly<Record<HelmMode, HelmRun>> = {
   steer: {
     mode: 'steer',
-    buoy: { x: 680, z: -582 },
+    // South-east of the harbour mouth, so you sail out to it on a reach: the wind blows from the
+    // south-west, so anywhere west of the mouth lies upwind (and a first-timer can't tack).
+    buoy: { x: 765, z: -593 },
     colour: 0x1f6fb2,
     route: [
       { x: 640, z: -532 },
@@ -138,8 +140,8 @@ export const MERIDIAN_HELMS: Readonly<Record<HelmMode, HelmRun>> = {
     speed: 4.4,
     headings: [
       [
-        { id: 'straight', label: 'Straight for mark 1, south-west', via: [] },
-        { id: 'south', label: 'South first, then west to mark 1', via: [{ x: 674, z: -536 }] },
+        { id: 'straight', label: 'Straight for mark 1, west', via: [] },
+        { id: 'south', label: 'South first, then west to mark 1', via: [{ x: 762, z: -534 }] },
       ],
       [
         { id: 'straight', label: 'Straight for mark 2, east', via: [] },
@@ -186,7 +188,8 @@ export const MERIDIAN_HELMS: Readonly<Record<HelmMode, HelmRun>> = {
     buoy: { x: 800, z: -566 },
     colour: 0x2f8f4e,
     route: [
-      { x: 774, z: -600 },
+      // Home wide of the Interactive buoy and south of the bank off the east arm, then up past its head.
+      { x: 790, z: -596 },
       { x: 746, z: -640 },
       { x: BERTH_APPROACH.x, z: BERTH_APPROACH.z },
     ],

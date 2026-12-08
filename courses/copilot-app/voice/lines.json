@@ -321,9 +321,6 @@
     {
       "id": "bo.deck.01",
       "speaker": "Bo",
-      "sub": {
-        "+": "plus"
-      },
       "text": "Your project shows under Sessions? Good. Point to it, and select the + that appears next to it to start a project session."
     },
     {
@@ -354,10 +351,7 @@
     {
       "id": "bo.gear.lts",
       "speaker": "Bo",
-      "text": "See that first number, Captain? It’s lower than the LTS version on the Node.js download page.",
-      "sub": {
-        "LTS": "L T S"
-      }
+      "text": "See that first number, Captain? It’s lower than the LTS version on the Node.js download page."
     },
     {
       "id": "bo.gear.brief.03",
@@ -367,10 +361,12 @@
     {
       "id": "bo.gear.checked.02",
       "speaker": "Bo",
-      "text": "One more thing. GitHub CLI has its own sign-in, separate from the app. Run gh auth status, and make sure it shows the account that owns your fork.",
-      "sub": {
-        "gh": "G H"
-      }
+      "text": "One more thing. GitHub CLI has its own sign-in, separate from the app. Run gh auth status, and make sure it shows the account that owns your fork."
+    },
+    {
+      "id": "bo.gear.ticket",
+      "speaker": "Bo",
+      "text": "Here's a repair ticket from a spare kit. Read what each check printed, and tell me what to fix."
     },
     {
       "id": "bo.signed.02",

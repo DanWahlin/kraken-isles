@@ -160,7 +160,17 @@ export interface GameSession {
       /** A puzzle's mark at sea (a buoy to sail to), or null. */
       mark: { x: number; z: number; label: string } | null;
       length: number;
+      /** The next waypoint the gold marker aims at (ashore or afloat), and its level cue. */
+      leg: { x: number; y: number; z: number; level: 'up' | 'down' | null };
     };
+    /**
+     * The next waypoint on foot from where you stand to (x, y, z) on this island, by the compass's
+     * walking routes, and the route's length (tests: a walker heading for something the compass
+     * isn't on). Straight at the point when the island has no routes.
+     */
+    route(x: number, y: number, z: number): { x: number; y: number; z: number; length: number };
+    /** The same for the ship: the next waypoint along the sea lanes to (x, z), and the route's length (tests). */
+    seaRoute(x: number, z: number): { x: number; z: number; length: number };
     /** Every interaction whose id is in `ids` (a trailing `*` matches a prefix), and whether it's usable now (tests). */
     targets(
       ids: readonly string[],
@@ -197,7 +207,16 @@ export interface GameSession {
       x: number,
       z: number,
       r: number,
-    ): { id: string; x: number; y: number; z: number; d: number; radius: number; on: boolean }[];
+    ): {
+      id: string;
+      label: string;
+      x: number;
+      y: number;
+      z: number;
+      d: number;
+      radius: number;
+      on: boolean;
+    }[];
     /** The lift's raw anchors (tests: tx/ty/tz are the car's ends). */
     liftAnchors(): { liftBottom: unknown; liftTop: unknown };
     /** The lift ride's camera spot and how many of its samples are blocked (tests). */
