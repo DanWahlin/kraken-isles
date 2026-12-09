@@ -78,8 +78,10 @@ describe('Chapter 03 content', () => {
       expect(RETAKEN, q.id).toContain(q.image);
       for (const t of q.targets) {
         expect(t.id, q.id).not.toBe('ready-to-merge');
-        // The sidebar ends about a quarter of the way across these 1920 × 1080 pictures.
-        expect(t.rect[0], `${q.id} ${t.id}`).toBeGreaterThan(0.245);
+        // The sidebar ends about a quarter of the way across the 1920 × 1080 pictures (the
+        // Terminal panel's picture has no sidebar).
+        if (q.image !== 'ch03/app-workspace-panel')
+          expect(t.rect[0], `${q.id} ${t.id}`).toBeGreaterThan(0.245);
         expect(t.rect[0] + t.rect[2], `${q.id} ${t.id}`).toBeLessThanOrEqual(1);
         expect(t.rect[1] + t.rect[3], `${q.id} ${t.id}`).toBeLessThanOrEqual(1);
       }

@@ -306,7 +306,7 @@
     {
       "id": "ezra.fork.03",
       "speaker": "Ezra",
-      "text": "That plus opens this menu. Pick Add GitHub repository, search for copilot-app-for-beginners, and select your fork. The app clones it and adds it to the sidebar."
+      "text": "That plus opens this menu. Pick Add from GitHub, search for copilot-app-for-beginners, and select your fork. The app clones it and adds it to the sidebar."
     },
     {
       "id": "ezra.fork.careful",
@@ -326,7 +326,7 @@
     {
       "id": "bo.deck.02",
       "speaker": "Bo",
-      "text": "Now, the workspace selector below the prompt box. Don’t trust the checkmark, it just shows the default."
+      "text": "Now, below the prompt box, the workspace control next to your repository’s name. It opens Where to work."
     },
     {
       "id": "bo.deck.03",
@@ -773,7 +773,7 @@
     {
       "id": "mer.anders.04",
       "speaker": "Anders",
-      "text": "Your Chapter 00 setup session was the exception. You picked Current checkout for that one. The app remembers it, so you’ll switch back in Chapter 02."
+      "text": "Your Chapter 00 setup session was the exception. You turned New worktree off for that one. In Chapter 02, you’ll check it’s back on."
     },
     {
       "id": "mer.anders.05",
@@ -967,7 +967,7 @@
     {
       "id": "mer.pell.prompts",
       "speaker": "Pell",
-      "text": "And a record of your own. Press Control R, or Command R on a Mac, to see your recent prompts across all your sessions. Search them, and reuse one."
+      "text": "And a record of your own. In the prompt box, press the Up Arrow to bring back a prompt you sent before. Down Arrow takes you back toward your draft."
     },
     {
       "id": "mer.pell.05",
@@ -1585,32 +1585,32 @@
     {
       "id": "tb.oak.02",
       "speaker": "Oak",
-      "text": "Start a session with the plus, and the workspace selector below the prompt box picks the place."
+      "text": "Start a session with the plus. Below the prompt box, the workspace control opens Where to work."
     },
     {
       "id": "tb.oak.03",
       "speaker": "Oak",
-      "text": "New worktree gives the session its own folder and branch beside your clone. That's the safe default."
+      "text": "Turn New worktree on, and the session gets its own folder and branch. That's the safe default."
     },
     {
       "id": "tb.oak.04",
       "speaker": "Oak",
-      "text": "Current checkout works right in your existing clone. Quick, but it touches your working folder."
+      "text": "Turn it off, and the session works right in your existing clone. Quick, but it touches your working folder."
     },
     {
       "id": "tb.oak.05",
       "speaker": "Oak",
-      "text": "Cloud runs it in a cloud sandbox on GitHub's hosted infrastructure."
+      "text": "The Cloud environment runs it in a cloud sandbox on GitHub's hosted infrastructure."
     },
     {
       "id": "tb.oak.06",
       "speaker": "Oak",
-      "text": "Base branch sets the bough a new worktree grows from. And Create from always gets a new worktree."
+      "text": "Branch sets the bough a new worktree grows from. And Create from always gets a new worktree."
     },
     {
       "id": "tb.oak.07",
       "speaker": "Oak",
-      "text": "The app remembers your last choice. You picked Current checkout on Anchorage, so switch back to New worktree."
+      "text": "You turned New worktree off on Anchorage. For the course exercises, make sure it's on again."
     },
     {
       "id": "tb.oak.08",
@@ -1745,7 +1745,7 @@
     {
       "id": "tb.fen.app",
       "speaker": "Fen",
-      "text": "In the app you don't dig channels. Pick New worktree in the workspace selector, and the app makes the folder and branch."
+      "text": "In the app you don't dig channels. Turn on New worktree in Where to work, and the app makes the folder and branch."
     },
     {
       "id": "tb.fen.next",
@@ -1920,7 +1920,7 @@
     {
       "id": "tb.pip.02",
       "speaker": "Pip",
-      "text": "Slash context opens the usage popup below the prompt box. So does the AI credits icon by the microphone."
+      "text": "Slash context opens the usage popup below the prompt box. The AI credits icon there opens it too."
     },
     {
       "id": "tb.pip.03",
@@ -2965,26 +2965,22 @@
     {
       "id": "b4.juno.sails",
       "speaker": "Juno",
-      "text": "Sails off the bow, Captain! The lead ship’s name board says Confident Guess.",
-      "pending": true
+      "text": "Sails off the bow, Captain! The lead ship’s name board says Confident Guess."
     },
     {
       "id": "b4.wingman.wave2",
       "speaker": "Wingman",
-      "text": "First Take! They never look back at their own work.",
-      "pending": true
+      "text": "First Take! They never look back at their own work."
     },
     {
       "id": "b4.wingman.wave3",
       "speaker": "Wingman",
-      "text": "Unchecked! Nobody read their checks.",
-      "pending": true
+      "text": "Unchecked! Nobody read their checks."
     },
     {
       "id": "b4.juno.won",
       "speaker": "Juno",
-      "text": "Three habits sank, and the evidence held. Guildcrest lies ahead, Captain.",
-      "pending": true
+      "text": "Three habits sank, and the evidence held. Guildcrest lies ahead, Captain."
     },
     {
       "id": "gc.moira.market.hello",
@@ -3149,7 +3145,7 @@
     {
       "id": "ss.idris.02",
       "speaker": "Idris",
-      "text": "Set the mode to Interactive. If an agent picker shows, it should say Default agent, not the read-only explainer from Guildcrest."
+      "text": "Set the mode to Interactive. If Guildcrest's explainer shows below the prompt box, select the X to go back to the default agent."
     },
     {
       "id": "ss.idris.03",
@@ -4114,7 +4110,7 @@
     {
       "id": "tw.greta.bell",
       "speaker": "Greta",
-      "text": "Save it. Then check the card, and read when it runs next."
+      "text": "Save it. Then check the card, and select Daily to see when it runs."
     },
     {
       "id": "tw.greta.tide",
@@ -4124,7 +4120,7 @@
     {
       "id": "tw.greta.log",
       "speaker": "Greta",
-      "text": "Morning. Nobody pulled the lever. Look in Recent runs."
+      "text": "Morning. Nobody pulled the lever. Look under Runs."
     },
     {
       "id": "tw.greta.04",

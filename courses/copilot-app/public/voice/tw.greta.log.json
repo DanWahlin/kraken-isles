@@ -1,7 +1,7 @@
 {
   "id": "tw.greta.log",
   "speaker": "Greta",
-  "text": "Morning. Nobody pulled the lever. Look in Recent runs.",
+  "text": "Morning. Nobody pulled the lever. Look under Runs.",
   "words": [
     {
       "word": "Morning",
@@ -31,22 +31,17 @@
     {
       "word": "Look",
       "start": 3.8625,
-      "end": 4.175
+      "end": 4.1875
     },
     {
-      "word": "in",
-      "start": 4.175,
-      "end": 4.3625
+      "word": "under",
+      "start": 4.1875,
+      "end": 4.5
     },
     {
-      "word": "Recent",
-      "start": 4.3625,
-      "end": 4.7875
-    },
-    {
-      "word": "runs",
-      "start": 4.7875,
-      "end": 5.0375
+      "word": "Runs",
+      "start": 4.5,
+      "end": 4.75
     }
   ]
 }

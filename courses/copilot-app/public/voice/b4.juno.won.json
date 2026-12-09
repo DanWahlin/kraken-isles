@@ -1,0 +1,62 @@
+{
+  "id": "b4.juno.won",
+  "speaker": "Juno",
+  "text": "Three habits sank, and the evidence held. Guildcrest lies ahead, Captain.",
+  "words": [
+    {
+      "word": "Three",
+      "start": 0,
+      "end": 0.309
+    },
+    {
+      "word": "habits",
+      "start": 0.309,
+      "end": 0.8
+    },
+    {
+      "word": "sank",
+      "start": 0.8,
+      "end": 1.46
+    },
+    {
+      "word": "and",
+      "start": 1.46,
+      "end": 1.54
+    },
+    {
+      "word": "the",
+      "start": 1.54,
+      "end": 1.671
+    },
+    {
+      "word": "evidence",
+      "start": 1.671,
+      "end": 2.32
+    },
+    {
+      "word": "held",
+      "start": 2.32,
+      "end": 2.987
+    },
+    {
+      "word": "Guildcrest",
+      "start": 2.987,
+      "end": 4.368
+    },
+    {
+      "word": "lies",
+      "start": 4.368,
+      "end": 4.613
+    },
+    {
+      "word": "ahead",
+      "start": 4.613,
+      "end": 5.105
+    },
+    {
+      "word": "Captain",
+      "start": 5.105,
+      "end": 5.355
+    }
+  ]
+}

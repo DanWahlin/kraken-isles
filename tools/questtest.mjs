@@ -335,7 +335,7 @@ if (stand) {
 await talk('merchant');
 results.ezra = await drive('ezra', (s) => s.quests['Q0.3'] === 'done' && !s.dialogue && !s.quiz && !s.reveal);
 
-// Bo, in two beats (R5): at Bo, a Current checkout session (H0.4) and the short prompt that creates
+// Bo, in two beats (R5): at Bo, a session with New worktree off (H0.4) and the short prompt that creates
 // it; then at his rack, where you run the checks yourself (R4): the first E opens Terminal (Bo's
 // intro), then one check per E. The lantern's first `node -v` is out of date: Bo asks what to do (S0.4),
 // and the next run prints the LTS. Once all four pass, GitHub CLI's own sign-in (S0.1) closes it and
@@ -571,7 +571,6 @@ if (cs) {
     const pickOs = detected === 'windows' ? 'mac' : 'windows';
     await page.click(row('os'));
     await answerSetupForm(page, { kind: 'os' }, { os: pickOs }, { shot, fail: setupFail });
-    const keys = pickOs === 'mac' ? 'Cmd+R' : 'Ctrl+R';
     const osCard = await page.evaluate(
       () => document.querySelector('.ci-setup-row[data-kind="os"]')?.textContent ?? '',
     );
@@ -594,11 +593,6 @@ if (cs) {
     const setup = await page.evaluate(() => window.__dev.learn.getState().setup);
     if (setup.os !== pickOs || setup.issue !== null || setup.branch !== null)
       setupFail(`setup: after the Logbook it's ${JSON.stringify(setup)}`);
-    // A page with a shortcut now uses the picked computer's keys.
-    await page.evaluate(() => window.__dev.learn.openLogbook('pages', 'pg1.prompts'));
-    await page.waitForTimeout(300);
-    const prompts = await page.evaluate(() => document.querySelector('.ci-logbook-body')?.textContent ?? '');
-    if (!prompts.includes(keys)) setupFail(`setup: pg1.prompts doesn't say ${keys}`);
     await page.evaluate(() => {
       window.__dev.learn.saveSetup({ os: null });
       window.__dev.learn.closeLogbook();

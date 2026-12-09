@@ -81,7 +81,7 @@
   "cites": {
     "ex3": {
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "tsEvidence": {
       "anchor": "the-board-does-not-match-the-evidence",
@@ -97,7 +97,7 @@
     },
     "tsAutopilot": {
       "anchor": "the-session-stays-in-autopilot-mode",
-      "hash": "9a0089acc3dd"
+      "hash": "5f29c0ac416f"
     },
     "take": {
       "anchor": "key-takeaways",
@@ -302,7 +302,7 @@
             {
               "id": "stuck",
               "text": "The session is still in **Autopilot** mode, so I leave it",
-              "reason": "If the session does not return to **Interactive** mode after an action, change the mode in the prompt box.",
+              "reason": "If the session does not return to **Interactive** mode after an action, use the mode control below the prompt box.",
               "backTo": "rack",
               "cite": "tsAutopilot"
             },
@@ -364,7 +364,7 @@
           "title": "Look for yourself",
           "line": "iw.doran.glass",
           "image": "ch06/app-feature-workbench-browser-validation",
-          "caption": "Browser evidence recorded: the checks that passed, and the checks recorded as notes.",
+          "caption": "Browser evidence recorded: the checks that passed, and the checks it did not verify.",
           "prompt": "You pull **Browser validation**, and the agent checks the feature in the **Browser** tab. One check it could not run is recorded as a note. What do you do?",
           "options": [
             {

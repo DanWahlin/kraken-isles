@@ -1,7 +1,7 @@
 {
   "id": "mer.anders.04",
   "speaker": "Anders",
-  "text": "Your Chapter 00 setup session was the exception. You picked Current checkout for that one. The app remembers it, so you’ll switch back in Chapter 02.",
+  "text": "Your Chapter 00 setup session was the exception. You turned New worktree off for that one. In Chapter 02, you’ll check it’s back on.",
   "words": [
     {
       "word": "Your",
@@ -41,87 +41,77 @@
     {
       "word": "You",
       "start": 4.321791,
-      "end": 4.494666
+      "end": 4.507958
     },
     {
-      "word": "picked",
-      "start": 4.494666,
-      "end": 4.760625
+      "word": "turned",
+      "start": 4.507958,
+      "end": 4.827125
     },
     {
-      "word": "Current",
-      "start": 4.760625,
-      "end": 5.132958
+      "word": "New",
+      "start": 4.827125,
+      "end": 5.039875
     },
     {
-      "word": "checkout",
-      "start": 5.132958,
-      "end": 5.571791
+      "word": "worktree",
+      "start": 5.039875,
+      "end": 5.638291
+    },
+    {
+      "word": "off",
+      "start": 5.638291,
+      "end": 5.83775
     },
     {
       "word": "for",
-      "start": 5.571791,
-      "end": 5.6915
+      "start": 5.83775,
+      "end": 5.944166
     },
     {
       "word": "that",
-      "start": 5.6915,
-      "end": 5.930833
+      "start": 5.944166,
+      "end": 6.170208
     },
     {
       "word": "one",
-      "start": 5.930833,
-      "end": 7.22075
+      "start": 6.170208,
+      "end": 7.486708
     },
     {
-      "word": "The",
-      "start": 7.22075,
-      "end": 7.393625
-    },
-    {
-      "word": "app",
-      "start": 7.393625,
-      "end": 7.593083
-    },
-    {
-      "word": "remembers",
-      "start": 7.593083,
-      "end": 8.071791
-    },
-    {
-      "word": "it",
-      "start": 8.071791,
-      "end": 8.457458
-    },
-    {
-      "word": "so",
-      "start": 8.457458,
-      "end": 8.656916
-    },
-    {
-      "word": "you’ll",
-      "start": 8.656916,
-      "end": 8.949458
-    },
-    {
-      "word": "switch",
-      "start": 8.949458,
-      "end": 9.281916
-    },
-    {
-      "word": "back",
-      "start": 9.281916,
-      "end": 9.534583
-    },
-    {
-      "word": "in",
-      "start": 9.534583,
-      "end": 9.680833
+      "word": "In",
+      "start": 7.486708,
+      "end": 7.672875
     },
     {
       "word": "Chapter 02",
-      "start": 9.680833,
-      "end": 9.930833
+      "start": 7.672875,
+      "end": 9.055833
+    },
+    {
+      "word": "you’ll",
+      "start": 9.055833,
+      "end": 9.281916
+    },
+    {
+      "word": "check",
+      "start": 9.281916,
+      "end": 9.561166
+    },
+    {
+      "word": "it’s",
+      "start": 9.561166,
+      "end": 9.72075
+    },
+    {
+      "word": "back",
+      "start": 9.72075,
+      "end": 10
+    },
+    {
+      "word": "on",
+      "start": 10,
+      "end": 10.25
     }
   ]
 }

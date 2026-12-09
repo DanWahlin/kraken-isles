@@ -1,102 +1,97 @@
 {
   "id": "tb.pip.02",
   "speaker": "Pip",
-  "text": "Slash context opens the usage popup below the prompt box. So does the AI credits icon by the microphone.",
+  "text": "Slash context opens the usage popup below the prompt box. The AI credits icon there opens it too.",
   "words": [
     {
       "word": "Slash",
       "start": 0,
-      "end": 0.51
+      "end": 0.36
     },
     {
       "word": "context",
-      "start": 0.51,
-      "end": 1.373
+      "start": 0.36,
+      "end": 1.28
     },
     {
       "word": "opens",
-      "start": 1.373,
-      "end": 1.88
+      "start": 1.28,
+      "end": 1.7
     },
     {
       "word": "the",
-      "start": 1.88,
-      "end": 2.067
+      "start": 1.7,
+      "end": 1.84
     },
     {
       "word": "usage",
-      "start": 2.067,
-      "end": 2.48
+      "start": 1.84,
+      "end": 2.333
     },
     {
       "word": "popup",
-      "start": 2.48,
-      "end": 2.947
+      "start": 2.333,
+      "end": 2.867
     },
     {
       "word": "below",
-      "start": 2.947,
-      "end": 3.32
+      "start": 2.867,
+      "end": 3.22
     },
     {
       "word": "the",
-      "start": 3.32,
-      "end": 3.497
+      "start": 3.22,
+      "end": 3.337
     },
     {
       "word": "prompt",
-      "start": 3.497,
-      "end": 3.94
+      "start": 3.337,
+      "end": 3.82
     },
     {
       "word": "box",
-      "start": 3.94,
-      "end": 4.533
+      "start": 3.82,
+      "end": 4.59
     },
     {
-      "word": "So",
-      "start": 4.533,
-      "end": 5.008
-    },
-    {
-      "word": "does",
-      "start": 5.008,
-      "end": 5.22
-    },
-    {
-      "word": "the",
-      "start": 5.22,
-      "end": 5.4
+      "word": "The",
+      "start": 4.59,
+      "end": 4.88
     },
     {
       "word": "AI",
-      "start": 5.4,
-      "end": 5.74
+      "start": 4.88,
+      "end": 5.18
     },
     {
       "word": "credits",
-      "start": 5.74,
-      "end": 6.24
+      "start": 5.18,
+      "end": 5.696
     },
     {
       "word": "icon",
-      "start": 6.24,
-      "end": 6.613
+      "start": 5.696,
+      "end": 6.147
     },
     {
-      "word": "by",
-      "start": 6.613,
-      "end": 6.74
+      "word": "there",
+      "start": 6.147,
+      "end": 6.56
     },
     {
-      "word": "the",
-      "start": 6.74,
-      "end": 6.865
+      "word": "opens",
+      "start": 6.56,
+      "end": 7.013
     },
     {
-      "word": "microphone",
-      "start": 6.865,
-      "end": 7.115
+      "word": "it",
+      "start": 7.013,
+      "end": 7.22
+    },
+    {
+      "word": "too",
+      "start": 7.22,
+      "end": 7.47
     }
   ]
 }

@@ -234,7 +234,7 @@
       "source": {
         "chapter": "05-mcp-plugins",
         "anchor": "create-a-practice-session",
-        "hash": "8691f68a9c1f"
+        "hash": "1cfa1a1fb397"
       }
     },
     {
@@ -957,7 +957,7 @@
         },
         {
           "id": "agent",
-          "text": "That the agent picker shows **Default agent**, then **Tool permissions**, then organization policy"
+          "text": "That no custom agent is selected below the prompt box, then **Tool permissions**, then organization policy"
         },
         {
           "id": "policy",
@@ -972,14 +972,14 @@
       ],
       "answer": "agent",
       "explain": {
-        "correct": "Right. If an agent picker appears below the prompt box, it should show **Default agent**, not the read-only explainer from Chapter 04.",
+        "correct": "Right. If a custom agent, like the read-only explainer from Chapter 04, appears below the prompt box, select the **X** next to its name to return to the default agent.",
         "wrong": "Which agent did you leave selected on Guildcrest?"
       },
-      "hints": ["Check who is at the helm.", "**Default agent**, then **Tool permissions**.", ""],
+      "hints": ["Check who is at the helm.", "The default agent, then **Tool permissions**.", ""],
       "source": {
         "chapter": "05-mcp-plugins",
         "anchor": "the-agent-cannot-use-the-integration",
-        "hash": "84c6bff1e9d2"
+        "hash": "b68b1dd973a2"
       }
     }
   ],
@@ -1019,11 +1019,11 @@
     {
       "id": "pg5.practice",
       "title": "A session for the chapter",
-      "caption": "Select **Create from** next to your course project, then **Branches**, then `main`, for a session in a new worktree. Set the mode to **Interactive**. If an agent picker appears, it should show **Default agent**. Keep the session for both exercises and the assignment. A worktree separates file changes, not installed tools.",
+      "caption": "Select **Create from** next to your course project, then **Branches**, then `main`, for a session in a new worktree. Set the mode to **Interactive**. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent. Keep the session for both exercises and the assignment. A worktree separates file changes, not installed tools.",
       "source": {
         "chapter": "05-mcp-plugins",
         "anchor": "create-a-practice-session",
-        "hash": "8691f68a9c1f"
+        "hash": "1cfa1a1fb397"
       }
     },
     {
@@ -1183,11 +1183,11 @@
     {
       "id": "B5.4",
       "title": "The agent can’t use the integration?",
-      "caption": "If an agent picker appears below the prompt box, confirm that it shows **Default agent**, not the read-only explainer. Then check **Tool permissions** in the mode menu, and organization policy. Don’t broaden an agent’s tools or change policy just to finish the exercise.",
+      "caption": "If a custom agent, like the read-only explainer, appears below the prompt box, select the **X** next to its name to return to the default agent. Then check **Tool permissions** in the mode menu, and organization policy. Don’t broaden an agent’s tools or change policy just to finish the exercise.",
       "source": {
         "chapter": "05-mcp-plugins",
         "anchor": "the-agent-cannot-use-the-integration",
-        "hash": "84c6bff1e9d2"
+        "hash": "b68b1dd973a2"
       }
     }
   ],
@@ -1309,17 +1309,17 @@
     "ss.idris.01": {
       "chapter": "05-mcp-plugins",
       "anchor": "create-a-practice-session",
-      "hash": "8691f68a9c1f"
+      "hash": "1cfa1a1fb397"
     },
     "ss.idris.02": {
       "chapter": "05-mcp-plugins",
       "anchor": "create-a-practice-session",
-      "hash": "8691f68a9c1f"
+      "hash": "1cfa1a1fb397"
     },
     "ss.idris.04": {
       "chapter": "05-mcp-plugins",
       "anchor": "create-a-practice-session",
-      "hash": "8691f68a9c1f"
+      "hash": "1cfa1a1fb397"
     },
     "ss.noor.01": {
       "chapter": "05-mcp-plugins",

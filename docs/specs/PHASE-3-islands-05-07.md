@@ -204,11 +204,22 @@ gates (§7) → **5** records. An island moves from `ISLANDS_IN_BUILD` to the re
 |---|---|---|
 | 1 | Sync chapters 05–07 into the course snapshot and lock | **done** |
 | 2 | The `dial` station kind (generic) with tests | **done** |
-| 3 | [ISLAND-05-sunspire-sands.md](ISLAND-05-sunspire-sands.md), then the build, stages 0–5 | **played end to end; battle 5 in; cast, flicker and wayfinding gates pass.** Left: frame, memory and perf gates, some art (its §12.3) |
-| 4 | [ISLAND-06-inkwell-bluffs.md](ISLAND-06-inkwell-bluffs.md), then the build, stages 0–5 | **played end to end** with its world, content, voices and battle 6 in. Left: its §12.2 |
-| 5 | [ISLAND-07-tidewheel-caldera.md](ISLAND-07-tidewheel-caldera.md), then the build | **played end to end; voiced; cast, wayfinding and flicker gates pass.** Left: its §12.2 |
+| 3 | [ISLAND-05-sunspire-sands.md](ISLAND-05-sunspire-sands.md), then the build, stages 0–5 | **played end to end; battle 5 in; cast, flicker, wayfinding, frame and memory gates pass** (2026-12-09). Left: the perf gate's GPU reading (below), some art (its §12.3) |
+| 4 | [ISLAND-06-inkwell-bluffs.md](ISLAND-06-inkwell-bluffs.md), then the build, stages 0–5 | **played end to end** with its world, content, voices and battle 6 in; frame and memory gates pass (2026-12-09). Left: the rest of its §12.2 (flicker views, the census) |
+| 5 | [ISLAND-07-tidewheel-caldera.md](ISLAND-07-tidewheel-caldera.md), then the build | **played end to end; voiced; cast, wayfinding, flicker, frame and memory gates pass** (2026-12-09). Left: the rest of its §12.2 (the census) |
 | 6 | The Long Light (§6), the certificate, the credits | **in the game** (`src/game/tidewheel-ending.ts`): nightfall, the night chart's eight lights, the kraken's farewell, Juno's last word; then the certificate. The credits list both tracks |
 | 7 | PLAN §1 status, §4 rows, §10 roadmap, README, the skill's island table | **done**: README, the skill's table, `docs/adding-an-island.md` (the shared modules) and PLAN's status |
+
+**Gates, 2026-12-09.** `check:frame-budgets --islands=sunspire,inkwell,tidewheel`: every tier passes, both
+with the last island resident and freed (tightest: Tidewheel on Medium, 219 / 225 draws; Inkwell on High, 1.20M /
+2.00M triangles). `check:memory` with all eight islands on the route: every stop under its ceiling on High and
+Lite, WebGPU and WebGL2 (Sunspire 496 / Inkwell 493 / Tidewheel 474 MB on High WebGPU), GPU memory the same at
+every stop of both round trips; the new-voyage heap allowance went 17 → 20 MB for three more island chunks'
+compiled code (`tools/budgets.json`, `$heapFloorIslands05to07`). `check:perf` on their views failed on a loaded
+machine (load average ~10): its main-thread readings are load, since Anchorage itself read over the same gate in
+the same conditions (Low WebGPU 11.8 ms against 7.7). The GPU reading is open: Sunspire's quay read 4.97–5.15 ms
+on High WebGPU (gate 4.6) and 1.42–1.44 ms on Low (gate 1.25), above Anchorage's views in the same runs (High
+2.29–4.48, Low 0.95–1.11). Measure it again on a quiet machine before deciding whether it's the scene or the gate.
 
 The three islands and Guildcrest now stand on one set of shared modules (`docs/adding-an-island.md`,
 "A cove island from the shared modules"), and their play-throughs on one engine

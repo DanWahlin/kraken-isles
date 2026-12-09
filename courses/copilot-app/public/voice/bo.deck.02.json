@@ -1,92 +1,97 @@
 {
   "id": "bo.deck.02",
   "speaker": "Bo",
-  "text": "Now, the workspace selector below the prompt box. Don’t trust the checkmark, it just shows the default.",
+  "text": "Now, below the prompt box, the workspace control next to your repository’s name. It opens Where to work.",
   "words": [
     {
       "word": "Now",
       "start": 0,
-      "end": 0.26
-    },
-    {
-      "word": "the",
-      "start": 0.26,
-      "end": 0.376
-    },
-    {
-      "word": "workspace",
-      "start": 0.376,
-      "end": 0.942
-    },
-    {
-      "word": "selector",
-      "start": 0.942,
-      "end": 1.52
+      "end": 0.387
     },
     {
       "word": "below",
-      "start": 1.52,
-      "end": 1.94
+      "start": 0.387,
+      "end": 0.76
     },
     {
       "word": "the",
-      "start": 1.94,
-      "end": 2.057
+      "start": 0.76,
+      "end": 0.926
     },
     {
       "word": "prompt",
-      "start": 2.057,
-      "end": 2.52
+      "start": 0.926,
+      "end": 1.3
     },
     {
       "word": "box",
-      "start": 2.52,
-      "end": 3.22
-    },
-    {
-      "word": "Don’t",
-      "start": 3.22,
-      "end": 3.653
-    },
-    {
-      "word": "trust",
-      "start": 3.653,
-      "end": 3.94
+      "start": 1.3,
+      "end": 1.8
     },
     {
       "word": "the",
-      "start": 3.94,
-      "end": 4.067
+      "start": 1.8,
+      "end": 1.992
     },
     {
-      "word": "checkmark",
-      "start": 4.067,
-      "end": 4.88
+      "word": "workspace",
+      "start": 1.992,
+      "end": 2.71
     },
     {
-      "word": "it",
-      "start": 4.88,
-      "end": 5.088
+      "word": "control",
+      "start": 2.71,
+      "end": 3.28
     },
     {
-      "word": "just",
-      "start": 5.088,
-      "end": 5.333
+      "word": "next",
+      "start": 3.28,
+      "end": 3.627
     },
     {
-      "word": "shows",
-      "start": 5.333,
-      "end": 5.62
+      "word": "to",
+      "start": 3.627,
+      "end": 3.696
     },
     {
-      "word": "the",
-      "start": 5.62,
-      "end": 5.75
+      "word": "your",
+      "start": 3.696,
+      "end": 3.811
     },
     {
-      "word": "default",
-      "start": 5.75,
+      "word": "repository’s",
+      "start": 3.811,
+      "end": 4.48
+    },
+    {
+      "word": "name",
+      "start": 4.48,
+      "end": 5.12
+    },
+    {
+      "word": "It",
+      "start": 5.12,
+      "end": 5.52
+    },
+    {
+      "word": "opens",
+      "start": 5.52,
       "end": 6
+    },
+    {
+      "word": "Where",
+      "start": 6,
+      "end": 6.48
+    },
+    {
+      "word": "to",
+      "start": 6.48,
+      "end": 6.736
+    },
+    {
+      "word": "work",
+      "start": 6.736,
+      "end": 6.986
     }
   ]
 }

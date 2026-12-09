@@ -1,0 +1,72 @@
+{
+  "id": "b4.juno.sails",
+  "speaker": "Juno",
+  "text": "Sails off the bow, Captain! The lead ship’s name board says Confident Guess.",
+  "words": [
+    {
+      "word": "Sails",
+      "start": 0,
+      "end": 0.36
+    },
+    {
+      "word": "off",
+      "start": 0.36,
+      "end": 0.5
+    },
+    {
+      "word": "the",
+      "start": 0.5,
+      "end": 0.64
+    },
+    {
+      "word": "bow",
+      "start": 0.64,
+      "end": 1.195
+    },
+    {
+      "word": "Captain",
+      "start": 1.195,
+      "end": 1.82
+    },
+    {
+      "word": "The",
+      "start": 1.82,
+      "end": 2.784
+    },
+    {
+      "word": "lead",
+      "start": 2.784,
+      "end": 3.088
+    },
+    {
+      "word": "ship’s",
+      "start": 3.088,
+      "end": 3.424
+    },
+    {
+      "word": "name",
+      "start": 3.424,
+      "end": 3.733
+    },
+    {
+      "word": "board",
+      "start": 3.733,
+      "end": 4.08
+    },
+    {
+      "word": "says",
+      "start": 4.08,
+      "end": 4.544
+    },
+    {
+      "word": "Confident",
+      "start": 4.544,
+      "end": 5.547
+    },
+    {
+      "word": "Guess",
+      "start": 5.547,
+      "end": 5.797
+    }
+  ]
+}

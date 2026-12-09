@@ -1,117 +1,122 @@
 {
   "id": "tb.fen.app",
   "speaker": "Fen",
-  "text": "In the app you don't dig channels. Pick New worktree in the workspace selector, and the app makes the folder and branch.",
+  "text": "In the app you don't dig channels. Turn on New worktree in Where to work, and the app makes the folder and branch.",
   "words": [
     {
       "word": "In",
       "start": 0,
-      "end": 0.12
+      "end": 0.1
     },
     {
       "word": "the",
-      "start": 0.12,
-      "end": 0.32
+      "start": 0.1,
+      "end": 0.24
     },
     {
       "word": "app",
-      "start": 0.32,
-      "end": 0.62
+      "start": 0.24,
+      "end": 0.52
     },
     {
       "word": "you",
-      "start": 0.62,
-      "end": 0.86
+      "start": 0.52,
+      "end": 0.68
     },
     {
       "word": "don't",
-      "start": 0.86,
-      "end": 1.18
+      "start": 0.68,
+      "end": 0.94
     },
     {
       "word": "dig",
-      "start": 1.18,
-      "end": 1.422
+      "start": 0.94,
+      "end": 1.191
     },
     {
       "word": "channels",
-      "start": 1.422,
-      "end": 2.096
+      "start": 1.191,
+      "end": 2.24
     },
     {
-      "word": "Pick",
-      "start": 2.096,
-      "end": 2.54
+      "word": "Turn",
+      "start": 2.24,
+      "end": 2.667
+    },
+    {
+      "word": "on",
+      "start": 2.667,
+      "end": 2.96
     },
     {
       "word": "New",
-      "start": 2.54,
-      "end": 2.784
+      "start": 2.96,
+      "end": 3.264
     },
     {
       "word": "worktree",
-      "start": 2.784,
-      "end": 3.307
+      "start": 3.264,
+      "end": 3.893
     },
     {
       "word": "in",
-      "start": 3.307,
-      "end": 3.38
+      "start": 3.893,
+      "end": 4.053
     },
     {
-      "word": "the",
-      "start": 3.38,
-      "end": 3.488
+      "word": "Where",
+      "start": 4.053,
+      "end": 4.373
     },
     {
-      "word": "workspace",
-      "start": 3.488,
-      "end": 3.973
+      "word": "to",
+      "start": 4.373,
+      "end": 4.56
     },
     {
-      "word": "selector",
-      "start": 3.973,
-      "end": 4.76
+      "word": "work",
+      "start": 4.56,
+      "end": 5.13
     },
     {
       "word": "and",
-      "start": 4.76,
-      "end": 4.9
+      "start": 5.13,
+      "end": 5.3
     },
     {
       "word": "the",
-      "start": 4.9,
-      "end": 5.04
+      "start": 5.3,
+      "end": 5.44
     },
     {
       "word": "app",
-      "start": 5.04,
-      "end": 5.347
+      "start": 5.44,
+      "end": 5.733
     },
     {
       "word": "makes",
-      "start": 5.347,
-      "end": 5.7
+      "start": 5.733,
+      "end": 6.02
     },
     {
       "word": "the",
-      "start": 5.7,
-      "end": 5.829
+      "start": 6.02,
+      "end": 6.149
     },
     {
       "word": "folder",
-      "start": 5.829,
-      "end": 6.28
+      "start": 6.149,
+      "end": 6.6
     },
     {
       "word": "and",
-      "start": 6.28,
-      "end": 6.469
+      "start": 6.6,
+      "end": 6.789
     },
     {
       "word": "branch",
-      "start": 6.469,
-      "end": 6.719
+      "start": 6.789,
+      "end": 7.039
     }
   ]
 }

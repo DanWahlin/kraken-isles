@@ -3,7 +3,7 @@
   "id": "tb.practice-session",
   "mechanic": "rounds",
   "chapter": "02-sessions-worktrees-context",
-  "$comment": "Rook's dispatch board on the Practice Bough (Chapter 02 · Exercise: Start a Session from a Branch), played in Rook's brief (the island's `tb-practice-dispatch` cue) before he sends you to the app. Each order goes to the session set up for it: the base branch where the bug lives, and the issue that describes it attached. {courseBranch}, {issue} and {issueTitle} are the course's practice values (course.json `practice`), never the player's own; the second order's values are samples, and say so. `section` is the 02 README section each line follows. `bridge` is where the same details are in the app (02 · the exercise's note on the session details).",
+  "$comment": "Rook's dispatch board on the Practice Bough (Chapter 02 · Exercise: Start a Session from a Branch), played in Rook's brief (the island's `tb-practice-dispatch` cue) before he sends you to the app. Each order goes to the session set up for it: the branch it starts from (in the app, Branch in Where to work; the session details call it the base branch) where the bug lives, and the issue that describes it attached. {courseBranch}, {issue} and {issueTitle} are the course's practice values (course.json `practice`), never the player's own; the second order's values are samples, and say so. `section` is the 02 README section each line follows. `bridge` is where the same details are in the app (02 · the exercise's note on the session details).",
   "items": [
     {
       "order": "Fix the empty-state message. The bug lives on `{courseBranch}`, and issue #{issue} describes it. Which session's set up for it?",
@@ -13,7 +13,7 @@
           "label": "Crew Heron",
           "fields": [
             {
-              "label": "Base branch",
+              "label": "Branch",
               "value": "`main`"
             },
             {
@@ -29,7 +29,7 @@
           "label": "Crew Marlin",
           "fields": [
             {
-              "label": "Base branch",
+              "label": "Branch",
               "value": "`{courseBranch}`"
             },
             {
@@ -46,7 +46,7 @@
           "right": true,
           "fields": [
             {
-              "label": "Base branch",
+              "label": "Branch",
               "value": "`{courseBranch}`"
             },
             {
@@ -68,7 +68,7 @@
           "label": "Crew Kestrel",
           "fields": [
             {
-              "label": "Base branch",
+              "label": "Branch",
               "value": "`reading-list-order`"
             },
             {
@@ -84,7 +84,7 @@
           "label": "Crew Heron",
           "fields": [
             {
-              "label": "Base branch",
+              "label": "Branch",
               "value": "`main`"
             },
             {
@@ -101,7 +101,7 @@
           "right": true,
           "fields": [
             {
-              "label": "Base branch",
+              "label": "Branch",
               "value": "`reading-list-order`"
             },
             {
@@ -146,6 +146,6 @@
     "done": "Back to Rook",
     "bridge": "In the app, select the session’s name at the top of the window. Its working branch and base branch are listed there.",
     "hint1": "Check two things on each session: where it starts, and what’s attached.",
-    "hint2": "The base branch should be the one where the bug lives, and the attached issue should be the one that describes it."
+    "hint2": "Each session’s branch should be the one where the bug lives, and the attached issue should be the one that describes it."
   }
 }

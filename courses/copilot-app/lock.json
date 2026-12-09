@@ -2,8 +2,8 @@
   "$comment": "Written by tools/course/sync.mjs (PLAN §8.2). Section hashes are the first 12 hex digits of the SHA-256 of normalizeForCompare(markdown); images keep the full SHA-256. Do not edit by hand.",
   "repo": "github/copilot-app-for-beginners",
   "ref": "main",
-  "sha": "f4fe510c5e94fc9bbcb90d4e41a101ef8d512e84",
-  "syncedAt": "2026-11-16",
+  "sha": "b625a5997ae106efa00d79dbff11065dabb176fb",
+  "syncedAt": "2026-12-09",
   "catalog": [
     {
       "id": "00-setup",
@@ -50,7 +50,7 @@
     "00-setup": {
       "short": "ch00",
       "title": "Setup",
-      "hash": "565c8f063f4b",
+      "hash": "fd54dda5c8b4",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -80,14 +80,14 @@
         "connect-to-your-repository": {
           "title": "Connect to Your Repository",
           "level": 2,
-          "hash": "39e180f24372",
+          "hash": "c118b6c9c1db",
           "images": ["00-setup/assets/app-add-project.webp"],
           "terms": [
             "+",
             "Sessions",
-            "Add GitHub repository",
-            "Open folder",
-            "Clone repository",
+            "Add from GitHub",
+            "Add local folder or repository",
+            "Add from URL",
             "Repository URL",
             "Clone"
           ]
@@ -95,13 +95,15 @@
         "check-your-tools-in-terminal": {
           "title": "Check Your Tools in Terminal",
           "level": 2,
-          "hash": "8f3efb0f005a",
+          "hash": "92525e08ef48",
           "images": ["00-setup/assets/app-current-checkout-workspace-selector.webp"],
           "terms": [
             "Terminal",
             "Sessions",
             "+",
-            "Current checkout",
+            "Where to work",
+            "Worktree",
+            "New worktree",
             "View",
             "Toggle Panel",
             "LTS",
@@ -129,11 +131,11 @@
         "troubleshooting": {
           "title": "Troubleshooting",
           "level": 2,
-          "hash": "947f414abd0c",
+          "hash": "04b494b60582",
           "terms": [
             "GitHub Copilot app",
             "Sign in to GitHub Enterprise Cloud",
-            "Open folder",
+            "Add local folder or repository",
             "Settings",
             "Features",
             "Issues"
@@ -148,8 +150,8 @@
         "i-cannot-see-the-repository": {
           "title": "I cannot see the repository",
           "level": 3,
-          "hash": "bad53698687c",
-          "terms": ["Open folder"]
+          "hash": "e0382dc64006",
+          "terms": ["Add local folder or repository"]
         },
         "a-chat-cannot-explain-the-repository": {
           "title": "A chat cannot explain the repository",
@@ -188,12 +190,12 @@
     "01-tour-the-app": {
       "short": "ch01",
       "title": "Tour the App",
-      "hash": "e2e458438167",
+      "hash": "5c2290c6032a",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
           "level": 2,
-          "hash": "9f4988fed710",
+          "hash": "424e6ef510dd",
           "terms": ["Estimated Time"]
         },
         "prerequisites": {
@@ -210,7 +212,7 @@
         "tour-the-app": {
           "title": "Tour the App",
           "level": 2,
-          "hash": "8a561845bbeb",
+          "hash": "fc46049bf27e",
           "images": [
             "01-tour-the-app/assets/app-new-page.webp",
             "01-tour-the-app/assets/app-pull-requests-page.webp",
@@ -226,6 +228,10 @@
             "01-tour-the-app/assets/app-project-automations.webp"
           ],
           "terms": [
+            "Issues",
+            "Dashboards",
+            "More",
+            "Edit sidebar",
             "Authored by me",
             "Review requests",
             "Assigned to me",
@@ -419,7 +425,7 @@
         "chats-project-sessions-and-modes": {
           "title": "Chats, Project Sessions, and Modes",
           "level": 2,
-          "hash": "7de26bea6fbd",
+          "hash": "6f4b3a497f78",
           "images": [
             "01-tour-the-app/assets/producer-control-room-modes.webp",
             "01-tour-the-app/assets/app-quick-chat.webp",
@@ -431,7 +437,6 @@
             "Chat",
             "Expected Output:",
             "New worktree",
-            "Current checkout",
             "Interactive mode",
             "Plan mode",
             "Autopilot",
@@ -457,8 +462,8 @@
         "project-sessions": {
           "title": "Project Sessions",
           "level": 3,
-          "hash": "b8e172159d21",
-          "terms": ["New worktree", "Current checkout", "+", "Expected Output:"]
+          "hash": "162c8391418f",
+          "terms": ["New worktree", "Expected Output:"]
         },
         "modes": {
           "title": "Modes",
@@ -519,8 +524,8 @@
         "prompts-and-shortcuts": {
           "title": "Prompts and Shortcuts",
           "level": 2,
-          "hash": "06812f77c4eb",
-          "terms": ["Prompt history", "Ctrl+R", "Cmd+R", "Attach context"]
+          "hash": "73372ba38969",
+          "terms": ["Prompt history", "Up Arrow", "Down Arrow", "Attach context"]
         },
         "settings": {
           "title": "Settings",
@@ -592,7 +597,7 @@
     "02-sessions-worktrees-context": {
       "short": "ch02",
       "title": "Sessions, Worktrees, and Context",
-      "hash": "d06382608497",
+      "hash": "349d536e8f7c",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -614,7 +619,7 @@
         "core-concepts": {
           "title": "Core Concepts",
           "level": 2,
-          "hash": "b14928f333ba",
+          "hash": "90fc07650c2e",
           "images": [
             "02-sessions-worktrees-context/assets/one-repo-many-worktrees.webp",
             "02-sessions-worktrees-context/assets/app-where-sessions-run.webp"
@@ -622,10 +627,13 @@
           "terms": [
             "Git worktree",
             "+",
-            "Base branch",
-            "Current checkout",
+            "Computer",
+            "Where to work",
+            "Worktree",
             "New worktree",
+            "Branch",
             "Create from",
+            "Cloud",
             "files and branches",
             "New"
           ]
@@ -645,14 +653,17 @@
         "where-a-session-runs": {
           "title": "Where a Session Runs",
           "level": 3,
-          "hash": "a55a83c1ff55",
+          "hash": "01534b81894e",
           "images": ["02-sessions-worktrees-context/assets/app-where-sessions-run.webp"],
           "terms": [
             "+",
-            "Base branch",
-            "Current checkout",
+            "Computer",
+            "Where to work",
+            "Worktree",
             "New worktree",
+            "Branch",
             "Create from",
+            "Cloud",
             "files and branches"
           ]
         },
@@ -700,7 +711,7 @@
         "exercise-check-the-session-with-slash-commands": {
           "title": "Exercise: Check the Session with Slash Commands",
           "level": 2,
-          "hash": "b3a17e3a13fd",
+          "hash": "d58407292973",
           "images": [
             "02-sessions-worktrees-context/assets/app-chronicle-standup-output.webp",
             "02-sessions-worktrees-context/assets/app-context-information.webp"
@@ -784,7 +795,7 @@
     "03-development-workflows": {
       "short": "ch03",
       "title": "Development and GitHub Workflows",
-      "hash": "21b77bdc4474",
+      "hash": "afac109fd743",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -817,13 +828,14 @@
         "confirm-the-sample-app-is-ready": {
           "title": "Confirm the Sample App Is Ready",
           "level": 2,
-          "hash": "a02a5f393061",
+          "hash": "3927f12987ad",
           "images": [
             "03-development-workflows/assets/context-layers.webp",
             "03-development-workflows/assets/app-workspace-panel.webp"
           ],
           "terms": [
             "+",
+            "Where to work",
             "New worktree",
             "Interactive",
             "View",
@@ -843,7 +855,7 @@
         "inner-loop-develop-and-validate-on-your-machine": {
           "title": "Inner Loop: Develop and Validate on Your Machine",
           "level": 2,
-          "hash": "10a0fe3998b5",
+          "hash": "9d58b73e241f",
           "images": ["03-development-workflows/assets/app-pick-and-polish.webp"],
           "terms": [
             "Create from",
@@ -905,7 +917,7 @@
         "3-ask-for-a-second-opinion": {
           "title": "3. Ask for a Second Opinion",
           "level": 3,
-          "hash": "245981caca80",
+          "hash": "4379b55d69d6",
           "images": ["03-development-workflows/assets/app-pick-and-polish.webp"],
           "terms": ["Pick & Polish", "Create from", "Branches", "Terminal", "+", "Browser", "Local"]
         },
@@ -1112,7 +1124,7 @@
     "04-skills-custom-agents": {
       "short": "ch04",
       "title": "Skills and Custom Agents",
-      "hash": "349cde01aecd",
+      "hash": "103eba7d098d",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -1134,7 +1146,7 @@
         "core-concepts": {
           "title": "Core Concepts",
           "level": 2,
-          "hash": "f106792dbf27",
+          "hash": "bcd52a38c09a",
           "images": ["04-skills-custom-agents/assets/skill-vs-one-off-prompt.webp"],
           "terms": [
             "Customize",
@@ -1147,7 +1159,7 @@
         "choose-the-feature-that-fits-the-task": {
           "title": "Choose the Feature That Fits the Task",
           "level": 3,
-          "hash": "aa81861f78f8",
+          "hash": "1066791e6fe1",
           "images": ["04-skills-custom-agents/assets/skill-vs-one-off-prompt.webp"],
           "terms": [
             "Customize",
@@ -1199,7 +1211,7 @@
         "custom-agents-define-a-role-and-its-tools": {
           "title": "Custom Agents: Define a Role and Its Tools",
           "level": 2,
-          "hash": "991db2aad3f9",
+          "hash": "1a0921947f31",
           "images": [
             "04-skills-custom-agents/assets/hiring-specialists-analogy.webp",
             "04-skills-custom-agents/assets/app-custom-agent-picker.webp"
@@ -1207,7 +1219,7 @@
           "terms": [
             "custom agent",
             "Interactive",
-            "Default agent",
+            "X",
             "Changes",
             "book-app-explainer",
             "Expected Output:",
@@ -1217,16 +1229,9 @@
         "exercise-create-a-read-only-book-app-explainer": {
           "title": "Exercise: Create a Read-Only Book App Explainer",
           "level": 3,
-          "hash": "428c8ffecae4",
+          "hash": "d9e8bfa99b97",
           "images": ["04-skills-custom-agents/assets/app-custom-agent-picker.webp"],
-          "terms": [
-            "Interactive",
-            "Default agent",
-            "Changes",
-            "book-app-explainer",
-            "Expected Output:",
-            "How It Works:"
-          ]
+          "terms": ["Interactive", "X", "Changes", "book-app-explainer", "Expected Output:", "How It Works:"]
         },
         "checkpoint": {
           "title": "Checkpoint",
@@ -1236,7 +1241,7 @@
         "troubleshooting": {
           "title": "Troubleshooting",
           "level": 2,
-          "hash": "d98c44158cc8",
+          "hash": "1d287e3b04e2",
           "terms": ["Customize"]
         },
         "a-changed-skill-or-new-agent-is-missing": {
@@ -1252,7 +1257,7 @@
         "i-cannot-find-skills-or-custom-agents": {
           "title": "I cannot find skills or custom agents",
           "level": 3,
-          "hash": "24f3083ffeec",
+          "hash": "d24f5f45313b",
           "terms": ["Customize"]
         },
         "the-custom-agent-cannot-run-tests": {
@@ -1298,7 +1303,7 @@
     "05-mcp-plugins": {
       "short": "ch05",
       "title": "MCP Servers and Plugins",
-      "hash": "e9510c0f070d",
+      "hash": "9cc364fb0108",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -1335,8 +1340,8 @@
         "create-a-practice-session": {
           "title": "Create a Practice Session",
           "level": 2,
-          "hash": "8691f68a9c1f",
-          "terms": ["Create from", "Branches", "Interactive", "Default agent", "Expected Output:"]
+          "hash": "1cfa1a1fb397",
+          "terms": ["Create from", "Branches", "Interactive", "X", "Expected Output:"]
         },
         "mcp-servers-get-information-from-another-service": {
           "title": "MCP Servers: Get Information from Another Service",
@@ -1432,8 +1437,8 @@
         "troubleshooting": {
           "title": "Troubleshooting",
           "level": 2,
-          "hash": "f73e4a49c7ef",
-          "terms": ["Customize", "Default agent", "Tool permissions"]
+          "hash": "03de77ada0d7",
+          "terms": ["Customize", "X", "Tool permissions"]
         },
         "i-cannot-find-mcp-or-plugins-in-settings": {
           "title": "I cannot find MCP or plugins in Settings",
@@ -1454,8 +1459,8 @@
         "the-agent-cannot-use-the-integration": {
           "title": "The agent cannot use the integration",
           "level": 3,
-          "hash": "84c6bff1e9d2",
-          "terms": ["Default agent", "Tool permissions"]
+          "hash": "b68b1dd973a2",
+          "terms": ["X", "Tool permissions"]
         },
         "key-takeaways": {
           "title": "Key Takeaways",
@@ -1484,7 +1489,7 @@
     "06-canvases": {
       "short": "ch06",
       "title": "Canvases",
-      "hash": "d6619288b89c",
+      "hash": "91e625c17ea2",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -1495,8 +1500,8 @@
         "prerequisites": {
           "title": "Prerequisites",
           "level": 2,
-          "hash": "7b03cb754f34",
-          "terms": ["Create from", "Branches", "Interactive", "Default agent", "Terminal"]
+          "hash": "a1be1c9a763f",
+          "terms": ["Create from", "Branches", "Interactive", "X", "Terminal"]
         },
         "from-the-studio-the-bands-arrangement-board": {
           "title": "From the Studio: The Band's Arrangement Board",
@@ -1536,7 +1541,7 @@
         "exercise-1-try-your-first-canvas": {
           "title": "Exercise 1: Try Your First Canvas",
           "level": 2,
-          "hash": "1fc9e1017bb6",
+          "hash": "7b4a40e7f280",
           "images": [
             "06-canvases/assets/app-repo-issues-kanban.webp",
             "06-canvases/assets/app-open-repo-issues-canvas.webp"
@@ -1570,7 +1575,7 @@
         "exercise-3-create-a-feature-workbench": {
           "title": "Exercise 3: Create a Feature Workbench",
           "level": 2,
-          "hash": "74377c083aef",
+          "hash": "6cee2df804dd",
           "images": [
             "06-canvases/assets/session-plan-validation-board.webp",
             "06-canvases/assets/app-create-canvas-command.webp",
@@ -1586,6 +1591,7 @@
             "then",
             "Plan",
             "Important:",
+            "Refresh evidence",
             "Propose",
             "Baseline",
             "Implement",
@@ -1625,13 +1631,13 @@
         "markdown-fallback": {
           "title": "Markdown Fallback",
           "level": 3,
-          "hash": "69f72d14a345",
+          "hash": "6855ed9a4a41",
           "terms": ["Files"]
         },
         "troubleshooting": {
           "title": "Troubleshooting",
           "level": 2,
-          "hash": "f98d76cc5bc3",
+          "hash": "567695cb3fc0",
           "terms": [
             "Repository Issues Kanban",
             "Review plan",
@@ -1687,7 +1693,7 @@
         "the-session-stays-in-autopilot-mode": {
           "title": "The session stays in Autopilot mode",
           "level": 3,
-          "hash": "9a0089acc3dd",
+          "hash": "5f29c0ac416f",
           "terms": ["Autopilot", "Interactive"]
         },
         "more-than-one-feature-workbench-tab-opens": {
@@ -1751,7 +1757,7 @@
     "07-automations": {
       "short": "ch07",
       "title": "Automations",
-      "hash": "775a0d8a7680",
+      "hash": "53a1e50298ac",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -1802,7 +1808,7 @@
         "hands-on-exercises": {
           "title": "Hands-On Exercises",
           "level": 2,
-          "hash": "105585996f94",
+          "hash": "ecef6b0fdd8f",
           "images": [
             "07-automations/assets/app-new-automation.webp",
             "07-automations/assets/app-automation-schedule.webp"
@@ -1812,18 +1818,19 @@
             "Authored by me",
             "Automations",
             "New automation",
+            "Create manually",
             "Trigger",
             "Daily",
             "Manual",
             "Run in the cloud",
+            "Instructions for each run",
             "Select repository",
             "Workspace",
             "Current checkout",
             "Create",
             "Create and run",
             "Expected Output:",
-            "Your automations",
-            "Recent runs",
+            "Runs",
             "prompt",
             "error text",
             "result",
@@ -1835,10 +1842,7 @@
             "Minute",
             ":00",
             "Save automation",
-            "Automation details",
-            "Schedule",
-            "Next run",
-            "Run",
+            "Run automation",
             "Hourly",
             "Weekly",
             "CRON"
@@ -1853,24 +1857,25 @@
         "exercise-create-a-manual-review-readiness-report": {
           "title": "Exercise: Create a Manual Review Readiness Report",
           "level": 3,
-          "hash": "c77f03fd8c5f",
+          "hash": "58babea9f45b",
           "images": ["07-automations/assets/app-new-automation.webp"],
           "terms": [
             "Pull requests",
             "Automations",
             "New automation",
+            "Create manually",
             "Trigger",
             "Daily",
             "Manual",
             "Run in the cloud",
+            "Instructions for each run",
             "Select repository",
             "Workspace",
             "Current checkout",
             "Create",
             "Create and run",
             "Expected Output:",
-            "Your automations",
-            "Recent runs",
+            "Runs",
             "prompt",
             "error text",
             "result",
@@ -1880,7 +1885,7 @@
         "exercise-schedule-the-review-readiness-report": {
           "title": "Exercise: Schedule the Review Readiness Report",
           "level": 3,
-          "hash": "3fc0f26b2de5",
+          "hash": "a199648987ec",
           "images": ["07-automations/assets/app-automation-schedule.webp"],
           "terms": [
             "Automations",
@@ -1894,12 +1899,9 @@
             "Minute",
             ":00",
             "Save automation",
-            "Automation details",
-            "Schedule",
-            "Next run",
-            "Recent runs",
+            "Runs",
             "Expected Output:",
-            "Run"
+            "Run automation"
           ]
         },
         "why-schedule-instead-of-running-manually": {
@@ -1911,7 +1913,7 @@
         "event-triggers": {
           "title": "Event Triggers",
           "level": 2,
-          "hash": "7ffdcb04e9e2",
+          "hash": "9359f69925ab",
           "images": [
             "07-automations/assets/app-automation-new-triggers.webp",
             "07-automations/assets/app-automation-new-triggers-scrolled.webp"
@@ -2150,7 +2152,7 @@
     }
   },
   "glossary": {
-    "hash": "e84bc0a9acd1",
+    "hash": "8e61a6dbdb34",
     "terms": {
       "agent-merge": {
         "title": "Agent Merge",
@@ -2208,7 +2210,7 @@
       "custom-agent": {
         "title": "Custom agent",
         "level": 2,
-        "hash": "9dcdedeab606"
+        "hash": "26efb2354abf"
       },
       "diff": {
         "title": "Diff",
@@ -2331,15 +2333,15 @@
   "images": {
     "course/ch00/app-add-project.webp": {
       "upstream": "00-setup/assets/app-add-project.webp",
-      "sha256": "ad8ec6afd4baad45c3f59ccf459512d2bce7041c22924604702195d695268517",
+      "sha256": "c28008b8c0381a184ed2f4a454776a001c9e2b7d276c94d24b16117e0c707510",
       "pinned": true,
-      "bytes": 91012
+      "bytes": 102106
     },
     "course/ch00/app-current-checkout-workspace-selector.webp": {
       "upstream": "00-setup/assets/app-current-checkout-workspace-selector.webp",
-      "sha256": "9685f68887a95d19f3784b47df7885e4337f6da6b33a50ee3dcc442e0e67def5",
+      "sha256": "f8ca1fa429e896ca4bdd014fc3eaa4f900c10b45ba12a5558267e5cb82a7e310",
       "pinned": true,
-      "bytes": 22838
+      "bytes": 15970
     },
     "course/ch00/app-sign-in.webp": {
       "upstream": "00-setup/assets/app-sign-in.webp",
@@ -2361,9 +2363,9 @@
     },
     "course/ch01/app-copilot-fusion-options.webp": {
       "upstream": "01-tour-the-app/assets/app-copilot-fusion-options.webp",
-      "sha256": "8f63aac4d97d76e8ecefd170f31587afea37deb14cec3af43800aeeeb9893fa8",
+      "sha256": "9d784f2a83eada98790326830649e532f1dd16fa5ec52abf0c3f1c31a6837237",
       "pinned": true,
-      "bytes": 93020
+      "bytes": 53118
     },
     "course/ch01/app-customize-page.webp": {
       "upstream": "01-tour-the-app/assets/app-customize-page.webp",
@@ -2390,9 +2392,9 @@
     },
     "course/ch01/app-new-page.webp": {
       "upstream": "01-tour-the-app/assets/app-new-page.webp",
-      "sha256": "daa76eb254276d94288b9b8e8bcc21ba45591169cd47191ad3ead082d0c3ad3d",
+      "sha256": "bbb217e8676c5a577379905d517021ffc3f62f448ed6bcbf2eb5f355bf8e8fba",
       "pinned": true,
-      "bytes": 81334
+      "bytes": 81008
     },
     "course/ch01/app-new-project.webp": {
       "upstream": "01-tour-the-app/assets/app-new-project.webp",
@@ -2423,9 +2425,9 @@
     },
     "course/ch01/app-quick-chat.webp": {
       "upstream": "01-tour-the-app/assets/app-quick-chat.webp",
-      "sha256": "9e4bae27093366659f48170ec602d07ad67355dcca9e6c9200d8714ec0c7c155",
+      "sha256": "98c20fc82ac025e15cca8a86d926cf4a3f987bfed5cb409ac7942c8164fe7c05",
       "pinned": true,
-      "bytes": 91156
+      "bytes": 102670
     },
     "course/ch01/app-sessions-and-chats.webp": {
       "upstream": "01-tour-the-app/assets/app-sessions-and-chats.webp",
@@ -2459,9 +2461,9 @@
     },
     "course/ch02/app-book-app-empty-state-before.webp": {
       "upstream": "02-sessions-worktrees-context/assets/app-book-app-empty-state-before.webp",
-      "sha256": "d133ec59b0515e2efc614c51a6272bbf373d7a03ad93a144d46a18ddabab3863",
+      "sha256": "8cfeb87fa89c031c07e6ce3faf2de7ff9d9eb4589deaf615a170043204843912",
       "pinned": true,
-      "bytes": 82696
+      "bytes": 82314
     },
     "course/ch02/app-chronicle-standup-output.webp": {
       "upstream": "02-sessions-worktrees-context/assets/app-chronicle-standup-output.webp",
@@ -2489,9 +2491,9 @@
     },
     "course/ch02/app-where-sessions-run.webp": {
       "upstream": "02-sessions-worktrees-context/assets/app-where-sessions-run.webp",
-      "sha256": "d975962f610a3154d8da16073b0290b759177809e1146b84e901813d4a0e31bd",
+      "sha256": "80fffa4e7606b8c74376b33ab4a1d4ba058a397df113f2f16e14131944794299",
       "pinned": true,
-      "bytes": 22220
+      "bytes": 16962
     },
     "course/ch02/one-repo-many-worktrees.webp": {
       "upstream": "02-sessions-worktrees-context/assets/one-repo-many-worktrees.webp",
@@ -2525,9 +2527,9 @@
     },
     "course/ch03/app-pick-and-polish.webp": {
       "upstream": "03-development-workflows/assets/app-pick-and-polish.webp",
-      "sha256": "7504bc7f614ae82033f1163a3c372894bbc83ca7722bb4157254acf8e8c1ac1f",
+      "sha256": "2f5b3b9a149831fbfb4d0390ba519f514d83e2ee8269887e4c69f17fb078ed7b",
       "pinned": true,
-      "bytes": 229798
+      "bytes": 291122
     },
     "course/ch03/app-pr-failing-check.webp": {
       "upstream": "03-development-workflows/assets/app-pr-failing-check.webp",
@@ -2543,9 +2545,9 @@
     },
     "course/ch03/app-workspace-panel.webp": {
       "upstream": "03-development-workflows/assets/app-workspace-panel.webp",
-      "sha256": "1cc406feef4b40b6f9fecb9fbdc3720188f56404ef1b3fc4ed37d03899912fcb",
+      "sha256": "11a9a1db7fc626b06f698c25052b08137b8da669101be3730be7ecc97399b69b",
       "pinned": true,
-      "bytes": 182490
+      "bytes": 57054
     },
     "course/ch03/context-layers.webp": {
       "upstream": "03-development-workflows/assets/context-layers.webp",
@@ -2585,9 +2587,9 @@
     },
     "course/ch04/app-custom-agent-picker.webp": {
       "upstream": "04-skills-custom-agents/assets/app-custom-agent-picker.webp",
-      "sha256": "1d452eddfdc45b113987155a7388790b7b580280e0a4f7e1d20463a2148e492a",
+      "sha256": "984a632e0d5e18956bcb4c899990267d2194067be5722b16e2d5bba95a4481db",
       "pinned": true,
-      "bytes": 13602
+      "bytes": 35036
     },
     "course/ch04/app-customize-skills.webp": {
       "upstream": "04-skills-custom-agents/assets/app-customize-skills.webp",
@@ -2651,57 +2653,57 @@
     },
     "course/ch06/app-create-canvas-command.webp": {
       "upstream": "06-canvases/assets/app-create-canvas-command.webp",
-      "sha256": "f2b324671689b7e976129e4976f76645493760ab9dd053a722ae5a1cb09fe5fb",
+      "sha256": "38840008f4ad76ea57d91430502e731efb8ecd4c55349b2e70fe940a55394dfb",
       "pinned": true,
-      "bytes": 12162
+      "bytes": 34268
     },
     "course/ch06/app-create-canvas-screenshot.webp": {
       "upstream": "06-canvases/assets/app-create-canvas-screenshot.webp",
-      "sha256": "25a0eb4f5a24bbd5280a8b2435c783c40e1375ebaf22f095460b18a3818b66c7",
+      "sha256": "a73e7bddc0b2de38039ea43ebb119f470d19d010e8267bb9e63a66747ef1095f",
       "pinned": true,
-      "bytes": 190566
+      "bytes": 65208
     },
     "course/ch06/app-feature-workbench-baseline.webp": {
       "upstream": "06-canvases/assets/app-feature-workbench-baseline.webp",
-      "sha256": "7b0c1bf9798ae630c2d0b1715612b86a1a196a3c2cd5f1341d3ba36004e0ef54",
+      "sha256": "73c99c1be2b8c06258650f9e9447da9b5f2865bfa4970b910aa95a5a9a6ae75e",
       "pinned": true,
-      "bytes": 186984
+      "bytes": 178138
     },
     "course/ch06/app-feature-workbench-browser-validation.webp": {
       "upstream": "06-canvases/assets/app-feature-workbench-browser-validation.webp",
-      "sha256": "5b1424c09571b4f0c948c7a9f0d8629d18b14ee8e3abef273eece0fde861a07a",
+      "sha256": "10160af6fd8620ee34eeb08f6f29c0f401f79f069c76034bf94bcc3900d56022",
       "pinned": true,
-      "bytes": 218568
+      "bytes": 199092
     },
     "course/ch06/app-feature-workbench-implement.webp": {
       "upstream": "06-canvases/assets/app-feature-workbench-implement.webp",
-      "sha256": "6c0f5e7f68f2ad2e343cd643699e254014905dbccfda5eaf48f787a37d743612",
+      "sha256": "1c5ffea25afd10f2d109511c42eca59dac198b7a0cd0a268a44fd4ebec3481c8",
       "pinned": true,
-      "bytes": 187904
+      "bytes": 200270
     },
     "course/ch06/app-feature-workbench-plan.webp": {
       "upstream": "06-canvases/assets/app-feature-workbench-plan.webp",
-      "sha256": "ec5acda3036ed085b0907bf01b8956795d9cddaa51f822b61410b1ee8ae7b7d4",
+      "sha256": "e6571119dd5a413a36c11528bd027e9999ad1cbd2bfbfa7ac8ec2afb3b3064a9",
       "pinned": true,
-      "bytes": 172148
+      "bytes": 60442
     },
     "course/ch06/app-feature-workbench-propose.webp": {
       "upstream": "06-canvases/assets/app-feature-workbench-propose.webp",
-      "sha256": "c25be18d9dac438cd9eb7abda9dd1bc1ac551db7f0580c526b3151484b742b95",
+      "sha256": "2a56bf06b8fac879b674d7c19090d9aaab2141455ed6555e3d7faa2532f73ce9",
       "pinned": true,
-      "bytes": 155988
+      "bytes": 139354
     },
     "course/ch06/app-feature-workbench-validate.webp": {
       "upstream": "06-canvases/assets/app-feature-workbench-validate.webp",
-      "sha256": "7a95db7534275fea7f2033cc446152d64c078fbd23869e49a078e13b04e9963f",
+      "sha256": "18cf2f3c01130eb9a9350fa3538934b675d8dda61c1c385e106f5f14b6f4e872",
       "pinned": true,
-      "bytes": 206648
+      "bytes": 195094
     },
     "course/ch06/app-open-repo-issues-canvas.webp": {
       "upstream": "06-canvases/assets/app-open-repo-issues-canvas.webp",
-      "sha256": "a5aa647178d01dff1b1d7a4dbcd3fa8f561f93bced29ba328c158c284d307bcd",
+      "sha256": "6950e6ca88bb32bd2603dcceef691b48120d0c82c6d2b01b29c35d50a8edc253",
       "pinned": true,
-      "bytes": 29194
+      "bytes": 99230
     },
     "course/ch06/app-repo-issues-kanban.webp": {
       "upstream": "06-canvases/assets/app-repo-issues-kanban.webp",
@@ -2741,33 +2743,33 @@
     },
     "course/ch07/app-automation-cloud-tools.webp": {
       "upstream": "07-automations/assets/app-automation-cloud-tools.webp",
-      "sha256": "52511d91fad90584293787ee95904b808c7b2b7e380585dce27feb2f95a68dfb",
+      "sha256": "9e6258388de70bab65469759c66c8280644ba2463142f1bfe9ddf6061a4bf80c",
       "pinned": true,
-      "bytes": 189370
+      "bytes": 52188
     },
     "course/ch07/app-automation-new-triggers-scrolled.webp": {
       "upstream": "07-automations/assets/app-automation-new-triggers-scrolled.webp",
-      "sha256": "0e8a9bbfd3b815017306e96a3777779451cda4bc6795a61681d2f9aa1b62287e",
+      "sha256": "2d1b7bf7e45e7430740ff164990136812f9d38598f810381f859d566b42b03b0",
       "pinned": true,
-      "bytes": 151514
+      "bytes": 164390
     },
     "course/ch07/app-automation-new-triggers.webp": {
       "upstream": "07-automations/assets/app-automation-new-triggers.webp",
-      "sha256": "135ca18ddbb8a889c0099afcaced7509d6c0224759148440a2678244953fe93d",
+      "sha256": "899e38a8b91e2e1e7e1ded5f72ba7b7ca0bf73c204a22baa269301363e61b5bb",
       "pinned": true,
-      "bytes": 143806
+      "bytes": 159942
     },
     "course/ch07/app-automation-schedule.webp": {
       "upstream": "07-automations/assets/app-automation-schedule.webp",
-      "sha256": "b53090f477a9dfc8928cb681ab51346c5ffa7b789068c37637438c61441d7c75",
+      "sha256": "6e3c6b01e51901d183ee2aec6b08d9446dbb4f8846ea59b657fb6b641465a859",
       "pinned": true,
-      "bytes": 79670
+      "bytes": 99290
     },
     "course/ch07/app-new-automation.webp": {
       "upstream": "07-automations/assets/app-new-automation.webp",
-      "sha256": "069b603c030c6e663b43707b1d5ec85d0963c858727deac527e4bc0c8c07b8b9",
+      "sha256": "9e23a1ef7e872dbf080a9d8c280497ea521c002b19a1060ba83d3c2252e5a232",
       "pinned": true,
-      "bytes": 198914
+      "bytes": 197492
     },
     "course/ch07/automation-trigger-to-run.webp": {
       "upstream": "07-automations/assets/automation-trigger-to-run.webp",
@@ -2795,9 +2797,9 @@
     },
     "course/shared/app-github-copilot-app.webp": {
       "upstream": "assets/app-github-copilot-app.webp",
-      "sha256": "daa76eb254276d94288b9b8e8bcc21ba45591169cd47191ad3ead082d0c3ad3d",
+      "sha256": "5ecb8ae679eb6763e0a1e18fcc38bd4b7ddf5c46473517fcbe39c615f33397f3",
       "pinned": true,
-      "bytes": 81334
+      "bytes": 84860
     },
     "course/shared/assignment.webp": {
       "upstream": "assets/assignment.webp",
@@ -2808,7 +2810,7 @@
     "course/shared/app-review-panel.webp": {
       "upstream": null,
       "derivedFrom": "03-development-workflows/assets/app-workspace-panel.webp",
-      "sha256": "1cc406feef4b40b6f9fecb9fbdc3720188f56404ef1b3fc4ed37d03899912fcb",
+      "sha256": "11a9a1db7fc626b06f698c25052b08137b8da669101be3730be7ecc97399b69b",
       "bundled": "8f01fda93c0671231b83c5dc38d8def0d0c6513f5c8c3b9a55261dc398693043",
       "pinned": true,
       "bytes": 82346

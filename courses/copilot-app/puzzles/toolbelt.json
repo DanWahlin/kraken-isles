@@ -34,7 +34,7 @@
     "roll": {
       "acts": "roll",
       "name": "The roll board",
-      "means": "Pick it with `/agent` or the agent picker",
+      "means": "Pick it with `/agent`",
       "cite": "explainer"
     },
     "bench": {
@@ -84,7 +84,7 @@
             {
               "id": "only",
               "text": "Only his instructions",
-              "reason": "Without `name` and `description`, the agent picker can’t show him. Without `tools`, he gets every tool.",
+              "reason": "Without `name` and `description`, the agent list can’t show him. Without `tools`, he gets every tool.",
               "backTo": "indenture",
               "cite": "agents"
             }
@@ -225,9 +225,9 @@
           "options": [
             {
               "id": "agent",
-              "text": "Type `/agent`, pick **book-app-explainer**, send it, and check the agent picker shows him",
+              "text": "Type `/agent`, pick **book-app-explainer**, send it, and check his name shows below the prompt box",
               "right": true,
-              "result": "The agent picker below the prompt box reads `book-app-explainer`."
+              "result": "`book-app-explainer` appears below the prompt box. The **X** next to his name returns you to the default agent."
             },
             {
               "id": "slash",
@@ -239,14 +239,14 @@
             {
               "id": "customize",
               "text": "Find him in **Customize**",
-              "reason": "You find skills in **Customize**. You select custom agents with `/agent` or the agent picker.",
+              "reason": "You find skills in **Customize**. You select custom agents with `/agent`.",
               "backTo": "roll",
               "cite": "explainer"
             }
           ],
           "hints": [
             "Which slash command selects an agent?",
-            "Then check the agent picker below the prompt box.",
+            "Then check his name appears below the prompt box.",
             "Type `/agent`, pick **book-app-explainer**, and send it."
           ],
           "cite": "explainer"
@@ -327,11 +327,11 @@
   "cites": {
     "agents": {
       "anchor": "custom-agents-define-a-role-and-its-tools",
-      "hash": "991db2aad3f9"
+      "hash": "1a0921947f31"
     },
     "explainer": {
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "missing": {
       "anchor": "a-changed-skill-or-new-agent-is-missing",

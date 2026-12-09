@@ -28,18 +28,18 @@ describe('grade', () => {
   });
 
   it('grades hotspots by point, picking the target under the click', () => {
-    expect(grade(q('H0.2'), { type: 'hotspot', x: 0.22, y: 0.428 })).toMatchObject({
+    expect(grade(q('H0.2'), { type: 'hotspot', x: 0.22, y: 0.54 })).toMatchObject({
       correct: true,
       hit: 'projects-plus',
     });
-    const prompt = grade(q('H0.2'), { type: 'hotspot', x: 0.304, y: 0.505 });
+    const prompt = grade(q('H0.2'), { type: 'hotspot', x: 0.307, y: 0.427 });
     expect(prompt).toMatchObject({ correct: false, hit: 'prompt-plus' });
     expect(prompt.feedback).toContain('prompt box');
     expect(grade(q('H0.2'), { type: 'hotspot', x: 0.9, y: 0.9 })).toMatchObject({
       correct: false,
       hit: undefined,
     });
-    expect(grade(q('H0.4'), { type: 'hotspot-target', target: 'current' }).correct).toBe(true);
+    expect(grade(q('H0.4'), { type: 'hotspot-target', target: 'worktree' }).correct).toBe(true);
   });
 
   it('needs every multi-select option right', () => {

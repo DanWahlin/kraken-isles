@@ -1,7 +1,7 @@
 {
   "id": "mer.pell.prompts",
   "speaker": "Pell",
-  "text": "And a record of your own. Press Control R, or Command R on a Mac, to see your recent prompts across all your sessions. Search them, and reuse one.",
+  "text": "And a record of your own. In the prompt box, press the Up Arrow to bring back a prompt you sent before. Down Arrow takes you back toward your draft.",
   "words": [
     {
       "word": "And",
@@ -34,119 +34,124 @@
       "end": 2.1995
     },
     {
-      "word": "Press",
+      "word": "In",
       "start": 2.1995,
-      "end": 2.463958
+      "end": 2.34375
     },
     {
-      "word": "Control",
-      "start": 2.463958,
-      "end": 2.95675
+      "word": "the",
+      "start": 2.34375,
+      "end": 2.451916
     },
     {
-      "word": "R",
-      "start": 2.95675,
-      "end": 3.4375
+      "word": "prompt",
+      "start": 2.451916,
+      "end": 2.8125
     },
     {
-      "word": "or",
-      "start": 3.4375,
-      "end": 3.60575
+      "word": "box",
+      "start": 2.8125,
+      "end": 3.389416
     },
     {
-      "word": "Command",
-      "start": 3.60575,
-      "end": 4.0505
+      "word": "press",
+      "start": 3.389416,
+      "end": 3.641833
     },
     {
-      "word": "R",
-      "start": 4.0505,
-      "end": 4.146625
+      "word": "the",
+      "start": 3.641833,
+      "end": 3.774041
     },
     {
-      "word": "on",
-      "start": 4.146625,
-      "end": 4.290875
+      "word": "Up",
+      "start": 3.774041,
+      "end": 3.954333
     },
     {
-      "word": "a",
-      "start": 4.290875,
-      "end": 4.338958
-    },
-    {
-      "word": "Mac",
-      "start": 4.338958,
-      "end": 4.891833
+      "word": "Arrow",
+      "start": 3.954333,
+      "end": 4.194708
     },
     {
       "word": "to",
-      "start": 4.891833,
-      "end": 5
+      "start": 4.194708,
+      "end": 4.326916
     },
     {
-      "word": "see",
-      "start": 5,
-      "end": 5.240375
+      "word": "bring",
+      "start": 4.326916,
+      "end": 4.567291
+    },
+    {
+      "word": "back",
+      "start": 4.567291,
+      "end": 4.795666
+    },
+    {
+      "word": "a",
+      "start": 4.795666,
+      "end": 4.879791
+    },
+    {
+      "word": "prompt",
+      "start": 4.879791,
+      "end": 5.228375
+    },
+    {
+      "word": "you",
+      "start": 5.228375,
+      "end": 5.348541
+    },
+    {
+      "word": "sent",
+      "start": 5.348541,
+      "end": 5.637
+    },
+    {
+      "word": "before",
+      "start": 5.637,
+      "end": 6.959125
+    },
+    {
+      "word": "Down",
+      "start": 6.959125,
+      "end": 7.271625
+    },
+    {
+      "word": "Arrow",
+      "start": 7.271625,
+      "end": 7.548083
+    },
+    {
+      "word": "takes",
+      "start": 7.548083,
+      "end": 7.848541
+    },
+    {
+      "word": "you",
+      "start": 7.848541,
+      "end": 7.96875
+    },
+    {
+      "word": "back",
+      "start": 7.96875,
+      "end": 8.245208
+    },
+    {
+      "word": "toward",
+      "start": 8.245208,
+      "end": 8.60575
     },
     {
       "word": "your",
-      "start": 5.240375,
-      "end": 5.444708
+      "start": 8.60575,
+      "end": 8.774041
     },
     {
-      "word": "recent",
-      "start": 5.444708,
-      "end": 5.829333
-    },
-    {
-      "word": "prompts",
-      "start": 5.829333,
-      "end": 6.225958
-    },
-    {
-      "word": "across",
-      "start": 6.225958,
-      "end": 6.598541
-    },
-    {
-      "word": "all",
-      "start": 6.598541,
-      "end": 6.814916
-    },
-    {
-      "word": "your",
-      "start": 6.814916,
-      "end": 6.995208
-    },
-    {
-      "word": "sessions",
-      "start": 6.995208,
-      "end": 8.461541
-    },
-    {
-      "word": "Search",
-      "start": 8.461541,
-      "end": 8.822125
-    },
-    {
-      "word": "them",
-      "start": 8.822125,
-      "end": 9.158666
-    },
-    {
-      "word": "and",
-      "start": 9.158666,
-      "end": 9.266833
-    },
-    {
-      "word": "reuse",
-      "start": 9.266833,
-      "end": 9.663458
-    },
-    {
-      "word": "one",
-      "start": 9.663458,
-      "end": 9.913458
+      "word": "draft",
+      "start": 8.774041,
+      "end": 9.024041
     }
   ]
 }

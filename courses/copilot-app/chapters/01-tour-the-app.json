@@ -13,10 +13,10 @@
     {
       "id": "ch01/app-new-page",
       "src": "course/ch01/app-new-page.webp",
-      "hash": "daa76eb25427",
+      "hash": "bbb217e8676c",
       "width": 1920,
       "height": 1080,
-      "alt": "The New view: New, Pull requests, Issues, Dashboards, Automations and Customize in the sidebar, Sessions with no sessions yet, and the prompt box with Interactive, the model control showing Copilot Fusion · Standard, and Chat below it"
+      "alt": "The New view: New, Pull requests, Issues, Dashboards, Automations and Customize in the sidebar, Projects with no projects yet, and Sessions with the copilotdev/copilot-app-for-beginners project and no sessions yet. Below the prompt box: Computer, the project picker showing copilot-app-for-beginners, Worktree main, the model control showing Copilot Fusion · High, and Interactive"
     },
     {
       "id": "ch01/app-pull-requests-page",
@@ -85,10 +85,10 @@
     {
       "id": "ch01/app-quick-chat",
       "src": "course/ch01/app-quick-chat.webp",
-      "hash": "9e4bae270933",
+      "hash": "98c20fc82ac0",
       "width": 1920,
       "height": 1080,
-      "alt": "The Sessions menu open, callout 1 on the + next to Sessions and callout 2 on Chat, above Add GitHub repository, Clone repository and Open folder"
+      "alt": "The Sessions menu open, callout 1 on the + next to Sessions and callout 2 on Chat, above Start session in copilot-app-for-beginners, Add from GitHub, Add from Azure DevOps, Add from URL and Add local folder or repository"
     },
     {
       "id": "ch01/session-mode-decision-ladder",
@@ -101,10 +101,10 @@
     {
       "id": "ch01/app-copilot-fusion-options",
       "src": "course/ch01/app-copilot-fusion-options.webp",
-      "hash": "8f63aac4d97d",
+      "hash": "9d784f2a83ea",
       "width": 1920,
       "height": 1080,
-      "alt": "The model control open with the Copilot Fusion switch on: Effort level, with Standard selected and High and Max available, and Learn more"
+      "alt": "The model control below the prompt box, showing Copilot Fusion Standard, open with the Copilot Fusion switch on: Effort level, with Standard selected and High and Max available, and Learn more"
     },
     {
       "id": "ch01/app-settings",
@@ -240,7 +240,7 @@
         "hash": "dd5009d56d26",
         "image": {
           "src": "course/ch01/app-new-page.webp",
-          "hash": "daa76eb25427"
+          "hash": "bbb217e8676c"
         }
       }
     },
@@ -253,37 +253,43 @@
       "targets": [
         {
           "id": "picker",
-          "rect": [0.292708, 0.550926, 0.052083, 0.040741],
-          "label": "The project picker (Chat)",
+          "rect": [0.378125, 0.469444, 0.142188, 0.037963],
+          "label": "The project picker (copilot-app-for-beginners)",
           "correct": true
         },
         {
           "id": "mode",
-          "rect": [0.31875, 0.486111, 0.05625, 0.037037],
+          "rect": [0.890625, 0.469444, 0.053646, 0.037963],
           "label": "Interactive",
-          "feedback": "That’s the mode: how independently the agent works. Chat or project is picked just below the prompt box."
+          "feedback": "That’s the mode: how independently the agent works. Chat or project shows in the project picker, with the folder icon."
         },
         {
           "id": "model",
-          "rect": [0.379167, 0.486111, 0.130208, 0.037037],
+          "rect": [0.763542, 0.469444, 0.116667, 0.037963],
           "label": "The model control",
-          "feedback": "That picks the model and effort. Where the prompt goes is set just below the prompt box."
+          "feedback": "That picks the model and effort. Chat or project shows in the project picker, with the folder icon."
         },
         {
           "id": "plus",
-          "rect": [0.295833, 0.486111, 0.016667, 0.037037],
+          "rect": [0.297917, 0.410185, 0.01875, 0.034259],
           "label": "+ in the prompt box",
-          "feedback": "That **+** adds things to your prompt. Where the prompt goes is set just below the prompt box."
+          "feedback": "That **+** adds things to your prompt. Where the prompt goes shows just below the prompt box."
+        },
+        {
+          "id": "computer",
+          "rect": [0.297396, 0.469444, 0.070833, 0.037963],
+          "label": "Computer",
+          "feedback": "**Computer** runs the session on your machine. Chat or project shows in the project picker, right next to it."
         }
       ],
       "explain": {
-        "correct": "Right! The project picker below the prompt box shows **Chat** or a project. Here it says **Chat**, so nothing touches your repository and no branch is made.",
-        "wrong": "It’s below the prompt box, where it says where your prompt will go."
+        "correct": "Right! The project picker below the prompt box shows **Chat** or a project. Here it shows `copilot-app-for-beginners`, so this prompt would start a project session. In a chat, it says **Chat**: nothing touches your repository and no branch is made.",
+        "wrong": "It’s below the prompt box, and it names where your prompt will go."
       },
       "hints": [
         "Look below the prompt box, not in it.",
-        "Right now it shows **Chat**.",
-        "Select **Chat**, below the prompt box."
+        "It names a project here, with a folder icon.",
+        "Select `copilot-app-for-beginners`, below the prompt box."
       ],
       "source": {
         "chapter": "01-tour-the-app",
@@ -291,7 +297,7 @@
         "hash": "9b2bed5bba1c",
         "image": {
           "src": "course/ch01/app-new-page.webp",
-          "hash": "daa76eb25427"
+          "hash": "bbb217e8676c"
         }
       }
     },
@@ -355,27 +361,27 @@
       "targets": [
         {
           "id": "model",
-          "rect": [0.379167, 0.486111, 0.130208, 0.037037],
+          "rect": [0.763542, 0.469444, 0.116667, 0.037963],
           "label": "The model control",
           "correct": true
         },
         {
           "id": "mode",
-          "rect": [0.31875, 0.486111, 0.05625, 0.037037],
+          "rect": [0.890625, 0.469444, 0.053646, 0.037963],
           "label": "Interactive",
           "feedback": "Close, it’s right next to it! That’s the mode selector: it sets how independently the agent works."
         },
         {
           "id": "plus",
-          "rect": [0.295833, 0.486111, 0.016667, 0.037037],
+          "rect": [0.297917, 0.410185, 0.01875, 0.034259],
           "label": "+ in the prompt box",
-          "feedback": "That **+** adds things to your prompt. The model has its own control in the prompt box."
+          "feedback": "That **+** adds things to your prompt. The model has its own control below the prompt box."
         },
         {
           "id": "picker",
-          "rect": [0.292708, 0.550926, 0.052083, 0.040741],
+          "rect": [0.378125, 0.469444, 0.142188, 0.037963],
           "label": "The project picker",
-          "feedback": "That’s the project picker: chat or project. The model control is in the prompt box."
+          "feedback": "That’s the project picker: chat or project. The model control is further along, next to the mode selector."
         }
       ],
       "explain": {
@@ -383,9 +389,9 @@
         "wrong": "It’s next to the mode selector and shows **Copilot Fusion** or a model name."
       },
       "hints": [
-        "It’s in the bottom row of the prompt box.",
+        "It’s below the prompt box, on the right.",
         "It sits right beside the mode selector. Here it shows **Copilot Fusion**.",
-        "Select **Copilot Fusion · Standard**."
+        "Select **Copilot Fusion · High**."
       ],
       "source": {
         "chapter": "01-tour-the-app",
@@ -393,7 +399,7 @@
         "hash": "0f81a0a94c0c",
         "image": {
           "src": "course/ch01/app-new-page.webp",
-          "hash": "daa76eb25427"
+          "hash": "bbb217e8676c"
         }
       }
     },
@@ -496,8 +502,8 @@
         },
         {
           "id": "switch",
-          "text": "Switch the session to Current checkout first",
-          "feedback": "That’s a workspace choice for the session. You can open the project in VS Code any time."
+          "text": "Turn off **New worktree** first",
+          "feedback": "That’s a choice in **Where to work**, about where the session works. You can open the project in VS Code any time."
         }
       ],
       "answer": "open",
@@ -578,13 +584,13 @@
         }
       ],
       "explain": {
-        "correct": "Right. New, Pull requests, Issues, Dashboards, Automations and Customize, with Sessions for your projects and chats, are the app’s work surfaces.",
+        "correct": "Right. New, Pull requests, Issues, Dashboards, Automations and Customize, with Sessions for your projects and chats, are the app’s work surfaces. No **Issues** or **Dashboards** in your sidebar? Open **More**, or use **Edit sidebar** to show it.",
         "wrong": "Picture Mina’s tour: the Voyage Office, the Bounty Board, the Clock Tower and the Outfitter."
       },
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "tour-the-app",
-        "hash": "8a561845bbeb"
+        "hash": "fc46049bf27e"
       }
     },
     {
@@ -756,16 +762,21 @@
     {
       "id": "N1.5",
       "type": "mc",
-      "prompt": "Where do you find the prompts you sent before, across all your sessions?",
+      "prompt": "You want to send a prompt you sent before. In the prompt box, how do you bring it back?",
       "options": [
-        {
-          "id": "history",
-          "text": "Press **{key:mod+R}** for your prompt history"
-        },
         {
           "id": "hash",
           "text": "Type `#` in the prompt box",
           "feedback": "`#` attaches issues and pull requests."
+        },
+        {
+          "id": "history",
+          "text": "Press the **Up Arrow** key"
+        },
+        {
+          "id": "down",
+          "text": "Press the **Down Arrow** key",
+          "feedback": "**Down Arrow** moves toward newer prompts and back to your draft. To go back to an earlier prompt, use **Up Arrow**."
         },
         {
           "id": "slash",
@@ -775,14 +786,14 @@
       ],
       "answer": "history",
       "explain": {
-        "correct": "Right. **{key:mod+R}** opens your prompt history, across all sessions. Search it, and select a prompt to reuse it.",
-        "wrong": "It’s a keyboard shortcut, not a character you type."
+        "correct": "Right. In the prompt box, **Up Arrow** recalls a previous prompt, and **Down Arrow** moves toward newer prompts and back to your draft.",
+        "wrong": "It’s an arrow key, not a character you type."
       },
-      "hints": ["It’s a keyboard shortcut.", "Hold one key and press R.", "Press {key:mod+R}."],
+      "hints": ["It’s a key, not a character you type.", "It’s an arrow key.", "Press **Up Arrow**."],
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "prompts-and-shortcuts",
-        "hash": "06812f77c4eb"
+        "hash": "73372ba38969"
       }
     },
     {
@@ -826,16 +837,16 @@
       "id": "N1.6",
       "type": "scenario",
       "situation": "Two project sessions need to edit the same repository at once. You want each session’s changes kept separate from the other’s.",
-      "prompt": "Which workspace should you choose for each session?",
+      "prompt": "How should you set up each session?",
       "options": [
+        {
+          "id": "checkout",
+          "text": "**New worktree** off for both sessions",
+          "feedback": "With **New worktree** off, a session works in your existing clone, so both sessions would change the same working copy."
+        },
         {
           "id": "worktree",
           "text": "A **New worktree** for each session"
-        },
-        {
-          "id": "checkout",
-          "text": "The **Current checkout** for both sessions",
-          "feedback": "A **Current checkout** uses your existing clone, so both sessions would change the same working copy."
         }
       ],
       "answer": "worktree",
@@ -846,7 +857,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     {
@@ -884,16 +895,16 @@
     {
       "id": "A1.5",
       "type": "mc",
-      "prompt": "Which workspace should most project sessions use?",
+      "prompt": "How should most project sessions run?",
       "options": [
         {
-          "id": "worktree",
-          "text": "New worktree"
+          "id": "local",
+          "text": "With **New worktree** off, in your existing clone",
+          "feedback": "You turned **New worktree** off for the one-time setup in Chapter 00. That was the exception, and in Chapter 02 you’ll check that it’s on."
         },
         {
-          "id": "local",
-          "text": "Current checkout",
-          "feedback": "You picked **Current checkout** for the one-time setup in Chapter 00. That was the exception, and you’ll switch back in Chapter 02."
+          "id": "worktree",
+          "text": "With **New worktree** on, in its own folder and branch"
         }
       ],
       "answer": "worktree",
@@ -904,7 +915,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     {
@@ -993,21 +1004,21 @@
       "targets": [
         {
           "id": "mode",
-          "rect": [0.31875, 0.486111, 0.05625, 0.037037],
+          "rect": [0.890625, 0.469444, 0.053646, 0.037963],
           "label": "The mode selector (Interactive)",
           "correct": true
         },
         {
           "id": "model",
-          "rect": [0.379167, 0.486111, 0.130208, 0.037037],
+          "rect": [0.763542, 0.469444, 0.116667, 0.037963],
           "label": "The model control",
           "feedback": "The model control changes which model answers, not how independently it works."
         },
         {
           "id": "picker",
-          "rect": [0.292708, 0.550926, 0.052083, 0.040741],
+          "rect": [0.378125, 0.469444, 0.142188, 0.037963],
           "label": "The project picker",
-          "feedback": "That picks chat or project. The mode is chosen in the prompt box."
+          "feedback": "That picks chat or project. The mode selector is at the right end, below the prompt box."
         },
         {
           "id": "automations",
@@ -1026,7 +1037,7 @@
         "hash": "4a1370424345",
         "image": {
           "src": "course/ch01/app-new-page.webp",
-          "hash": "daa76eb25427"
+          "hash": "bbb217e8676c"
         }
       }
     },
@@ -1126,7 +1137,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     }
   ],
@@ -1247,7 +1258,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "chats-project-sessions-and-modes",
-        "hash": "7de26bea6fbd"
+        "hash": "6f4b3a497f78"
       }
     },
     {
@@ -1276,12 +1287,12 @@
     {
       "id": "pg1.project",
       "title": "Tour the sample in a project session",
-      "caption": "Use a project session when the agent needs your repository, changes code or makes something like a pull request. Most project sessions should use a **New worktree**. Chapter 00’s setup session on **Current checkout** was the exception. The app remembers that choice for your next session, so you’ll switch back to **New worktree** in Chapter 02. Return to the setup session, listed under `copilot-app-for-beginners` in the sidebar, and send this. The reply should cover `samples/book-app-web`’s purpose, technologies, main files, data flow and tests, and change nothing.",
+      "caption": "Use a project session when the agent needs your repository, changes code or makes something like a pull request. Most project sessions should use a **New worktree**. Chapter 00’s setup session, with **New worktree** turned off, was the exception. In Chapter 02, you’ll check that it’s on. Return to the setup session, listed under `copilot-app-for-beginners` in the sidebar, and send this. The reply should cover `samples/book-app-web`’s purpose, technologies, main files, data flow and tests, and change nothing.",
       "code": "I'm learning the copilot-app-for-beginners course. Give me a beginner-friendly tour of the samples/book-app-web sample before I begin the hands-on exercises. Explain what the app does, the technologies it uses, how its main files are organized, how data flows through it and what the tests cover. Refer to specific file paths and finish with a suggested reading order. Do not change any files.",
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     {
@@ -1341,12 +1352,11 @@
     {
       "id": "pg1.prompts",
       "title": "Prompts and shortcuts",
-      "caption": "You’ll type most prompts in the composer box below the session. Press **{key:mod+R}** to see your recent prompts across all sessions: search them, and select one to reuse it. Type `@` to attach files and folders, `#` for issues and pull requests, and `/` to run commands.",
-      "setup": ["os"],
+      "caption": "You’ll type most prompts in the composer box below the session. In the prompt box, press **Up Arrow** to recall a previous prompt, and **Down Arrow** to move toward newer prompts and back to your draft. Type `@` to attach files and folders, `#` for issues and pull requests, and `/` to run commands.",
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "prompts-and-shortcuts",
-        "hash": "06812f77c4eb"
+        "hash": "73372ba38969"
       }
     },
     {
@@ -1535,7 +1545,7 @@
     "mer.mina.01": {
       "chapter": "01-tour-the-app",
       "anchor": "tour-the-app",
-      "hash": "8a561845bbeb"
+      "hash": "fc46049bf27e"
     },
     "mer.mina.new": {
       "chapter": "01-tour-the-app",
@@ -1605,37 +1615,37 @@
     "mer.anders.01": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.02": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.03": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.04": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.05": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.crates": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.solved": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.anders.solved.02": {
       "chapter": "01-tour-the-app",
@@ -1645,7 +1655,7 @@
     "mer.anders.done": {
       "chapter": "01-tour-the-app",
       "anchor": "project-sessions",
-      "hash": "b8e172159d21"
+      "hash": "162c8391418f"
     },
     "mer.rhea.02": {
       "chapter": "01-tour-the-app",
@@ -1840,7 +1850,7 @@
     "mer.pell.prompts": {
       "chapter": "01-tour-the-app",
       "anchor": "prompts-and-shortcuts",
-      "hash": "06812f77c4eb"
+      "hash": "73372ba38969"
     },
     "mer.pell.05": {
       "chapter": "01-tour-the-app",
@@ -1952,7 +1962,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     "P1.1.brainstorm": {
@@ -1984,7 +1994,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     "P1.1.tour": {
@@ -1992,7 +2002,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     "market.job.tour": {

@@ -181,7 +181,7 @@
         "os": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["label", "title", "ask", "intro", "uses", "read", "shortcut", "note"],
+          "required": ["label", "title", "ask", "intro", "uses", "read", "note"],
           "properties": {
             "label": {
               "$ref": "#/$defs/text"

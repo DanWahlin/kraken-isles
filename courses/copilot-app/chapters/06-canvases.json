@@ -38,8 +38,8 @@
     {
       "id": "ch06/app-open-repo-issues-canvas",
       "src": "course/ch06/app-open-repo-issues-canvas.webp",
-      "hash": "a5aa647178d0",
-      "width": 1568,
+      "hash": "6950e6ca88bb",
+      "width": 1530,
       "height": 700,
       "alt": "Review panel + menu with Canvas open and Repository Issues Kanban highlighted"
     },
@@ -62,39 +62,39 @@
     {
       "id": "ch06/app-create-canvas-command",
       "src": "course/ch06/app-create-canvas-command.webp",
-      "hash": "f2b324671689",
-      "width": 978,
-      "height": 204,
+      "hash": "38840008f4ad",
+      "width": 1320,
+      "height": 255,
       "alt": "The /create-canvas skill selected in the prompt box typeahead"
     },
     {
       "id": "ch06/app-create-canvas-screenshot",
       "src": "course/ch06/app-create-canvas-screenshot.webp",
-      "hash": "25a0eb4f5a24",
-      "width": 1528,
-      "height": 1080,
+      "hash": "a73e7bddc0b2",
+      "width": 844,
+      "height": 780,
       "alt": "Feature Workbench canvas in the side panel with five stages, a feature proposal field, actions, a checklist, and an empty evidence area"
     },
     {
       "id": "ch06/app-feature-workbench-propose",
       "src": "course/ch06/app-feature-workbench-propose.webp",
-      "hash": "c25be18d9dac",
-      "width": 1528,
+      "hash": "2a56bf06b8fa",
+      "width": 1531,
       "height": 1080,
       "alt": "Feature Workbench with the Plan stage current and the status Working while the session is in Plan mode"
     },
     {
       "id": "ch06/app-feature-workbench-plan",
       "src": "course/ch06/app-feature-workbench-plan.webp",
-      "hash": "ec5acda3036e",
-      "width": 1528,
+      "hash": "e6571119dd5a",
+      "width": 844,
       "height": 1080,
       "alt": "Feature Workbench with the Propose and Plan stages complete and the status Approved"
     },
     {
       "id": "ch06/app-feature-workbench-baseline",
       "src": "course/ch06/app-feature-workbench-baseline.webp",
-      "hash": "7b0c1bf9798a",
+      "hash": "73c99c1be2b8",
       "width": 1528,
       "height": 1080,
       "alt": "Expanded check tool output with 4 total and 4 passed tests, next to the Feature Workbench Baseline evidence of 4/4 tests and a passing build"
@@ -102,7 +102,7 @@
     {
       "id": "ch06/app-feature-workbench-implement",
       "src": "course/ch06/app-feature-workbench-implement.webp",
-      "hash": "6c0f5e7f68f2",
+      "hash": "1c5ffea25afd",
       "width": 1528,
       "height": 1080,
       "alt": "Feature Workbench with the Implement stage complete and a Diff row in the evidence, next to the Changes pill above the prompt box"
@@ -110,18 +110,18 @@
     {
       "id": "ch06/app-feature-workbench-browser-validation",
       "src": "course/ch06/app-feature-workbench-browser-validation.webp",
-      "hash": "5b1424c09571",
+      "hash": "10160af6fd86",
       "width": 1528,
       "height": 1080,
-      "alt": "Feature Workbench with Browser evidence recorded and Browser validation done, next to Copilot's report of the checks that passed and the checks recorded as notes"
+      "alt": "Feature Workbench with Browser evidence recorded and Browser validation done, next to Copilot's report of the checks that passed and the checks it did not verify"
     },
     {
       "id": "ch06/app-feature-workbench-validate",
       "src": "course/ch06/app-feature-workbench-validate.webp",
-      "hash": "7a95db753427",
+      "hash": "18cf2f3c0113",
       "width": 1528,
       "height": 1080,
-      "alt": "Feature Workbench with all five stages complete, and evidence that shows 4 baseline tests and 14 final tests"
+      "alt": "Feature Workbench with all five stages complete, and evidence that shows 4 baseline tests and 7 final tests"
     }
   ],
   "quizzes": [
@@ -384,7 +384,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
@@ -432,30 +432,30 @@
       "id": "H6.1",
       "type": "hotspot",
       "image": "ch06/app-open-repo-issues-canvas",
-      "mask": [[0.595663, 0.377143, 0.170918, 0.068571]],
+      "mask": [[0.543137, 0.604286, 0.180392, 0.072857]],
       "prompt": "You selected **+** (**Add tab**) in the review panel. Which entry holds the community canvas you installed?",
       "targets": [
         {
           "id": "canvas",
-          "rect": [0.461735, 0.382857, 0.127551, 0.045714],
+          "rect": [0.72549, 0.614286, 0.189542, 0.051429],
           "label": "Canvas",
           "correct": true
         },
         {
           "id": "changes",
-          "rect": [0.461735, 0.082857, 0.127551, 0.045714],
+          "rect": [0.72549, 0.281429, 0.189542, 0.051429],
           "label": "Changes",
           "feedback": "That’s a built-in panel. It lists changed files."
         },
         {
           "id": "terminal",
-          "rect": [0.461735, 0.132857, 0.127551, 0.045714],
+          "rect": [0.72549, 0.337143, 0.189542, 0.051429],
           "label": "Terminal",
           "feedback": "That’s a built-in panel. A canvas is one more surface, in its own entry."
         },
         {
           "id": "browser",
-          "rect": [0.461735, 0.182857, 0.127551, 0.045714],
+          "rect": [0.72549, 0.392857, 0.189542, 0.051429],
           "label": "Browser",
           "feedback": "That’s a built-in panel. The canvas has its own entry lower down."
         }
@@ -472,10 +472,10 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "1fc9e1017bb6",
+        "hash": "7b4a40e7f280",
         "image": {
           "src": "course/ch06/app-open-repo-issues-canvas.webp",
-          "hash": "a5aa647178d0"
+          "hash": "6950e6ca88bb"
         }
       }
     },
@@ -488,25 +488,25 @@
       "targets": [
         {
           "id": "generate",
-          "rect": [0.473168, 0.277778, 0.08966, 0.039815],
+          "rect": [0.809242, 0.25, 0.163507, 0.048718],
           "label": "Generate plan",
           "correct": true
         },
         {
           "id": "baseline",
-          "rect": [0.473168, 0.600926, 0.132199, 0.038889],
+          "rect": [0.021327, 0.370513, 0.223934, 0.046154],
           "label": "Run baseline",
           "feedback": "That records the state of the app before any change. It comes after the plan is approved."
         },
         {
           "id": "implement",
-          "rect": [0.473168, 0.648148, 0.132199, 0.038889],
+          "rect": [0.021327, 0.423077, 0.223934, 0.046154],
           "label": "Implement",
           "feedback": "That builds the feature from the approved plan. There is no plan yet."
         },
         {
           "id": "stage",
-          "rect": [0.568717, 0.125, 0.10144, 0.034259],
+          "rect": [0.212085, 0.14359, 0.082938, 0.035897],
           "label": "Plan, on the progress rail",
           "feedback": "That’s a stage on the progress rail. It shows state; it isn’t a button."
         }
@@ -517,16 +517,16 @@
       },
       "hints": [
         "Start at the top of the board.",
-        "It’s under the Feature proposal field.",
+        "It’s beside the Feature proposal field.",
         "Select **Generate plan**."
       ],
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef",
+        "hash": "6cee2df804dd",
         "image": {
           "src": "course/ch06/app-create-canvas-screenshot.webp",
-          "hash": "25a0eb4f5a24"
+          "hash": "a73e7bddc0b2"
         }
       }
     },
@@ -539,25 +539,25 @@
       "targets": [
         {
           "id": "baseline",
-          "rect": [0.473168, 0.600926, 0.132199, 0.038889],
+          "rect": [0.045024, 0.6, 0.241706, 0.040741],
           "label": "Run baseline",
           "correct": true
         },
         {
           "id": "implement",
-          "rect": [0.473168, 0.648148, 0.132199, 0.038889],
+          "rect": [0.045024, 0.647222, 0.241706, 0.040741],
           "label": "Implement",
           "feedback": "The canvas enables each action only after the previous step has evidence. Record a baseline first."
         },
         {
           "id": "generate",
-          "rect": [0.473168, 0.277778, 0.08966, 0.039815],
+          "rect": [0.045024, 0.277778, 0.164692, 0.039815],
           "label": "Generate plan",
           "feedback": "The plan is written and approved. The next stage is Baseline."
         },
         {
           "id": "pill",
-          "rect": [0.568063, 0.285185, 0.061518, 0.025926],
+          "rect": [0.219194, 0.285185, 0.106635, 0.025926],
           "label": "Approved",
           "feedback": "That’s the status. It shows that the canvas recorded your approval; it isn’t a button."
         }
@@ -574,10 +574,10 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef",
+        "hash": "6cee2df804dd",
         "image": {
           "src": "course/ch06/app-feature-workbench-plan.webp",
-          "hash": "ec5acda3036e"
+          "hash": "e6571119dd5a"
         }
       }
     },
@@ -768,7 +768,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "1fc9e1017bb6"
+        "hash": "7b4a40e7f280"
       }
     },
     {
@@ -806,7 +806,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
@@ -882,7 +882,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     }
   ],
@@ -943,11 +943,11 @@
     {
       "id": "pg6.ready",
       "title": "Make ready",
-      "caption": "Use **Create from** > **Branches** > `main` to start a new worktree session for the course repository. Select **Interactive** mode and, if an agent picker appears, **Default agent**. In the review panel’s **Terminal** tab, from `samples/book-app-web`, run `npm install`, `npm test -- --run`, and `npm run build`. All three should finish without errors. Note the test totals: your canvas will use them as its baseline.",
+      "caption": "Use **Create from** > **Branches** > `main` to start a new worktree session for the course repository. Select **Interactive** mode. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent. In the review panel’s **Terminal** tab, from `samples/book-app-web`, run `npm install`, `npm test -- --run`, and `npm run build`. All three should finish without errors. Note the test totals: your canvas will use them as its baseline.",
       "source": {
         "chapter": "06-canvases",
         "anchor": "prerequisites",
-        "hash": "7b03cb754f34"
+        "hash": "a1be1c9a763f"
       }
     },
     {
@@ -958,7 +958,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "1fc9e1017bb6"
+        "hash": "7b4a40e7f280"
       }
     },
     {
@@ -976,11 +976,11 @@
       "id": "pg6.workbench",
       "title": "The Feature Workbench",
       "image": "ch06/session-plan-validation-board",
-      "caption": "A reusable canvas that manages the local development inner loop for a new book-app feature. It keeps the feature proposal, plan, implementation, and evidence linked to the same session. Five stages: **Propose**, **Plan**, **Baseline**, **Implement**, and **Validate**. One feature proposal field and one **Generate plan** button. Eight checklist items. Actions for baseline, implementation, browser validation, final checks, and evidence refresh. An empty evidence area before any action runs.",
+      "caption": "A reusable canvas that manages the local development inner loop for a new book-app feature. It keeps the feature proposal, plan, implementation, and evidence linked to the same session. Five stages: **Propose**, **Plan**, **Baseline**, **Implement**, and **Validate**. One feature proposal field and one **Generate plan** button. Eight checklist items. Actions for baseline, implementation, browser validation, final checks, and evidence refresh. An empty evidence area before results are recorded.",
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
@@ -991,7 +991,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
@@ -1001,18 +1001,18 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
       "id": "pg6.run",
       "title": "Run the workbench",
       "image": "ch06/app-feature-workbench-validate",
-      "caption": "Paste the proposal and select **Generate plan**. Review the plan in the **Plan** tab, then select **Exit plan mode and I will prompt myself**, not **Approve and implement this plan**. Select **Run baseline** and compare its totals with the tool output. Select **Implement**, then check the **Changes** pill. Select **Browser validation**, then check the states yourself and stop the dev server. Select **Run final checks**: the tests and the build pass, and the final test total is at least the baseline total.",
+      "caption": "Paste the proposal and select **Generate plan**. Review the plan in the **Plan** tab, then select **Exit plan mode and I will prompt myself**, not **Approve and implement this plan**. Select **Run baseline** and compare its totals with the tool output. If it needs interactive approval and records no baseline, don’t select **Implement**: use the Markdown fallback. Otherwise, select **Implement**, then check the **Changes** pill. Select **Browser validation**, then check the states yourself and stop the dev server. Select **Run final checks**: the tests and the build pass, and the final test total is at least the baseline total.",
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
@@ -1052,7 +1052,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "1fc9e1017bb6"
+        "hash": "7b4a40e7f280"
       }
     },
     {
@@ -1062,17 +1062,17 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     {
       "id": "pg6.fallback",
       "title": "The Markdown fallback",
-      "caption": "If `/create-canvas` is unavailable, or the generated canvas still does not work after two focused repairs, keep the same workflow in a Markdown artifact named `feature-workbench.md`, not added to the repository. Open it from the session’s **Files** tab. It has no action buttons, but it keeps the same plan and validation record visible. Update an item only after the session produces matching terminal, diff, or browser evidence.",
+      "caption": "If `/create-canvas` is unavailable, the generated canvas still does not work after two focused repairs, or an action can’t get the tool approval it needs, keep the same workflow in a Markdown artifact named `feature-workbench.md`, not added to the repository. Open it from the session’s **Files** tab. It has no action buttons, but it keeps the same plan and validation record visible. Update an item only after the session produces matching terminal, diff, or browser evidence.",
       "source": {
         "chapter": "06-canvases",
         "anchor": "markdown-fallback",
-        "hash": "69f72d14a345"
+        "hash": "6855ed9a4a41"
       }
     },
     {
@@ -1244,52 +1244,52 @@
     "iw.nikos.04": {
       "chapter": "06-canvases",
       "anchor": "prerequisites",
-      "hash": "7b03cb754f34"
+      "hash": "a1be1c9a763f"
     },
     "iw.nikos.05": {
       "chapter": "06-canvases",
       "anchor": "prerequisites",
-      "hash": "7b03cb754f34"
+      "hash": "a1be1c9a763f"
     },
     "iw.calla.01": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.02": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.03": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.notice": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.bell": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.frame": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.card": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.calla.04": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "1fc9e1017bb6"
+      "hash": "7b4a40e7f280"
     },
     "iw.petra.01": {
       "chapter": "06-canvases",
@@ -1334,62 +1334,62 @@
     "iw.doran.01": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.02": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.03": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.04": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.05": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.quill": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.plan": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.rail": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.bells": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.rack": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.glass": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.doran.07": {
       "chapter": "06-canvases",
       "anchor": "exercise-3-create-a-feature-workbench",
-      "hash": "74377c083aef"
+      "hash": "6cee2df804dd"
     },
     "iw.iris.03": {
       "chapter": "06-canvases",

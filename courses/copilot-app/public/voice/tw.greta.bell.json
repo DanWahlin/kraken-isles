@@ -1,7 +1,7 @@
 {
   "id": "tw.greta.bell",
   "speaker": "Greta",
-  "text": "Save it. Then check the card, and read when it runs next.",
+  "text": "Save it. Then check the card, and select Daily to see when it runs.",
   "words": [
     {
       "word": "Save",
@@ -26,42 +26,52 @@
     {
       "word": "the",
       "start": 2.25,
-      "end": 2.3625
+      "end": 2.35
     },
     {
       "word": "card",
-      "start": 2.3625,
-      "end": 3.1125
+      "start": 2.35,
+      "end": 3.1
     },
     {
       "word": "and",
-      "start": 3.1125,
-      "end": 3.3
+      "start": 3.1,
+      "end": 3.2375
     },
     {
-      "word": "read",
-      "start": 3.3,
-      "end": 3.575
+      "word": "select",
+      "start": 3.2375,
+      "end": 3.65
+    },
+    {
+      "word": "Daily",
+      "start": 3.65,
+      "end": 3.975
+    },
+    {
+      "word": "to",
+      "start": 3.975,
+      "end": 4.0875
+    },
+    {
+      "word": "see",
+      "start": 4.0875,
+      "end": 4.3625
     },
     {
       "word": "when",
-      "start": 3.575,
-      "end": 3.7375
+      "start": 4.3625,
+      "end": 4.525
     },
     {
       "word": "it",
-      "start": 3.7375,
-      "end": 3.875
+      "start": 4.525,
+      "end": 4.6625
     },
     {
       "word": "runs",
-      "start": 3.875,
-      "end": 4.1875
-    },
-    {
-      "word": "next",
-      "start": 4.1875,
-      "end": 4.4375
+      "start": 4.6625,
+      "end": 4.9125
     }
   ]
 }

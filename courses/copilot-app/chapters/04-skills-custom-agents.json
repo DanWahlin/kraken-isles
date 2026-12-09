@@ -38,9 +38,9 @@
     {
       "id": "ch04/app-custom-agent-picker",
       "src": "course/ch04/app-custom-agent-picker.webp",
-      "hash": "1d452eddfdc4",
-      "width": 978,
-      "height": 244,
+      "hash": "984a632e0d5e",
+      "width": 1320,
+      "height": 305,
       "alt": "The /agent suggestions with book-app-explainer highlighted and its read-only description visible"
     }
   ],
@@ -110,31 +110,31 @@
       "targets": [
         {
           "id": "explainer-row",
-          "rect": [0.018405, 0.262295, 0.965235, 0.106557],
+          "rect": [0.022727, 0.259016, 0.954545, 0.160656],
           "label": "book-app-explainer",
           "correct": true
         },
         {
           "id": "default-row",
-          "rect": [0.018405, 0.106557, 0.965235, 0.106557],
+          "rect": [0.022727, 0.098361, 0.954545, 0.15082],
           "label": "Default",
           "feedback": "That row uses the default agent. The explainer’s row has its read-only description."
         },
         {
-          "id": "agent-picker",
-          "rect": [0.325153, 0.811475, 0.104294, 0.098361],
-          "label": "The agent picker, showing Default agent",
-          "feedback": "That’s the agent picker. It shows **Default agent** until you send the command; then it shows `book-app-explainer`."
+          "id": "prompt-box",
+          "rect": [0.013636, 0.52459, 0.973485, 0.22623],
+          "label": "The prompt box, with `/agent` typed",
+          "feedback": "That’s where you typed `/agent`. Pick the agent from the list above it, then send the command."
         },
         {
           "id": "mode",
-          "rect": [0.059305, 0.811475, 0.083845, 0.098361],
+          "rect": [0.856818, 0.809836, 0.074242, 0.085246],
           "label": "Interactive",
           "feedback": "That’s the session mode. A custom agent isn’t a different mode."
         }
       ],
       "explain": {
-        "correct": "Right. Select **book-app-explainer**, send the `/agent book-app-explainer` command, then check the agent picker below the prompt box shows it.",
+        "correct": "Right. Select **book-app-explainer** and send the `/agent book-app-explainer` command. Then check that `book-app-explainer` appears below the prompt box.",
         "wrong": "Look for the row with the explainer’s name and its description."
       },
       "hints": [
@@ -145,10 +145,10 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4",
+        "hash": "d9e8bfa99b97",
         "image": {
           "src": "course/ch04/app-custom-agent-picker.webp",
-          "hash": "1d452eddfdc4"
+          "hash": "984a632e0d5e"
         }
       }
     },
@@ -251,7 +251,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
@@ -292,7 +292,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
@@ -374,7 +374,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "core-concepts",
-        "hash": "f106792dbf27"
+        "hash": "bcd52a38c09a"
       }
     },
     {
@@ -415,7 +415,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "custom-agents-define-a-role-and-its-tools",
-        "hash": "991db2aad3f9"
+        "hash": "1a0921947f31"
       }
     },
     {
@@ -501,7 +501,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
@@ -543,7 +543,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "core-concepts",
-        "hash": "f106792dbf27"
+        "hash": "bcd52a38c09a"
       }
     },
     {
@@ -585,7 +585,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       }
     },
     {
@@ -623,7 +623,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
@@ -665,7 +665,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
@@ -703,7 +703,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "custom-agents-define-a-role-and-its-tools",
-        "hash": "991db2aad3f9"
+        "hash": "1a0921947f31"
       }
     },
     {
@@ -816,7 +816,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "core-concepts",
-        "hash": "f106792dbf27"
+        "hash": "bcd52a38c09a"
       }
     },
     {
@@ -971,7 +971,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       }
     }
   ],
@@ -990,11 +990,11 @@
     {
       "id": "pg4.choose",
       "title": "Choose the feature that fits",
-      "caption": "A one-off prompt lives in the current conversation and applies when you send it. Repository instructions (`.github/copilot-instructions.md`) apply across tasks in this project. A skill (`.github/skills/<name>/SKILL.md`) applies when the task matches its description or you invoke it. A custom agent (`.github/agents/<name>.agent.md`) applies when you select it with `/agent` or the agent picker.",
+      "caption": "A one-off prompt lives in the current conversation and applies when you send it. Repository instructions (`.github/copilot-instructions.md`) apply across tasks in this project. A skill (`.github/skills/<name>/SKILL.md`) applies when the task matches its description or you invoke it. A custom agent (`.github/agents/<name>.agent.md`) applies when you select it with `/agent`.",
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
@@ -1005,14 +1005,14 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     {
       "id": "pg4.customize",
       "title": "Find skills in Customize",
       "image": "ch04/app-customize-skills",
-      "caption": "Select **Customize** in the sidebar, then the **Installed** tab. Set the type filter to **Skills** and search for `book-app-reviewer`: the result shows **Project: copilot-app-for-beginners**, and its toggle is on. You select custom agents with `/agent` or the agent picker in the prompt box.",
+      "caption": "Select **Customize** in the sidebar, then the **Installed** tab. Set the type filter to **Skills** and search for `book-app-reviewer`: the result shows **Project: copilot-app-for-beginners**, and its toggle is on. You select custom agents with `/agent`.",
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-update-and-use-the-course-skill",
@@ -1026,7 +1026,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "core-concepts",
-        "hash": "f106792dbf27"
+        "hash": "bcd52a38c09a"
       }
     },
     {
@@ -1036,7 +1036,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "core-concepts",
-        "hash": "f106792dbf27"
+        "hash": "bcd52a38c09a"
       }
     },
     {
@@ -1046,7 +1046,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "core-concepts",
-        "hash": "f106792dbf27"
+        "hash": "bcd52a38c09a"
       }
     },
     {
@@ -1099,29 +1099,29 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "custom-agents-define-a-role-and-its-tools",
-        "hash": "991db2aad3f9"
+        "hash": "1a0921947f31"
       }
     },
     {
       "id": "pg4.profile",
       "title": "The agent profile",
-      "caption": "An agent profile is a Markdown file with YAML frontmatter, like a skill: `name` identifies it in the agent picker, `description` says what it’s for, `tools` limits the available tools (`read` and `search` inspect files without editing or running commands), and the Markdown below defines its behavior and answer format.",
+      "caption": "An agent profile is a Markdown file with YAML frontmatter, like a skill: `name` identifies it in the agent list, `description` says what it’s for, `tools` limits the available tools (`read` and `search` inspect files without editing or running commands), and the Markdown below defines its behavior and answer format.",
       "code": "---\nname: book-app-explainer\ndescription: Explain the Book App's code and tests to a beginner without changing files.\ntools: [\"read\", \"search\"]\n---",
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "custom-agents-define-a-role-and-its-tools",
-        "hash": "991db2aad3f9"
+        "hash": "1a0921947f31"
       }
     },
     {
       "id": "pg4.explainer",
       "title": "The read-only explainer",
       "image": "ch04/app-custom-agent-picker",
-      "caption": "Create `.github/agents/book-app-explainer.agent.md` and check in **Changes** that `tools` holds only `read` and `search`. The app loads custom agents when it starts: wait for active work to finish, quit the app and open it again (closing the window isn’t quitting). Type `/agent`, select **book-app-explainer**, send it, and check the agent picker below the prompt box shows it.",
+      "caption": "Create `.github/agents/book-app-explainer.agent.md` and check in **Changes** that `tools` holds only `read` and `search`. The app loads custom agents when it starts: wait for active work to finish, quit the app and open it again (closing the window isn’t quitting). Type `/agent`, select **book-app-explainer**, send it, and check that it appears below the prompt box. Select the **X** next to its name to return to the default agent.",
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       }
     },
     {
@@ -1131,7 +1131,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       }
     },
     {
@@ -1141,7 +1141,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       }
     },
     {
@@ -1198,11 +1198,11 @@
     {
       "id": "B4.3",
       "title": "Can’t find skills or custom agents?",
-      "caption": "Use the **Customize** view in the sidebar. Select custom agents with `/agent` or the agent picker in the prompt box. Labels and commands can vary by app version.",
+      "caption": "Use the **Customize** view in the sidebar. Select custom agents with `/agent`. Labels and commands can vary by app version.",
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "i-cannot-find-skills-or-custom-agents",
-        "hash": "24f3083ffeec"
+        "hash": "d24f5f45313b"
       }
     },
     {
@@ -1266,7 +1266,7 @@
     {
       "id": "custom-agent",
       "term": "Custom agent",
-      "definition": "A specialist role with a name, instructions and a set of available tools, defined in an agent profile. Select one with `/agent` or the agent picker."
+      "definition": "A specialist role with a name, instructions and a set of available tools, defined in an agent profile. Select one with `/agent`."
     },
     {
       "id": "yaml-frontmatter",
@@ -1284,9 +1284,9 @@
       "definition": "A Markdown file, `.github/agents/<name>.agent.md`, that defines a custom agent: `name`, `description`, `tools`, and its behavior below the frontmatter."
     },
     {
-      "id": "agent-picker",
-      "term": "Agent picker",
-      "definition": "Below the prompt box when a custom agent is available: it shows the agent in use, and you can change it there or with `/agent`."
+      "id": "default-agent",
+      "term": "Default agent",
+      "definition": "The agent a session uses when no custom agent is selected. A selected custom agent appears below the prompt box: select the **X** next to its name to return to the default agent."
     }
   ],
   "trials": [
@@ -1329,22 +1329,22 @@
     "gc.elspeth.01": {
       "chapter": "04-skills-custom-agents",
       "anchor": "choose-the-feature-that-fits-the-task",
-      "hash": "aa81861f78f8"
+      "hash": "1066791e6fe1"
     },
     "gc.elspeth.02": {
       "chapter": "04-skills-custom-agents",
       "anchor": "choose-the-feature-that-fits-the-task",
-      "hash": "aa81861f78f8"
+      "hash": "1066791e6fe1"
     },
     "gc.elspeth.03": {
       "chapter": "04-skills-custom-agents",
       "anchor": "choose-the-feature-that-fits-the-task",
-      "hash": "aa81861f78f8"
+      "hash": "1066791e6fe1"
     },
     "gc.elspeth.04": {
       "chapter": "04-skills-custom-agents",
       "anchor": "core-concepts",
-      "hash": "f106792dbf27"
+      "hash": "bcd52a38c09a"
     },
     "gc.aidan.01": {
       "chapter": "04-skills-custom-agents",
@@ -1394,17 +1394,17 @@
     "gc.ewan.01": {
       "chapter": "04-skills-custom-agents",
       "anchor": "core-concepts",
-      "hash": "f106792dbf27"
+      "hash": "bcd52a38c09a"
     },
     "gc.ewan.02": {
       "chapter": "04-skills-custom-agents",
       "anchor": "core-concepts",
-      "hash": "f106792dbf27"
+      "hash": "bcd52a38c09a"
     },
     "gc.ewan.03": {
       "chapter": "04-skills-custom-agents",
       "anchor": "core-concepts",
-      "hash": "f106792dbf27"
+      "hash": "bcd52a38c09a"
     },
     "gc.ewan.04": {
       "chapter": "04-skills-custom-agents",
@@ -1414,37 +1414,37 @@
     "gc.fergus.01": {
       "chapter": "04-skills-custom-agents",
       "anchor": "custom-agents-define-a-role-and-its-tools",
-      "hash": "991db2aad3f9"
+      "hash": "1a0921947f31"
     },
     "gc.fergus.02": {
       "chapter": "04-skills-custom-agents",
       "anchor": "custom-agents-define-a-role-and-its-tools",
-      "hash": "991db2aad3f9"
+      "hash": "1a0921947f31"
     },
     "gc.fergus.03": {
       "chapter": "04-skills-custom-agents",
       "anchor": "custom-agents-define-a-role-and-its-tools",
-      "hash": "991db2aad3f9"
+      "hash": "1a0921947f31"
     },
     "gc.fergus.04": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.fergus.indenture": {
       "chapter": "04-skills-custom-agents",
       "anchor": "custom-agents-define-a-role-and-its-tools",
-      "hash": "991db2aad3f9"
+      "hash": "1a0921947f31"
     },
     "gc.fergus.rack": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.fergus.door": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.fergus.tests": {
       "chapter": "04-skills-custom-agents",
@@ -1454,22 +1454,22 @@
     "gc.fergus.05": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.rory.01": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.rory.02": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.rory.done": {
       "chapter": "04-skills-custom-agents",
       "anchor": "exercise-create-a-read-only-book-app-explainer",
-      "hash": "428c8ffecae4"
+      "hash": "d9e8bfa99b97"
     },
     "gc.seren.01": {
       "chapter": "04-skills-custom-agents",

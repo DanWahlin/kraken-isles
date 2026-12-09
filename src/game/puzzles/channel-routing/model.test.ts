@@ -54,7 +54,7 @@ describe('Channel Routing rounds', () => {
     expect(wrong.flows.find((f) => f.crew === 'blue')?.end).toBe('mainHall');
     expect(workspaceVerdicts(wrong).blue).toEqual({
       right: false,
-      text: 'Current checkout doesn’t fit this order.',
+      text: 'New worktree off doesn’t fit this order.',
     });
     m.drain();
     m.pick('blue', 'channel');
@@ -105,7 +105,7 @@ describe('Channel Routing rounds', () => {
   });
 
   it('gives every crew a best place, and never calls a new worktree wrong where the order leaves it open', () => {
-    expect(WORKSPACES.map((w) => w.name)).toEqual(['New worktree', 'Current checkout', 'Cloud']);
+    expect(WORKSPACES.map((w) => w.name)).toEqual(['New worktree on', 'New worktree off', 'Cloud']);
     expect(new Set(Object.values(CREW_ORDERS).map((o) => o.best)).size).toBe(3);
     for (const o of Object.values(CREW_ORDERS)) {
       expect(o.accept, o.order).toContain(o.best);
@@ -118,7 +118,7 @@ describe('Channel Routing rounds', () => {
         expect(o.order).toMatch(/offload.*untouched/);
       }
     }
-    // The quick look: Current checkout or the safe default.
+    // The quick look: New worktree off or the safe default.
     expect(CREW_ORDERS.teal.accept).toEqual(['hall', 'channel']);
     const m = new ChannelRoutingModel(3);
     expect(m.wrongCrew()).toBe('blue');
@@ -139,7 +139,7 @@ describe('Channel Routing rounds', () => {
     expect(run.solved).toBe(true);
     expect(workspaceVerdicts(run).teal).toEqual({
       right: true,
-      text: 'That works too. A new worktree is the safe default; for a quick look, Current checkout is fine as well.',
+      text: 'That works too. A new worktree is the safe default; for a quick look, your current checkout is fine as well.',
     });
     // Docs on its own channel: its water reaches its wheel.
     expect(run.flows.find((f) => f.crew === 'teal')?.end).toBe('wheel');

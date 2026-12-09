@@ -1,92 +1,92 @@
 {
   "id": "tb.oak.02",
   "speaker": "Oak",
-  "text": "Start a session with the plus, and the workspace selector below the prompt box picks the place.",
+  "text": "Start a session with the plus. Below the prompt box, the workspace control opens Where to work.",
   "words": [
     {
       "word": "Start",
       "start": 0,
-      "end": 0.36
+      "end": 0.28
     },
     {
       "word": "a",
-      "start": 0.36,
-      "end": 0.44
+      "start": 0.28,
+      "end": 0.37
     },
     {
       "word": "session",
-      "start": 0.44,
-      "end": 0.768
+      "start": 0.37,
+      "end": 0.752
     },
     {
       "word": "with",
-      "start": 0.768,
-      "end": 0.98
+      "start": 0.752,
+      "end": 0.9
     },
     {
       "word": "the",
-      "start": 0.98,
-      "end": 1.136
+      "start": 0.9,
+      "end": 1.056
     },
     {
       "word": "plus",
-      "start": 1.136,
-      "end": 1.97
+      "start": 1.056,
+      "end": 1.76
     },
     {
-      "word": "and",
-      "start": 1.97,
-      "end": 2.26
-    },
-    {
-      "word": "the",
-      "start": 2.26,
-      "end": 2.376
-    },
-    {
-      "word": "workspace",
-      "start": 2.376,
-      "end": 2.933
-    },
-    {
-      "word": "selector",
-      "start": 2.933,
-      "end": 3.4
-    },
-    {
-      "word": "below",
-      "start": 3.4,
-      "end": 3.62
+      "word": "Below",
+      "start": 1.76,
+      "end": 2.98
     },
     {
       "word": "the",
-      "start": 3.62,
-      "end": 3.737
+      "start": 2.98,
+      "end": 3.086
     },
     {
       "word": "prompt",
-      "start": 3.737,
-      "end": 4.16
+      "start": 3.086,
+      "end": 3.48
     },
     {
       "word": "box",
-      "start": 4.16,
-      "end": 4.453
-    },
-    {
-      "word": "picks",
-      "start": 4.453,
-      "end": 4.74
+      "start": 3.48,
+      "end": 4.02
     },
     {
       "word": "the",
-      "start": 4.74,
-      "end": 4.88
+      "start": 4.02,
+      "end": 4.136
     },
     {
-      "word": "place",
-      "start": 4.88,
-      "end": 5.13
+      "word": "workspace",
+      "start": 4.136,
+      "end": 4.69
+    },
+    {
+      "word": "control",
+      "start": 4.69,
+      "end": 5.147
+    },
+    {
+      "word": "opens",
+      "start": 5.147,
+      "end": 5.76
+    },
+    {
+      "word": "Where",
+      "start": 5.76,
+      "end": 6.213
+    },
+    {
+      "word": "to",
+      "start": 6.213,
+      "end": 6.4
+    },
+    {
+      "word": "work",
+      "start": 6.4,
+      "end": 6.65
     }
   ]
 }

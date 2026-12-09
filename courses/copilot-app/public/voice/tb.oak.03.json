@@ -1,92 +1,92 @@
 {
   "id": "tb.oak.03",
   "speaker": "Oak",
-  "text": "New worktree gives the session its own folder and branch beside your clone. That's the safe default.",
+  "text": "Turn New worktree on, and the session gets its own folder and branch. That's the safe default.",
   "words": [
     {
-      "word": "New",
+      "word": "Turn",
       "start": 0,
-      "end": 0.288
+      "end": 0.3
+    },
+    {
+      "word": "New",
+      "start": 0.3,
+      "end": 0.528
     },
     {
       "word": "worktree",
-      "start": 0.288,
-      "end": 0.76
+      "start": 0.528,
+      "end": 1.067
     },
     {
-      "word": "gives",
-      "start": 0.76,
-      "end": 0.98
-    },
-    {
-      "word": "the",
-      "start": 0.98,
-      "end": 1.09
-    },
-    {
-      "word": "session",
-      "start": 1.09,
-      "end": 1.48
-    },
-    {
-      "word": "its",
-      "start": 1.48,
-      "end": 1.66
-    },
-    {
-      "word": "own",
-      "start": 1.66,
-      "end": 1.909
-    },
-    {
-      "word": "folder",
-      "start": 1.909,
-      "end": 2.36
+      "word": "on",
+      "start": 1.067,
+      "end": 1.38
     },
     {
       "word": "and",
-      "start": 2.36,
-      "end": 2.537
-    },
-    {
-      "word": "branch",
-      "start": 2.537,
-      "end": 2.937
-    },
-    {
-      "word": "beside",
-      "start": 2.937,
-      "end": 3.312
-    },
-    {
-      "word": "your",
-      "start": 3.312,
-      "end": 3.507
-    },
-    {
-      "word": "clone",
-      "start": 3.507,
-      "end": 4.08
-    },
-    {
-      "word": "That's",
-      "start": 4.08,
-      "end": 4.82
+      "start": 1.38,
+      "end": 1.48
     },
     {
       "word": "the",
-      "start": 4.82,
-      "end": 4.944
+      "start": 1.48,
+      "end": 1.64
+    },
+    {
+      "word": "session",
+      "start": 1.64,
+      "end": 1.968
+    },
+    {
+      "word": "gets",
+      "start": 1.968,
+      "end": 2.2
+    },
+    {
+      "word": "its",
+      "start": 2.2,
+      "end": 2.38
+    },
+    {
+      "word": "own",
+      "start": 2.38,
+      "end": 2.629
+    },
+    {
+      "word": "folder",
+      "start": 2.629,
+      "end": 3.06
+    },
+    {
+      "word": "and",
+      "start": 3.06,
+      "end": 3.189
+    },
+    {
+      "word": "branch",
+      "start": 3.189,
+      "end": 3.888
+    },
+    {
+      "word": "That's",
+      "start": 3.888,
+      "end": 4.44
+    },
+    {
+      "word": "the",
+      "start": 4.44,
+      "end": 4.624
     },
     {
       "word": "safe",
-      "start": 4.944,
-      "end": 5.27
+      "start": 4.624,
+      "end": 4.95
     },
     {
       "word": "default",
-      "start": 5.27,
-      "end": 5.52
+      "start": 4.95,
+      "end": 5.2
     }
   ]
 }

@@ -208,8 +208,13 @@ function OsForm({ store, from, setup, detected }: FormProps) {
           </fieldset>
           <div className="ci-fork-status" aria-live="polite">
             <p className="ci-fork-read">
-              <span aria-hidden>✓</span> {fill(copy().os.read, { os: OS_NAMES[os] })}{' '}
-              <kbd>{formatKeys(copy().os.shortcut, os)}</kbd>
+              <span aria-hidden>✓</span> {fill(copy().os.read, { os: OS_NAMES[os] })}
+              {copy().os.shortcut && (
+                <>
+                  {' '}
+                  <kbd>{formatKeys(copy().os.shortcut!, os)}</kbd>
+                </>
+              )}
             </p>
           </div>
         </>

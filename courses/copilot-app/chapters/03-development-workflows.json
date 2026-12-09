@@ -38,18 +38,18 @@
     {
       "id": "ch03/app-workspace-panel",
       "src": "course/ch03/app-workspace-panel.webp",
-      "hash": "1cc406feef4b",
-      "width": 1920,
+      "hash": "11a9a1db7fc6",
+      "width": 805,
       "height": 1080,
-      "alt": "Review panel with the Terminal tab open, showing four passing tests"
+      "alt": "The review panel’s Terminal tab after npm test -- --run: Test Files 2 passed (2), Tests 4 passed (4)"
     },
     {
       "id": "ch03/app-pick-and-polish",
       "src": "course/ch03/app-pick-and-polish.webp",
-      "hash": "7504bc7f614a",
+      "hash": "2f5b3b9a1498",
       "width": 1920,
       "height": 1080,
-      "alt": "Pick & Polish with an article.book-card attachment in the prompt box"
+      "alt": "Pick & Polish: the pointer icon in the browser toolbar (1), a picked book card in the Book App preview (2), and an article.book-card attachment in the prompt box (3)"
     },
     {
       "id": "ch03/issue-to-merged-pr",
@@ -114,49 +114,61 @@
       "type": "hotspot",
       "image": "ch03/app-workspace-panel",
       "mask": [],
-      "prompt": "You ran the tests in the review panel’s **Terminal**. Where does the baseline show its result?",
+      "prompt": "You ran the tests in the review panel’s **Terminal**. The course says it should show four passing tests. Where does it show them?",
       "targets": [
         {
           "id": "terminal-result",
-          "rect": [0.59375, 0.374074, 0.166667, 0.062963],
-          "label": "Tests: 4 passed",
+          "rect": [0.111801, 0.403704, 0.310559, 0.031481],
+          "label": "Tests 4 passed (4)",
           "correct": true
         },
         {
-          "id": "reply",
-          "rect": [0.270833, 0.388889, 0.294271, 0.069444],
-          "label": "Copilot’s summary of the tests",
-          "feedback": "That’s Copilot’s reply about the test tools. The result of the run is in **Terminal**."
+          "id": "test-files",
+          "rect": [0.037267, 0.373148, 0.380124, 0.030556],
+          "label": "Test Files 2 passed (2)",
+          "feedback": "Close: that’s the test files, two of them. The count of tests is on the next line."
+        },
+        {
+          "id": "command",
+          "rect": [0.02236, 0.115741, 0.534161, 0.060185],
+          "label": "The test command",
+          "feedback": "That’s the command `npm test -- --run` started. Its result comes further down."
+        },
+        {
+          "id": "run-path",
+          "rect": [0.024845, 0.231481, 0.937888, 0.089815],
+          "label": "The RUN line with the folder",
+          "feedback": "That’s where the tests ran: this worktree’s `samples/book-app-web`. Look below it for the result."
         },
         {
           "id": "terminal-tab",
-          "rect": [0.591667, 0.012963, 0.091667, 0.044444],
+          "rect": [0.02236, 0.011111, 0.291925, 0.046296],
           "label": "The Terminal tab",
           "feedback": "Right panel, but that’s the tab. Look at what the run printed."
         },
         {
-          "id": "prompt",
-          "rect": [0.260417, 0.840741, 0.302083, 0.146296],
-          "label": "The prompt box",
-          "feedback": "Requests go in the prompt box. Command output shows in **Terminal**."
+          "id": "shell-prompt",
+          "rect": [0.024845, 0.548148, 0.602484, 0.030556],
+          "label": "The shell prompt",
+          "feedback": "That’s the terminal waiting for your next command, like `npm run build`. The tests’ result is above it."
         }
       ],
       "explain": {
         "correct": "Right. **Terminal** shows four passing tests: your known-good baseline, before you change anything.",
-        "wrong": "The baseline is what the test run printed."
+        "wrong": "The baseline is what the test run printed: the count of passing tests."
       },
       "hints": [
-        "It’s in the review panel, on the right.",
         "Look for what the test run printed.",
+        "There are two lines that say passed. You want the tests, not the files.",
         "Select **Tests 4 passed (4)** in **Terminal**."
       ],
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "confirm-the-sample-app-is-ready",
-        "hash": "a02a5f393061",
+        "hash": "3927f12987ad",
         "image": {
           "src": "course/ch03/app-workspace-panel.webp",
-          "hash": "1cc406feef4b"
+          "hash": "11a9a1db7fc6"
         }
       }
     },
@@ -392,7 +404,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "confirm-the-sample-app-is-ready",
-        "hash": "a02a5f393061"
+        "hash": "3927f12987ad"
       }
     },
     {
@@ -434,7 +446,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "3-ask-for-a-second-opinion",
-        "hash": "245981caca80"
+        "hash": "4379b55d69d6"
       }
     },
     {
@@ -714,7 +726,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "3-ask-for-a-second-opinion",
-        "hash": "245981caca80"
+        "hash": "4379b55d69d6"
       }
     },
     {
@@ -1100,7 +1112,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "inner-loop-develop-and-validate-on-your-machine",
-        "hash": "10a0fe3998b5"
+        "hash": "9d58b73e241f"
       }
     },
     {
@@ -1183,12 +1195,12 @@
       "id": "pg3.baseline",
       "title": "A known-good baseline",
       "image": "ch03/app-workspace-panel",
-      "caption": "In a **New worktree** session, select **View** > **Toggle Panel**, then **Terminal**. In `samples/book-app-web`, four passing tests and a build that works are your known-good baseline. Run `npm install` the first time you use each new worktree.",
+      "caption": "In a session with **New worktree** on (check it in **Where to work**), select **View** > **Toggle Panel**, then **Terminal**. In `samples/book-app-web`, four passing tests and a build that works are your known-good baseline. Run `npm install` the first time you use each new worktree.",
       "code": "cd samples/book-app-web\nnpm install\nnpm test -- --run\nnpm run build",
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "confirm-the-sample-app-is-ready",
-        "hash": "a02a5f393061"
+        "hash": "3927f12987ad"
       }
     },
     {
@@ -1199,7 +1211,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "confirm-the-sample-app-is-ready",
-        "hash": "a02a5f393061"
+        "hash": "3927f12987ad"
       }
     },
     {
@@ -1219,7 +1231,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "inner-loop-develop-and-validate-on-your-machine",
-        "hash": "10a0fe3998b5"
+        "hash": "9d58b73e241f"
       }
     },
     {
@@ -1272,18 +1284,18 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "3-ask-for-a-second-opinion",
-        "hash": "245981caca80"
+        "hash": "4379b55d69d6"
       }
     },
     {
       "id": "pg3.pick-polish",
       "title": "Pick & Polish",
       "image": "ch03/app-pick-and-polish",
-      "caption": "In the browser preview, select **Pick & Polish**, then the empty background of a book card: an `article.book-card` attachment appears in the prompt box. Ask for a small change, then finish with the same diff, test, build and browser evidence.",
+      "caption": "In the browser toolbar, select **Pick & Polish** (the pointer icon), then the empty background of a book card: an `article.book-card` attachment appears in the prompt box. Ask for a small change, then finish with the same diff, test, build and browser evidence.",
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "3-ask-for-a-second-opinion",
-        "hash": "245981caca80"
+        "hash": "4379b55d69d6"
       }
     },
     {
@@ -1566,6 +1578,16 @@
       "anchor": "core-concept-trust-the-evidence",
       "hash": "46abd535804e"
     },
+    "b4.wingman.wave2": {
+      "chapter": "03-development-workflows",
+      "anchor": "core-concept-trust-the-evidence",
+      "hash": "46abd535804e"
+    },
+    "b4.wingman.wave3": {
+      "chapter": "03-development-workflows",
+      "anchor": "core-concept-trust-the-evidence",
+      "hash": "46abd535804e"
+    },
     "kh.juno.arrive.02": {
       "chapter": "03-development-workflows",
       "anchor": "core-concept-trust-the-evidence",
@@ -1629,22 +1651,22 @@
     "kh.dory.01": {
       "chapter": "03-development-workflows",
       "anchor": "confirm-the-sample-app-is-ready",
-      "hash": "a02a5f393061"
+      "hash": "3927f12987ad"
     },
     "kh.dory.02": {
       "chapter": "03-development-workflows",
       "anchor": "confirm-the-sample-app-is-ready",
-      "hash": "a02a5f393061"
+      "hash": "3927f12987ad"
     },
     "kh.dory.03": {
       "chapter": "03-development-workflows",
       "anchor": "confirm-the-sample-app-is-ready",
-      "hash": "a02a5f393061"
+      "hash": "3927f12987ad"
     },
     "kh.dory.04": {
       "chapter": "03-development-workflows",
       "anchor": "confirm-the-sample-app-is-ready",
-      "hash": "a02a5f393061"
+      "hash": "3927f12987ad"
     },
     "kh.dory.05": {
       "chapter": "03-development-workflows",
@@ -1659,12 +1681,12 @@
     "kh.dory.done": {
       "chapter": "03-development-workflows",
       "anchor": "confirm-the-sample-app-is-ready",
-      "hash": "a02a5f393061"
+      "hash": "3927f12987ad"
     },
     "kh.cass.01": {
       "chapter": "03-development-workflows",
       "anchor": "inner-loop-develop-and-validate-on-your-machine",
-      "hash": "10a0fe3998b5"
+      "hash": "9d58b73e241f"
     },
     "kh.cass.02": {
       "chapter": "03-development-workflows",
@@ -1749,32 +1771,32 @@
     "kh.cass.10": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.01": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.02": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.03": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.04": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.05": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.06": {
       "chapter": "03-development-workflows",
@@ -1784,17 +1806,17 @@
     "kh.barty.done": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.polish": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.barty.polish.back": {
       "chapter": "03-development-workflows",
       "anchor": "3-ask-for-a-second-opinion",
-      "hash": "245981caca80"
+      "hash": "4379b55d69d6"
     },
     "kh.stroud.01": {
       "chapter": "03-development-workflows",

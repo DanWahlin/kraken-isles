@@ -25,7 +25,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       }
     },
     "arrival:thousand-bough": {
@@ -77,7 +77,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       }
     },
     "puzzle:P1.2": {
@@ -223,7 +223,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "inner-loop-develop-and-validate-on-your-machine",
-        "hash": "10a0fe3998b5"
+        "hash": "9d58b73e241f"
       }
     },
     "puzzle:P3.2": {
@@ -277,7 +277,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "choose-the-feature-that-fits-the-task",
-        "hash": "aa81861f78f8"
+        "hash": "1066791e6fe1"
       }
     },
     "puzzle:P4.1": {
@@ -303,7 +303,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       }
     },
     "arrival:sunspire": {
@@ -368,7 +368,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "1fc9e1017bb6"
+        "hash": "7b4a40e7f280"
       }
     },
     "puzzle:P6.2": {
@@ -394,7 +394,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       }
     },
     "battle:passage-sunspire-inkwell": {
@@ -434,7 +434,7 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f"
+        "hash": "58babea9f45b"
       }
     },
     "puzzle:P7.2": {
@@ -447,7 +447,7 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-schedule-the-review-readiness-report",
-        "hash": "3fc0f26b2de5"
+        "hash": "a199648987ec"
       }
     }
   }

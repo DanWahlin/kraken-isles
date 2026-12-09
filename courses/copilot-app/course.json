@@ -99,7 +99,7 @@
         "Worktree-backed sessions from a branch",
         "Why isolation protects your main branch",
         "Adding context with @, #, and /",
-        "Current checkout, worktree, or cloud sandbox"
+        "New worktree, your current checkout, or the cloud"
       ],
       "arrival": {
         "eyebrow": "Chapter 02 · Sessions, Worktrees & Context",
@@ -204,11 +204,10 @@
       "label": "Your computer",
       "title": "Change your computer",
       "ask": "Which **computer** are you on?",
-      "intro": "Shortcuts differ by computer. The course writes them for both: **Ctrl+R** (or **Cmd+R** on macOS). Pick the one you run the Copilot app on.",
-      "uses": "The game will show the course’s shortcuts with your computer’s keys, in captions, Logbook pages, and quizzes.",
-      "shortcut": "mod+R",
-      "read": "Prompt history on {os}:",
-      "note": "Prompt history is **{keys}** on {os}. It stays on this device."
+      "intro": "A few of the course’s steps differ by computer, like running `npm` in PowerShell on Windows. Pick the one you run the Copilot app on.",
+      "uses": "The game will show the steps for your computer, in captions, Logbook pages, and notes.",
+      "read": "Your computer:",
+      "note": "The game shows the course’s steps for {os}. It stays on this device."
     },
     "issue": {
       "label": "Your practice issue",
@@ -241,7 +240,7 @@
         "base": {
           "chapter": "02-sessions-worktrees-context",
           "anchor": "exercise-check-the-session-with-slash-commands",
-          "hash": "b3a17e3a13fd"
+          "hash": "d58407292973"
         },
         "hint": {
           "chapter": "appendix:git-worktrees",

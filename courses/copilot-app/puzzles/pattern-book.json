@@ -70,8 +70,8 @@
             },
             {
               "id": "picker",
-              "text": "The agent picker below the prompt box",
-              "reason": "That’s where you pick custom agents. You find skills in **Customize**.",
+              "text": "The `/agent` command in the prompt box",
+              "reason": "That’s how you select custom agents. You find skills in **Customize**.",
               "backTo": "shelf",
               "cite": "core"
             },
@@ -283,7 +283,7 @@
     },
     "core": {
       "anchor": "core-concepts",
-      "hash": "f106792dbf27"
+      "hash": "bcd52a38c09a"
     },
     "practice": {
       "anchor": "create-a-practice-session",

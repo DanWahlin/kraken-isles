@@ -18,7 +18,6 @@ import {
   type SetupData,
 } from './setup';
 import { LearnStore } from './store';
-import type { ChoiceQuiz } from './types';
 
 const memory = (): ProgressStorage => {
   const raw = new Map<string, string>();
@@ -234,15 +233,10 @@ describe('content with your setup', () => {
     );
   });
 
-  it('routes the course’s shortcut and the exercise’s issue through the tokens', () => {
-    const prompts = PAGES.get('pg1.prompts')!;
-    expect(prompts.caption).toContain('{key:mod+R}');
-    expect(fillSetup(prompts.caption, EMPTY_SETUP, 'windows')).toContain('**Ctrl+R**');
-    expect(fillSetup(prompts.caption, EMPTY_SETUP, 'mac')).toContain('**Cmd+R**');
-    const history = QUIZZES.get('N1.5') as ChoiceQuiz;
-    expect(fillSetup(history.options[0]!.text, EMPTY_SETUP, 'linux')).toBe(
-      'Press **Ctrl+R** for your prompt history',
-    );
+  it('routes the exercise’s issue through the tokens', () => {
+    // Prompt history is the Up Arrow on every computer (Chapter 01 · Prompts and Shortcuts).
+    expect(PAGES.get('pg1.prompts')!.caption).toContain('**Up Arrow**');
+    expect(PAGES.get('pg1.prompts')!.setup ?? []).not.toContain('os');
     expect(fillSetup(PAGES.get('pg2.plan')!.caption, YOURS, 'mac')).toContain('type `#7` and pick');
     // The practice branch is a session's base branch: no caption calls it the session's own (the
     // pages that show the player's branch note it under the caption, once they've given it).

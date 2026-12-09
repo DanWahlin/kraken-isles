@@ -32,8 +32,8 @@ await open('q=H0.2');
 await frameClick(0.101, 0.09);
 await shot('H0.2-wrong');
 await page.keyboard.press('KeyE');
-// The + next to Projects (336,368,34,34): the right target.
-await frameClick(0.184, 0.357);
+// The + next to Sessions: the right target.
+await frameClick(0.22, 0.54);
 await shot('H0.2-right');
 
 await open('q=H0.4');

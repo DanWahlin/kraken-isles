@@ -1,0 +1,57 @@
+{
+  "id": "b4.wingman.wave2",
+  "speaker": "Wingman",
+  "text": "First Take! They never look back at their own work.",
+  "words": [
+    {
+      "word": "First",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "word": "Take",
+      "start": 0.32,
+      "end": 0.848
+    },
+    {
+      "word": "They",
+      "start": 0.848,
+      "end": 1.413
+    },
+    {
+      "word": "never",
+      "start": 1.413,
+      "end": 1.728
+    },
+    {
+      "word": "look",
+      "start": 1.728,
+      "end": 1.968
+    },
+    {
+      "word": "back",
+      "start": 1.968,
+      "end": 2.213
+    },
+    {
+      "word": "at",
+      "start": 2.213,
+      "end": 2.347
+    },
+    {
+      "word": "their",
+      "start": 2.347,
+      "end": 2.52
+    },
+    {
+      "word": "own",
+      "start": 2.52,
+      "end": 2.736
+    },
+    {
+      "word": "work",
+      "start": 2.736,
+      "end": 2.986
+    }
+  ]
+}

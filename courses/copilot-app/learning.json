@@ -60,7 +60,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372"
+        "hash": "c118b6c9c1db"
       },
       "link": {
         "label": "Fork the course repository",
@@ -76,14 +76,14 @@
       "quest": "Q0.3",
       "title": "Add your fork under Sessions",
       "steps": [
-        "In the app, select **+** next to **Sessions**, then **Add GitHub repository**.",
+        "In the app, select **+** next to **Sessions**, then **Add from GitHub**.",
         "Type `copilot-app-for-beginners` and select your fork: the result that starts with your GitHub username."
       ],
       "why": "The app downloads a local copy (clones it), so its sessions can work in your repository.",
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372"
+        "hash": "c118b6c9c1db"
       },
       "seen": {
         "prompt": "Where does your fork show up once it’s added?",
@@ -112,14 +112,14 @@
       "title": "Start your setup session",
       "steps": [
         "Point to `copilot-app-for-beginners` in the sidebar and select the **+** that appears next to it.",
-        "In the workspace selector below the prompt box, choose **Current checkout**.",
+        "Below the prompt box, select the workspace control next to the repository name to open **Where to work**, and turn **New worktree** off.",
         "Send the short prompt from your Logbook page: name the top-level folders, and don’t change any files."
       ],
       "why": "This one-time setup session uses the clone that’s already on your machine.",
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -136,7 +136,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       },
       "seen": {
         "prompt": "For `node -v`, what do you compare the first number with?",
@@ -298,7 +298,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "project-sessions",
-        "hash": "b8e172159d21"
+        "hash": "162c8391418f"
       },
       "seen": {
         "prompt": "What should the tour refer to?",
@@ -360,16 +360,16 @@
       "id": "A2.1",
       "chapter": "02-sessions-worktrees-context",
       "quest": "Q2.4",
-      "title": "Switch back to New worktree",
+      "title": "Turn New worktree back on",
       "steps": [
         "Point to the `copilot-app-for-beginners` project and select **+**.",
-        "Open the workspace selector below the prompt box and choose **New worktree**. You don’t need to send a prompt: the app keeps the choice."
+        "Below the prompt box, select the workspace control next to the repository name to open **Where to work**, and turn on **New worktree** if it’s off."
       ],
-      "why": "The app remembers your last choice, and that was **Current checkout** in Chapter 00. A new worktree keeps each session’s changes out of your main checkout.",
+      "why": "You turned **New worktree** off for the Chapter 00 setup. A new worktree keeps each session’s changes out of your main checkout.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
@@ -403,7 +403,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd"
+        "hash": "d58407292973"
       }
     },
     {
@@ -429,7 +429,7 @@
       "quest": "Q3.3",
       "title": "Check a known-good baseline",
       "steps": [
-        "Point to the `copilot-app-for-beginners` project and select **+**. Check that the workspace selector shows **New worktree**.",
+        "Point to the `copilot-app-for-beginners` project and select **+**. Open **Where to work** below the prompt box and make sure **New worktree** is on.",
         "Set the mode to **Interactive** and ask Copilot to summarize the `@samples/book-app-web` test framework and build tool.",
         "Select **View** > **Toggle Panel**, then **Terminal** (no tab? Select **+**, then **Terminal**).",
         "Run `cd samples/book-app-web`, `npm install`, `npm test -- --run` and `npm run build`. If a reply shows **Run** by a snippet, you can use it."
@@ -438,7 +438,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "confirm-the-sample-app-is-ready",
-        "hash": "a02a5f393061"
+        "hash": "3927f12987ad"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -561,7 +561,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "3-ask-for-a-second-opinion",
-        "hash": "245981caca80"
+        "hash": "4379b55d69d6"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -789,7 +789,7 @@
       "title": "Try Pick & Polish",
       "steps": [
         "Select **Create from** > **Branches** > `practice-card-polish`. Run `npm install`, `npm run build` and `npm run dev`, and open **Browser** with the **Local** URL.",
-        "Select **Pick & Polish** in the browser toolbar, then the empty background of a book card.",
+        "Select **Pick & Polish** (the pointer icon) in the browser toolbar, then the empty background of a book card.",
         "Ask for a small spacing and hierarchy change, and preview it.",
         "Inspect the diff, stop the server, and run the tests and build."
       ],
@@ -797,7 +797,7 @@
       "source": {
         "chapter": "03-development-workflows",
         "anchor": "3-ask-for-a-second-opinion",
-        "hash": "245981caca80"
+        "hash": "4379b55d69d6"
       },
       "link": {
         "label": "Pick & Polish’s exact steps",
@@ -952,7 +952,7 @@
       "quest": "Q4.7",
       "title": "Create a read-only custom agent",
       "steps": [
-        "In the chapter session, in **Interactive** mode, select **Default agent** if an agent picker shows below the prompt box.",
+        "In the chapter session, in **Interactive** mode: if a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent.",
         "Ask Copilot to create `.github/agents/book-app-explainer.agent.md` with the course’s exact Markdown (copy it from the chapter), and to show the file and stop if it exists.",
         "Inspect the new file in **Changes**: `tools` holds only `read` and `search`.",
         "Wait for active work in every session to finish, then quit the app and open it again (closing the window isn’t quitting), and select the chapter’s session."
@@ -961,7 +961,7 @@
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -993,16 +993,16 @@
       "quest": "Q4.7",
       "title": "Select and use the agent",
       "steps": [
-        "In your chapter session, type `/agent`, select **book-app-explainer**, and send the command. Check that the agent picker below the prompt box shows `book-app-explainer`.",
+        "In your chapter session, type `/agent`, select **book-app-explainer**, and send the command. Check that `book-app-explainer` appears below the prompt box.",
         "Ask it how `@samples/book-app-web/src/App.tsx` keeps reading statistics aligned with filtered books, using the **Unread** filter as the example, in its four-part answer format.",
         "Compare the answer with `App.tsx`, `ReadingStats.tsx` and the existing tests, and check that no files changed.",
-        "Use `/agent` or the agent picker to return to the default agent."
+        "Select the **X** next to `book-app-explainer` below the prompt box to return to the default agent."
       ],
       "why": "Match an agent’s tools to its task: an explainer needs read and search, nothing more.",
       "source": {
         "chapter": "04-skills-custom-agents",
         "anchor": "exercise-create-a-read-only-book-app-explainer",
-        "hash": "428c8ffecae4"
+        "hash": "d9e8bfa99b97"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -1058,14 +1058,14 @@
       "steps": [
         "Select **Create from** next to your course project.",
         "Select **Branches**, then `main`, to start a session in a new worktree.",
-        "Set the mode to **Interactive**. If an agent picker appears below the prompt box, confirm that it shows **Default agent**.",
+        "Set the mode to **Interactive**. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent.",
         "Ask it to show the session’s branch and worktree path, and to confirm that `BookFilters.tsx`, `BookCard.tsx` and `app.css` exist in `samples/book-app-web/src`, without editing files, running app checks, committing or pushing."
       ],
       "why": "Keep this session for both exercises and the assignment. A worktree separates file changes, not installed tools.",
       "source": {
         "chapter": "05-mcp-plugins",
         "anchor": "create-a-practice-session",
-        "hash": "8691f68a9c1f"
+        "hash": "1cfa1a1fb397"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -1302,7 +1302,7 @@
       "title": "Prepare the session and note the baseline",
       "steps": [
         "Use **Create from** > **Branches** > `main` to start a new worktree session for the course repository.",
-        "Select **Interactive** mode. If an agent picker appears below the prompt box, select **Default agent**.",
+        "Select **Interactive** mode. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent.",
         "In the review panel’s **Terminal** tab, from the worktree’s repository root, run `cd samples/book-app-web`, `npm install`, `npm test -- --run`, and `npm run build`.",
         "Note the test totals."
       ],
@@ -1310,7 +1310,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "prerequisites",
-        "hash": "7b03cb754f34"
+        "hash": "a1be1c9a763f"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -1351,7 +1351,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "1fc9e1017bb6"
+        "hash": "7b4a40e7f280"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -1433,7 +1433,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -1474,7 +1474,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-3-create-a-feature-workbench",
-        "hash": "74377c083aef"
+        "hash": "6cee2df804dd"
       },
       "link": {
         "label": "The course’s exact prompts",
@@ -1587,16 +1587,16 @@
       "quest": "Q7.4",
       "title": "Create a manual review readiness report",
       "steps": [
-        "Open **Automations** and select **New automation**. Name it `PR review readiness report`.",
+        "Open **Automations**, select **New automation**, then **Create manually**. Name it `PR review readiness report`.",
         "Change the **Trigger** from **Daily** to **Manual**, and make sure **Run in the cloud** is off.",
-        "Paste the course’s prompt. Use **Select repository** to choose your fork, and select **Current checkout** in the **Workspace** picker.",
+        "Paste the course’s prompt into **Instructions for each run**. Use **Select repository** to choose your fork, and select **Current checkout** in the **Workspace** picker.",
         "Select the arrow next to **Create**, then select **Create and run**."
       ],
       "why": "Because the prompt is read-only, the risk stays low while you learn the review loop.",
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f"
+        "hash": "58babea9f45b"
       },
       "link": {
         "label": "The course’s exact steps",
@@ -1607,7 +1607,7 @@
         "options": [
           {
             "id": "ran",
-            "text": "It appeared under **Your automations**, and a run started under **Recent runs**"
+            "text": "It appeared under **Automations**, and a run started under **Runs**"
           },
           {
             "id": "saved",
@@ -1619,7 +1619,7 @@
           }
         ],
         "answer": "ran",
-        "explain": "The course expects the automation under **Your automations** with the **Manual** trigger, and a run under **Recent runs**. If nothing ran, you selected **Create**: start a run from the automation. If the card shows **Daily**, edit it and change the trigger to **Manual**."
+        "explain": "The course expects the automation under **Automations** with the **Manual** trigger, and a run under **Runs**. If nothing ran, you selected **Create**: start a run from the automation. If the card shows **Daily**, edit it and change the trigger to **Manual**."
       }
     },
     {
@@ -1637,7 +1637,7 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f"
+        "hash": "58babea9f45b"
       },
       "link": {
         "label": "The course’s exact steps",
@@ -1672,24 +1672,24 @@
         "Open **Automations**, select your `PR review readiness report`, then select **Edit**. Change the **Trigger** from **Manual** to **Daily**.",
         "In **Hours**, select **08:00** and clear any other selected hours, including the default **09:00**. Keep **Minute** at **:00**.",
         "Confirm that the repository picker still shows your fork, then select **Save automation**.",
-        "Open the automation and select its name at the top: **Automation details** shows the **Schedule** and the **Next run** time."
+        "Open the automation and select **Daily** to check the scheduled time."
       ],
       "why": "A scheduled local run happens only when your computer is awake and the GitHub Copilot app is running.",
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-schedule-the-review-readiness-report",
-        "hash": "3fc0f26b2de5"
+        "hash": "a199648987ec"
       },
       "link": {
         "label": "The course’s exact steps",
         "url": "https://github.com/github/copilot-app-for-beginners/blob/main/07-automations/README.md#exercise-schedule-the-review-readiness-report"
       },
       "seen": {
-        "prompt": "What does **Automation details** show?",
+        "prompt": "What does selecting **Daily** show?",
         "options": [
           {
             "id": "daily",
-            "text": "The **Daily** schedule at 8:00 AM, and a **Next run** time"
+            "text": "The **Daily** schedule at 8:00 AM"
           },
           {
             "id": "two",
@@ -1701,7 +1701,7 @@
           }
         ],
         "answer": "daily",
-        "explain": "The course expects the **Daily** trigger on the card, and the **Schedule** and **Next run** in **Automation details**. Two hours: edit it and clear the one you did not choose. Still **Manual**: change the trigger, then select **Save automation**. The next morning, check **Recent runs**."
+        "explain": "The course expects the **Daily** trigger on the card, and the scheduled time when you select **Daily**. Two hours: edit it and clear the one you did not choose. Still **Manual**: change the trigger, then select **Save automation**. The next morning, check **Runs**."
       }
     },
     {
@@ -1814,7 +1814,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quests": ["Q1.1"],
@@ -1828,7 +1828,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quests": ["Q1.2"],
@@ -1843,7 +1843,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quests": ["Q1.3"],
@@ -1859,7 +1859,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quizzes": ["N1.7"]
@@ -1872,7 +1872,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "puzzles": ["three-helms"],
@@ -1886,7 +1886,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quests": ["Q1.6"],
@@ -1897,11 +1897,11 @@
     {
       "id": "O1.6",
       "chapter": "01-tour-the-app",
-      "text": "Use prompt history to reuse and search previous prompts",
+      "text": "Use prompt history to reuse previous prompts",
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quests": ["Q1.7"],
@@ -1915,7 +1915,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {
         "quests": ["Q1.6"],
@@ -1929,7 +1929,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "learning-objectives",
-        "hash": "9f4988fed710"
+        "hash": "424e6ef510dd"
       },
       "covers": {}
     },

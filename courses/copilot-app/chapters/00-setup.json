@@ -13,26 +13,26 @@
     {
       "id": "shared/app-github-copilot-app",
       "src": "course/shared/app-github-copilot-app.webp",
-      "hash": "daa76eb25427",
+      "hash": "5ecb8ae679eb",
       "width": 1920,
       "height": 1080,
-      "alt": "The GitHub Copilot app New view: New, Pull requests, Issues, Dashboards, Automations and Customize in the sidebar, an empty Sessions list, and the prompt box with Copilot Fusion · Standard and Chat below it"
+      "alt": "The GitHub Copilot app New view: New, Pull requests, Issues, Dashboards, Automations and Customize in the sidebar, Projects with its own + and no projects yet, Sessions with its + and the copilotdev/copilot-app-for-beginners project, and below the prompt box Computer, copilot-app-for-beginners, Worktree main, Copilot Fusion · High and Interactive"
     },
     {
       "id": "ch00/app-add-project",
       "src": "course/ch00/app-add-project.webp",
-      "hash": "ad8ec6afd4ba",
+      "hash": "c28008b8c038",
       "width": 1920,
       "height": 1080,
-      "alt": "The sidebar's + menu next to Sessions open, with callouts on the + (1) and Add GitHub repository (2), between Chat above and Clone repository and Open folder below"
+      "alt": "The sidebar's + menu next to Sessions open, with a callout on the + (1): Chat, Start session in copilot-app-for-beginners, then Add from GitHub, Add from Azure DevOps, Add from URL and Add local folder or repository, with callout 2 beside Add from GitHub"
     },
     {
       "id": "ch00/app-current-checkout-workspace-selector",
       "src": "course/ch00/app-current-checkout-workspace-selector.webp",
-      "hash": "9685f68887a9",
-      "width": 1000,
-      "height": 480,
-      "alt": "The Where to work menu below the prompt box: New worktree (checked), Current checkout (highlighted), Cloud, and Base branch, with callouts on the workspace selector and Current checkout"
+      "hash": "f8ca1fa429e8",
+      "width": 1400,
+      "height": 315,
+      "alt": "Below the prompt box: Computer, copilot-app-for-beginners and the workspace control showing main (callout 1), with Copilot Fusion · High and Interactive on the right. The Where to work menu is open, with the New worktree switch turned off (callout 2) and Branch: main"
     },
     {
       "id": "ch00/studio-setup-soundcheck",
@@ -100,13 +100,19 @@
       "targets": [
         {
           "id": "projects-plus",
-          "rect": [0.211458, 0.412963, 0.016667, 0.031481],
+          "rect": [0.210417, 0.525926, 0.01875, 0.033333],
           "label": "+ next to Sessions",
           "correct": true
         },
         {
+          "id": "goal-plus",
+          "rect": [0.210417, 0.408333, 0.01875, 0.034259],
+          "label": "+ next to Projects",
+          "feedback": "That **+** opens **New project**, for **Projects** (public preview). Adding a repository doesn’t create a Project. Look beside **Sessions**."
+        },
+        {
           "id": "prompt-plus",
-          "rect": [0.295833, 0.486111, 0.016667, 0.037037],
+          "rect": [0.297917, 0.410185, 0.01875, 0.034259],
           "label": "+ in the prompt box",
           "feedback": "That **+** belongs to the prompt box. The **Sessions** heading has its own **+** in the sidebar."
         },
@@ -135,17 +141,17 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372",
+        "hash": "c118b6c9c1db",
         "image": {
           "src": "course/shared/app-github-copilot-app.webp",
-          "hash": "daa76eb25427"
+          "hash": "5ecb8ae679eb"
         }
       }
     },
     {
       "id": "S0.3",
       "type": "scenario",
-      "situation": "You select **Add GitHub repository** and search for `copilot-app-for-beginners`. Say two results come up: `github/copilot-app-for-beginners` and `{fork}`.",
+      "situation": "You select **Add from GitHub** and search for `copilot-app-for-beginners`. Say two results come up: `github/copilot-app-for-beginners` and `{fork}`.",
       "prompt": "Which one do you pick?",
       "options": [
         {
@@ -171,7 +177,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372"
+        "hash": "c118b6c9c1db"
       }
     },
     {
@@ -179,50 +185,52 @@
       "type": "hotspot",
       "image": "ch00/app-current-checkout-workspace-selector",
       "mask": [
-        [0.442, 0.26875, 0.057, 0.11875],
-        [0.562, 0.5979166666666667, 0.057, 0.11875],
-        [0.258, 0.5854166666666667, 0.3, 0.014583333333333334],
-        [0.258, 0.7125, 0.3, 0.014583333333333334],
-        [0.258, 0.5854166666666667, 0.007, 0.14375],
-        [0.551, 0.5854166666666667, 0.007, 0.14375]
+        [0.431429, 0.301587, 0.04, 0.177778],
+        [0.658571, 0.663492, 0.04, 0.177778]
       ],
-      "prompt": "For this one-time setup, where should the session run?",
+      "prompt": "You’ve opened **Where to work**. For this one-time setup, which setting do you turn off?",
       "targets": [
         {
-          "id": "current",
-          "rect": [0.263, 0.6, 0.29, 0.1125],
-          "label": "Current checkout",
+          "id": "worktree",
+          "rect": [0.358571, 0.67619, 0.292857, 0.146032],
+          "label": "New worktree",
           "correct": true
         },
         {
-          "id": "worktree",
-          "rect": [0.262, 0.47708333333333336, 0.292, 0.10833333333333334],
-          "label": "New worktree",
-          "feedback": "The checkmark shows the default, **New worktree**, a separate directory for each session. For setup, change it to **Current checkout**."
+          "id": "branch",
+          "rect": [0.358571, 0.828571, 0.292857, 0.142857],
+          "label": "Branch",
+          "feedback": "**Branch** picks a branch: for a new worktree, the one it starts from. For setup, it’s the switch above it you turn off."
         },
         {
-          "id": "cloud",
-          "rect": [0.262, 0.7291666666666666, 0.292, 0.10833333333333334],
-          "label": "Cloud",
-          "feedback": "**Cloud** runs in a cloud sandbox. Setup uses the clone that’s already on your machine."
+          "id": "computer",
+          "rect": [0.035714, 0.31746, 0.1, 0.146032],
+          "label": "Computer",
+          "feedback": "**Computer** runs the session on your machine, and that’s what setup wants. The setting to change is in **Where to work**."
+        },
+        {
+          "id": "control",
+          "rect": [0.352857, 0.31746, 0.074286, 0.146032],
+          "label": "The workspace control (main)",
+          "feedback": "That’s the workspace control next to the repository name. It opened **Where to work**. Now pick the setting inside it."
         }
       ],
       "explain": {
-        "correct": "Yes: **Current checkout** works in the existing checkout, the clone already on your machine. You’ll meet the other options on Thousand-Bough Isle.",
-        "wrong": "Setup should use the copy that’s already on your machine."
+        "correct": "Yes: with **New worktree** off, the session works in the clone already on your machine. You’ll meet the other options on Thousand-Bough Isle.",
+        "wrong": "Setup should use the copy that’s already on your machine, not a separate folder."
       },
       "hints": [
-        "Don’t trust the checkmark. It just shows the default.",
-        "You want the option that works in the clone already on your machine.",
-        "Select **Current checkout**."
+        "It’s inside the **Where to work** menu.",
+        "On, it makes a separate folder and branch. Setup uses the clone already on your machine.",
+        "Select **New worktree**, and turn it off if it’s on."
       ],
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a",
+        "hash": "92525e08ef48",
         "image": {
           "src": "course/ch00/app-current-checkout-workspace-selector.webp",
-          "hash": "9685f68887a9"
+          "hash": "f8ca1fa429e8"
         }
       }
     },
@@ -260,7 +268,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -297,7 +305,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -334,7 +342,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -407,11 +415,11 @@
         },
         {
           "id": "add",
-          "text": "Add your fork: **+** by **Sessions** → **Add GitHub repository**"
+          "text": "Add your fork: **+** by **Sessions** → **Add from GitHub**"
         },
         {
           "id": "local",
-          "text": "Start a project session on **Current checkout**"
+          "text": "Start a project session with **New worktree** off"
         },
         {
           "id": "dry",
@@ -423,13 +431,13 @@
         }
       ],
       "explain": {
-        "correct": "That’s the whole voyage: fork, add it, a **Current checkout** session, preview, then run it for real.",
+        "correct": "That’s the whole voyage: fork, add it, a session with **New worktree** off, preview, then run it for real.",
         "wrong": "You can’t add a fork you haven’t made, and the preview always comes before `--yes`."
       },
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372"
+        "hash": "c118b6c9c1db"
       }
     },
     {
@@ -450,11 +458,11 @@
         {
           "left": {
             "id": "local",
-            "text": "Switch the session to **Current checkout**"
+            "text": "Turn off **New worktree**"
           },
           "right": {
             "id": "selector",
-            "text": "Workspace selector"
+            "text": "**Where to work**, below the prompt box"
           }
         },
         {
@@ -479,13 +487,13 @@
         }
       ],
       "explain": {
-        "correct": "That’s it. Workflows live in your fork’s **Actions** tab on GitHub.com, the workspace selector sits below the prompt box, commands go in **Terminal**, and requests go in the prompt box.",
+        "correct": "That’s it. Workflows live in your fork’s **Actions** tab on GitHub.com, **Where to work** opens from the workspace control below the prompt box, commands go in **Terminal**, and requests go in the prompt box.",
         "wrong": "Workflows are a GitHub.com setting. In the app, commands and requests go to different places."
       },
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -655,7 +663,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -757,7 +765,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -812,7 +820,7 @@
         },
         {
           "id": "worktree",
-          "text": "Switch the session to **New worktree**"
+          "text": "Turn **New worktree** on"
         }
       ],
       "answer": "features",
@@ -868,30 +876,30 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372"
+        "hash": "c118b6c9c1db"
       }
     },
     {
       "id": "C0.4",
       "title": "Add your fork",
       "image": "ch00/app-add-project",
-      "caption": "**+** next to **Sessions** → **Add GitHub repository**, search for `copilot-app-for-beginners`, and pick your fork, not the original. Already have a local copy? **Open folder**. Have your fork’s URL? **Clone repository**, paste it in **Repository URL**, then select **Clone**. If the app says Git is missing, install Git and try again.",
+      "caption": "**+** next to **Sessions** → **Add from GitHub**, search for `copilot-app-for-beginners`, and pick your fork, not the original. Already have a local copy? **Add local folder or repository**. Have your fork’s URL? **Add from URL**, paste it in **Repository URL**, then select **Clone**. If the app says Git is missing, install Git and try again.",
       "source": {
         "chapter": "00-setup",
         "anchor": "connect-to-your-repository",
-        "hash": "39e180f24372"
+        "hash": "c118b6c9c1db"
       }
     },
     {
       "id": "C0.6",
-      "title": "A Current checkout session",
+      "title": "A setup session in your clone",
       "image": "ch00/app-current-checkout-workspace-selector",
-      "caption": "Point to your project in the sidebar and select the **+** that appears to start a project session. Sessions start on **New worktree** by default. For setup, pick **Current checkout** in the workspace selector below the prompt box, so it runs in the clone already on your machine. Then submit this short prompt to create the session.",
+      "caption": "Point to your project in the sidebar and select the **+** that appears to start a project session. Below the prompt box, select the workspace control next to the repository name to open **Where to work**, and turn off **New worktree** if it’s on, so setup runs in the clone already on your machine. Then submit this short prompt to create the session.",
       "code": "Name the top-level folders in this repository. Do not change any files.",
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -903,7 +911,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     {
@@ -975,11 +983,11 @@
     {
       "id": "B0.2",
       "title": "I can’t see the repository",
-      "caption": "Check you’ve got access to it on GitHub and that you picked the right account or organization. Already cloned it? Try **Open folder**. If the app says Git is missing, install Git and retry. A chat can’t explain the repository? Check the right one’s connected, your prompt names `copilot-app-for-beginners`, and the app has permission to read the project folder.",
+      "caption": "Check you’ve got access to it on GitHub and that you picked the right account or organization. Already cloned it? Try **Add local folder or repository**. If the app says Git is missing, install Git and retry. A chat can’t explain the repository? Check the right one’s connected, your prompt names `copilot-app-for-beginners`, and the app has permission to read the project folder.",
       "source": {
         "chapter": "00-setup",
         "anchor": "i-cannot-see-the-repository",
-        "hash": "bad53698687c"
+        "hash": "e0382dc64006"
       }
     },
     {
@@ -1061,7 +1069,7 @@
     {
       "id": "current-checkout",
       "term": "Current checkout",
-      "definition": "Run a session in the existing checkout: the clone that’s already on your machine."
+      "definition": "The clone that’s already on your machine. Turn **New worktree** off, and a session works there, with no separate folder."
     },
     {
       "id": "worktree",
@@ -1129,57 +1137,57 @@
     "ezra.fork.01": {
       "chapter": "00-setup",
       "anchor": "connect-to-your-repository",
-      "hash": "39e180f24372"
+      "hash": "c118b6c9c1db"
     },
     "ezra.fork.02": {
       "chapter": "00-setup",
       "anchor": "connect-to-your-repository",
-      "hash": "39e180f24372"
+      "hash": "c118b6c9c1db"
     },
     "ezra.fork.03": {
       "chapter": "00-setup",
       "anchor": "connect-to-your-repository",
-      "hash": "39e180f24372"
+      "hash": "c118b6c9c1db"
     },
     "ezra.fork.careful": {
       "chapter": "00-setup",
       "anchor": "connect-to-your-repository",
-      "hash": "39e180f24372"
+      "hash": "c118b6c9c1db"
     },
     "bo.deck.01": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.deck.02": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.deck.03": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.gear.brief.01": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.gear.brief.02": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.gear.brief.03": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.gear.checked.02": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "pim.brief.01": {
       "chapter": "00-setup",
@@ -1264,7 +1272,7 @@
     "pim.solved.fork": {
       "chapter": "00-setup",
       "anchor": "connect-to-your-repository",
-      "hash": "39e180f24372"
+      "hash": "c118b6c9c1db"
     },
     "pol.refuse.actions.01": {
       "chapter": "00-setup",
@@ -1299,12 +1307,12 @@
     "bo.deck.rack": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "bo.gear.lts": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "pol.solved.issues": {
       "chapter": "00-setup",
@@ -1394,17 +1402,17 @@
     "juno.brief.git": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "juno.git.ok": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "juno.git.tube": {
       "chapter": "00-setup",
       "anchor": "check-your-tools-in-terminal",
-      "hash": "8f3efb0f005a"
+      "hash": "92525e08ef48"
     },
     "juno.brief.then": {
       "chapter": "00-setup",
@@ -1423,7 +1431,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     "gear.rack.lantern": {
@@ -1431,7 +1439,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     "gear.rack.rope.windows": {
@@ -1439,7 +1447,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     "gear.rack.signedIn": {
@@ -1447,7 +1455,7 @@
       "source": {
         "chapter": "00-setup",
         "anchor": "check-your-tools-in-terminal",
-        "hash": "8f3efb0f005a"
+        "hash": "92525e08ef48"
       }
     },
     "P0.1.signs": {
