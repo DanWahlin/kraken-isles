@@ -10,7 +10,7 @@ import type { Crew } from './types';
  * (`ChannelRoutingModel.runWorkspaces`): `channel` runs a crew down its own channel to its wheel,
  * `hall` runs it through the Great Hall, and `gondola` sends its work off the deck. The course pack's
  * `puzzles/workspaces.json` names its places (each bound to one, `acts`) and writes each crew's order
- * (for the Copilot app course: New worktree, Current checkout and Cloud, from 02 §Where a Session
+ * (for the Copilot app course: New worktree on, New worktree off and Cloud, from 02 §Where a Session
  * Runs, where a new worktree is never wrong if the order leaves it open).
  */
 export const WORKSPACE_IDS = ['channel', 'hall', 'gondola'] as const;

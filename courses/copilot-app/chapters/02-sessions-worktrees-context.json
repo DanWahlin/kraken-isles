@@ -21,10 +21,10 @@
     {
       "id": "ch02/app-where-sessions-run",
       "src": "course/ch02/app-where-sessions-run.webp",
-      "hash": "d975962f610a",
-      "width": 1000,
-      "height": 480,
-      "alt": "The Where to work menu below the prompt box: New worktree (highlighted), Current checkout, Cloud, and Base branch"
+      "hash": "80fffa4e7606",
+      "width": 1400,
+      "height": 315,
+      "alt": "Below the prompt box, Computer, the repository name and the workspace control (callout 1, showing Worktree and main); Where to work is open with the New worktree switch on (callout 2) and Branch set to main"
     },
     {
       "id": "ch02/app-create-from-icon",
@@ -45,10 +45,10 @@
     {
       "id": "ch02/app-book-app-empty-state-before",
       "src": "course/ch02/app-book-app-empty-state-before.webp",
-      "hash": "d133ec59b051",
-      "width": 1568,
+      "hash": "8cfeb87fa89c",
+      "width": 805,
       "height": 1080,
-      "alt": "The Book App preview at 127.0.0.1:5173 searching zzzz-no-match: 0 books shown, and an empty state that says No results, Try again"
+      "alt": "The Book App preview in the browser tab at 127.0.0.1:5173, searching zzzz-no-match: 0 books shown, and an empty state that says No results, Try again"
     },
     {
       "id": "ch02/app-chronicle-standup-output",
@@ -234,139 +234,142 @@
       "id": "H2.1",
       "type": "hotspot",
       "image": "ch02/app-where-sessions-run",
-      "mask": [],
+      "mask": [
+        [0.495, 0.301587, 0.040714, 0.180952],
+        [0.658571, 0.660317, 0.041429, 0.184127]
+      ],
       "prompt": "Where do you set the branch that a new worktree starts from?",
       "targets": [
         {
-          "id": "base-branch",
-          "rect": [0.262, 0.8625, 0.292, 0.0875],
-          "label": "Base branch",
+          "id": "branch",
+          "rect": [0.359286, 0.831746, 0.293571, 0.146032],
+          "label": "Branch",
           "correct": true
         },
         {
           "id": "new-worktree",
-          "rect": [0.262, 0.4666666666666667, 0.292, 0.12916666666666668],
+          "rect": [0.359286, 0.67619, 0.293571, 0.152381],
           "label": "New worktree",
-          "feedback": "That blue box is the course’s highlight. **New worktree** says *where* the work happens. The starting branch is set further down."
+          "feedback": "The **New worktree** switch gives the session its own folder and branch, or uses your current checkout. The starting branch is set just below it."
         },
         {
-          "id": "current-checkout",
-          "rect": [0.262, 0.6041666666666666, 0.292, 0.10833333333333334],
-          "label": "Current checkout",
-          "feedback": "**Current checkout** works in your existing clone. It doesn’t start a new branch."
+          "id": "workspace-control",
+          "rect": [0.352857, 0.31746, 0.137143, 0.149206],
+          "label": "The workspace control",
+          "feedback": "This control shows the branch name and opens **Where to work**. The setting you want is inside it."
         },
         {
-          "id": "cloud",
-          "rect": [0.262, 0.725, 0.292, 0.10833333333333334],
-          "label": "Cloud",
-          "feedback": "**Cloud** runs the session in a cloud sandbox. The starting branch is its own setting."
+          "id": "computer",
+          "rect": [0.035714, 0.31746, 0.1, 0.149206],
+          "label": "Computer",
+          "feedback": "That’s the environment selector. **Computer** runs the session on your machine. It doesn’t pick a branch."
         },
         {
-          "id": "workspace-selector",
-          "rect": [0.26, 0.2916666666666667, 0.186, 0.075],
-          "label": "The workspace selector",
-          "feedback": "This opens the menu. The setting you want is inside it."
+          "id": "repository",
+          "rect": [0.146429, 0.31746, 0.198571, 0.149206],
+          "label": "The repository name",
+          "feedback": "That’s the repository the session works in. Its branch is set in **Where to work**."
         }
       ],
       "explain": {
-        "correct": "Right. **Base branch** sets the branch that a new worktree starts from.",
-        "wrong": "It’s in the same menu, below the three places a session can run."
+        "correct": "Right. **Branch** chooses a branch. For a new worktree, it’s the starting branch.",
+        "wrong": "It’s in **Where to work**, below the **New worktree** switch."
       },
       "hints": [
-        "It’s in the menu, but it isn’t one of the three places.",
-        "Look below **Cloud**.",
-        "Select **Base branch**."
+        "It’s in **Where to work**, but it isn’t the switch.",
+        "Look below **New worktree**.",
+        "Select **Branch**."
       ],
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55",
+        "hash": "01534b81894e",
         "image": {
           "src": "course/ch02/app-where-sessions-run.webp",
-          "hash": "d975962f610a"
+          "hash": "80fffa4e7606"
         }
       }
     },
     {
       "id": "K2.4",
       "type": "mc",
-      "prompt": "Your workspace selector still says **Current checkout**, your pick from Chapter 00. What do you do before your next session?",
+      "prompt": "In Chapter 00 you turned **New worktree** off. What do you do before your next session?",
       "options": [
         {
           "id": "switch",
-          "text": "Open the workspace selector and choose **New worktree**"
+          "text": "Open **Where to work** and turn **New worktree** on"
         },
         {
           "id": "nothing",
-          "text": "Nothing. Each new session starts on **New worktree**",
-          "feedback": "The app remembers your last choice, so it would stay on **Current checkout**."
+          "text": "Nothing. Each new session gets a new worktree",
+          "feedback": "Only a session you start with **Create from** always does. With **+**, check **Where to work** and turn **New worktree** on if it’s off."
         },
         {
           "id": "cloud",
-          "text": "Choose **Cloud**",
-          "feedback": "**Cloud** runs the session off your machine. The course switches back to **New worktree**."
+          "text": "Choose the **Cloud** environment",
+          "feedback": "The **Cloud** environment runs the session off your machine. The course exercises use a new worktree."
         },
         {
           "id": "keep",
-          "text": "Keep **Current checkout**. It’s quicker",
-          "feedback": "Quick, but it works right in your clone. The course uses **New worktree**, the safe default."
+          "text": "Leave **New worktree** off. It’s quicker",
+          "feedback": "Quick, but the session works right in your clone. The course uses a new worktree, the safe default."
         }
       ],
       "answer": "switch",
       "explain": {
-        "correct": "Right. The app remembers your last choice, so switch back to **New worktree**. You don’t need to send a prompt.",
-        "wrong": "The app remembers your last choice. What should it be for this course?"
+        "correct": "Right. For the course exercises, make sure **New worktree** is on.",
+        "wrong": "You turned it off in Chapter 00. What should it be for this course?"
       },
       "hints": [
-        "The app remembers what you picked last.",
+        "You changed it in Chapter 00.",
         "This course leans on the safe default.",
-        "Choose **New worktree** in the workspace selector."
+        "Turn **New worktree** on in **Where to work**."
       ],
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
       "id": "K2.6",
       "type": "mc",
-      "prompt": "Do it now in the app: point to the project, select **+**, and open the workspace selector. What does it show?",
+      "prompt": "Do it now in the app: point to the project, select **+**, and open **Where to work**. Is **New worktree** on?",
       "options": [
         {
           "id": "new",
-          "text": "**New worktree**"
+          "text": "Yes, **New worktree** is on"
         },
         {
           "id": "current",
-          "text": "**Current checkout**",
-          "feedback": "That’s your Chapter 00 choice, still remembered. Choose **New worktree** in the menu now. You don’t need to send a prompt."
+          "text": "No, it’s off",
+          "feedback": "That’s your Chapter 00 setting. Turn **New worktree** on now, then look again."
         },
         {
-          "id": "cloud",
-          "text": "**Cloud**",
-          "feedback": "**Cloud** runs the session off your machine. For this course, choose **New worktree** in the menu."
+          "id": "find",
+          "text": "I can’t find **Where to work**",
+          "feedback": "Below the prompt box, select the workspace control next to the repository name. It shows the branch name and, when it’s on, **Worktree**."
         },
         {
           "id": "later",
           "text": "I’m not at the app right now",
-          "feedback": "Then do it before Rook’s exercise: point to the project, select **+**, open the workspace selector and choose **New worktree**. That’s what it’ll show."
+          "feedback": "Then do it before Rook’s exercise: point to the project, select **+**, open **Where to work** and turn **New worktree** on."
         }
       ],
       "answer": "new",
       "explain": {
-        "correct": "That’s the one. You don’t need to send a prompt: the app keeps your choice.",
-        "wrong": "Choose **New worktree** in the workspace selector, then pick what it shows."
+        "correct": "That’s the one. The workspace control shows **Worktree** now, too.",
+        "wrong": "Turn **New worktree** on in **Where to work**, then look again."
       },
       "hints": [
-        "The app remembers your last choice.",
-        "Switch it in the menu, then look again.",
-        "**New worktree**."
+        "You turned it off in Chapter 00.",
+        "Turn it on in **Where to work**, then look again.",
+        "Yes, **New worktree** is on."
       ],
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
@@ -421,8 +424,8 @@
         },
         {
           "id": "plus",
-          "text": "Select **+** and keep whatever the workspace selector says",
-          "feedback": "The app remembers your last choice, and yours may still be **Current checkout**. A session started with **Create from** always gets a new worktree."
+          "text": "Select **+** and keep whatever **Where to work** says",
+          "feedback": "Yours may still have **New worktree** off from Chapter 00. A session started with **Create from** always gets a new worktree."
         },
         {
           "id": "terminal",
@@ -431,8 +434,8 @@
         },
         {
           "id": "cloud",
-          "text": "Set **Base branch**, then pick **Cloud**",
-          "feedback": "**Cloud** runs the session in a cloud sandbox, off your machine. The exercise starts it with **Create from**, in a new worktree."
+          "text": "Set **Branch**, then pick the **Cloud** environment",
+          "feedback": "The **Cloud** environment runs the session in a cloud sandbox, off your machine. The exercise starts it with **Create from**, in a new worktree."
         }
       ],
       "answer": "create-from",
@@ -599,7 +602,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd",
+        "hash": "d58407292973",
         "image": {
           "src": "course/ch02/app-context-information.webp",
           "hash": "71bc77c8d141"
@@ -644,7 +647,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd"
+        "hash": "d58407292973"
       }
     },
     {
@@ -732,29 +735,29 @@
     {
       "id": "T2.2",
       "type": "mc",
-      "prompt": "Which workspace keeps a session’s changes out of your main checkout, and is the safe default?",
+      "prompt": "Which setting keeps a session’s changes out of your main checkout, and is the safe default?",
       "options": [
         {
           "id": "new",
-          "text": "**New worktree**"
+          "text": "**New worktree** on"
         },
         {
           "id": "current",
-          "text": "**Current checkout**"
+          "text": "**New worktree** off"
         },
         {
           "id": "cloud",
-          "text": "**Cloud**"
+          "text": "The **Cloud** environment"
         },
         {
           "id": "last",
-          "text": "Whichever you picked last"
+          "text": "Whichever you used last"
         }
       ],
       "answer": "new",
       "explain": {
         "correct": "Right. A new worktree keeps changes out of your main checkout. When in doubt, choose it.",
-        "wrong": "The app remembers your last choice, but the safe default is one place in particular."
+        "wrong": "Whatever you used last, the safe default is one setting in particular."
       },
       "hints": [
         "It’s what the course leans on from here.",
@@ -779,7 +782,7 @@
           },
           "right": {
             "id": "new",
-            "text": "**New worktree**"
+            "text": "**New worktree** on"
           }
         },
         {
@@ -789,7 +792,7 @@
           },
           "right": {
             "id": "current",
-            "text": "**Current checkout**"
+            "text": "**New worktree** off"
           }
         },
         {
@@ -799,7 +802,7 @@
           },
           "right": {
             "id": "cloud",
-            "text": "**Cloud**"
+            "text": "The **Cloud** environment"
           }
         }
       ],
@@ -811,7 +814,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
@@ -1017,7 +1020,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd"
+        "hash": "d58407292973"
       }
     },
     {
@@ -1058,37 +1061,37 @@
       "id": "N2.1",
       "type": "scenario",
       "situation": "A raider calls itself *Muddy Main*. Your next job changes files in the Book App, and you want your `main` checkout left clean.",
-      "prompt": "Which workspace do you choose for the session?",
+      "prompt": "Where do you run the session?",
       "options": [
         {
           "id": "worktree",
-          "text": "**New worktree**"
+          "text": "**New worktree** on"
         },
         {
           "id": "checkout",
-          "text": "**Current checkout**",
-          "feedback": "**Current checkout** works directly in your existing clone, so the session touches your working folder."
+          "text": "**New worktree** off",
+          "feedback": "With **New worktree** off, the session works directly in your existing clone, so it touches your working folder."
         },
         {
           "id": "cloud",
-          "text": "**Cloud**",
-          "feedback": "**Cloud** runs the session off your machine. To keep `main` clean and still run on your machine, choose a new worktree."
+          "text": "The **Cloud** environment",
+          "feedback": "The **Cloud** environment runs the session off your machine. To keep `main` clean and still run on your machine, choose a new worktree."
         }
       ],
       "answer": "worktree",
       "explain": {
         "correct": "Right. When in doubt, choose a new worktree. It keeps your `main` checkout clean while still running on your machine.",
-        "wrong": "Pick the workspace that keeps `main` clean and still runs on your machine."
+        "wrong": "Pick the setting that keeps `main` clean and still runs on your machine."
       },
       "hints": [
         "Which choice gets its own folder and branch?",
         "The course calls it the safe default.",
-        "Choose **New worktree**."
+        "Turn **New worktree** on."
       ],
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
@@ -1146,7 +1149,7 @@
         },
         {
           "id": "checkout",
-          "text": "Move both sessions to **Current checkout**",
+          "text": "Turn **New worktree** off for both sessions",
           "feedback": "That doesn't free the port, and it puts both sessions in your clone."
         }
       ],
@@ -1214,22 +1217,22 @@
       "id": "pg2.where",
       "title": "Where a session runs",
       "image": "ch02/app-where-sessions-run",
-      "caption": "Start a session with **+**, and the workspace selector below the prompt box picks where it runs: **New worktree** (its own folder and branch, the safe default), **Current checkout** (your existing clone) or **Cloud** (a cloud sandbox on GitHub’s hosted infrastructure, in public preview). **Base branch** sets where a new worktree starts. The app remembers your last choice, so switch back to **New worktree** now. A session started with **Create from** always gets a new worktree.",
+      "caption": "Start a session with **+**, and the environment selector below the prompt box picks where it runs: **Computer** (your machine) or the **Cloud** environment (a cloud sandbox on GitHub’s hosted infrastructure). The workspace control next to the repository name opens **Where to work**: turn **New worktree** on for its own folder and branch (the safe default), or off to use your current checkout. **Branch** picks a branch, and for a new worktree it’s the starting branch. For the course, make sure **New worktree** is on. A session started with **Create from** always gets a new worktree.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
       "id": "pg2.parallel",
       "title": "Parallel sessions",
       "image": "ch02/app-where-sessions-run",
-      "caption": "Three crews, three channels, one spring: one repository with a worktree for each session, so their changes don’t mix. In the app you don’t dig channels. Start a session with **+** and pick **New worktree** in the workspace selector, and the app makes the folder and branch. **Current checkout** suits a quick, low-stakes look, and **Cloud** offloads the work.",
+      "caption": "Three crews, three channels, one spring: one repository with a worktree for each session, so their changes don’t mix. In the app you don’t dig channels. Start a session with **+**, open **Where to work** and turn **New worktree** on, and the app makes the folder and branch. With it off, your current checkout suits a quick, low-stakes look, and the **Cloud** environment offloads the work.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "where-a-session-runs",
-        "hash": "a55a83c1ff55"
+        "hash": "01534b81894e"
       }
     },
     {
@@ -1329,7 +1332,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd"
+        "hash": "d58407292973"
       },
       "code": "/chronicle standup"
     },
@@ -1337,11 +1340,11 @@
       "id": "pg2.context",
       "title": "/context",
       "image": "ch02/app-context-information",
-      "caption": "Opens the usage popup below the prompt box (or select the AI credits icon by the microphone). **Plan** is your plan’s use (**Usage hidden** in **Streamer Mode**), **Session** the AI credits used, and **Tokens** what went to the model and back. Select the **Context** bar to see how much of the context window the system prompt, tools and messages use. The categories can differ with the model and the tools in the session, and your totals will differ from the course’s picture. Check it before you add more files, issues or instructions.",
+      "caption": "Opens the usage popup below the prompt box (or select the AI credits icon below the prompt box). **Plan** is your plan’s use (**Usage hidden** in **Streamer Mode**), **Session** the AI credits used, and **Tokens** what went to the model and back. Select the **Context** bar to see how much of the context window the system prompt, tools and messages use. The categories can differ with the model and the tools in the session, and your totals will differ from the course’s picture. Check it before you add more files, issues or instructions.",
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd"
+        "hash": "d58407292973"
       },
       "code": "/context"
     },
@@ -1353,7 +1356,7 @@
       "source": {
         "chapter": "02-sessions-worktrees-context",
         "anchor": "exercise-check-the-session-with-slash-commands",
-        "hash": "b3a17e3a13fd"
+        "hash": "d58407292973"
       }
     },
     {
@@ -1459,17 +1462,17 @@
     {
       "id": "new-worktree",
       "term": "New worktree",
-      "definition": "A session gets its own folder and branch beside your clone. The safe default."
+      "definition": "A switch in **Where to work**: on, a session gets its own folder and branch; off, it uses your current checkout. On is the safe default."
     },
     {
       "id": "cloud-sandbox",
       "term": "Cloud",
-      "definition": "A session that runs in a cloud sandbox on GitHub’s hosted infrastructure, not your machine. In public preview."
+      "definition": "The environment that runs a session in a cloud sandbox on GitHub’s hosted infrastructure, not your machine (**Computer**)."
     },
     {
       "id": "base-branch",
-      "term": "Base branch",
-      "definition": "The branch that a new worktree starts from, set in the workspace selector’s menu."
+      "term": "Branch",
+      "definition": "In **Where to work**: chooses a branch. For a new worktree, it’s the starting branch (the session’s base branch)."
     },
     {
       "id": "create-from",
@@ -1478,8 +1481,8 @@
     },
     {
       "id": "workspace-selector",
-      "term": "Workspace selector",
-      "definition": "Below the prompt box: where a session runs (New worktree, Current checkout or Cloud)."
+      "term": "Where to work",
+      "definition": "Opened from the workspace control next to the repository name, below the prompt box: the **New worktree** switch and **Branch**."
     },
     {
       "id": "context",
@@ -1577,47 +1580,47 @@
     "tb.oak.01": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.02": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.03": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.04": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.05": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.06": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.07": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.08": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.oak.gondola": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.02": {
       "chapter": "02-sessions-worktrees-context",
@@ -1632,7 +1635,7 @@
     "tb.fen.mainhall": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.wrongwheel": {
       "chapter": "02-sessions-worktrees-context",
@@ -1647,32 +1650,32 @@
     "tb.fen.r3.intro": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.ws.worktree": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.ws.checkout": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.ws.cloud": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.round3": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.app": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.fen.twist.redig": {
       "chapter": "02-sessions-worktrees-context",
@@ -1777,7 +1780,7 @@
     "tb.rook.branch": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "where-a-session-runs",
-      "hash": "a55a83c1ff55"
+      "hash": "01534b81894e"
     },
     "tb.rook.03": {
       "chapter": "02-sessions-worktrees-context",
@@ -1807,32 +1810,32 @@
     "tb.pip.01": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "exercise-check-the-session-with-slash-commands",
-      "hash": "b3a17e3a13fd"
+      "hash": "d58407292973"
     },
     "tb.pip.02": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "exercise-check-the-session-with-slash-commands",
-      "hash": "b3a17e3a13fd"
+      "hash": "d58407292973"
     },
     "tb.pip.03": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "exercise-check-the-session-with-slash-commands",
-      "hash": "b3a17e3a13fd"
+      "hash": "d58407292973"
     },
     "tb.pip.04": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "exercise-check-the-session-with-slash-commands",
-      "hash": "b3a17e3a13fd"
+      "hash": "d58407292973"
     },
     "tb.pip.05": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "exercise-check-the-session-with-slash-commands",
-      "hash": "b3a17e3a13fd"
+      "hash": "d58407292973"
     },
     "tb.pip.06": {
       "chapter": "02-sessions-worktrees-context",
       "anchor": "exercise-check-the-session-with-slash-commands",
-      "hash": "b3a17e3a13fd"
+      "hash": "d58407292973"
     },
     "tb.elder.next": {
       "chapter": "02-sessions-worktrees-context",

@@ -155,19 +155,19 @@ function SailSwatches({ value, onChange }: { value: string; onChange: (id: strin
 const SUBTITLE_NAMES = { s: 'Small', m: 'Medium', l: 'Large' } as const;
 
 /**
- * The computer whose keys the game shows for the course's shortcuts (Chapter 01 · Prompts and
- * Shortcuts: Ctrl+R, or Cmd+R on macOS). The Logbook's Your setup card changes it too.
+ * The computer the game shows the course's steps for (and the keys of any course shortcut that differs
+ * by computer). The Logbook's Your setup card changes it too.
  */
 function YourComputer({ state, setOs }: { state: UiState; setOs: (os: OsId | null) => void }) {
   const detected = state.learn.osDetected ?? detectOs();
   const os = state.learn.os ?? null;
   const names: Record<string, string> = { auto: `Auto (${OS_NAMES[detected]})`, ...OS_NAMES };
-  // The course's shortcut line (a course without setup forms has none).
+  // The course's note on it (a course without setup forms has none).
   const setup = COURSE.setup;
   return (
     <SettingsGroup title="Your computer">
       <Select
-        label="Shortcuts for"
+        label="Computer"
         value={os ?? 'auto'}
         options={['auto', ...OS_IDS]}
         names={names}
@@ -178,7 +178,7 @@ function YourComputer({ state, setOs }: { state: UiState; setOs: (os: OsId | nul
           <Rich
             text={setup.os.note}
             values={{
-              keys: formatKeys(setup.os.shortcut, os ?? detected),
+              keys: setup.os.shortcut ? formatKeys(setup.os.shortcut, os ?? detected) : '',
               os: OS_NAMES[os ?? detected],
             }}
           />

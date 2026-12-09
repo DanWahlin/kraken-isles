@@ -1,62 +1,72 @@
 {
   "id": "tb.oak.05",
   "speaker": "Oak",
-  "text": "Cloud runs it in a cloud sandbox on GitHub's hosted infrastructure.",
+  "text": "The Cloud environment runs it in a cloud sandbox on GitHub's hosted infrastructure.",
   "words": [
     {
-      "word": "Cloud",
+      "word": "The",
       "start": 0,
-      "end": 0.4
+      "end": 0.12
+    },
+    {
+      "word": "Cloud",
+      "start": 0.12,
+      "end": 0.367
+    },
+    {
+      "word": "environment",
+      "start": 0.367,
+      "end": 0.944
     },
     {
       "word": "runs",
-      "start": 0.4,
-      "end": 0.773
+      "start": 0.944,
+      "end": 1.227
     },
     {
       "word": "it",
-      "start": 0.773,
-      "end": 0.933
+      "start": 1.227,
+      "end": 1.333
     },
     {
       "word": "in",
-      "start": 0.933,
-      "end": 1.08
+      "start": 1.333,
+      "end": 1.48
     },
     {
       "word": "a",
-      "start": 1.08,
-      "end": 1.187
+      "start": 1.48,
+      "end": 1.573
     },
     {
       "word": "cloud",
-      "start": 1.187,
-      "end": 1.61
+      "start": 1.573,
+      "end": 1.93
     },
     {
       "word": "sandbox",
-      "start": 1.61,
-      "end": 2.32
+      "start": 1.93,
+      "end": 2.613
     },
     {
       "word": "on",
-      "start": 2.32,
-      "end": 2.549
+      "start": 2.613,
+      "end": 2.777
     },
     {
       "word": "GitHub's",
-      "start": 2.549,
-      "end": 3.097
+      "start": 2.777,
+      "end": 3.257
     },
     {
       "word": "hosted",
-      "start": 3.097,
-      "end": 3.493
+      "start": 3.257,
+      "end": 3.648
     },
     {
       "word": "infrastructure",
-      "start": 3.493,
-      "end": 3.743
+      "start": 3.648,
+      "end": 3.898
     }
   ]
 }

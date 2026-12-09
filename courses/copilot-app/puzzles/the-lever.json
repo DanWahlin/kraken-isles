@@ -5,12 +5,12 @@
   "chapter": "07-automations",
   "quest": "Q7.4",
   "circuit": "lever",
-  "$comment": "The Lever in the Wheel Works (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the drum (the prompt), the gear rack (the trigger: Manual), the cloud switch (Run in the cloud off), the chart desk (Select repository, Workspace), the great lever (Create and run) and the keeper’s log (Recent runs, the run detail). The places, lamps, the drum’s pins and the lever are the game’s; every word is this file’s.",
+  "$comment": "The Lever in the Wheel Works (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the drum (the prompt, in Instructions for each run), the gear rack (the trigger: Manual), the cloud switch (Run in the cloud off), the chart desk (Select repository, Workspace), the great lever (Create and run) and the keeper’s log (Runs, the run detail). The places, lamps, the drum’s pins and the lever are the game’s; every word is this file’s.",
   "places": {
     "drum": {
       "acts": "drum",
       "name": "The drum",
-      "means": "The prompt: one bounded task, and what it must not do",
+      "means": "The prompt, in **Instructions for each run**: one bounded task, and what it must not do",
       "cite": "ex1"
     },
     "gear": {
@@ -40,7 +40,7 @@
     "log": {
       "acts": "log",
       "name": "The keeper’s log",
-      "means": "**Recent runs**, and the run detail",
+      "means": "**Runs**, and the run detail",
       "cite": "ex1"
     }
   },
@@ -69,7 +69,7 @@
   "cites": {
     "ex1": {
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "starter": {
       "anchor": "a-good-starter-automation",
@@ -108,7 +108,7 @@
           "kind": "choose",
           "title": "Pin the pattern",
           "line": "tw.ansel.drum",
-          "prompt": "The automation is named `PR review readiness report`. Which prompt do you pin on the drum?",
+          "prompt": "You selected **Create manually** and named the automation `PR review readiness report`. Which prompt do you pin on the drum, in **Instructions for each run**?",
           "options": [
             {
               "id": "report",
@@ -259,7 +259,7 @@
           "title": "Pull the lever",
           "line": "tw.ansel.pull",
           "image": "ch07/app-new-automation",
-          "caption": "The menu beside **Create**, with **Create and run**.",
+          "caption": "The form is ready. The arrow next to **Create** opens **Create and run**.",
           "prompt": "The form is ready. How do you save the automation and test it at once?",
           "options": [
             {
@@ -297,7 +297,7 @@
           "title": "Watch it run",
           "prompt": "The run starts immediately.",
           "action": "Wait for the run",
-          "text": "Your automation appears under **Your automations** with the **Manual** trigger, and the run appears under **Recent runs**. Wait for the run to complete: the status changes to a success indicator.",
+          "text": "Your automation appears under **Automations** with the **Manual** trigger, and the run appears under **Runs**. Wait for the run to complete: the status changes to a success indicator.",
           "seconds": 6,
           "cite": "ex1"
         },

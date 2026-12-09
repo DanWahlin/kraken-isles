@@ -42,7 +42,7 @@
         "start": "Anders Holt, the shipwright, is at the shipyard at the west end of the quay.",
         "crates": "Push each crate onto its plate: chat work to the tavern, work that needs your repository to the slipway. Z takes a push back.",
         "solved": "Every crate’s in place. Talk to Anders.",
-        "done": "Project sessions are for work in your repository, on a New worktree by default."
+        "done": "Project sessions are for work in your repository, and most should use a New worktree."
       }
     },
     {
@@ -638,14 +638,7 @@
         "quiz": "H1.2"
       },
       {
-        "show": "shared/app-github-copilot-app",
-        "caption": "Below the prompt box, the project picker shows **Chat**."
-      },
-      {
         "say": "mer.lyra.05"
-      },
-      {
-        "hide": true
       },
       {
         "term": "chat-session"
@@ -684,7 +677,7 @@
       },
       {
         "show": "ch00/app-current-checkout-workspace-selector",
-        "caption": "Most project sessions should use **New worktree**. The callout marks **Current checkout**, your Chapter 00 exception."
+        "caption": "Most project sessions should use **New worktree**. Callout 2 marks its switch, which you turned off for Chapter 00’s setup: the exception."
       },
       {
         "say": "mer.anders.03"
@@ -961,9 +954,6 @@
       },
       {
         "say": "mer.pell.prompts"
-      },
-      {
-        "askSetup": "os"
       },
       {
         "quiz": "N1.5"

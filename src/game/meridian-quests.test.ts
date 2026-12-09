@@ -117,8 +117,9 @@ describe('Meridian quest line', () => {
     const pell = meridianNpcScript('pell', { ...before, 'Q1.6': 'done', 'Q1.7': 'solved' })!.steps;
     const at = (x: object) => pell.findIndex((s) => JSON.stringify(s) === JSON.stringify(x));
     expect(at({ say: 'mer.pell.prompts' })).toBeGreaterThan(-1);
-    expect(at({ askSetup: 'os' })).toBe(at({ say: 'mer.pell.prompts' }) + 1);
-    expect(at({ quiz: 'N1.5' })).toBe(at({ askSetup: 'os' }) + 1);
+    // Prompt history is the Up Arrow on every computer: Pell doesn't ask which one you're on.
+    expect(at({ askSetup: 'os' })).toBe(-1);
+    expect(at({ quiz: 'N1.5' })).toBe(at({ say: 'mer.pell.prompts' }) + 1);
     expect(at({ file: 'pg1.prompts' })).toBeGreaterThan(at({ quiz: 'N1.5' }));
   });
 

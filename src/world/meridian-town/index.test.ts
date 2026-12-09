@@ -608,6 +608,7 @@ describe('Port Meridian east arm ship obstacles', () => {
       expect(run(new ShipDynamics(x, z, heading), seconds, 1).worst).toBeLessThan(0.75);
     });
 
+  // Slow (a ship sailed into the face every 1.5 m): over the default 5 s under the full parallel suite.
   it('keeps a ship under full sail out of the main quay face, between the fishing boats', () => {
     // Bow first into the face, every 1.5 m along the lanes between the moored boats (the old row's
     // circles were 7.5 m apart, so a bow went about 1.2 m into the stone between two of them).
@@ -624,7 +625,7 @@ describe('Port Meridian east arm ship obstacles', () => {
         if (worst >= 0.75) problems.push(`x ${x.toFixed(1)}: ${worst.toFixed(2)} m`);
       }
     expect(problems).toEqual([]);
-  });
+  }, 20_000);
 
   // The dock assist's last pivot swings the bow over the arm; the row only keeps the hull off the stone.
   // Each case's last number is its dock time before the arm and corner rows (14.0, 2.7, 8.0 and 8.0 s),

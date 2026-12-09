@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T17:39:18.903Z",
+  "generatedAt": "2026-12-09T18:47:29.411Z",
   "set": "testcove",
   "lines": [
     {
@@ -5381,143 +5381,143 @@
     {
       "id": "ezra.fork.03",
       "speaker": "Ezra",
-      "text": "That plus opens this menu. Pick Add GitHub repository, search for copilot-app-for-beginners, and select your fork. The app clones it and adds it to the sidebar.",
-      "duration": 12.108,
+      "text": "That plus opens this menu. Pick Add from GitHub, search for copilot-app-for-beginners, and select your fork. The app clones it and adds it to the sidebar.",
+      "duration": 11.008,
       "files": {
         "webm": "ezra.fork.03.webm",
         "m4a": "ezra.fork.03.m4a"
       },
-      "hash": "50c9a4b73553c430",
+      "hash": "ca3f529974894d76",
       "words": [
         {
           "word": "That",
-          "start": 0.07,
-          "end": 0.59
+          "start": 0.03,
+          "end": 0.39
         },
         {
           "word": "plus",
-          "start": 0.59,
-          "end": 1.07
+          "start": 0.39,
+          "end": 0.87
         },
         {
           "word": "opens",
-          "start": 1.07,
-          "end": 1.47
+          "start": 0.87,
+          "end": 1.27
         },
         {
           "word": "this",
-          "start": 1.47,
-          "end": 1.67
+          "start": 1.27,
+          "end": 1.47
         },
         {
           "word": "menu",
-          "start": 1.67,
-          "end": 2.71
+          "start": 1.47,
+          "end": 2.51
         },
         {
           "word": "Pick",
-          "start": 2.71,
-          "end": 3.19
+          "start": 2.51,
+          "end": 2.869
         },
         {
           "word": "Add",
-          "start": 3.19,
-          "end": 3.469
+          "start": 2.869,
+          "end": 3.11
+        },
+        {
+          "word": "from",
+          "start": 3.11,
+          "end": 3.309
         },
         {
           "word": "GitHub",
-          "start": 3.469,
-          "end": 3.869
-        },
-        {
-          "word": "repository",
-          "start": 3.869,
-          "end": 4.99
+          "start": 3.309,
+          "end": 4.15
         },
         {
           "word": "search",
-          "start": 4.99,
-          "end": 5.51
+          "start": 4.15,
+          "end": 4.63
         },
         {
           "word": "for",
-          "start": 5.51,
-          "end": 5.87
+          "start": 4.63,
+          "end": 4.99
         },
         {
           "word": "copilot-app-for-beginners",
-          "start": 5.87,
-          "end": 7.71
+          "start": 4.99,
+          "end": 6.79
         },
         {
           "word": "and",
-          "start": 7.71,
-          "end": 7.95
+          "start": 6.79,
+          "end": 7.03
         },
         {
           "word": "select",
-          "start": 7.95,
-          "end": 8.27
+          "start": 7.03,
+          "end": 7.31
         },
         {
           "word": "your",
-          "start": 8.27,
-          "end": 8.43
+          "start": 7.31,
+          "end": 7.47
         },
         {
           "word": "fork",
-          "start": 8.43,
-          "end": 9.549
+          "start": 7.47,
+          "end": 8.469
         },
         {
           "word": "The",
-          "start": 9.549,
-          "end": 9.75
+          "start": 8.469,
+          "end": 8.709
         },
         {
           "word": "app",
-          "start": 9.75,
-          "end": 9.87
+          "start": 8.709,
+          "end": 8.87
         },
         {
           "word": "clones",
-          "start": 9.87,
-          "end": 10.59
+          "start": 8.87,
+          "end": 9.27
         },
         {
           "word": "it",
-          "start": 10.59,
-          "end": 10.67
+          "start": 9.27,
+          "end": 9.59
         },
         {
           "word": "and",
-          "start": 10.67,
-          "end": 10.83
+          "start": 9.59,
+          "end": 9.79
         },
         {
           "word": "adds",
-          "start": 10.83,
-          "end": 11.03
+          "start": 9.79,
+          "end": 9.99
         },
         {
           "word": "it",
-          "start": 11.03,
-          "end": 11.149
+          "start": 9.99,
+          "end": 10.069
         },
         {
           "word": "to",
-          "start": 11.149,
-          "end": 11.229
+          "start": 10.069,
+          "end": 10.149
         },
         {
           "word": "the",
-          "start": 11.229,
-          "end": 11.389
+          "start": 10.149,
+          "end": 10.27
         },
         {
           "word": "sidebar",
-          "start": 11.389,
-          "end": 11.639
+          "start": 10.27,
+          "end": 10.52
         }
       ],
       "voice": "en-GB-Ollie:DragonHDLatestNeural"
@@ -5832,98 +5832,103 @@
     {
       "id": "bo.deck.02",
       "speaker": "Bo",
-      "text": "Now, the workspace selector below the prompt box. Don’t trust the checkmark, it just shows the default.",
-      "duration": 6.708,
+      "text": "Now, below the prompt box, the workspace control next to your repository’s name. It opens Where to work.",
+      "duration": 7.608,
       "files": {
         "webm": "bo.deck.02.webm",
         "m4a": "bo.deck.02.m4a"
       },
-      "hash": "de66f9fb37230f57",
+      "hash": "d5cd8ce32e7a1949",
       "words": [
         {
           "word": "Now",
           "start": 0,
-          "end": 0.26
-        },
-        {
-          "word": "the",
-          "start": 0.26,
-          "end": 0.376
-        },
-        {
-          "word": "workspace",
-          "start": 0.376,
-          "end": 0.942
-        },
-        {
-          "word": "selector",
-          "start": 0.942,
-          "end": 1.52
+          "end": 0.387
         },
         {
           "word": "below",
-          "start": 1.52,
-          "end": 1.94
+          "start": 0.387,
+          "end": 0.76
         },
         {
           "word": "the",
-          "start": 1.94,
-          "end": 2.057
+          "start": 0.76,
+          "end": 0.926
         },
         {
           "word": "prompt",
-          "start": 2.057,
-          "end": 2.52
+          "start": 0.926,
+          "end": 1.3
         },
         {
           "word": "box",
-          "start": 2.52,
-          "end": 3.22
-        },
-        {
-          "word": "Don’t",
-          "start": 3.22,
-          "end": 3.653
-        },
-        {
-          "word": "trust",
-          "start": 3.653,
-          "end": 3.94
+          "start": 1.3,
+          "end": 1.8
         },
         {
           "word": "the",
-          "start": 3.94,
-          "end": 4.067
+          "start": 1.8,
+          "end": 1.992
         },
         {
-          "word": "checkmark",
-          "start": 4.067,
-          "end": 4.88
+          "word": "workspace",
+          "start": 1.992,
+          "end": 2.71
         },
         {
-          "word": "it",
-          "start": 4.88,
-          "end": 5.088
+          "word": "control",
+          "start": 2.71,
+          "end": 3.28
         },
         {
-          "word": "just",
-          "start": 5.088,
-          "end": 5.333
+          "word": "next",
+          "start": 3.28,
+          "end": 3.627
         },
         {
-          "word": "shows",
-          "start": 5.333,
-          "end": 5.62
+          "word": "to",
+          "start": 3.627,
+          "end": 3.696
         },
         {
-          "word": "the",
-          "start": 5.62,
-          "end": 5.75
+          "word": "your",
+          "start": 3.696,
+          "end": 3.811
         },
         {
-          "word": "default",
-          "start": 5.75,
+          "word": "repository’s",
+          "start": 3.811,
+          "end": 4.48
+        },
+        {
+          "word": "name",
+          "start": 4.48,
+          "end": 5.12
+        },
+        {
+          "word": "It",
+          "start": 5.12,
+          "end": 5.52
+        },
+        {
+          "word": "opens",
+          "start": 5.52,
           "end": 6
+        },
+        {
+          "word": "Where",
+          "start": 6,
+          "end": 6.48
+        },
+        {
+          "word": "to",
+          "start": 6.48,
+          "end": 6.736
+        },
+        {
+          "word": "work",
+          "start": 6.736,
+          "end": 6.986
         }
       ],
       "voice": "MnTN9XubPKNlI4AwhLj5"
@@ -13333,13 +13338,13 @@
     {
       "id": "mer.anders.04",
       "speaker": "Anders",
-      "text": "Your Chapter 00 setup session was the exception. You picked Current checkout for that one. The app remembers it, so you’ll switch back in Chapter 02.",
-      "duration": 11.907,
+      "text": "Your Chapter 00 setup session was the exception. You turned New worktree off for that one. In Chapter 02, you’ll check it’s back on.",
+      "duration": 11.207,
       "files": {
         "webm": "mer.anders.04.webm",
         "m4a": "mer.anders.04.m4a"
       },
-      "hash": "5c4f826c7cea078b",
+      "hash": "3d9262fc0865ce90",
       "words": [
         {
           "word": "Your",
@@ -13379,87 +13384,77 @@
         {
           "word": "You",
           "start": 4.321791,
-          "end": 4.494666
+          "end": 4.507958
         },
         {
-          "word": "picked",
-          "start": 4.494666,
-          "end": 4.760625
+          "word": "turned",
+          "start": 4.507958,
+          "end": 4.827125
         },
         {
-          "word": "Current",
-          "start": 4.760625,
-          "end": 5.132958
+          "word": "New",
+          "start": 4.827125,
+          "end": 5.039875
         },
         {
-          "word": "checkout",
-          "start": 5.132958,
-          "end": 5.571791
+          "word": "worktree",
+          "start": 5.039875,
+          "end": 5.638291
+        },
+        {
+          "word": "off",
+          "start": 5.638291,
+          "end": 5.83775
         },
         {
           "word": "for",
-          "start": 5.571791,
-          "end": 5.6915
+          "start": 5.83775,
+          "end": 5.944166
         },
         {
           "word": "that",
-          "start": 5.6915,
-          "end": 5.930833
+          "start": 5.944166,
+          "end": 6.170208
         },
         {
           "word": "one",
-          "start": 5.930833,
-          "end": 7.22075
+          "start": 6.170208,
+          "end": 7.486708
         },
         {
-          "word": "The",
-          "start": 7.22075,
-          "end": 7.393625
-        },
-        {
-          "word": "app",
-          "start": 7.393625,
-          "end": 7.593083
-        },
-        {
-          "word": "remembers",
-          "start": 7.593083,
-          "end": 8.071791
-        },
-        {
-          "word": "it",
-          "start": 8.071791,
-          "end": 8.457458
-        },
-        {
-          "word": "so",
-          "start": 8.457458,
-          "end": 8.656916
-        },
-        {
-          "word": "you’ll",
-          "start": 8.656916,
-          "end": 8.949458
-        },
-        {
-          "word": "switch",
-          "start": 8.949458,
-          "end": 9.281916
-        },
-        {
-          "word": "back",
-          "start": 9.281916,
-          "end": 9.534583
-        },
-        {
-          "word": "in",
-          "start": 9.534583,
-          "end": 9.680833
+          "word": "In",
+          "start": 7.486708,
+          "end": 7.672875
         },
         {
           "word": "Chapter 02",
-          "start": 9.680833,
-          "end": 9.930833
+          "start": 7.672875,
+          "end": 9.055833
+        },
+        {
+          "word": "you’ll",
+          "start": 9.055833,
+          "end": 9.281916
+        },
+        {
+          "word": "check",
+          "start": 9.281916,
+          "end": 9.561166
+        },
+        {
+          "word": "it’s",
+          "start": 9.561166,
+          "end": 9.72075
+        },
+        {
+          "word": "back",
+          "start": 9.72075,
+          "end": 10
+        },
+        {
+          "word": "on",
+          "start": 10,
+          "end": 10.25
         }
       ],
       "voice": "en-GB-EthanNeural"
@@ -17181,13 +17176,13 @@
     {
       "id": "mer.pell.prompts",
       "speaker": "Pell",
-      "text": "And a record of your own. Press Control R, or Command R on a Mac, to see your recent prompts across all your sessions. Search them, and reuse one.",
-      "duration": 10.907,
+      "text": "And a record of your own. In the prompt box, press the Up Arrow to bring back a prompt you sent before. Down Arrow takes you back toward your draft.",
+      "duration": 10.207,
       "files": {
         "webm": "mer.pell.prompts.webm",
         "m4a": "mer.pell.prompts.m4a"
       },
-      "hash": "c49ee0bbfb3ef1bd",
+      "hash": "9010aef525becfbc",
       "words": [
         {
           "word": "And",
@@ -17220,119 +17215,124 @@
           "end": 2.1995
         },
         {
-          "word": "Press",
+          "word": "In",
           "start": 2.1995,
-          "end": 2.463958
+          "end": 2.34375
         },
         {
-          "word": "Control",
-          "start": 2.463958,
-          "end": 2.95675
+          "word": "the",
+          "start": 2.34375,
+          "end": 2.451916
         },
         {
-          "word": "R",
-          "start": 2.95675,
-          "end": 3.4375
+          "word": "prompt",
+          "start": 2.451916,
+          "end": 2.8125
         },
         {
-          "word": "or",
-          "start": 3.4375,
-          "end": 3.60575
+          "word": "box",
+          "start": 2.8125,
+          "end": 3.389416
         },
         {
-          "word": "Command",
-          "start": 3.60575,
-          "end": 4.0505
+          "word": "press",
+          "start": 3.389416,
+          "end": 3.641833
         },
         {
-          "word": "R",
-          "start": 4.0505,
-          "end": 4.146625
+          "word": "the",
+          "start": 3.641833,
+          "end": 3.774041
         },
         {
-          "word": "on",
-          "start": 4.146625,
-          "end": 4.290875
+          "word": "Up",
+          "start": 3.774041,
+          "end": 3.954333
         },
         {
-          "word": "a",
-          "start": 4.290875,
-          "end": 4.338958
-        },
-        {
-          "word": "Mac",
-          "start": 4.338958,
-          "end": 4.891833
+          "word": "Arrow",
+          "start": 3.954333,
+          "end": 4.194708
         },
         {
           "word": "to",
-          "start": 4.891833,
-          "end": 5
+          "start": 4.194708,
+          "end": 4.326916
         },
         {
-          "word": "see",
-          "start": 5,
-          "end": 5.240375
+          "word": "bring",
+          "start": 4.326916,
+          "end": 4.567291
+        },
+        {
+          "word": "back",
+          "start": 4.567291,
+          "end": 4.795666
+        },
+        {
+          "word": "a",
+          "start": 4.795666,
+          "end": 4.879791
+        },
+        {
+          "word": "prompt",
+          "start": 4.879791,
+          "end": 5.228375
+        },
+        {
+          "word": "you",
+          "start": 5.228375,
+          "end": 5.348541
+        },
+        {
+          "word": "sent",
+          "start": 5.348541,
+          "end": 5.637
+        },
+        {
+          "word": "before",
+          "start": 5.637,
+          "end": 6.959125
+        },
+        {
+          "word": "Down",
+          "start": 6.959125,
+          "end": 7.271625
+        },
+        {
+          "word": "Arrow",
+          "start": 7.271625,
+          "end": 7.548083
+        },
+        {
+          "word": "takes",
+          "start": 7.548083,
+          "end": 7.848541
+        },
+        {
+          "word": "you",
+          "start": 7.848541,
+          "end": 7.96875
+        },
+        {
+          "word": "back",
+          "start": 7.96875,
+          "end": 8.245208
+        },
+        {
+          "word": "toward",
+          "start": 8.245208,
+          "end": 8.60575
         },
         {
           "word": "your",
-          "start": 5.240375,
-          "end": 5.444708
+          "start": 8.60575,
+          "end": 8.774041
         },
         {
-          "word": "recent",
-          "start": 5.444708,
-          "end": 5.829333
-        },
-        {
-          "word": "prompts",
-          "start": 5.829333,
-          "end": 6.225958
-        },
-        {
-          "word": "across",
-          "start": 6.225958,
-          "end": 6.598541
-        },
-        {
-          "word": "all",
-          "start": 6.598541,
-          "end": 6.814916
-        },
-        {
-          "word": "your",
-          "start": 6.814916,
-          "end": 6.995208
-        },
-        {
-          "word": "sessions",
-          "start": 6.995208,
-          "end": 8.461541
-        },
-        {
-          "word": "Search",
-          "start": 8.461541,
-          "end": 8.822125
-        },
-        {
-          "word": "them",
-          "start": 8.822125,
-          "end": 9.158666
-        },
-        {
-          "word": "and",
-          "start": 9.158666,
-          "end": 9.266833
-        },
-        {
-          "word": "reuse",
-          "start": 9.266833,
-          "end": 9.663458
-        },
-        {
-          "word": "one",
-          "start": 9.663458,
-          "end": 9.913458
+          "word": "draft",
+          "start": 8.774041,
+          "end": 9.024041
         }
       ],
       "voice": "en-GB-ElliotNeural"
@@ -27994,98 +27994,98 @@
     {
       "id": "tb.oak.02",
       "speaker": "Oak",
-      "text": "Start a session with the plus, and the workspace selector below the prompt box picks the place.",
-      "duration": 5.508,
+      "text": "Start a session with the plus. Below the prompt box, the workspace control opens Where to work.",
+      "duration": 6.808,
       "files": {
         "webm": "tb.oak.02.webm",
         "m4a": "tb.oak.02.m4a"
       },
-      "hash": "e87b1d75237aeb0d",
+      "hash": "ee9b7565ba62a337",
       "words": [
         {
           "word": "Start",
           "start": 0,
-          "end": 0.36
+          "end": 0.28
         },
         {
           "word": "a",
-          "start": 0.36,
-          "end": 0.44
+          "start": 0.28,
+          "end": 0.37
         },
         {
           "word": "session",
-          "start": 0.44,
-          "end": 0.768
+          "start": 0.37,
+          "end": 0.752
         },
         {
           "word": "with",
-          "start": 0.768,
-          "end": 0.98
+          "start": 0.752,
+          "end": 0.9
         },
         {
           "word": "the",
-          "start": 0.98,
-          "end": 1.136
+          "start": 0.9,
+          "end": 1.056
         },
         {
           "word": "plus",
-          "start": 1.136,
-          "end": 1.97
+          "start": 1.056,
+          "end": 1.76
         },
         {
-          "word": "and",
-          "start": 1.97,
-          "end": 2.26
-        },
-        {
-          "word": "the",
-          "start": 2.26,
-          "end": 2.376
-        },
-        {
-          "word": "workspace",
-          "start": 2.376,
-          "end": 2.933
-        },
-        {
-          "word": "selector",
-          "start": 2.933,
-          "end": 3.4
-        },
-        {
-          "word": "below",
-          "start": 3.4,
-          "end": 3.62
+          "word": "Below",
+          "start": 1.76,
+          "end": 2.98
         },
         {
           "word": "the",
-          "start": 3.62,
-          "end": 3.737
+          "start": 2.98,
+          "end": 3.086
         },
         {
           "word": "prompt",
-          "start": 3.737,
-          "end": 4.16
+          "start": 3.086,
+          "end": 3.48
         },
         {
           "word": "box",
-          "start": 4.16,
-          "end": 4.453
-        },
-        {
-          "word": "picks",
-          "start": 4.453,
-          "end": 4.74
+          "start": 3.48,
+          "end": 4.02
         },
         {
           "word": "the",
-          "start": 4.74,
-          "end": 4.88
+          "start": 4.02,
+          "end": 4.136
         },
         {
-          "word": "place",
-          "start": 4.88,
-          "end": 5.13
+          "word": "workspace",
+          "start": 4.136,
+          "end": 4.69
+        },
+        {
+          "word": "control",
+          "start": 4.69,
+          "end": 5.147
+        },
+        {
+          "word": "opens",
+          "start": 5.147,
+          "end": 5.76
+        },
+        {
+          "word": "Where",
+          "start": 5.76,
+          "end": 6.213
+        },
+        {
+          "word": "to",
+          "start": 6.213,
+          "end": 6.4
+        },
+        {
+          "word": "work",
+          "start": 6.4,
+          "end": 6.65
         }
       ],
       "voice": "LEvd0YiWkwZ6hTZOmdVE"
@@ -28093,98 +28093,98 @@
     {
       "id": "tb.oak.03",
       "speaker": "Oak",
-      "text": "New worktree gives the session its own folder and branch beside your clone. That's the safe default.",
-      "duration": 6.308,
+      "text": "Turn New worktree on, and the session gets its own folder and branch. That's the safe default.",
+      "duration": 5.608,
       "files": {
         "webm": "tb.oak.03.webm",
         "m4a": "tb.oak.03.m4a"
       },
-      "hash": "98e2f4134132fd6e",
+      "hash": "a1bfaca37ea36614",
       "words": [
         {
-          "word": "New",
+          "word": "Turn",
           "start": 0,
-          "end": 0.288
+          "end": 0.3
+        },
+        {
+          "word": "New",
+          "start": 0.3,
+          "end": 0.528
         },
         {
           "word": "worktree",
-          "start": 0.288,
-          "end": 0.76
+          "start": 0.528,
+          "end": 1.067
         },
         {
-          "word": "gives",
-          "start": 0.76,
-          "end": 0.98
-        },
-        {
-          "word": "the",
-          "start": 0.98,
-          "end": 1.09
-        },
-        {
-          "word": "session",
-          "start": 1.09,
-          "end": 1.48
-        },
-        {
-          "word": "its",
-          "start": 1.48,
-          "end": 1.66
-        },
-        {
-          "word": "own",
-          "start": 1.66,
-          "end": 1.909
-        },
-        {
-          "word": "folder",
-          "start": 1.909,
-          "end": 2.36
+          "word": "on",
+          "start": 1.067,
+          "end": 1.38
         },
         {
           "word": "and",
-          "start": 2.36,
-          "end": 2.537
-        },
-        {
-          "word": "branch",
-          "start": 2.537,
-          "end": 2.937
-        },
-        {
-          "word": "beside",
-          "start": 2.937,
-          "end": 3.312
-        },
-        {
-          "word": "your",
-          "start": 3.312,
-          "end": 3.507
-        },
-        {
-          "word": "clone",
-          "start": 3.507,
-          "end": 4.08
-        },
-        {
-          "word": "That's",
-          "start": 4.08,
-          "end": 4.82
+          "start": 1.38,
+          "end": 1.48
         },
         {
           "word": "the",
-          "start": 4.82,
-          "end": 4.944
+          "start": 1.48,
+          "end": 1.64
+        },
+        {
+          "word": "session",
+          "start": 1.64,
+          "end": 1.968
+        },
+        {
+          "word": "gets",
+          "start": 1.968,
+          "end": 2.2
+        },
+        {
+          "word": "its",
+          "start": 2.2,
+          "end": 2.38
+        },
+        {
+          "word": "own",
+          "start": 2.38,
+          "end": 2.629
+        },
+        {
+          "word": "folder",
+          "start": 2.629,
+          "end": 3.06
+        },
+        {
+          "word": "and",
+          "start": 3.06,
+          "end": 3.189
+        },
+        {
+          "word": "branch",
+          "start": 3.189,
+          "end": 3.888
+        },
+        {
+          "word": "That's",
+          "start": 3.888,
+          "end": 4.44
+        },
+        {
+          "word": "the",
+          "start": 4.44,
+          "end": 4.624
         },
         {
           "word": "safe",
-          "start": 4.944,
-          "end": 5.27
+          "start": 4.624,
+          "end": 4.95
         },
         {
           "word": "default",
-          "start": 5.27,
-          "end": 5.52
+          "start": 4.95,
+          "end": 5.2
         }
       ],
       "voice": "LEvd0YiWkwZ6hTZOmdVE"
@@ -28192,88 +28192,108 @@
     {
       "id": "tb.oak.04",
       "speaker": "Oak",
-      "text": "Current checkout works right in your existing clone. Quick, but it touches your working folder.",
-      "duration": 5.708,
+      "text": "Turn it off, and the session works right in your existing clone. Quick, but it touches your working folder.",
+      "duration": 6.708,
       "files": {
         "webm": "tb.oak.04.webm",
         "m4a": "tb.oak.04.m4a"
       },
-      "hash": "ed40e1073dcf799a",
+      "hash": "41347987380fe321",
       "words": [
         {
-          "word": "Current",
+          "word": "Turn",
           "start": 0,
-          "end": 0.373
-        },
-        {
-          "word": "checkout",
-          "start": 0.373,
-          "end": 0.867
-        },
-        {
-          "word": "works",
-          "start": 0.867,
-          "end": 1.253
-        },
-        {
-          "word": "right",
-          "start": 1.253,
-          "end": 1.573
-        },
-        {
-          "word": "in",
-          "start": 1.573,
-          "end": 1.696
-        },
-        {
-          "word": "your",
-          "start": 1.696,
-          "end": 1.813
-        },
-        {
-          "word": "existing",
-          "start": 1.813,
-          "end": 2.32
-        },
-        {
-          "word": "clone",
-          "start": 2.32,
-          "end": 3.233
-        },
-        {
-          "word": "Quick",
-          "start": 3.233,
-          "end": 3.95
-        },
-        {
-          "word": "but",
-          "start": 3.95,
-          "end": 4.213
+          "end": 0.267
         },
         {
           "word": "it",
-          "start": 4.213,
-          "end": 4.36
+          "start": 0.267,
+          "end": 0.4
         },
         {
-          "word": "touches",
-          "start": 4.36,
-          "end": 4.672
+          "word": "off",
+          "start": 0.4,
+          "end": 1.14
+        },
+        {
+          "word": "and",
+          "start": 1.14,
+          "end": 1.24
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.4
+        },
+        {
+          "word": "session",
+          "start": 1.4,
+          "end": 1.747
+        },
+        {
+          "word": "works",
+          "start": 1.747,
+          "end": 2.12
+        },
+        {
+          "word": "right",
+          "start": 2.12,
+          "end": 2.373
+        },
+        {
+          "word": "in",
+          "start": 2.373,
+          "end": 2.496
         },
         {
           "word": "your",
-          "start": 4.672,
-          "end": 4.84
+          "start": 2.496,
+          "end": 2.613
+        },
+        {
+          "word": "existing",
+          "start": 2.613,
+          "end": 3.093
+        },
+        {
+          "word": "clone",
+          "start": 3.093,
+          "end": 3.627
+        },
+        {
+          "word": "Quick",
+          "start": 3.627,
+          "end": 5.06
+        },
+        {
+          "word": "but",
+          "start": 5.06,
+          "end": 5.173
+        },
+        {
+          "word": "it",
+          "start": 5.173,
+          "end": 5.33
+        },
+        {
+          "word": "touches",
+          "start": 5.33,
+          "end": 5.696
+        },
+        {
+          "word": "your",
+          "start": 5.696,
+          "end": 5.81
         },
         {
           "word": "working",
-          "start": 4.84,
-          "end": 5.189
+          "start": 5.81,
+          "end": 6.217
         },
         {
           "word": "folder",
-          "start": 5.189,
-          "end": 5.439
+          "start": 6.217,
+          "end": 6.467
         }
       ],
       "voice": "LEvd0YiWkwZ6hTZOmdVE"
@@ -28281,68 +28301,78 @@
     {
       "id": "tb.oak.05",
       "speaker": "Oak",
-      "text": "Cloud runs it in a cloud sandbox on GitHub's hosted infrastructure.",
+      "text": "The Cloud environment runs it in a cloud sandbox on GitHub's hosted infrastructure.",
       "duration": 4.408,
       "files": {
         "webm": "tb.oak.05.webm",
         "m4a": "tb.oak.05.m4a"
       },
-      "hash": "c0708a3c360ddeaf",
+      "hash": "6ff7fb6db2758639",
       "words": [
         {
-          "word": "Cloud",
+          "word": "The",
           "start": 0,
-          "end": 0.4
+          "end": 0.12
+        },
+        {
+          "word": "Cloud",
+          "start": 0.12,
+          "end": 0.367
+        },
+        {
+          "word": "environment",
+          "start": 0.367,
+          "end": 0.944
         },
         {
           "word": "runs",
-          "start": 0.4,
-          "end": 0.773
+          "start": 0.944,
+          "end": 1.227
         },
         {
           "word": "it",
-          "start": 0.773,
-          "end": 0.933
+          "start": 1.227,
+          "end": 1.333
         },
         {
           "word": "in",
-          "start": 0.933,
-          "end": 1.08
+          "start": 1.333,
+          "end": 1.48
         },
         {
           "word": "a",
-          "start": 1.08,
-          "end": 1.187
+          "start": 1.48,
+          "end": 1.573
         },
         {
           "word": "cloud",
-          "start": 1.187,
-          "end": 1.61
+          "start": 1.573,
+          "end": 1.93
         },
         {
           "word": "sandbox",
-          "start": 1.61,
-          "end": 2.32
+          "start": 1.93,
+          "end": 2.613
         },
         {
           "word": "on",
-          "start": 2.32,
-          "end": 2.549
+          "start": 2.613,
+          "end": 2.777
         },
         {
           "word": "GitHub's",
-          "start": 2.549,
-          "end": 3.097
+          "start": 2.777,
+          "end": 3.257
         },
         {
           "word": "hosted",
-          "start": 3.097,
-          "end": 3.493
+          "start": 3.257,
+          "end": 3.648
         },
         {
           "word": "infrastructure",
-          "start": 3.493,
-          "end": 3.743
+          "start": 3.648,
+          "end": 3.898
         }
       ],
       "voice": "LEvd0YiWkwZ6hTZOmdVE"
@@ -28350,103 +28380,98 @@
     {
       "id": "tb.oak.06",
       "speaker": "Oak",
-      "text": "Base branch sets the bough a new worktree grows from. And Create from always gets a new worktree.",
-      "duration": 6.808,
+      "text": "Branch sets the bough a new worktree grows from. And Create from always gets a new worktree.",
+      "duration": 5.608,
       "files": {
         "webm": "tb.oak.06.webm",
         "m4a": "tb.oak.06.m4a"
       },
-      "hash": "32ce39c813762a96",
+      "hash": "587c5936615fce46",
       "words": [
         {
-          "word": "Base",
+          "word": "Branch",
           "start": 0,
-          "end": 0.4
-        },
-        {
-          "word": "branch",
-          "start": 0.4,
-          "end": 0.96
+          "end": 0.448
         },
         {
           "word": "sets",
-          "start": 0.96,
-          "end": 1.32
+          "start": 0.448,
+          "end": 0.66
         },
         {
           "word": "the",
-          "start": 1.32,
-          "end": 1.48
+          "start": 0.66,
+          "end": 0.8
         },
         {
           "word": "bough",
-          "start": 1.48,
-          "end": 1.84
+          "start": 0.8,
+          "end": 1.08
         },
         {
           "word": "a",
-          "start": 1.84,
-          "end": 1.98
+          "start": 1.08,
+          "end": 1.18
         },
         {
           "word": "new",
-          "start": 1.98,
-          "end": 2.224
+          "start": 1.18,
+          "end": 1.424
         },
         {
           "word": "worktree",
-          "start": 2.224,
-          "end": 2.707
+          "start": 1.424,
+          "end": 1.907
         },
         {
           "word": "grows",
-          "start": 2.707,
-          "end": 3.088
+          "start": 1.907,
+          "end": 2.288
         },
         {
           "word": "from",
-          "start": 3.088,
-          "end": 3.58
+          "start": 2.288,
+          "end": 2.74
         },
         {
           "word": "And",
-          "start": 3.58,
-          "end": 4.297
+          "start": 2.74,
+          "end": 3.337
         },
         {
           "word": "Create",
-          "start": 4.297,
-          "end": 4.688
+          "start": 3.337,
+          "end": 3.728
         },
         {
           "word": "from",
-          "start": 4.688,
-          "end": 4.971
+          "start": 3.728,
+          "end": 4
         },
         {
           "word": "always",
-          "start": 4.971,
-          "end": 5.568
+          "start": 4,
+          "end": 4.528
         },
         {
           "word": "gets",
-          "start": 5.568,
-          "end": 5.8
+          "start": 4.528,
+          "end": 4.76
         },
         {
           "word": "a",
-          "start": 5.8,
-          "end": 5.9
+          "start": 4.76,
+          "end": 4.86
         },
         {
           "word": "new",
-          "start": 5.9,
-          "end": 6.144
+          "start": 4.86,
+          "end": 5.104
         },
         {
           "word": "worktree",
-          "start": 6.144,
-          "end": 6.394
+          "start": 5.104,
+          "end": 5.354
         }
       ],
       "voice": "LEvd0YiWkwZ6hTZOmdVE"
@@ -28454,103 +28479,93 @@
     {
       "id": "tb.oak.07",
       "speaker": "Oak",
-      "text": "The app remembers your last choice. You picked Current checkout on Anchorage, so switch back to New worktree.",
-      "duration": 6.808,
+      "text": "You turned New worktree off on Anchorage. For the course exercises, make sure it's on again.",
+      "duration": 5.208,
       "files": {
         "webm": "tb.oak.07.webm",
         "m4a": "tb.oak.07.m4a"
       },
-      "hash": "e68c63fc569d910d",
+      "hash": "7415f641a7d63d41",
       "words": [
         {
-          "word": "The",
+          "word": "You",
           "start": 0,
-          "end": 0.22
+          "end": 0.194
         },
         {
-          "word": "app",
-          "start": 0.22,
+          "word": "turned",
+          "start": 0.194,
           "end": 0.44
         },
         {
-          "word": "remembers",
-          "start": 0.44,
-          "end": 0.832
-        },
-        {
-          "word": "your",
-          "start": 0.832,
-          "end": 1.024
-        },
-        {
-          "word": "last",
-          "start": 1.024,
-          "end": 1.36
-        },
-        {
-          "word": "choice",
-          "start": 1.36,
-          "end": 2.29
-        },
-        {
-          "word": "You",
-          "start": 2.29,
-          "end": 2.606
-        },
-        {
-          "word": "picked",
-          "start": 2.606,
-          "end": 2.93
-        },
-        {
-          "word": "Current",
-          "start": 2.93,
-          "end": 3.333
-        },
-        {
-          "word": "checkout",
-          "start": 3.333,
-          "end": 3.787
-        },
-        {
-          "word": "on",
-          "start": 3.787,
-          "end": 3.888
-        },
-        {
-          "word": "Anchorage",
-          "start": 3.888,
-          "end": 4.96
-        },
-        {
-          "word": "so",
-          "start": 4.96,
-          "end": 5.154
-        },
-        {
-          "word": "switch",
-          "start": 5.154,
-          "end": 5.424
-        },
-        {
-          "word": "back",
-          "start": 5.424,
-          "end": 5.707
-        },
-        {
-          "word": "to",
-          "start": 5.707,
-          "end": 5.84
-        },
-        {
           "word": "New",
-          "start": 5.84,
-          "end": 6.16
+          "start": 0.44,
+          "end": 0.624
         },
         {
           "word": "worktree",
-          "start": 6.16,
-          "end": 6.41
+          "start": 0.624,
+          "end": 1.1
+        },
+        {
+          "word": "off",
+          "start": 1.1,
+          "end": 1.307
+        },
+        {
+          "word": "on",
+          "start": 1.307,
+          "end": 1.408
+        },
+        {
+          "word": "Anchorage",
+          "start": 1.408,
+          "end": 2.24
+        },
+        {
+          "word": "For",
+          "start": 2.24,
+          "end": 2.74
+        },
+        {
+          "word": "the",
+          "start": 2.74,
+          "end": 2.846
+        },
+        {
+          "word": "course",
+          "start": 2.846,
+          "end": 3.192
+        },
+        {
+          "word": "exercises",
+          "start": 3.192,
+          "end": 3.968
+        },
+        {
+          "word": "make",
+          "start": 3.968,
+          "end": 4.192
+        },
+        {
+          "word": "sure",
+          "start": 4.192,
+          "end": 4.373
+        },
+        {
+          "word": "it's",
+          "start": 4.373,
+          "end": 4.64
+        },
+        {
+          "word": "on",
+          "start": 4.64,
+          "end": 4.773
+        },
+        {
+          "word": "again",
+          "start": 4.773,
+          "end": 5.023
         }
       ],
       "voice": "LEvd0YiWkwZ6hTZOmdVE"
@@ -30692,123 +30707,128 @@
     {
       "id": "tb.fen.app",
       "speaker": "Fen",
-      "text": "In the app you don't dig channels. Pick New worktree in the workspace selector, and the app makes the folder and branch.",
-      "duration": 7.208,
+      "text": "In the app you don't dig channels. Turn on New worktree in Where to work, and the app makes the folder and branch.",
+      "duration": 7.608,
       "files": {
         "webm": "tb.fen.app.webm",
         "m4a": "tb.fen.app.m4a"
       },
-      "hash": "38be75c949b65f5a",
+      "hash": "7005bc59515d4827",
       "words": [
         {
           "word": "In",
           "start": 0,
-          "end": 0.12
+          "end": 0.1
         },
         {
           "word": "the",
-          "start": 0.12,
-          "end": 0.32
+          "start": 0.1,
+          "end": 0.24
         },
         {
           "word": "app",
-          "start": 0.32,
-          "end": 0.62
+          "start": 0.24,
+          "end": 0.52
         },
         {
           "word": "you",
-          "start": 0.62,
-          "end": 0.86
+          "start": 0.52,
+          "end": 0.68
         },
         {
           "word": "don't",
-          "start": 0.86,
-          "end": 1.18
+          "start": 0.68,
+          "end": 0.94
         },
         {
           "word": "dig",
-          "start": 1.18,
-          "end": 1.422
+          "start": 0.94,
+          "end": 1.191
         },
         {
           "word": "channels",
-          "start": 1.422,
-          "end": 2.096
+          "start": 1.191,
+          "end": 2.24
         },
         {
-          "word": "Pick",
-          "start": 2.096,
-          "end": 2.54
+          "word": "Turn",
+          "start": 2.24,
+          "end": 2.667
+        },
+        {
+          "word": "on",
+          "start": 2.667,
+          "end": 2.96
         },
         {
           "word": "New",
-          "start": 2.54,
-          "end": 2.784
+          "start": 2.96,
+          "end": 3.264
         },
         {
           "word": "worktree",
-          "start": 2.784,
-          "end": 3.307
+          "start": 3.264,
+          "end": 3.893
         },
         {
           "word": "in",
-          "start": 3.307,
-          "end": 3.38
+          "start": 3.893,
+          "end": 4.053
         },
         {
-          "word": "the",
-          "start": 3.38,
-          "end": 3.488
+          "word": "Where",
+          "start": 4.053,
+          "end": 4.373
         },
         {
-          "word": "workspace",
-          "start": 3.488,
-          "end": 3.973
+          "word": "to",
+          "start": 4.373,
+          "end": 4.56
         },
         {
-          "word": "selector",
-          "start": 3.973,
-          "end": 4.76
+          "word": "work",
+          "start": 4.56,
+          "end": 5.13
         },
         {
           "word": "and",
-          "start": 4.76,
-          "end": 4.9
+          "start": 5.13,
+          "end": 5.3
         },
         {
           "word": "the",
-          "start": 4.9,
-          "end": 5.04
+          "start": 5.3,
+          "end": 5.44
         },
         {
           "word": "app",
-          "start": 5.04,
-          "end": 5.347
+          "start": 5.44,
+          "end": 5.733
         },
         {
           "word": "makes",
-          "start": 5.347,
-          "end": 5.7
+          "start": 5.733,
+          "end": 6.02
         },
         {
           "word": "the",
-          "start": 5.7,
-          "end": 5.829
+          "start": 6.02,
+          "end": 6.149
         },
         {
           "word": "folder",
-          "start": 5.829,
-          "end": 6.28
+          "start": 6.149,
+          "end": 6.6
         },
         {
           "word": "and",
-          "start": 6.28,
-          "end": 6.469
+          "start": 6.6,
+          "end": 6.789
         },
         {
           "word": "branch",
-          "start": 6.469,
-          "end": 6.719
+          "start": 6.789,
+          "end": 7.039
         }
       ],
       "voice": "y6p0SvBlfEe2MH4XN7BP"
@@ -33707,108 +33727,103 @@
     {
       "id": "tb.pip.02",
       "speaker": "Pip",
-      "text": "Slash context opens the usage popup below the prompt box. So does the AI credits icon by the microphone.",
+      "text": "Slash context opens the usage popup below the prompt box. The AI credits icon there opens it too.",
       "duration": 7.908,
       "files": {
         "webm": "tb.pip.02.webm",
         "m4a": "tb.pip.02.m4a"
       },
-      "hash": "a842bb40c6ca04d6",
+      "hash": "ea53454bd33bc2ce",
       "words": [
         {
           "word": "Slash",
           "start": 0,
-          "end": 0.51
+          "end": 0.36
         },
         {
           "word": "context",
-          "start": 0.51,
-          "end": 1.373
+          "start": 0.36,
+          "end": 1.28
         },
         {
           "word": "opens",
-          "start": 1.373,
-          "end": 1.88
+          "start": 1.28,
+          "end": 1.7
         },
         {
           "word": "the",
-          "start": 1.88,
-          "end": 2.067
+          "start": 1.7,
+          "end": 1.84
         },
         {
           "word": "usage",
-          "start": 2.067,
-          "end": 2.48
+          "start": 1.84,
+          "end": 2.333
         },
         {
           "word": "popup",
-          "start": 2.48,
-          "end": 2.947
+          "start": 2.333,
+          "end": 2.867
         },
         {
           "word": "below",
-          "start": 2.947,
-          "end": 3.32
+          "start": 2.867,
+          "end": 3.22
         },
         {
           "word": "the",
-          "start": 3.32,
-          "end": 3.497
+          "start": 3.22,
+          "end": 3.337
         },
         {
           "word": "prompt",
-          "start": 3.497,
-          "end": 3.94
+          "start": 3.337,
+          "end": 3.82
         },
         {
           "word": "box",
-          "start": 3.94,
-          "end": 4.533
+          "start": 3.82,
+          "end": 4.59
         },
         {
-          "word": "So",
-          "start": 4.533,
-          "end": 5.008
-        },
-        {
-          "word": "does",
-          "start": 5.008,
-          "end": 5.22
-        },
-        {
-          "word": "the",
-          "start": 5.22,
-          "end": 5.4
+          "word": "The",
+          "start": 4.59,
+          "end": 4.88
         },
         {
           "word": "AI",
-          "start": 5.4,
-          "end": 5.74
+          "start": 4.88,
+          "end": 5.18
         },
         {
           "word": "credits",
-          "start": 5.74,
-          "end": 6.24
+          "start": 5.18,
+          "end": 5.696
         },
         {
           "word": "icon",
-          "start": 6.24,
-          "end": 6.613
+          "start": 5.696,
+          "end": 6.147
         },
         {
-          "word": "by",
-          "start": 6.613,
-          "end": 6.74
+          "word": "there",
+          "start": 6.147,
+          "end": 6.56
         },
         {
-          "word": "the",
-          "start": 6.74,
-          "end": 6.865
+          "word": "opens",
+          "start": 6.56,
+          "end": 7.013
         },
         {
-          "word": "microphone",
-          "start": 6.865,
-          "end": 7.115
+          "word": "it",
+          "start": 7.013,
+          "end": 7.22
+        },
+        {
+          "word": "too",
+          "start": 7.22,
+          "end": 7.47
         }
       ],
       "voice": "gwU7DXdLrTvWCiUTPZG8"
@@ -54655,13 +54670,13 @@
     {
       "id": "ss.idris.02",
       "speaker": "Idris",
-      "text": "Set the mode to Interactive. If an agent picker shows, it should say Default agent, not the read-only explainer from Guildcrest.",
-      "duration": 9.007,
+      "text": "Set the mode to Interactive. If Guildcrest's explainer shows below the prompt box, select the X to go back to the default agent.",
+      "duration": 8.907,
       "files": {
         "webm": "ss.idris.02.webm",
         "m4a": "ss.idris.02.m4a"
       },
-      "hash": "23199029a754bbe3",
+      "hash": "5cf354ad8abf7c86",
       "words": [
         {
           "word": "Set",
@@ -54691,82 +54706,92 @@
         {
           "word": "If",
           "start": 2.614791,
-          "end": 2.844375
+          "end": 2.857125
         },
         {
-          "word": "an",
-          "start": 2.844375,
-          "end": 3.061208
-        },
-        {
-          "word": "agent",
-          "start": 3.061208,
-          "end": 3.418375
-        },
-        {
-          "word": "picker",
-          "start": 3.418375,
-          "end": 3.699
-        },
-        {
-          "word": "shows",
-          "start": 3.699,
-          "end": 4.298458
-        },
-        {
-          "word": "it",
-          "start": 4.298458,
-          "end": 4.426
-        },
-        {
-          "word": "should",
-          "start": 4.426,
-          "end": 4.591833
-        },
-        {
-          "word": "say",
-          "start": 4.591833,
-          "end": 4.808666
-        },
-        {
-          "word": "Default",
-          "start": 4.808666,
-          "end": 5.216833
-        },
-        {
-          "word": "agent",
-          "start": 5.216833,
-          "end": 5.905625
-        },
-        {
-          "word": "not",
-          "start": 5.905625,
-          "end": 6.096958
-        },
-        {
-          "word": "the",
-          "start": 6.096958,
-          "end": 6.186208
-        },
-        {
-          "word": "read-only",
-          "start": 6.186208,
-          "end": 6.619916
+          "word": "Guildcrest's",
+          "start": 2.857125,
+          "end": 3.431125
         },
         {
           "word": "explainer",
-          "start": 6.619916,
-          "end": 7.117333
+          "start": 3.431125,
+          "end": 3.941333
         },
         {
-          "word": "from",
-          "start": 7.117333,
-          "end": 7.385208
+          "word": "shows",
+          "start": 3.941333,
+          "end": 4.272958
         },
         {
-          "word": "Guildcrest",
-          "start": 7.385208,
-          "end": 7.635208
+          "word": "below",
+          "start": 4.272958,
+          "end": 4.515291
+        },
+        {
+          "word": "the",
+          "start": 4.515291,
+          "end": 4.668375
+        },
+        {
+          "word": "prompt",
+          "start": 4.668375,
+          "end": 4.96175
+        },
+        {
+          "word": "box",
+          "start": 4.96175,
+          "end": 5.535708
+        },
+        {
+          "word": "select",
+          "start": 5.535708,
+          "end": 5.905625
+        },
+        {
+          "word": "the",
+          "start": 5.905625,
+          "end": 6.045916
+        },
+        {
+          "word": "X",
+          "start": 6.045916,
+          "end": 6.313791
+        },
+        {
+          "word": "to",
+          "start": 6.313791,
+          "end": 6.454083
+        },
+        {
+          "word": "go",
+          "start": 6.454083,
+          "end": 6.645416
+        },
+        {
+          "word": "back",
+          "start": 6.645416,
+          "end": 6.86225
+        },
+        {
+          "word": "to",
+          "start": 6.86225,
+          "end": 6.989791
+        },
+        {
+          "word": "the",
+          "start": 6.989791,
+          "end": 7.104583
+        },
+        {
+          "word": "default",
+          "start": 7.104583,
+          "end": 7.51275
+        },
+        {
+          "word": "agent",
+          "start": 7.51275,
+          "end": 7.76275
         }
       ],
       "voice": "en-NG-AbeoNeural"
@@ -73543,13 +73568,13 @@
     {
       "id": "tw.greta.bell",
       "speaker": "Greta",
-      "text": "Save it. Then check the card, and read when it runs next.",
-      "duration": 5.608,
+      "text": "Save it. Then check the card, and select Daily to see when it runs.",
+      "duration": 6.107,
       "files": {
         "webm": "tw.greta.bell.webm",
         "m4a": "tw.greta.bell.m4a"
       },
-      "hash": "fca8fe4d301cc5b7",
+      "hash": "85f10e0635b99963",
       "words": [
         {
           "word": "Save",
@@ -73574,42 +73599,52 @@
         {
           "word": "the",
           "start": 2.25,
-          "end": 2.3625
+          "end": 2.35
         },
         {
           "word": "card",
-          "start": 2.3625,
-          "end": 3.1125
+          "start": 2.35,
+          "end": 3.1
         },
         {
           "word": "and",
-          "start": 3.1125,
-          "end": 3.3
+          "start": 3.1,
+          "end": 3.2375
         },
         {
-          "word": "read",
-          "start": 3.3,
-          "end": 3.575
+          "word": "select",
+          "start": 3.2375,
+          "end": 3.65
+        },
+        {
+          "word": "Daily",
+          "start": 3.65,
+          "end": 3.975
+        },
+        {
+          "word": "to",
+          "start": 3.975,
+          "end": 4.0875
+        },
+        {
+          "word": "see",
+          "start": 4.0875,
+          "end": 4.3625
         },
         {
           "word": "when",
-          "start": 3.575,
-          "end": 3.7375
+          "start": 4.3625,
+          "end": 4.525
         },
         {
           "word": "it",
-          "start": 3.7375,
-          "end": 3.875
+          "start": 4.525,
+          "end": 4.6625
         },
         {
           "word": "runs",
-          "start": 3.875,
-          "end": 4.1875
-        },
-        {
-          "word": "next",
-          "start": 4.1875,
-          "end": 4.4375
+          "start": 4.6625,
+          "end": 4.9125
         }
       ],
       "voice": "en-AU-ElsieNeural"
@@ -73686,13 +73721,13 @@
     {
       "id": "tw.greta.log",
       "speaker": "Greta",
-      "text": "Morning. Nobody pulled the lever. Look in Recent runs.",
-      "duration": 6.207,
+      "text": "Morning. Nobody pulled the lever. Look under Runs.",
+      "duration": 6.007,
       "files": {
         "webm": "tw.greta.log.webm",
         "m4a": "tw.greta.log.m4a"
       },
-      "hash": "2caed41f59bf8d53",
+      "hash": "a8100844a9d482c0",
       "words": [
         {
           "word": "Morning",
@@ -73722,22 +73757,17 @@
         {
           "word": "Look",
           "start": 3.8625,
-          "end": 4.175
+          "end": 4.1875
         },
         {
-          "word": "in",
-          "start": 4.175,
-          "end": 4.3625
+          "word": "under",
+          "start": 4.1875,
+          "end": 4.5
         },
         {
-          "word": "Recent",
-          "start": 4.3625,
-          "end": 4.7875
-        },
-        {
-          "word": "runs",
-          "start": 4.7875,
-          "end": 5.0375
+          "word": "Runs",
+          "start": 4.5,
+          "end": 4.75
         }
       ],
       "voice": "en-AU-ElsieNeural"
@@ -78572,33 +78602,252 @@
       "id": "b4.juno.sails",
       "speaker": "Juno",
       "text": "Sails off the bow, Captain! The lead ship’s name board says Confident Guess.",
-      "duration": 5.76,
-      "words": [],
-      "pending": true
+      "duration": 6.408,
+      "files": {
+        "webm": "b4.juno.sails.webm",
+        "m4a": "b4.juno.sails.m4a"
+      },
+      "hash": "5dbdc68b387b9bf6",
+      "words": [
+        {
+          "word": "Sails",
+          "start": 0,
+          "end": 0.36
+        },
+        {
+          "word": "off",
+          "start": 0.36,
+          "end": 0.5
+        },
+        {
+          "word": "the",
+          "start": 0.5,
+          "end": 0.64
+        },
+        {
+          "word": "bow",
+          "start": 0.64,
+          "end": 1.195
+        },
+        {
+          "word": "Captain",
+          "start": 1.195,
+          "end": 1.82
+        },
+        {
+          "word": "The",
+          "start": 1.82,
+          "end": 2.784
+        },
+        {
+          "word": "lead",
+          "start": 2.784,
+          "end": 3.088
+        },
+        {
+          "word": "ship’s",
+          "start": 3.088,
+          "end": 3.424
+        },
+        {
+          "word": "name",
+          "start": 3.424,
+          "end": 3.733
+        },
+        {
+          "word": "board",
+          "start": 3.733,
+          "end": 4.08
+        },
+        {
+          "word": "says",
+          "start": 4.08,
+          "end": 4.544
+        },
+        {
+          "word": "Confident",
+          "start": 4.544,
+          "end": 5.547
+        },
+        {
+          "word": "Guess",
+          "start": 5.547,
+          "end": 5.797
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
     },
     {
       "id": "b4.wingman.wave2",
       "speaker": "Wingman",
       "text": "First Take! They never look back at their own work.",
-      "duration": 4.8,
-      "words": [],
-      "pending": true
+      "duration": 3.307,
+      "files": {
+        "webm": "b4.wingman.wave2.webm",
+        "m4a": "b4.wingman.wave2.m4a"
+      },
+      "hash": "746f811875e84b68",
+      "words": [
+        {
+          "word": "First",
+          "start": 0,
+          "end": 0.32
+        },
+        {
+          "word": "Take",
+          "start": 0.32,
+          "end": 0.848
+        },
+        {
+          "word": "They",
+          "start": 0.848,
+          "end": 1.413
+        },
+        {
+          "word": "never",
+          "start": 1.413,
+          "end": 1.728
+        },
+        {
+          "word": "look",
+          "start": 1.728,
+          "end": 1.968
+        },
+        {
+          "word": "back",
+          "start": 1.968,
+          "end": 2.213
+        },
+        {
+          "word": "at",
+          "start": 2.213,
+          "end": 2.347
+        },
+        {
+          "word": "their",
+          "start": 2.347,
+          "end": 2.52
+        },
+        {
+          "word": "own",
+          "start": 2.52,
+          "end": 2.736
+        },
+        {
+          "word": "work",
+          "start": 2.736,
+          "end": 2.986
+        }
+      ],
+      "voice": "tfsEebr1nWcNraaptkk3"
     },
     {
       "id": "b4.wingman.wave3",
       "speaker": "Wingman",
       "text": "Unchecked! Nobody read their checks.",
-      "duration": 3.2,
-      "words": [],
-      "pending": true
+      "duration": 3.207,
+      "files": {
+        "webm": "b4.wingman.wave3.webm",
+        "m4a": "b4.wingman.wave3.m4a"
+      },
+      "hash": "8d3b42bc8017836c",
+      "words": [
+        {
+          "word": "Unchecked",
+          "start": 0,
+          "end": 1.006
+        },
+        {
+          "word": "Nobody",
+          "start": 1.006,
+          "end": 1.808
+        },
+        {
+          "word": "read",
+          "start": 1.808,
+          "end": 2.04
+        },
+        {
+          "word": "their",
+          "start": 2.04,
+          "end": 2.32
+        },
+        {
+          "word": "checks",
+          "start": 2.32,
+          "end": 2.57
+        }
+      ],
+      "voice": "tfsEebr1nWcNraaptkk3"
     },
     {
       "id": "b4.juno.won",
       "speaker": "Juno",
       "text": "Three habits sank, and the evidence held. Guildcrest lies ahead, Captain.",
-      "duration": 5.12,
-      "words": [],
-      "pending": true
+      "duration": 5.508,
+      "files": {
+        "webm": "b4.juno.won.webm",
+        "m4a": "b4.juno.won.m4a"
+      },
+      "hash": "64b21442fb08b094",
+      "words": [
+        {
+          "word": "Three",
+          "start": 0,
+          "end": 0.309
+        },
+        {
+          "word": "habits",
+          "start": 0.309,
+          "end": 0.8
+        },
+        {
+          "word": "sank",
+          "start": 0.8,
+          "end": 1.46
+        },
+        {
+          "word": "and",
+          "start": 1.46,
+          "end": 1.54
+        },
+        {
+          "word": "the",
+          "start": 1.54,
+          "end": 1.671
+        },
+        {
+          "word": "evidence",
+          "start": 1.671,
+          "end": 2.32
+        },
+        {
+          "word": "held",
+          "start": 2.32,
+          "end": 2.987
+        },
+        {
+          "word": "Guildcrest",
+          "start": 2.987,
+          "end": 4.368
+        },
+        {
+          "word": "lies",
+          "start": 4.368,
+          "end": 4.613
+        },
+        {
+          "word": "ahead",
+          "start": 4.613,
+          "end": 5.105
+        },
+        {
+          "word": "Captain",
+          "start": 5.105,
+          "end": 5.355
+        }
+      ],
+      "voice": "XEQBC9sleaE3f5ff82UR"
     }
   ]
 }

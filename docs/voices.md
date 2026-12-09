@@ -113,9 +113,8 @@ its lines again (`--only=<Speaker>`), then `npm run voice:lipsync` for its mouth
 Rory, Seren and Moira speak with Azure voices until the credits reset (2026-11-10). To move one to its planned
 voice, set `"tts": "elevenlabs"` and its `voice` in `cast.json` (drop `prosody` and `fallbackVoice`), then make
 its lines again: `npx tsx tools/voice/generate.ts --course copilot-app --only=Ewan` and
-`npm run voice:lipsync -- --course copilot-app`. Battle 4's four lines (`b4.*`, Juno and Wingman) are
-`"pending": true` for the same reason: voice them, drop `pending`, and hook them in `course.json`
-(`hooks.battles["passage-keelhaven-guildcrest"]`: `waves[].line`, `wonLine`) and Chapter 03's `voiced`.
+`npm run voice:lipsync -- --course copilot-app`. Battle 4's four lines (`b4.*`, Juno and Wingman) were
+`"pending": true` for the same reason; they were voiced on 2026-12-09.
 
 ElevenLabs Voice Library voices can be removed by their owners. With a notice period, you can use the voice until
 the period ends. Audio that you already made continues to work.

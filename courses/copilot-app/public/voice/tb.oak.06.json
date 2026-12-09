@@ -1,97 +1,92 @@
 {
   "id": "tb.oak.06",
   "speaker": "Oak",
-  "text": "Base branch sets the bough a new worktree grows from. And Create from always gets a new worktree.",
+  "text": "Branch sets the bough a new worktree grows from. And Create from always gets a new worktree.",
   "words": [
     {
-      "word": "Base",
+      "word": "Branch",
       "start": 0,
-      "end": 0.4
-    },
-    {
-      "word": "branch",
-      "start": 0.4,
-      "end": 0.96
+      "end": 0.448
     },
     {
       "word": "sets",
-      "start": 0.96,
-      "end": 1.32
+      "start": 0.448,
+      "end": 0.66
     },
     {
       "word": "the",
-      "start": 1.32,
-      "end": 1.48
+      "start": 0.66,
+      "end": 0.8
     },
     {
       "word": "bough",
-      "start": 1.48,
-      "end": 1.84
+      "start": 0.8,
+      "end": 1.08
     },
     {
       "word": "a",
-      "start": 1.84,
-      "end": 1.98
+      "start": 1.08,
+      "end": 1.18
     },
     {
       "word": "new",
-      "start": 1.98,
-      "end": 2.224
+      "start": 1.18,
+      "end": 1.424
     },
     {
       "word": "worktree",
-      "start": 2.224,
-      "end": 2.707
+      "start": 1.424,
+      "end": 1.907
     },
     {
       "word": "grows",
-      "start": 2.707,
-      "end": 3.088
+      "start": 1.907,
+      "end": 2.288
     },
     {
       "word": "from",
-      "start": 3.088,
-      "end": 3.58
+      "start": 2.288,
+      "end": 2.74
     },
     {
       "word": "And",
-      "start": 3.58,
-      "end": 4.297
+      "start": 2.74,
+      "end": 3.337
     },
     {
       "word": "Create",
-      "start": 4.297,
-      "end": 4.688
+      "start": 3.337,
+      "end": 3.728
     },
     {
       "word": "from",
-      "start": 4.688,
-      "end": 4.971
+      "start": 3.728,
+      "end": 4
     },
     {
       "word": "always",
-      "start": 4.971,
-      "end": 5.568
+      "start": 4,
+      "end": 4.528
     },
     {
       "word": "gets",
-      "start": 5.568,
-      "end": 5.8
+      "start": 4.528,
+      "end": 4.76
     },
     {
       "word": "a",
-      "start": 5.8,
-      "end": 5.9
+      "start": 4.76,
+      "end": 4.86
     },
     {
       "word": "new",
-      "start": 5.9,
-      "end": 6.144
+      "start": 4.86,
+      "end": 5.104
     },
     {
       "word": "worktree",
-      "start": 6.144,
-      "end": 6.394
+      "start": 5.104,
+      "end": 5.354
     }
   ]
 }

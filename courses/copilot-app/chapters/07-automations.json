@@ -30,34 +30,34 @@
     {
       "id": "ch07/app-new-automation",
       "src": "course/ch07/app-new-automation.webp",
-      "hash": "069b603c030c",
+      "hash": "9e23a1ef7e87",
       "width": 1920,
       "height": 1080,
-      "alt": "New automation form with the Manual trigger, Run in the cloud off, the course repository, Current checkout, and the Create and run option open"
+      "alt": "Manual automation form with the Manual trigger, Run in the cloud off, the course repository, and Current checkout"
     },
     {
       "id": "ch07/app-automation-schedule",
       "src": "course/ch07/app-automation-schedule.webp",
-      "hash": "b53090f477a9",
+      "hash": "6e3c6b01e519",
       "width": 1920,
       "height": 1080,
-      "alt": "Automation details for the PR review readiness report showing Daily at 8:00 AM and its Next run time"
+      "alt": "The PR review readiness report showing a Daily schedule at 8:00 AM"
     },
     {
       "id": "ch07/app-automation-new-triggers",
       "src": "course/ch07/app-automation-new-triggers.webp",
-      "hash": "135ca18ddbb8",
+      "hash": "899e38a8b91e",
       "width": 1920,
       "height": 1080,
-      "alt": "Trigger menu in the new-automation form, showing Manual, Hourly, Daily (selected), Weekly, CRON, Issue, Automation failed, Automation completed, Code scanning alert, Dependabot alert, and Discussion comment"
+      "alt": "Trigger menu in the new-automation form, showing Manual, Hourly, Daily (selected), Weekly, CRON, Issue, Automation failed, Automation completed, Code scanning alert, Dependabot alert, Discussion comment, Discussion opened, Discussion updated, Pull request, and Secret scanning alert"
     },
     {
       "id": "ch07/app-automation-new-triggers-scrolled",
       "src": "course/ch07/app-automation-new-triggers-scrolled.webp",
-      "hash": "0e8a9bbfd3b8",
+      "hash": "2d1b7bf7e45e",
       "width": 1920,
       "height": 1080,
-      "alt": "Trigger menu scrolled to the end, showing Automation failed through Workflow, including Pull request, Secret scanning alert, and Sub issue added"
+      "alt": "Trigger menu showing all schedule and event choices, with Daily selected and Workflow focused"
     },
     {
       "id": "ch07/local-vs-cloud-automations",
@@ -70,9 +70,9 @@
     {
       "id": "ch07/app-automation-cloud-tools",
       "src": "course/ch07/app-automation-cloud-tools.webp",
-      "hash": "52511d91fad9",
-      "width": 1920,
-      "height": 1080,
+      "hash": "9e6258388de7",
+      "width": 690,
+      "height": 930,
       "alt": "Cloud automation form with the Tools list open above the Tools button. In the Pull Requests group, Read PR, List PRs, and Search PRs are checked, and the button reads 3 tools selected"
     }
   ],
@@ -273,7 +273,7 @@
         },
         {
           "id": "issues",
-          "text": "Open **Automations** and look under **Recent runs**",
+          "text": "Open **Automations** and look under **Runs**",
           "feedback": "Nothing has run yet. Look in the **Pull requests** view."
         },
         {
@@ -373,7 +373,7 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "event-triggers",
-        "hash": "7ffdcb04e9e2"
+        "hash": "9359f69925ab"
       }
     },
     {
@@ -495,50 +495,55 @@
       "id": "H7.1",
       "type": "hotspot",
       "image": "ch07/app-new-automation",
-      "mask": [],
-      "prompt": "The form is filled in: the name, the **Manual** trigger, the prompt, your repository, and **Current checkout**. Which control saves the automation and starts a run right away?",
+      "mask": [
+        [0.727083, 0.87963, 0.039062, 0.005556],
+        [0.727083, 0.940741, 0.039062, 0.005556],
+        [0.727604, 0.885185, 0.004167, 0.055556],
+        [0.759896, 0.87963, 0.00625, 0.066667]
+      ],
+      "prompt": "The form is filled in: the **Manual** trigger, the instructions, your repository, and **Current checkout**. You want to save it and start a run right away. Which control do you select first?",
       "targets": [
         {
           "id": "createRun",
-          "rect": [0.534375, 0.771296, 0.180729, 0.087963],
-          "label": "Create and run",
+          "rect": [0.73125, 0.886111, 0.029167, 0.053704],
+          "label": "The arrow next to Create",
           "correct": true
         },
         {
           "id": "create",
-          "rect": [0.646875, 0.87037, 0.045833, 0.038889],
+          "rect": [0.676042, 0.888889, 0.052083, 0.049074],
           "label": "Create",
           "feedback": "That saves it without a run. Select the arrow next to **Create**, then **Create and run**."
         },
         {
           "id": "cloud",
-          "rect": [0.6875, 0.365741, 0.030208, 0.026852],
+          "rect": [0.714583, 0.285185, 0.036458, 0.033333],
           "label": "Run in the cloud",
           "feedback": "Keep that off, so the automation runs locally."
         },
         {
           "id": "trigger",
-          "rect": [0.283333, 0.288889, 0.127083, 0.040741],
+          "rect": [0.240104, 0.194444, 0.152083, 0.048148],
           "label": "Trigger",
           "feedback": "That’s set to **Manual** already. A manual automation runs only when you start it."
         }
       ],
       "explain": {
-        "correct": "Right. Select the arrow next to **Create**, then select **Create and run**. The automation appears under **Your automations** with the **Manual** trigger, and the run appears under **Recent runs**.",
-        "wrong": "Look at the menu that is open over the **Create** button."
+        "correct": "Right. Select the arrow next to **Create**, then select **Create and run**. The automation appears under **Automations** with the **Manual** trigger, and the run appears under **Runs**.",
+        "wrong": "**Create** alone saves it without a run. Look right beside it."
       },
       "hints": [
         "Save it and test it in one step.",
-        "It’s in the menu beside **Create**.",
-        "Select **Create and run**."
+        "**Create and run** is in a menu beside **Create**.",
+        "Select the arrow next to **Create**."
       ],
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f",
+        "hash": "58babea9f45b",
         "image": {
           "src": "course/ch07/app-new-automation.webp",
-          "hash": "069b603c030c"
+          "hash": "9e23a1ef7e87"
         }
       }
     },
@@ -546,50 +551,56 @@
       "id": "H7.2",
       "type": "hotspot",
       "image": "ch07/app-automation-schedule",
-      "mask": [],
-      "prompt": "You saved the automation with the **Daily** trigger. Where do you read when it runs next?",
+      "mask": [
+        [0.263021, 0.255556, 0.092708, 0.037963],
+        [0.260937, 0.207407, 0.053646, 0.005556],
+        [0.260937, 0.25, 0.053646, 0.005556],
+        [0.260937, 0.207407, 0.003125, 0.048148],
+        [0.311458, 0.207407, 0.003125, 0.048148]
+      ],
+      "prompt": "You saved the automation with the **Daily** trigger, and you’ve opened it. Where do you check the scheduled time?",
       "targets": [
         {
-          "id": "next",
-          "rect": [0.285417, 0.181481, 0.235417, 0.033333],
-          "label": "Next run",
+          "id": "daily",
+          "rect": [0.261979, 0.209259, 0.052083, 0.044444],
+          "label": "Daily",
           "correct": true
         },
         {
           "id": "runs",
-          "rect": [0.285417, 0.217593, 0.235417, 0.033333],
+          "rect": [0.263021, 0.496296, 0.25, 0.059259],
           "label": "Runs",
-          "feedback": "That counts the runs so far. This image shows a saved schedule before its first run."
+          "feedback": "That’s where the results of each run appear. This image shows a saved schedule before its first run."
         },
         {
           "id": "run",
-          "rect": [0.901042, 0.011111, 0.089583, 0.033333],
+          "rect": [0.886458, 0.012037, 0.107292, 0.043519],
           "label": "Run automation",
-          "feedback": "That starts a run now. A scheduled run appears without you selecting **Run**."
+          "feedback": "That starts a run now. A scheduled run appears without you selecting **Run automation**."
         },
         {
           "id": "edit",
-          "rect": [0.836458, 0.011111, 0.040625, 0.033333],
+          "rect": [0.80625, 0.012037, 0.05, 0.043519],
           "label": "Edit",
           "feedback": "That opens the form, to change the trigger or the prompt."
         }
       ],
       "explain": {
-        "correct": "Right. Open the automation and select its name at the top. **Automation details** shows the **Schedule** and the **Next run** time.",
-        "wrong": "The details open under the automation’s name. One row says when."
+        "correct": "Right. Open the automation and select **Daily** to check the scheduled time. The next morning, check **Runs** and confirm a new run completed.",
+        "wrong": "The trigger is shown under the automation’s name. Select it."
       },
       "hints": [
-        "Look in **Automation details**.",
-        "Under **Schedule** and **Repository**.",
-        "The **Next run** row."
+        "The trigger itself tells you.",
+        "Under the automation’s name and repository.",
+        "Select **Daily**."
       ],
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-schedule-the-review-readiness-report",
-        "hash": "3fc0f26b2de5",
+        "hash": "a199648987ec",
         "image": {
           "src": "course/ch07/app-automation-schedule.webp",
-          "hash": "b53090f477a9"
+          "hash": "6e3c6b01e519"
         }
       }
     },
@@ -598,29 +609,29 @@
       "type": "hotspot",
       "image": "ch07/app-automation-cloud-tools",
       "mask": [],
-      "prompt": "A cloud automation for the same read-only report. The prompt says not to merge anything. Which tool stays unchecked?",
+      "prompt": "A cloud automation for the same read-only report. The prompt says not to change anything on GitHub. Which of these tools would open a pull request, so it stays unchecked?",
       "targets": [
         {
-          "id": "merge",
-          "rect": [0.2875, 0.421296, 0.260417, 0.036111],
-          "label": "Merge PR",
+          "id": "create",
+          "rect": [0.057971, 0.635484, 0.875362, 0.054839],
+          "label": "Create PR",
           "correct": true
         },
         {
           "id": "read",
-          "rect": [0.2875, 0.132407, 0.260417, 0.037037],
+          "rect": [0.057971, 0.348387, 0.875362, 0.054839],
           "label": "Read PR",
           "feedback": "That’s a read-only pull request tool. The report needs it."
         },
         {
           "id": "list",
-          "rect": [0.2875, 0.174074, 0.260417, 0.036111],
+          "rect": [0.057971, 0.521505, 0.875362, 0.054839],
           "label": "List PRs",
           "feedback": "That’s a read-only pull request tool. The report needs it."
         },
         {
           "id": "search",
-          "rect": [0.2875, 0.214815, 0.260417, 0.037037],
+          "rect": [0.057971, 0.578495, 0.875362, 0.054839],
           "label": "Search PRs",
           "feedback": "That’s a read-only pull request tool. It is checked in the course’s image."
         }
@@ -632,7 +643,7 @@
       "hints": [
         "Each selected tool grants a capability.",
         "Which one writes?",
-        "**Merge PR** stays unchecked."
+        "**Create PR** stays unchecked."
       ],
       "source": {
         "chapter": "07-automations",
@@ -640,7 +651,7 @@
         "hash": "25cad27151a9",
         "image": {
           "src": "course/ch07/app-automation-cloud-tools.webp",
-          "hash": "52511d91fad9"
+          "hash": "9e6258388de7"
         }
       }
     },
@@ -793,7 +804,7 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-schedule-the-review-readiness-report",
-        "hash": "3fc0f26b2de5"
+        "hash": "a199648987ec"
       }
     },
     {
@@ -1017,11 +1028,11 @@
       "id": "pg7.create",
       "title": "A manual review readiness report",
       "image": "ch07/app-new-automation",
-      "caption": "Open **Automations** and select **New automation**. Name it `PR review readiness report`. Change the **Trigger** from **Daily** to **Manual**, and make sure **Run in the cloud** is off. Paste the prompt, use **Select repository** to choose your fork, and select **Current checkout** in the **Workspace** picker. Select the arrow next to **Create**, then **Create and run**.",
+      "caption": "Open **Automations**, select **New automation**, then **Create manually**. Name it `PR review readiness report`. Change the **Trigger** from **Daily** to **Manual**, and make sure **Run in the cloud** is off. Paste the prompt into **Instructions for each run**, use **Select repository** to choose your fork, and select **Current checkout** in the **Workspace** picker. Select the arrow next to **Create**, then **Create and run**.",
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f"
+        "hash": "58babea9f45b"
       }
     },
     {
@@ -1031,7 +1042,7 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f"
+        "hash": "58babea9f45b"
       }
     },
     {
@@ -1041,18 +1052,18 @@
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-create-a-manual-review-readiness-report",
-        "hash": "c77f03fd8c5f"
+        "hash": "58babea9f45b"
       }
     },
     {
       "id": "pg7.schedule",
       "title": "Put it on the clock",
       "image": "ch07/app-automation-schedule",
-      "caption": "Select the automation, then **Edit**. Change the **Trigger** from **Manual** to **Daily**. In **Hours**, select a time before your workday starts, for example **08:00**, and clear any other selected hours, including the default **09:00**. Keep **Minute** at **:00**. Select **Save automation**. The card shows the **Daily** trigger, and **Automation details** shows the **Schedule** and the **Next run** time.",
+      "caption": "Select the automation, then **Edit**. Change the **Trigger** from **Manual** to **Daily**. In **Hours**, select a time before your workday starts, for example **08:00**, and clear any other selected hours, including the default **09:00**. Keep **Minute** at **:00**. Select **Save automation**. The card shows the **Daily** trigger. Open the automation and select **Daily** to check the scheduled time.",
       "source": {
         "chapter": "07-automations",
         "anchor": "exercise-schedule-the-review-readiness-report",
-        "hash": "3fc0f26b2de5"
+        "hash": "a199648987ec"
       }
     },
     {
@@ -1069,11 +1080,11 @@
       "id": "pg7.events",
       "title": "Event triggers",
       "image": "ch07/app-automation-new-triggers",
-      "caption": "Schedules run on the clock. Event triggers run in response to something happening in the repository: **Issue**, **Automation failed**, **Automation completed**, **Code scanning alert**, **Dependabot alert**, **Discussion comment**, **Discussion opened**, **Discussion updated**, **Pull request**, **Secret scanning alert**, **Sub issue added**, and **Workflow**. The menu is longer than its window, so scroll it to see every choice.",
+      "caption": "Schedules run on the clock. Event triggers run in response to something happening in the repository: **Issue**, **Automation failed**, **Automation completed**, **Code scanning alert**, **Dependabot alert**, **Discussion comment**, **Discussion opened**, **Discussion updated**, **Pull request**, **Secret scanning alert**, **Sub issue added**, and **Workflow**. Depending on your window size, you may need to scroll the menu to see every choice.",
       "source": {
         "chapter": "07-automations",
         "anchor": "event-triggers",
-        "hash": "7ffdcb04e9e2"
+        "hash": "9359f69925ab"
       }
     },
     {
@@ -1323,97 +1334,97 @@
     "tw.ansel.01": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.02": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.03": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.drum": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.gear": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.switch": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.desk": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.pull": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.log": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.ansel.04": {
       "chapter": "07-automations",
       "anchor": "exercise-create-a-manual-review-readiness-report",
-      "hash": "c77f03fd8c5f"
+      "hash": "58babea9f45b"
     },
     "tw.greta.01": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.02": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.03": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.gear": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.ring": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.pegs": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.bell": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.tide": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.log": {
       "chapter": "07-automations",
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "tw.greta.04": {
       "chapter": "07-automations",
@@ -1423,12 +1434,12 @@
     "tw.nerys.01": {
       "chapter": "07-automations",
       "anchor": "event-triggers",
-      "hash": "7ffdcb04e9e2"
+      "hash": "9359f69925ab"
     },
     "tw.nerys.02": {
       "chapter": "07-automations",
       "anchor": "event-triggers",
-      "hash": "7ffdcb04e9e2"
+      "hash": "9359f69925ab"
     },
     "tw.nerys.03": {
       "chapter": "07-automations",

@@ -191,7 +191,8 @@ export interface SetupFormCopy {
 }
 
 export interface SetupCopy {
-  os: SetupFormCopy & { shortcut: string; note: string };
+  /** `shortcut`: a course shortcut that differs by computer, shown with the player's keys (none: not shown). */
+  os: SetupFormCopy & { shortcut?: string; note: string };
   issue: SetupFormCopy;
   branch: SetupFormCopy & {
     /** The field's placeholder: what a session's working branch looks like. */

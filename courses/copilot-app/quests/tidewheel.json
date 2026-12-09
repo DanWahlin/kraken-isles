@@ -380,20 +380,20 @@
     "gearReview": "Review path",
     "bountyBoard": "Pull requests · Authored by me",
     "worksSign": "The Wheel Works",
-    "drumPlate": "Prompt",
+    "drumPlate": "Instructions for each run",
     "toolsPlate": "The least access needed",
     "gearPlate": "Trigger",
     "switchPlate": "Run in the cloud",
     "deskPlate": "Repository · Workspace",
     "leverPlate": "Create and run",
-    "logPlate": "Recent runs",
+    "logPlate": "Runs",
     "clockDeskPlate": "Edit",
     "dayGearPlate": "Daily",
     "pegsPlate": "Hours",
     "ringPlate": "08:00",
     "saveBellPlate": "Save automation",
     "tidePlate": "Awake",
-    "morningLogPlate": "Next run",
+    "morningLogPlate": "Runs",
     "bellArchSign": "Event triggers",
     "bellIssue": "Issue",
     "bellFailed": "Automation failed",
@@ -559,7 +559,7 @@
       },
       {
         "show": "ch07/app-new-automation",
-        "caption": "The new automation form: a name, the **Manual** trigger, **Run in the cloud** off, the prompt, the repository, and **Current checkout**."
+        "caption": "The manual automation form: the **Manual** trigger, **Run in the cloud** off, the prompt in **Instructions for each run**, the repository, and **Current checkout**."
       },
       {
         "say": "tw.ansel.03"
@@ -651,7 +651,7 @@
       },
       {
         "show": "ch07/app-automation-schedule",
-        "caption": "**Automation details**: the **Schedule**, and the **Next run** time."
+        "caption": "The saved schedule: select **Daily** to check the scheduled time."
       },
       {
         "hide": true
@@ -693,7 +693,7 @@
       },
       {
         "show": "ch07/app-automation-new-triggers",
-        "caption": "The Trigger menu: the schedules first, then the event triggers. Scroll it to see every choice."
+        "caption": "The Trigger menu: the schedules first, then the event triggers. Depending on your window size, you may need to scroll it to see every choice."
       },
       {
         "hide": true

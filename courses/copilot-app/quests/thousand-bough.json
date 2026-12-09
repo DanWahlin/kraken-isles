@@ -41,10 +41,10 @@
       "task": "Choose where a session runs",
       "steps": {
         "start": "Climb the Great Stair to Oak at the Three Landings.",
-        "done": "New worktree is the safe default, so switch back to it. Base branch sets where it starts. Create from always makes a new worktree."
+        "done": "New worktree is the safe default, so make sure it’s on. Branch sets where it starts. Create from always makes a new worktree."
       },
       "link": {
-        "label": "Switch back to New worktree in the app ↗",
+        "label": "Turn New worktree on in the app ↗",
         "url": "https://github.com/github/copilot-app-for-beginners/blob/main/02-sessions-worktrees-context/README.md#where-a-session-runs"
       }
     },
@@ -569,7 +569,7 @@
       },
       {
         "show": "ch02/app-where-sessions-run",
-        "caption": "The workspace selector, below the prompt box: **Where to work**."
+        "caption": "Below the prompt box, the workspace control opens **Where to work**."
       },
       {
         "say": "tb.oak.02"
@@ -672,7 +672,7 @@
     "fen.solved": [
       {
         "show": "ch02/app-where-sessions-run",
-        "caption": "In the app: **+**, then **New worktree** in the workspace selector. The app makes the folder and branch."
+        "caption": "In the app: **+**, then turn **New worktree** on in **Where to work**. The app makes the folder and branch."
       },
       {
         "say": "tb.fen.app"

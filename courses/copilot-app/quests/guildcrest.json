@@ -681,7 +681,7 @@
         "say": "gc.fergus.05"
       },
       {
-        "term": "agent-picker"
+        "term": "default-agent"
       },
       {
         "show": "ch04/app-custom-agent-picker",
@@ -827,7 +827,7 @@
     "ewan": "The chained library (gc-chains): the page says \"review without carving\", and the apprentice still holds the chisel. K4.5 is the course's IMPORTANT note (04 · core-concepts).",
     "fergus": "Hiring specialists, K4.6, the agent pages. Q4.7 starts; talk to Fergus again in the yard (fergus.belt).",
     "fergus.belt": "The Journeyman's Toolbelt (puzzles/toolbelt.json): the belt step, and the lap opens (gc-belt). The lap's end plays fergus.belt.solved.",
-    "fergus.belt.solved": "The lap's close: Rory's line, the agent picker spyglass (H4.2), the explainer pages, both cards (A4.4, A4.5), and chest C4.3 in the yard opens.",
+    "fergus.belt.solved": "The lap's close: Rory's line, the /agent spyglass (H4.2), the explainer pages, both cards (A4.4, A4.5), and chest C4.3 in the yard opens.",
     "seren": "Leaving the Trial ends the script; next time Seren skips her introduction (seren.retry). The reflection comes before the Seal.",
     "trial.passed": "The Seal: gc-seal rings the bell three times, the swifts burst from the belfry, and the guild banners unfurl along the ridge (§4.5).",
     "seren.assignment": "Optional, after the Seal: the assignment card goes quietly, and Seren asks when you're back.",

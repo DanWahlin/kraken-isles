@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// The memory gate (PLAN §12.7, §13.3): plays Anchorage → Port Meridian → Thousand-Bough → Anchorage by
-// chart travel, twice, on each tier and backend, and reads the GPU memory three tracks
-// (`renderer.info.memory`, made honest by engine/memory-ledger.ts) and the JS heap after a forced GC
-// at every stop. Fails if, back at Anchorage, memory is more than a small margin over the first visit
-// (the heap's is a share or an absolute floor, whichever is more: budgets.json `margin.heapFloorMB`),
+// The memory gate (PLAN §12.7, §13.3): plays Anchorage → every streamed island in voyage order (Port
+// Meridian to Tidewheel Caldera, tools/lib/islands.json) → Anchorage by chart travel, twice, on each tier
+// and backend, and reads the GPU memory three tracks (`renderer.info.memory`, made honest by
+// engine/memory-ledger.ts) and the JS heap after a forced GC at every stop. Fails if, back at Anchorage,
+// memory is more than a small margin over the first visit (the heap's is a share or an absolute floor,
+// whichever is more: budgets.json `margin.heapFloorMB`),
 // if it keeps rising from one round trip to the next (a leak), if any stop is over its tier's ceiling
 // (tools/budgets.json `memory`), or on a page error, a WebGPU validation error or a hitch. Then it
 // sails to Port Meridian, waits for Anchorage to go dormant, quits to the title and starts a new

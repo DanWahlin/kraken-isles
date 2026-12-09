@@ -287,6 +287,19 @@ jobs:
             echo "_Not automated yet: step 5 (drafted fixes by the coding agent) and step 7 (music and asset sources)._"
           } > "$RUNNER_TEMP/pr-body.md"
 
+          # GitHub refuses a PR body over 65,536 characters (a big course change lists hundreds of
+          # entries): keep the start and point to the run's artifact, which has the full reports.
+          limit=60000
+          if [ "$(wc -m < "$RUNNER_TEMP/pr-body.md")" -gt "$limit" ]; then
+            {
+              head -c "$limit" "$RUNNER_TEMP/pr-body.md" | sed '$d'
+              echo
+              echo
+              echo "_The rest is cut to fit GitHub's limit on a pull request's description. The full drift report and content check are \`report.md\` and \`content.md\` in the \`course-drift-$COURSE\` artifact of [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)._"
+            } > "$RUNNER_TEMP/pr-body-cut.md"
+            mv "$RUNNER_TEMP/pr-body-cut.md" "$RUNNER_TEMP/pr-body.md"
+          fi
+
           labels=()
           if [ "$AFFECTED" = "true" ] || [ "$CONTENT_BROKEN" != "false" ] || [ "$VERIFY_OK" != "true" ]; then
             gh label create needs-content-review --color D93F0B \

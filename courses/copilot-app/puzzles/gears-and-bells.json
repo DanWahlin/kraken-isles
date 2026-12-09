@@ -5,7 +5,7 @@
   "chapter": "07-automations",
   "quest": "Q7.5",
   "circuit": "clock",
-  "$comment": "Gears & Bells in the Clock Court (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the clock desk (Edit), the day gear (Manual to Daily), the ring’s crank (Hours: 08:00; the dial), the peg board (clear the other hours; Minute :00, read from a log with a report at each selected hour), the save bell (Save automation; the card and Automation details), the tide gauge (a local run needs the computer awake, read from a log with a missed morning) and the morning log (Recent runs; tighten a noisy prompt). The places, lamps and the Lighthouse’s clock ring are the game’s; every word is this file’s. The logs are samples (Greta’s old clock), not the player’s runs.",
+  "$comment": "Gears & Bells in the Clock Court (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the clock desk (Edit), the day gear (Manual to Daily), the ring’s crank (Hours: 08:00; the dial), the peg board (clear the other hours; Minute :00, read from a log with a report at each selected hour), the save bell (Save automation; the card, and Daily for the scheduled time), the tide gauge (a local run needs the computer awake, read from a log with a missed morning) and the morning log (Runs; tighten a noisy prompt). The places, lamps and the Lighthouse’s clock ring are the game’s; every word is this file’s. The logs are samples (Greta’s old clock), not the player’s runs.",
   "places": {
     "desk": {
       "acts": "desk",
@@ -34,7 +34,7 @@
     "bell": {
       "acts": "bell",
       "name": "The save bell",
-      "means": "**Save automation**, then **Automation details**",
+      "means": "**Save automation**, then **Daily** for the scheduled time",
       "cite": "ex2"
     },
     "tide": {
@@ -46,7 +46,7 @@
     "log": {
       "acts": "log",
       "name": "The morning log",
-      "means": "**Recent runs**, the next morning",
+      "means": "**Runs**, the next morning",
       "cite": "ex2"
     }
   },
@@ -74,7 +74,7 @@
   "cites": {
     "ex2": {
       "anchor": "exercise-schedule-the-review-readiness-report",
-      "hash": "3fc0f26b2de5"
+      "hash": "a199648987ec"
     },
     "why": {
       "anchor": "why-schedule-instead-of-running-manually",
@@ -125,8 +125,8 @@
             },
             {
               "id": "run",
-              "text": "Select **Run** every morning myself",
-              "reason": "A scheduled run appears without you selecting **Run**.",
+              "text": "Select **Run automation** every morning myself",
+              "reason": "A scheduled run appears without you selecting **Run automation**.",
               "backTo": "desk",
               "cite": "ex2"
             }
@@ -262,34 +262,34 @@
           "title": "Save it, and check",
           "line": "tw.greta.bell",
           "image": "ch07/app-automation-schedule",
-          "caption": "**Automation details**, after the schedule is saved.",
+          "caption": "The saved schedule: **Daily**, at 8:00 AM.",
           "prompt": "You select **Save automation**. How do you confirm the schedule?",
           "options": [
             {
               "id": "details",
-              "text": "The card shows the **Daily** trigger. Open the automation and select its name: **Automation details** shows the **Schedule** and the **Next run** time",
+              "text": "The card shows the **Daily** trigger. Open the automation and select **Daily** to check the scheduled time",
               "right": true,
-              "result": "The striking figures ring once. Daily at 8:00 AM, and a next run."
+              "result": "The striking figures ring once. Daily at 8:00 AM."
             },
             {
               "id": "trust",
               "text": "No need to check: saving is enough",
-              "reason": "After saving, check the automation card and **Automation details**.",
+              "reason": "After saving, check the automation card, then open the automation and select **Daily**.",
               "backTo": "bell",
               "cite": "ex2"
             },
             {
               "id": "runnow",
               "text": "Select **Run automation** to see if the schedule works",
-              "reason": "That starts a manual run now. The schedule is shown in **Automation details**, with the **Next run** time.",
+              "reason": "That starts a run now. To check the schedule, open the automation and select **Daily**.",
               "backTo": "bell",
               "cite": "ex2"
             }
           ],
           "hints": [
             "Two places to look.",
-            "The card, then the details.",
-            "The card shows **Daily**. **Automation details** shows the **Schedule** and **Next run**."
+            "The card, then the automation itself.",
+            "The card shows **Daily**. Open the automation and select **Daily** to check the time."
           ],
           "cite": "ex2"
         },
@@ -338,7 +338,7 @@
           "line": "tw.greta.log",
           "prompt": "Night passes over the caldera.",
           "action": "Wait for morning",
-          "text": "The next morning, check **Recent runs** and confirm a new run completed. If the app was running at the scheduled time, the new run appears under **Recent runs** without you selecting **Run**.",
+          "text": "The next morning, check **Runs** and confirm a new run completed. If the app was running at the scheduled time, the new run appears under **Runs** without you selecting **Run automation**.",
           "seconds": 6,
           "cite": "ex2"
         },
