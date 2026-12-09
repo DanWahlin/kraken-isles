@@ -2,8 +2,8 @@
   "$comment": "Written by tools/course/sync.mjs (PLAN §8.2). Section hashes are the first 12 hex digits of the SHA-256 of normalizeForCompare(markdown); images keep the full SHA-256. Do not edit by hand.",
   "repo": "github/copilot-cli-for-beginners",
   "ref": "main",
-  "sha": "a912a424c04f0e4d47d4324fc72f72a83388d3ce",
-  "syncedAt": "2026-11-24",
+  "sha": "14dd7a3c8e05a4eabe5cf5dd67ec2db8752d75eb",
+  "syncedAt": "2026-12-08",
   "catalog": [
     {
       "id": "00-quick-start",
@@ -291,8 +291,8 @@
     },
     "course/ch00/hello-demo.gif": {
       "upstream": "00-quick-start/assets/hello-demo.gif",
-      "sha256": "d3a9f00faf2939d5f87c0181a4e9d2d64dbb4c3d626469cc38b1dfca122f24dd",
-      "bytes": 791732
+      "sha256": "70515fc719a7155fdde7be0e8f1f94eb4c6875498abc98f970e509a6b92a5a9f",
+      "bytes": 485073
     }
   }
 }
