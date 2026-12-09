@@ -11,7 +11,7 @@ import type { CourseModel, IslandModel, PuzzleRef } from './course-model';
 import { Driver, firstBias, type DrivePlan } from './drive';
 import type { Game, Hitch, HitchCause } from './game';
 import type { Persona } from './personas';
-import type { CaseResult } from './report';
+import type { CaseResult, Report } from './report';
 import { isCeremony, namesStep, owns, playStepTarget } from './solvers/common';
 import { hoistEvery } from './solvers/classify';
 import { solvePuzzle } from './solvers/index';
@@ -105,11 +105,7 @@ export async function playIsland(
     const bias = firstBias(orders);
     if (bias) report.fail(isle.id, `${what} shuffle: ${bias}`);
   }
-  const hitches = await g.hitches().catch(() => []);
-  if (hitches.length) {
-    const causes = await g.hitchCauses().catch(() => []);
-    for (const line of explainHitches(hitches, causes)) report.fail(isle.id, `hitch: ${line}`);
-  }
+  await checkHitches(g, report, isle.id);
   for (const e of g.takeErrors()) report.fail(isle.id, `console: ${e.slice(0, 400)}`);
   if (g.pad && g.keyboardFallbacks.size)
     report.note(
@@ -285,14 +281,32 @@ async function optionalQuests(
   }
 }
 
+/** Fails `at` with a line for each cause of the hitch guard's growth so far (it must stay empty). */
+export async function checkHitches(g: Game, report: Report, at: string): Promise<void> {
+  const hitches = await g.hitches().catch(() => []);
+  if (!hitches.length) return;
+  const causes = await g.hitchCauses().catch(() => []);
+  const where = await g.hitchWhere().catch(() => []);
+  for (const line of explainHitches(hitches, causes, where)) report.fail(at, `hitch: ${line}`);
+}
+
 /**
  * One line for each cause of the hitch guard's growth: what was drawn, in which step, how often. Hitches
  * with no cause the probe saw (growth outside a draw) are listed by time.
  */
-export function explainHitches(hitches: readonly Hitch[], causes: readonly HitchCause[]): string[] {
+export function explainHitches(
+  hitches: readonly Hitch[],
+  causes: readonly HitchCause[],
+  where: readonly { t: number; step: string; at: string }[] = [],
+): string[] {
   const lines = new Map<string, { n: number; first: number; grew: string }>();
   for (const h of hitches) {
-    const here = causes.filter((c) => Math.abs(c.t - h.t) < 1e-6);
+    // Growth after a frame's last draw is noted at the next draw: take that frame's if none is this one's.
+    const exact = causes.filter((c) => Math.abs(c.t - h.t) < 1e-6);
+    const next = causes.find((c) => c.t > h.t && c.t - h.t < 0.5);
+    const here = exact.length ? exact : next ? [next] : [];
+    const w = where.find((x) => Math.abs(x.t - h.t) < 1e-6);
+    const place = w ? `, ${w.at}, during "${w.step}"` : '';
     const grew = (c: Hitch) =>
       [
         c.programs ? `+${c.programs} shader` : '',
@@ -303,9 +317,13 @@ export function explainHitches(hitches: readonly Hitch[], causes: readonly Hitch
         .join(' ');
     const keys = here.length
       ? here.map(
-          (c) => [`${c.object} (${c.material}${c.why ? `, ${c.why}` : ''}) in "${c.step}"`, grew(c)] as const,
+          (c) =>
+            [
+              `${c.object} (${c.material}${c.why ? `, ${c.why}` : ''}) in "${c.step}"${place}`,
+              grew(c),
+            ] as const,
         )
-      : [[`no draw seen at t=${h.t.toFixed(1)}${h.stage ? ` (${h.stage})` : ''}`, grew(h)] as const];
+      : [[`no draw seen at t=${h.t.toFixed(1)}${h.stage ? ` (${h.stage})` : ''}${place}`, grew(h)] as const];
     for (const [key, what] of keys) {
       const line = lines.get(key);
       if (line) line.n++;

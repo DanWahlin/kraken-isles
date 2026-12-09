@@ -1,8 +1,7 @@
 # Kraken Isles player playtest suite: plan
 
 Status: approved. P0 and P1 are done. P2 (the real driver) is nearly done: the `--journey` first-timer passes the
-title, Anchorage and the first battle with no shortcuts and plays every Port Meridian puzzle; one hitch on the way
-(+2 geometry outside a draw) is still open. See §15.
+title, Anchorage and the first battle with no shortcuts and plays every Port Meridian puzzle. See §15.
 
 ## 0. Summary
 
@@ -379,7 +378,11 @@ growth between the two calls belongs to that object. The report gives each cause
   to the warm with `userData.prewarm`. `revealPrewarm` holds it visible for the whole warm, even if its owner's
   update hides it each frame.
 - `built in play`: the geometry was made after the warm. Reuse one buffer, or warm it when it is added.
-- Empty: the growth came between draws (a compile, or a pass that is not an object's draw).
+- Empty: the growth came between draws (a compile, or a pass that is not an object's draw). Growth after a
+  frame's last draw is named by the next draw within half a second.
+
+Each line also says where it landed: the captain's island, mode and place, and the step the run was on (a watch in
+the page reads the hitch list as it grows). `--battles` checks the hitch guard after each battle, like an island.
 
 ## 11. Run tiers and matrix
 

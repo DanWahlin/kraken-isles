@@ -25,7 +25,7 @@ import { padMenus } from './lib/gamepad';
 import { journey } from './lib/journey';
 import { battleIslands, passage } from './lib/passage';
 import { PERSONAS, persona, type Persona } from './lib/personas';
-import { playIsland, type CourseConfig } from './lib/play-island';
+import { checkHitches, playIsland, type CourseConfig } from './lib/play-island';
 import { reachIsland, type ReachResult } from './lib/reach';
 import { Report } from './lib/report';
 
@@ -176,6 +176,7 @@ async function runBattles(a: Map<string, string>, ctx: Ctx): Promise<BattleResul
         const r = await passage(g, ctx.model, ends[0], ends[1], plan, plainDriver(g, ctx.model, ends[0].id));
         if (r) out.push(r);
         ctx.report.trace('battle-result', { ...r });
+        await checkHitches(g, ctx.report, b.name);
       },
     );
     result(ctx.report, b.name, `battle ${w}`, t0);

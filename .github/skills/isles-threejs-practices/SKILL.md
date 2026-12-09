@@ -171,6 +171,12 @@ hook (release it when the site is freed).
 - Measure the opening with `tools/openingtest.mjs` (frame gaps, presented and requestAnimationFrame,
   `--profile` for a CPU profile of each gap). A gap with an idle main thread is the GPU process
   (a big WGSL module's first compile, or texture uploads).
+- An off-screen pass that comes first in the frame must not redraw the shadow maps: three draws a
+  shadow map inside whichever render first uses it that frame. The harbour mirror renders first and
+  hides what it doesn't reflect (terrain, town, plants), so the cached static map was redrawn without
+  them, and a caster only that map draws (Port Meridian's palm casters) was never drawn by its warm
+  near the harbour and uploaded mid-battle (+2 geometry). Mark such cameras with `keepShadowMaps`
+  (sky/cached-sun-shadow.ts): they draw with the maps as they are, and the frame's own pass redraws them.
 - Late instanced additions on the title (gulls, leaps): don't precompile them (no precompile matches
   an instanced draw). Add them and wait two frames inside `engine.counters.excuse`.
 - Every distinct look in the harbour mirror is a second set of shaders: keep small things out

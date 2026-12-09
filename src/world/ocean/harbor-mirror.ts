@@ -1,4 +1,5 @@
 import { unreflected } from '../reflection';
+import { keepShadowMaps } from '../sky/cached-sun-shadow';
 import {
   Color,
   DepthTexture,
@@ -102,6 +103,8 @@ export class HarborMirror {
     this.target.depthTexture = new DepthTexture(1, 1);
     this.target.depthTexture.name = 'harbor-planar-mirror-depth';
     this.camera.layers.enable(MIRROR_ONLY_LAYER);
+    // It reflects with the frame's shadow maps; the frame's own pass redraws them.
+    keepShadowMaps(this.camera);
   }
 
   /**
