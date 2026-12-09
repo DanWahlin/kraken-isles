@@ -11,6 +11,7 @@ import {
   type RenderTarget,
 } from 'three/webgpu';
 import type {
+  Camera,
   DirectionalLight,
   DirectionalLightShadow,
   Light,
@@ -87,6 +88,19 @@ export function skipSunShadowsWhereOff(root: Object3D): void {
   });
 }
 
+/**
+ * Marks an off-screen camera (the harbour mirror's) that draws with the sun's shadow maps as they
+ * are: a render from it never redraws them. Its render comes first in the frame and hides what it
+ * doesn't reflect (the terrain, the town, the plants), so a static map redrawn inside it left those
+ * out until the next refresh, and a caster only the static map draws (a palm's) wasn't drawn in a
+ * warm near the harbour and uploaded mid-play.
+ */
+export function keepShadowMaps(camera: Camera): void {
+  camera.userData.keepShadowMaps = true;
+}
+
+const keepsShadowMaps = (frame: NodeFrame): boolean => frame.camera?.userData.keepShadowMaps === true;
+
 /** 0 while drawing a mesh marked by skipSunShadows, else 1 (read per object). */
 const receivesSun = uniform(1).onObjectUpdate(({ object }) => (object?.userData.sunShadow === false ? 0 : 1));
 type Vec3Uniform = ReturnType<typeof vec3Uniform>;
@@ -123,6 +137,10 @@ interface ShadowTargetSetup {
 }
 
 class DepthOnlyShadowNode extends ShadowNode {
+  override updateBefore(frame: NodeFrame): boolean | undefined {
+    return keepsShadowMaps(frame) ? undefined : super.updateBefore(frame);
+  }
+
   // three's own hook (documented in ShadowNode.js; missing from @types/three 0.186).
   setupRenderTarget(shadow: LightShadow, builder: NodeBuilder): ShadowTargets {
     const made = (ShadowNode.prototype as unknown as ShadowTargetSetup).setupRenderTarget.call(
@@ -241,7 +259,8 @@ export class CachedSunShadowNode extends ShadowBaseNode {
   }
 
   override updateBefore(frame: NodeFrame): boolean | undefined {
-    if (frame.frameId === this.lastFrame) return undefined;
+    // The frame's own pass refreshes (it comes after the mirror's in the same frame).
+    if (keepsShadowMaps(frame) || frame.frameId === this.lastFrame) return undefined;
     this.lastFrame = frame.frameId;
     const light = this.light as DirectionalLight;
     _dir.subVectors(light.target.position, light.position).normalize();

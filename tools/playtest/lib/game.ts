@@ -255,6 +255,23 @@ const HITCH_PROBE = `(() => {
     }
     return after.apply(this, a);
   };
+  // Where each hitch landed: the playtest's step and the captain's place, read as the list grows.
+  const where = (window.__ptHitchWhere = []);
+  let seen = 0;
+  setInterval(() => {
+    const list = window.__isles?.hitches?.() ?? [];
+    if (list.length <= seen) return;
+    const s = dev.session?.();
+    const st = s?.debug?.state?.();
+    const p = st?.mode === 'walk' ? s?.player : st?.ship;
+    for (const h of list.slice(seen))
+      where.push({
+        t: h.t,
+        step: window.__ptStep,
+        at: (s?.island ?? '?') + ' ' + (st?.mode ?? '?') + (p ? ' (' + p.x.toFixed(0) + ', ' + p.z.toFixed(0) + ')' : ''),
+      });
+    seen = list.length;
+  }, 250);
 })()`;
 
 const arg = (v: unknown) => JSON.stringify(v);
@@ -685,6 +702,11 @@ export class Game {
   }
 
   /** What each draw that added a shader, geometry or texture drew (`HITCH_PROBE`). */
+  /** Where each hitch landed (the step and the captain's place), from `HITCH_PROBE`'s watch. */
+  hitchWhere(): Promise<{ t: number; step: string; at: string }[]> {
+    return this.js('window.__ptHitchWhere ?? []');
+  }
+
   hitchCauses(): Promise<HitchCause[]> {
     return this.js('window.__ptCauses ?? []');
   }
