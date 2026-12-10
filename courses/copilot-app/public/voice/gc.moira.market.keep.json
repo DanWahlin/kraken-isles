@@ -5,98 +5,98 @@
   "words": [
     {
       "word": "Right-sized",
-      "start": 0.03,
-      "end": 1.39
+      "start": 0,
+      "end": 1.12
     },
     {
       "word": "A",
-      "start": 1.39,
-      "end": 1.63
+      "start": 1.12,
+      "end": 1.48
     },
     {
       "word": "quick",
-      "start": 1.63,
-      "end": 1.87
+      "start": 1.48,
+      "end": 1.728
     },
     {
       "word": "look's",
-      "start": 1.87,
-      "end": 2.19
+      "start": 1.728,
+      "end": 2.048
     },
     {
       "word": "fine",
-      "start": 2.19,
-      "end": 2.55
+      "start": 2.048,
+      "end": 2.267
     },
     {
       "word": "on",
-      "start": 2.55,
-      "end": 2.67
+      "start": 2.267,
+      "end": 2.34
     },
     {
       "word": "the",
-      "start": 2.67,
-      "end": 2.789
+      "start": 2.34,
+      "end": 2.453
     },
     {
       "word": "model",
-      "start": 2.789,
-      "end": 3.03
+      "start": 2.453,
+      "end": 2.74
     },
     {
       "word": "you've",
-      "start": 3.03,
-      "end": 3.27
+      "start": 2.74,
+      "end": 3.04
     },
     {
       "word": "got",
-      "start": 3.27,
-      "end": 3.75
+      "start": 3.04,
+      "end": 3.413
     },
     {
       "word": "at",
-      "start": 3.75,
-      "end": 3.949
+      "start": 3.413,
+      "end": 3.56
     },
     {
       "word": "its",
-      "start": 3.949,
-      "end": 4.15
+      "start": 3.56,
+      "end": 3.73
     },
     {
       "word": "default",
-      "start": 4.15,
-      "end": 4.63
+      "start": 3.73,
+      "end": 4.137
     },
     {
       "word": "effort",
-      "start": 4.63,
-      "end": 5.55
+      "start": 4.137,
+      "end": 4.76
     },
     {
       "word": "Bigger",
-      "start": 5.55,
-      "end": 5.95
+      "start": 4.76,
+      "end": 5.184
     },
     {
       "word": "ones",
-      "start": 5.95,
-      "end": 6.43
+      "start": 5.184,
+      "end": 5.472
     },
     {
       "word": "just",
-      "start": 6.43,
-      "end": 6.75
+      "start": 5.472,
+      "end": 5.68
     },
     {
       "word": "cost",
-      "start": 6.75,
-      "end": 7.03
+      "start": 5.68,
+      "end": 6.048
     },
     {
       "word": "more",
-      "start": 7.03,
-      "end": 7.28
+      "start": 6.048,
+      "end": 6.298
     }
   ]
 }

@@ -5,78 +5,78 @@
   "words": [
     {
       "word": "Read",
-      "start": 0.051,
-      "end": 0.369916
+      "start": 0,
+      "end": 0.18
     },
     {
       "word": "and",
-      "start": 0.369916,
-      "end": 0.510208
+      "start": 0.18,
+      "end": 0.274
     },
     {
       "word": "search",
-      "start": 0.510208,
-      "end": 1.122458
+      "start": 0.274,
+      "end": 0.61
     },
     {
       "word": "Captain",
-      "start": 1.122458,
-      "end": 2.5255
+      "start": 0.61,
+      "end": 1.2
     },
     {
       "word": "That's",
-      "start": 2.5255,
-      "end": 2.818875
+      "start": 1.2,
+      "end": 1.46
     },
     {
       "word": "all",
-      "start": 2.818875,
-      "end": 3.022958
+      "start": 1.46,
+      "end": 1.56
     },
     {
       "word": "I",
-      "start": 3.022958,
-      "end": 3.188791
+      "start": 1.56,
+      "end": 1.653
     },
     {
       "word": "carry",
-      "start": 3.188791,
-      "end": 3.852041
+      "start": 1.653,
+      "end": 2.26
     },
     {
       "word": "and",
-      "start": 3.852041,
-      "end": 3.992333
+      "start": 2.26,
+      "end": 2.36
     },
     {
       "word": "all",
-      "start": 3.992333,
-      "end": 4.209166
+      "start": 2.36,
+      "end": 2.56
     },
     {
       "word": "I",
-      "start": 4.209166,
-      "end": 4.36225
+      "start": 2.56,
+      "end": 2.672
     },
     {
       "word": "need",
-      "start": 4.36225,
-      "end": 4.617333
+      "start": 2.672,
+      "end": 2.84
     },
     {
       "word": "for",
-      "start": 4.617333,
-      "end": 4.744916
+      "start": 2.84,
+      "end": 2.976
     },
     {
       "word": "this",
-      "start": 4.744916,
-      "end": 5
+      "start": 2.976,
+      "end": 3.12
     },
     {
       "word": "job",
-      "start": 5,
-      "end": 5.25
+      "start": 3.12,
+      "end": 3.37
     }
   ]
 }

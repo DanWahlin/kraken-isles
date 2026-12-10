@@ -5,88 +5,88 @@
   "words": [
     {
       "word": "Out",
-      "start": 0.03,
-      "end": 0.27
+      "start": 0,
+      "end": 0.187
     },
     {
       "word": "of",
-      "start": 0.27,
-      "end": 0.39
+      "start": 0.187,
+      "end": 0.336
     },
     {
       "word": "starfish",
-      "start": 0.39,
-      "end": 1.47
+      "start": 0.336,
+      "end": 1.28
     },
     {
       "word": "There",
-      "start": 1.47,
-      "end": 1.75
+      "start": 1.28,
+      "end": 1.72
     },
     {
       "word": "are",
-      "start": 1.75,
-      "end": 1.87
+      "start": 1.72,
+      "end": 1.897
     },
     {
       "word": "plenty",
-      "start": 1.87,
-      "end": 2.309
+      "start": 1.897,
+      "end": 2.274
     },
     {
       "word": "hidden",
-      "start": 2.309,
-      "end": 2.63
+      "start": 2.274,
+      "end": 2.52
     },
     {
       "word": "round",
-      "start": 2.63,
-      "end": 2.869
+      "start": 2.52,
+      "end": 2.74
     },
     {
       "word": "the",
-      "start": 2.869,
-      "end": 3.03
+      "start": 2.74,
+      "end": 2.88
     },
     {
-      "word": "isles.",
-      "start": 3.03,
-      "end": 3.869
+      "word": "isles",
+      "start": 2.88,
+      "end": 3.52
     },
     {
       "word": "Come",
-      "start": 3.869,
-      "end": 4.23
+      "start": 3.52,
+      "end": 3.888
     },
     {
       "word": "back",
-      "start": 4.23,
-      "end": 4.51
+      "start": 3.888,
+      "end": 4.096
     },
     {
       "word": "when",
-      "start": 4.51,
-      "end": 4.67
+      "start": 4.096,
+      "end": 4.18
     },
     {
       "word": "you've",
-      "start": 4.67,
-      "end": 4.91
+      "start": 4.18,
+      "end": 4.373
     },
     {
       "word": "found",
-      "start": 4.91,
-      "end": 5.19
+      "start": 4.373,
+      "end": 4.68
     },
     {
       "word": "a",
-      "start": 5.19,
-      "end": 5.23
+      "start": 4.68,
+      "end": 4.8
     },
     {
       "word": "few",
-      "start": 5.23,
-      "end": 5.48
+      "start": 4.8,
+      "end": 5.05
     }
   ]
 }

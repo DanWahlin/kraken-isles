@@ -5,83 +5,83 @@
   "words": [
     {
       "word": "The",
-      "start": 0.052083,
-      "end": 0.208333
+      "start": 0,
+      "end": 0.147
     },
     {
       "word": "tools",
-      "start": 0.208333,
-      "end": 0.625
+      "start": 0.147,
+      "end": 0.544
     },
     {
       "word": "list",
-      "start": 0.625,
-      "end": 0.911458
+      "start": 0.544,
+      "end": 0.853
     },
     {
       "word": "is",
-      "start": 0.911458,
-      "end": 1.041666
+      "start": 0.853,
+      "end": 0.98
     },
     {
       "word": "the",
-      "start": 1.041666,
-      "end": 1.158875
+      "start": 0.98,
+      "end": 1.107
     },
     {
       "word": "limit",
-      "start": 1.158875,
-      "end": 2.487
+      "start": 1.107,
+      "end": 1.673
     },
     {
       "word": "Leave",
-      "start": 2.487,
-      "end": 2.786458
+      "start": 1.673,
+      "end": 1.893
     },
     {
       "word": "it",
-      "start": 2.786458,
-      "end": 2.916666
+      "start": 1.893,
+      "end": 2.06
     },
     {
       "word": "out",
-      "start": 2.916666,
-      "end": 3.372416
+      "start": 2.06,
+      "end": 2.52
     },
     {
       "word": "and",
-      "start": 3.372416,
-      "end": 3.463541
+      "start": 2.52,
+      "end": 2.693
     },
     {
       "word": "he'd",
-      "start": 3.463541,
-      "end": 3.632833
+      "start": 2.693,
+      "end": 2.92
     },
     {
       "word": "get",
-      "start": 3.632833,
-      "end": 3.867208
+      "start": 2.92,
+      "end": 3.107
     },
     {
       "word": "every",
-      "start": 3.867208,
-      "end": 4.101583
+      "start": 3.107,
+      "end": 3.52
     },
     {
       "word": "tool",
-      "start": 4.101583,
-      "end": 4.427083
+      "start": 3.52,
+      "end": 3.88
     },
     {
       "word": "there",
-      "start": 4.427083,
-      "end": 4.609375
+      "start": 3.88,
+      "end": 4.187
     },
     {
       "word": "is",
-      "start": 4.609375,
-      "end": 4.859375
+      "start": 4.187,
+      "end": 4.437
     }
   ]
 }

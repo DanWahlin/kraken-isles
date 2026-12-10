@@ -356,10 +356,10 @@ yet: its world is in build, docs/adding-an-island.md). Guildcrest's Chapter 04 c
   weekly refresh too), and only content ahead of its island may play one. When the voices are chosen,
   give each speaker their cast entry, drop `pending`, and generate the audio: from then on the line's
   audio is checked as any other's. Keelhaven's lines are voiced (2026-10-25), and Guildcrest's
-  (2026-11-01; five of its speakers on Azure stopgap voices, docs/voices.md). Battle 4's four crew lines
-  (`b4.*`) are still pending (ElevenLabs credits, 2026-11-10): a battle hook's pending line shows as a
-  caption with no voice (`tools/voice/generate.ts --pending` writes it into the manifest), and the won
-  line only once it's voiced (the win card already shows its words).
+  (2026-11-01; four of its speakers moved from Azure stopgap voices to ElevenLabs on 2026-12-09,
+  docs/voices.md), and battle 4's four crew lines (`b4.*`, 2026-12-09). A battle hook's pending line
+  shows as a caption with no voice (`tools/voice/generate.ts --pending` writes it into the manifest),
+  and the won line only once it's voiced (the win card already shows its words).
 
 ## Voiced lines: change the audio too
 

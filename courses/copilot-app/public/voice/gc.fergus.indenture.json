@@ -5,78 +5,78 @@
   "words": [
     {
       "word": "His",
-      "start": 0.052083,
-      "end": 0.234375
+      "start": 0,
+      "end": 0.217
     },
     {
       "word": "indenture's",
-      "start": 0.234375,
-      "end": 0.755208
+      "start": 0.217,
+      "end": 0.84
     },
     {
       "word": "his",
-      "start": 0.755208,
-      "end": 0.911458
+      "start": 0.84,
+      "end": 1.04
     },
     {
       "word": "profile",
-      "start": 0.911458,
-      "end": 1.770833
+      "start": 1.04,
+      "end": 2.28
     },
     {
       "word": "a",
-      "start": 1.770833,
-      "end": 1.822916
+      "start": 2.28,
+      "end": 2.416
     },
     {
       "word": "name",
-      "start": 1.822916,
-      "end": 2.421875
+      "start": 2.416,
+      "end": 3.32
     },
     {
       "word": "a",
-      "start": 2.421875,
-      "end": 2.460958
+      "start": 3.32,
+      "end": 3.42
     },
     {
       "word": "description",
-      "start": 2.460958,
-      "end": 3.359375
+      "start": 3.42,
+      "end": 4.6
     },
     {
       "word": "a",
-      "start": 3.359375,
-      "end": 3.411458
+      "start": 4.6,
+      "end": 4.72
     },
     {
       "word": "tools",
-      "start": 3.411458,
-      "end": 3.802083
+      "start": 4.72,
+      "end": 5.184
     },
     {
       "word": "list",
-      "start": 3.802083,
-      "end": 4.283875
+      "start": 5.184,
+      "end": 6.1
     },
     {
       "word": "and",
-      "start": 4.283875,
-      "end": 4.414083
+      "start": 6.1,
+      "end": 6.2
     },
     {
       "word": "his",
-      "start": 4.414083,
-      "end": 4.596375
+      "start": 6.2,
+      "end": 6.369
     },
     {
       "word": "instructions",
-      "start": 4.596375,
-      "end": 5.260416
+      "start": 6.369,
+      "end": 7.027
     },
     {
       "word": "below",
-      "start": 5.260416,
-      "end": 5.510416
+      "start": 7.027,
+      "end": 7.277
     }
   ]
 }

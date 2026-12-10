@@ -5,78 +5,78 @@
   "words": [
     {
       "word": "That",
-      "start": 0.03,
-      "end": 0.27
+      "start": 0,
+      "end": 0.128
     },
     {
       "word": "wasn't",
-      "start": 0.27,
-      "end": 0.63
+      "start": 0.128,
+      "end": 0.434
     },
     {
       "word": "enough",
-      "start": 0.63,
-      "end": 0.95
+      "start": 0.434,
+      "end": 0.68
     },
     {
       "word": "for",
-      "start": 0.95,
-      "end": 1.11
+      "start": 0.68,
+      "end": 0.832
     },
     {
       "word": "this",
-      "start": 1.11,
-      "end": 1.35
+      "start": 0.832,
+      "end": 1.02
     },
     {
       "word": "one",
-      "start": 1.35,
-      "end": 2.029
+      "start": 1.02,
+      "end": 1.42
     },
     {
       "word": "Try",
-      "start": 2.029,
-      "end": 2.429
+      "start": 1.42,
+      "end": 1.88
     },
     {
       "word": "again",
-      "start": 2.429,
-      "end": 2.71
+      "start": 1.88,
+      "end": 2.112
     },
     {
       "word": "with",
-      "start": 2.71,
-      "end": 2.909
+      "start": 2.112,
+      "end": 2.28
     },
     {
       "word": "a",
-      "start": 2.909,
-      "end": 2.949
+      "start": 2.28,
+      "end": 2.373
     },
     {
       "word": "stronger",
-      "start": 2.949,
-      "end": 3.469
+      "start": 2.373,
+      "end": 2.853
     },
     {
       "word": "model",
-      "start": 3.469,
-      "end": 4.03
+      "start": 2.853,
+      "end": 3.2
     },
     {
       "word": "or",
-      "start": 4.03,
-      "end": 4.19
+      "start": 3.2,
+      "end": 3.408
     },
     {
       "word": "more",
-      "start": 4.19,
-      "end": 4.51
+      "start": 3.408,
+      "end": 3.68
     },
     {
       "word": "effort",
-      "start": 4.51,
-      "end": 4.76
+      "start": 3.68,
+      "end": 3.93
     }
   ]
 }

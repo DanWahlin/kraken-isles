@@ -5,108 +5,108 @@
   "words": [
     {
       "word": "With",
-      "start": 0.051,
-      "end": 0.229583
+      "start": 0,
+      "end": 0.213
     },
     {
       "word": "Unread",
-      "start": 0.229583,
-      "end": 0.6505
+      "start": 0.213,
+      "end": 0.587
     },
     {
       "word": "on",
-      "start": 0.6505,
-      "end": 1.084166
+      "start": 0.587,
+      "end": 1.008
     },
     {
       "word": "both",
-      "start": 1.084166,
-      "end": 1.364791
+      "start": 1.008,
+      "end": 1.248
     },
     {
       "word": "show",
-      "start": 1.364791,
-      "end": 1.645416
+      "start": 1.248,
+      "end": 1.504
     },
     {
       "word": "only",
-      "start": 1.645416,
-      "end": 1.989791
+      "start": 1.504,
+      "end": 1.829
     },
     {
       "word": "unread",
-      "start": 1.989791,
-      "end": 2.359708
+      "start": 1.829,
+      "end": 2.293
     },
     {
       "word": "books",
-      "start": 2.359708,
-      "end": 3.75
+      "start": 2.293,
+      "end": 3.04
     },
     {
       "word": "I",
-      "start": 3.75,
-      "end": 3.928583
+      "start": 3.04,
+      "end": 3.22
     },
     {
       "word": "can",
-      "start": 3.928583,
-      "end": 4.056125
+      "start": 3.22,
+      "end": 3.312
     },
     {
       "word": "read",
-      "start": 4.056125,
-      "end": 4.285708
+      "start": 3.312,
+      "end": 3.46
     },
     {
       "word": "the",
-      "start": 4.285708,
-      "end": 4.438791
+      "start": 3.46,
+      "end": 3.587
     },
     {
       "word": "tests",
-      "start": 4.438791,
-      "end": 4.872458
+      "start": 3.587,
+      "end": 3.98
     },
     {
       "word": "but",
-      "start": 4.872458,
-      "end": 5.063791
+      "start": 3.98,
+      "end": 4.2
     },
     {
       "word": "can't",
-      "start": 5.063791,
-      "end": 5.306125
+      "start": 4.2,
+      "end": 4.44
     },
     {
       "word": "run",
-      "start": 5.306125,
-      "end": 5.548458
+      "start": 4.44,
+      "end": 4.608
     },
     {
       "word": "them",
-      "start": 5.548458,
-      "end": 5.982125
+      "start": 4.608,
+      "end": 4.933
     },
     {
       "word": "so",
-      "start": 5.982125,
-      "end": 6.2245
+      "start": 4.933,
+      "end": 5.093
     },
     {
       "word": "check",
-      "start": 6.2245,
-      "end": 6.492333
+      "start": 5.093,
+      "end": 5.387
     },
     {
       "word": "by",
-      "start": 6.492333,
-      "end": 6.632666
+      "start": 5.387,
+      "end": 5.52
     },
     {
       "word": "hand",
-      "start": 6.632666,
-      "end": 6.882666
+      "start": 5.52,
+      "end": 5.77
     }
   ]
 }

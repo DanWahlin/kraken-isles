@@ -5,73 +5,73 @@
   "words": [
     {
       "word": "Abbess",
-      "start": 0.052083,
-      "end": 0.403666
+      "start": 0,
+      "end": 0.38
     },
     {
       "word": "Seren",
-      "start": 0.403666,
-      "end": 0.76825
+      "start": 0.38,
+      "end": 0.76
     },
     {
       "word": "keeps",
-      "start": 0.76825,
-      "end": 1.106791
+      "start": 0.76,
+      "end": 0.98
     },
     {
       "word": "the",
-      "start": 1.106791,
-      "end": 1.237
+      "start": 0.98,
+      "end": 1.12
     },
     {
       "word": "bell",
-      "start": 1.237,
-      "end": 1.744791
+      "start": 1.12,
+      "end": 1.6
     },
     {
       "word": "up",
-      "start": 1.744791,
-      "end": 1.901041
+      "start": 1.6,
+      "end": 1.787
     },
     {
       "word": "by",
-      "start": 1.901041,
-      "end": 2.083333
+      "start": 1.787,
+      "end": 1.88
     },
     {
       "word": "the",
-      "start": 2.083333,
-      "end": 2.213541
+      "start": 1.88,
+      "end": 2.067
     },
     {
       "word": "tower",
-      "start": 2.213541,
-      "end": 3.606791
+      "start": 2.067,
+      "end": 2.66
     },
     {
       "word": "She'll",
-      "start": 3.606791,
-      "end": 3.880208
+      "start": 2.66,
+      "end": 3.328
     },
     {
       "word": "test",
-      "start": 3.880208,
-      "end": 4.192708
+      "start": 3.328,
+      "end": 3.552
     },
     {
       "word": "what",
-      "start": 4.192708,
-      "end": 4.401041
+      "start": 3.552,
+      "end": 3.7
     },
     {
       "word": "you've",
-      "start": 4.401041,
-      "end": 4.609375
+      "start": 3.7,
+      "end": 3.89
     },
     {
       "word": "learned",
-      "start": 4.609375,
-      "end": 4.859375
+      "start": 3.89,
+      "end": 4.140000000000001
     }
   ]
 }

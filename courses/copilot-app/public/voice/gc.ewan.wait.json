@@ -5,73 +5,73 @@
   "words": [
     {
       "word": "Sister",
-      "start": 0.054333,
-      "end": 0.475541
+      "start": 0,
+      "end": 0.373
     },
     {
       "word": "Brigid's",
-      "start": 0.475541,
-      "end": 0.9375
+      "start": 0.373,
+      "end": 0.832
     },
     {
       "word": "book",
-      "start": 0.9375,
-      "end": 1.195666
+      "start": 0.832,
+      "end": 1.013
     },
     {
       "word": "comes",
-      "start": 1.195666,
-      "end": 1.535333
+      "start": 1.013,
+      "end": 1.333
     },
     {
       "word": "first",
-      "start": 1.535333,
-      "end": 2.160333
+      "start": 1.333,
+      "end": 1.74
     },
     {
       "word": "Captain",
-      "start": 2.160333,
-      "end": 3.668458
+      "start": 1.74,
+      "end": 2.4
     },
     {
       "word": "She's",
-      "start": 3.668458,
-      "end": 3.994583
+      "start": 2.4,
+      "end": 2.747
     },
     {
       "word": "in",
-      "start": 3.994583,
-      "end": 4.10325
+      "start": 2.747,
+      "end": 2.82
     },
     {
       "word": "the",
-      "start": 4.10325,
-      "end": 4.198375
+      "start": 2.82,
+      "end": 2.949
     },
     {
       "word": "scriptorium",
-      "start": 4.198375,
-      "end": 5.230958
+      "start": 2.949,
+      "end": 3.84
     },
     {
       "word": "on",
-      "start": 5.230958,
-      "end": 5.380416
+      "start": 3.84,
+      "end": 4.02
     },
     {
       "word": "the",
-      "start": 5.380416,
-      "end": 5.475541
+      "start": 4.02,
+      "end": 4.144
     },
     {
       "word": "west",
-      "start": 5.475541,
-      "end": 5.828791
+      "start": 4.144,
+      "end": 4.48
     },
     {
       "word": "walk",
-      "start": 5.828791,
-      "end": 6.078791
+      "start": 4.48,
+      "end": 4.73
     }
   ]
 }

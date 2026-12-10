@@ -5,88 +5,88 @@
   "words": [
     {
       "word": "The",
-      "start": 0.054333,
-      "end": 0.217375
+      "start": 0,
+      "end": 0.217
     },
     {
       "word": "chains",
-      "start": 0.217375,
-      "end": 0.66575
+      "start": 0.217,
+      "end": 0.58
     },
     {
       "word": "are",
-      "start": 0.66575,
-      "end": 0.774458
+      "start": 0.58,
+      "end": 0.693
     },
     {
       "word": "on",
-      "start": 0.774458,
-      "end": 0.923916
+      "start": 0.693,
+      "end": 0.82
     },
     {
       "word": "the",
-      "start": 0.923916,
-      "end": 1.019041
+      "start": 0.82,
+      "end": 0.987
     },
     {
       "word": "tools",
-      "start": 1.019041,
-      "end": 1.711958
+      "start": 0.987,
+      "end": 1.66
     },
     {
       "word": "not",
-      "start": 1.711958,
-      "end": 1.956541
+      "start": 1.66,
+      "end": 1.867
     },
     {
       "word": "in",
-      "start": 1.956541,
-      "end": 2.065208
+      "start": 1.867,
+      "end": 1.94
     },
     {
       "word": "the",
-      "start": 2.065208,
-      "end": 2.173916
+      "start": 1.94,
+      "end": 2.093
     },
     {
       "word": "books",
-      "start": 2.173916,
-      "end": 3.573375
+      "start": 2.093,
+      "end": 2.96
     },
     {
       "word": "Guildmaster",
-      "start": 3.573375,
-      "end": 4.293458
+      "start": 2.96,
+      "end": 3.76
     },
     {
       "word": "Fergus",
-      "start": 4.293458,
-      "end": 4.769041
+      "start": 3.76,
+      "end": 4.2
     },
     {
       "word": "can",
-      "start": 4.769041,
-      "end": 4.945666
+      "start": 4.2,
+      "end": 4.352
     },
     {
       "word": "tell",
-      "start": 4.945666,
-      "end": 5.203791
+      "start": 4.352,
+      "end": 4.52
     },
     {
       "word": "you",
-      "start": 5.203791,
-      "end": 5.366833
+      "start": 4.52,
+      "end": 4.68
     },
     {
       "word": "about",
-      "start": 5.366833,
-      "end": 5.692916
+      "start": 4.68,
+      "end": 4.96
     },
     {
       "word": "those",
-      "start": 5.692916,
-      "end": 5.942916
+      "start": 4.96,
+      "end": 5.21
     }
   ]
 }

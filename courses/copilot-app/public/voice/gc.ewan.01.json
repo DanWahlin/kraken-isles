@@ -5,73 +5,73 @@
   "words": [
     {
       "word": "Look",
-      "start": 0.054333,
-      "end": 0.3125
+      "start": 0,
+      "end": 0.133
     },
     {
       "word": "at",
-      "start": 0.3125,
-      "end": 0.421208
+      "start": 0.133,
+      "end": 0.256
     },
     {
       "word": "that",
-      "start": 0.421208,
-      "end": 0.66575
+      "start": 0.256,
+      "end": 0.4
     },
     {
       "word": "page",
-      "start": 0.66575,
-      "end": 1.317916
+      "start": 0.4,
+      "end": 0.86
     },
     {
       "word": "Captain",
-      "start": 1.317916,
-      "end": 2.826083
+      "start": 0.86,
+      "end": 2.08
     },
     {
-      "word": "\"Review",
-      "start": 2.826083,
-      "end": 3.233708
+      "word": "Review",
+      "start": 2.08,
+      "end": 2.71
     },
     {
       "word": "without",
-      "start": 3.233708,
-      "end": 3.614125
+      "start": 2.71,
+      "end": 3.3
     },
     {
       "word": "carving",
-      "start": 3.614125,
-      "end": 5.122291
+      "start": 3.3,
+      "end": 4.68
     },
     {
-      "word": "\" And",
-      "start": 5.122291,
-      "end": 5.285333
+      "word": "And",
+      "start": 4.68,
+      "end": 4.832
     },
     {
       "word": "look",
-      "start": 5.285333,
-      "end": 5.502708
+      "start": 4.832,
+      "end": 4.987
     },
     {
       "word": "at",
-      "start": 5.502708,
-      "end": 5.58425
+      "start": 4.987,
+      "end": 5.06
     },
     {
       "word": "the",
-      "start": 5.58425,
-      "end": 5.720125
+      "start": 5.06,
+      "end": 5.164
     },
     {
       "word": "apprentice's",
-      "start": 5.720125,
-      "end": 6.399458
+      "start": 5.164,
+      "end": 5.856
     },
     {
       "word": "hand",
-      "start": 6.399458,
-      "end": 6.649458
+      "start": 5.856,
+      "end": 6.106
     }
   ]
 }
