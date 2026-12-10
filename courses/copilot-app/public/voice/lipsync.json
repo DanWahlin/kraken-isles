@@ -4399,90 +4399,88 @@
       "v": "XFBCBECAEFBEFEFBCBAFBXCBCBACBCABEFBCACBX"
     },
     "gc.seren.wait": {
-      "h": "f1d8a35ffd378c88",
+      "h": "ae0ca19c77edc9ad",
       "e": "neutral",
       "t": [
-        0, 12, 7, 7, 21, 28, 14, 14, 7, 29, 4, 8, 8, 7, 28, 7, 14, 10, 6, 26, 64, 22, 8, 16, 7, 7, 14, 7, 7,
-        56, 14, 21, 4
+        0, 3, 11, 49, 14, 21, 21, 8, 12, 7, 21, 7, 14, 10, 6, 27, 32, 26, 10, 20, 28, 28, 14, 7, 21, 21, 14,
+        21
       ],
-      "v": "XBCBFCBFCABAHCBCABCXCACBFCEFBCBX"
+      "v": "ACBCBCABGCBCABCBCACBFBGBCBX"
     },
     "gc.seren.01": {
-      "h": "8a0c40c40bd1c65a",
+      "h": "1bbebddef3e1e2d7",
       "e": "neutral",
-      "t": [0, 10, 9, 35, 21, 14, 14, 7, 14, 14, 8, 11, 21, 8, 22, 21, 7, 7, 7, 7, 7, 14, 8, 30, 8, 6, 26, 4],
-      "v": "XFBCBFEHBACBAFBCBCBCBACABCX"
+      "t": [0, 3, 13, 7, 35, 21, 7, 49, 7, 8, 18, 14, 8, 22, 21, 14, 14, 7, 7, 14, 14, 8, 27, 10, 4, 25, 22],
+      "v": "XFGBCEFBACBAFBCBCBCBACABCX"
     },
     "gc.seren.02": {
-      "h": "ce207d79c3c699e9",
+      "h": "abf24660a40af355",
       "e": "neutral",
       "t": [
-        0, 4, 11, 7, 7, 14, 7, 14, 21, 7, 14, 46, 44, 7, 14, 35, 76, 8, 28, 7, 28, 7, 14, 7, 7, 35, 95, 52,
-        28, 8, 11, 7, 21, 7, 91, 7, 14, 21, 7, 14, 4
+        0, 4, 9, 7, 7, 7, 7, 13, 5, 13, 6, 11, 35, 28, 7, 7, 7, 7, 7, 28, 21, 21, 14, 7, 14, 7, 21, 7, 7, 21,
+        78, 5, 19, 8, 14, 21, 14, 56, 7, 7, 21, 28, 16
       ],
-      "v": "XBCBGCBCGBXFCBCBCBCBCBCHBXBFACHBCBFCFDBX"
+      "v": "XBCBGBABDCABFBCBCBCBCBCBCBCHBXBFACBCBFBFDX"
     },
     "gc.seren.retry": {
-      "h": "32f641d42215040f",
+      "h": "0adcc853d469a560",
       "e": "concerned",
-      "t": [0, 6, 5, 5, 21, 7, 14, 8, 5, 32, 84, 22, 8, 14, 14, 42, 16, 23, 8, 10, 28, 8, 20, 7, 1],
-      "v": "XCDCBCABCXBAFBCXBACFACHX"
+      "t": [0, 3, 5, 4, 7, 42, 9, 6, 26, 43, 29, 8, 12, 14, 77, 8, 7, 28, 8, 20, 14, 11],
+      "v": "XCDBCABCXBAFBCACFACHX"
     },
     "gc.seren.03": {
-      "h": "87e49ad78b4ca92b",
+      "h": "e4715ebf50e8440f",
       "e": "neutral",
       "t": [
-        0, 6, 20, 47, 21, 8, 12, 28, 14, 42, 79, 25, 19, 5, 22, 7, 31, 14, 8, 19, 7, 14, 7, 21, 7, 45, 7, 8,
-        19, 45, 8, 44, 7, 56, 6
+        0, 3, 17, 28, 15, 14, 9, 2, 8, 7, 20, 21, 14, 28, 16, 15, 7, 31, 8, 31, 14, 11, 10, 21, 7, 21, 14, 38,
+        8, 8, 20, 7, 28, 8, 42, 7, 21, 42, 14
       ],
-      "v": "XCBCACBCBXBFECEFBACEBCBCACAHBABCBX"
+      "v": "XCBXBCABACBCBXBFCEFBACBCBCACAHCBABEFBX"
     },
     "gc.seren.more": {
-      "h": "04c6624d4c23da3f",
+      "h": "45ead4823a1367d8",
       "e": "neutral",
-      "t": [
-        0, 3, 4, 4, 10, 5, 12, 9, 15, 7, 7, 11, 15, 21, 7, 14, 14, 7, 56, 122, 9, 21, 8, 60, 24, 7, 7, 35, 6
-      ],
-      "v": "XCBGFCAEBDAGFBGFDBXCBABFBCBX"
+      "t": [0, 3, 4, 4, 7, 7, 7, 8, 9, 14, 11, 7, 6, 24, 8, 7, 14, 7, 28, 28, 7, 8, 14, 21, 7, 28, 15],
+      "v": "XCBGFCAEBAGBFBGFDBEGABFCBX"
     },
     "gc.seren.assign.01": {
-      "h": "94906145cd3ced42",
+      "h": "d852baf21a4fd579",
       "e": "neutral",
       "t": [
-        0, 4, 7, 6, 9, 15, 7, 7, 16, 12, 39, 38, 35, 28, 41, 4, 14, 8, 9, 7, 14, 21, 14, 7, 7, 10, 7, 56, 35,
-        42, 14, 7, 35, 70, 7, 7, 7, 49, 14, 31, 18, 7, 14, 17
+        0, 4, 9, 14, 9, 16, 14, 7, 14, 49, 9, 21, 7, 14, 21, 7, 7, 7, 8, 9, 14, 28, 7, 7, 8, 5, 5, 14, 7, 21,
+        11, 7, 7, 28, 14, 28, 28, 7, 21, 21, 6
       ],
-      "v": "XFBAEBDABXBCEBCBACBCBCGBACBXBCBCBFBCBCDHCBX"
+      "v": "XFCAEBDAXBCBFCBCBABCBGBABCBGBFCBCBFBEFAX"
     },
     "gc.seren.assign.go": {
-      "h": "6b67f6d5308181c2",
+      "h": "a1fe6523c70b4b2f",
       "e": "neutral",
-      "t": [0, 5, 21, 35, 7, 8, 23, 11, 7, 35, 15, 6, 13, 14, 8, 8, 35, 7, 16, 16, 6],
-      "v": "XFBCACABCXBCBACBCACX"
+      "t": [0, 11, 28, 7, 8, 21, 8, 5, 25, 14, 28, 8, 18, 35, 7, 7, 8, 17, 14],
+      "v": "FBCACABCBCACBEFABX"
     },
     "gc.seren.assign.ask": {
-      "h": "330c6459b6818c3e",
+      "h": "080393fa59a54b61",
       "e": "neutral",
-      "t": [0, 1, 7, 58, 9, 5, 33, 27, 17, 35, 35, 7, 21, 14, 7, 7, 7, 7, 14, 14, 7, 4],
-      "v": "XACABCXBCBCBEBFCBFCBX"
+      "t": [0, 4, 54, 9, 29, 28, 14, 7, 14, 7, 14, 21, 28, 21, 18],
+      "v": "ACABCBCBCBHBFX"
     },
     "gc.seren.assign.back": {
-      "h": "f751fb4713b8e167",
+      "h": "dfaeb9ad972a0a8a",
       "e": "neutral",
       "t": [
-        0, 5, 8, 14, 7, 7, 7, 14, 28, 14, 65, 8, 18, 35, 28, 70, 7, 7, 14, 7, 7, 35, 14, 14, 9, 49, 7, 14, 34,
-        35, 154, 5, 5, 42, 18, 22, 14, 14, 21, 4
+        0, 3, 9, 14, 7, 49, 14, 36, 4, 25, 28, 21, 66, 27, 35, 7, 14, 19, 7, 27, 14, 21, 35, 63, 60, 21, 7,
+        21, 15
       ],
-      "v": "XCGBCBCBCBACBCBCBCBCECGCBFEBCXBCBXBCGBX"
+      "v": "XCGEBCBACBCBCBFBGEBFBCXBCGBX"
     },
     "gc.seren.done": {
-      "h": "2458c4928f4823d6",
+      "h": "39672f13c1fe0988",
       "e": "neutral",
       "t": [
-        0, 4, 24, 8, 14, 14, 14, 14, 56, 8, 35, 14, 21, 21, 10, 6, 27, 117, 42, 7, 35, 62, 22, 7, 7, 7, 28,
-        14, 7, 7, 14, 28, 14, 4
+        0, 4, 6, 20, 8, 12, 28, 14, 56, 8, 35, 14, 14, 21, 9, 5, 26, 52, 47, 28, 21, 18, 8, 7, 21, 7, 7, 7, 7,
+        21, 14, 18
       ],
-      "v": "XBACBGCBABDBCABCXBCBXBFEBEBDBCEBX"
+      "v": "XBCACBCBABDBCABCXBCXBAEFBCBCEBX"
     },
     "gc.moira.market.hello": {
       "h": "478a9205e61504a3",

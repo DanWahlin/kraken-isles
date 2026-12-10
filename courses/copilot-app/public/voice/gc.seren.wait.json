@@ -5,58 +5,58 @@
   "words": [
     {
       "word": "Fergus's",
-      "start": 0,
-      "end": 0.61
+      "start": 0.031,
+      "end": 0.542
     },
     {
       "word": "journeyman",
-      "start": 0.61,
-      "end": 1.187
+      "start": 0.542,
+      "end": 1.095
     },
     {
       "word": "comes",
-      "start": 1.187,
-      "end": 1.587
+      "start": 1.095,
+      "end": 1.393
     },
     {
       "word": "first",
-      "start": 1.587,
-      "end": 2.06
+      "start": 1.393,
+      "end": 1.819
     },
     {
       "word": "Captain",
-      "start": 2.06,
-      "end": 2.8
+      "start": 1.819,
+      "end": 2.712
     },
     {
       "word": "Come",
-      "start": 2.8,
-      "end": 3.488
+      "start": 2.712,
+      "end": 3.052
     },
     {
       "word": "back",
-      "start": 3.488,
-      "end": 3.712
+      "start": 3.052,
+      "end": 3.393
     },
     {
       "word": "when",
-      "start": 3.712,
-      "end": 3.904
+      "start": 3.393,
+      "end": 3.562
     },
     {
       "word": "Rory's",
-      "start": 3.904,
-      "end": 4.366
+      "start": 3.562,
+      "end": 3.946
     },
     {
       "word": "fitted",
-      "start": 4.366,
-      "end": 4.72
+      "start": 3.946,
+      "end": 4.243
     },
     {
       "word": "out",
-      "start": 4.72,
-      "end": 4.97
+      "start": 4.243,
+      "end": 4.493
     }
   ]
 }

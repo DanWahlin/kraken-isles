@@ -5,68 +5,68 @@
   "words": [
     {
       "word": "Sunspire",
-      "start": 0,
-      "end": 0.627
+      "start": 0.031,
+      "end": 0.712
     },
     {
       "word": "Sands",
-      "start": 0.627,
-      "end": 1.04
+      "start": 0.712,
+      "end": 1.138
     },
     {
       "word": "is",
-      "start": 1.04,
-      "end": 1.24
+      "start": 1.138,
+      "end": 1.18
     },
     {
       "word": "still",
-      "start": 1.24,
-      "end": 1.48
+      "start": 1.18,
+      "end": 1.606
     },
     {
       "word": "being",
-      "start": 1.48,
-      "end": 1.747
+      "start": 1.606,
+      "end": 1.819
     },
     {
       "word": "charted",
-      "start": 1.747,
-      "end": 2.38
+      "start": 1.819,
+      "end": 2.329
     },
     {
       "word": "Captain",
-      "start": 2.38,
-      "end": 3.12
+      "start": 2.329,
+      "end": 3.308
     },
     {
       "word": "Until",
-      "start": 3.12,
-      "end": 4.384
+      "start": 3.308,
+      "end": 3.69
     },
     {
       "word": "then",
-      "start": 4.384,
-      "end": 4.88
+      "start": 3.69,
+      "end": 4.243
     },
     {
       "word": "these",
-      "start": 4.88,
-      "end": 5.76
+      "start": 4.243,
+      "end": 4.5
     },
     {
       "word": "waters",
-      "start": 5.76,
-      "end": 6.3
+      "start": 4.5,
+      "end": 4.925
     },
     {
       "word": "are",
-      "start": 6.3,
-      "end": 6.573
+      "start": 4.925,
+      "end": 5.053
     },
     {
       "word": "yours",
-      "start": 6.573,
-      "end": 6.823
+      "start": 5.053,
+      "end": 5.303
     }
   ]
 }

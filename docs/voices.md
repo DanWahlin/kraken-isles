@@ -79,7 +79,7 @@ another language) in its own `voice/cast.json`.
 | Ewan | ElevenLabs | [Chris – Father's Legacy](https://elevenlabs.io/voices/aKQdyEogZx5VoND0oujS) (`aKQdyEogZx5VoND0oujS`) | Welsh, male, middle-aged. Voice Library, 730-day notice period. The chained library (`gc.ewan.*`, 6 lines). Azure stopgap until 2026-12-09. |
 | Fergus | ElevenLabs | [Adam – Classic Scottish Storyteller](https://elevenlabs.io/voices/U5UjeJMsOvyhYhXfZdvZ) (`U5UjeJMsOvyhYhXfZdvZ`) | Scottish, male, older; deep and seasoned. Voice Library, 730-day notice period. The Guildhall of Journeymen (`gc.fergus.*`, 13 lines). His planned voice (David) went to Desmond, so he takes Adam (G22: no voice twice). Azure stopgap until 2026-12-09. |
 | Rory | ElevenLabs | [Steven – Warm Scottish English](https://elevenlabs.io/voices/wnbtVuRBgnPmE1cCeLUN) (`wnbtVuRBgnPmE1cCeLUN`) | Scottish, male, young; warm. Voice Library, 730-day notice period. The journeyman (`gc.rory.*`, 3 lines). Azure stopgap until 2026-12-09. |
-| Seren | ElevenLabs | [Hannah – Welsh and friendly](https://elevenlabs.io/voices/73fZMjboCm1aBVyxTbBp) (`73fZMjboCm1aBVyxTbBp`) | Welsh, female, middle-aged; friendly. Voice Library, 730-day notice period. Keeper of the bell and the Seal (`gc.seren.*`, 11 lines). Azure stopgap until 2026-12-09. |
+| Seren | Azure AI Speech | `en-GB-Sonia:DragonHDLatestNeural`, −6 % | Fallback `en-GB-SoniaNeural`. Keeper of the bell and the Seal (`gc.seren.*`, 11 lines). Dan’s choice (2026-12-09): he heard her planned ElevenLabs voice, [Hannah – Welsh and friendly](https://elevenlabs.io/voices/73fZMjboCm1aBVyxTbBp) (`73fZMjboCm1aBVyxTbBp`), and kept this one. |
 | Moira | ElevenLabs | [Laura – Natural Scottish Conversational](https://elevenlabs.io/voices/XaIM9neHiD6g6r88bMbY) (`XaIM9neHiD6g6r88bMbY`) | Scottish, female, middle-aged; conversational. Voice Library, 730-day notice period. The Model Market’s stall on Guildcrest (`gc.moira.market.*`, 14 lines). Azure stopgap until 2026-12-09. |
 | Zahra | Azure AI Speech | `en-GB-BellaNeural`, +2 % | **Provisional** (2026-11-11): Sunspire Sands. Dan has not auditioned it yet. |
 | Idris | Azure AI Speech | `en-NG-AbeoNeural`, −2 % | **Provisional** (2026-11-11): Sunspire Sands. Dan has not auditioned it yet. |
@@ -110,8 +110,8 @@ its lines again (`--only=<Speaker>`), then `npm run voice:lipsync` for its mouth
 
 **Guildcrest's stopgap voices (fixed).** All eight of Guildcrest's ElevenLabs voices were checked with a test line on
 2026-11-01, but the account's ElevenLabs credits ran out after Elspeth, Aidan and most of Brigid. Ewan, Fergus,
-Rory, Seren and Moira spoke with Azure voices until 2026-12-09, when they moved to their ElevenLabs voices (issue
-366). Battle 4's four lines (`b4.*`, Juno and Wingman) were
+Rory, Seren and Moira spoke with Azure voices until 2026-12-09, when Ewan, Fergus, Rory and Moira moved to their
+ElevenLabs voices (issue 366). Seren keeps her Azure voice: Dan liked it better than Hannah. Battle 4's four lines (`b4.*`, Juno and Wingman) were
 `"pending": true` for the same reason; they were voiced on 2026-12-09.
 
 ElevenLabs Voice Library voices can be removed by their owners. With a notice period, you can use the voice until

@@ -188,8 +188,11 @@
       "voice": "wnbtVuRBgnPmE1cCeLUN"
     },
     "Seren": {
-      "tts": "elevenlabs",
-      "voice": "73fZMjboCm1aBVyxTbBp"
+      "voice": "en-GB-Sonia:DragonHDLatestNeural",
+      "fallbackVoice": "en-GB-SoniaNeural",
+      "prosody": {
+        "rate": "-6%"
+      }
     },
     "Moira": {
       "tts": "elevenlabs",

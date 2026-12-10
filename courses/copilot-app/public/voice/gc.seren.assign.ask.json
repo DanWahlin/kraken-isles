@@ -5,63 +5,63 @@
   "words": [
     {
       "word": "Back",
-      "start": 0,
-      "end": 0.2
+      "start": 0.031,
+      "end": 0.244
     },
     {
       "word": "again",
-      "start": 0.2,
-      "end": 0.54
+      "start": 0.244,
+      "end": 0.5
     },
     {
       "word": "Captain",
-      "start": 0.54,
-      "end": 1.18
+      "start": 0.5,
+      "end": 0.925
     },
     {
       "word": "Did",
-      "start": 1.18,
-      "end": 1.62
+      "start": 0.925,
+      "end": 1.053
     },
     {
       "word": "you",
-      "start": 1.62,
-      "end": 1.733
+      "start": 1.053,
+      "end": 1.18
     },
     {
       "word": "carry",
-      "start": 1.733,
-      "end": 2.02
+      "start": 1.18,
+      "end": 1.393
     },
     {
       "word": "the",
-      "start": 2.02,
-      "end": 2.137
+      "start": 1.393,
+      "end": 1.521
     },
     {
       "word": "change",
-      "start": 2.137,
-      "end": 2.52
+      "start": 1.521,
+      "end": 1.819
     },
     {
       "word": "all",
-      "start": 2.52,
-      "end": 2.66
+      "start": 1.819,
+      "end": 1.946
     },
     {
       "word": "the",
-      "start": 2.66,
-      "end": 2.76
+      "start": 1.946,
+      "end": 2.031
     },
     {
       "word": "way",
-      "start": 2.76,
-      "end": 2.93
+      "start": 2.031,
+      "end": 2.202
     },
     {
       "word": "through",
-      "start": 2.93,
-      "end": 3.18
+      "start": 2.202,
+      "end": 2.452
     }
   ]
 }

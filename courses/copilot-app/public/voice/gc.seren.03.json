@@ -5,93 +5,93 @@
   "words": [
     {
       "word": "Next",
-      "start": 0,
-      "end": 0.58
+      "start": 0.031,
+      "end": 0.627
     },
     {
       "word": "Sunspire",
-      "start": 0.58,
-      "end": 1.373
+      "start": 0.627,
+      "end": 1.393
     },
     {
       "word": "Sands",
-      "start": 1.373,
-      "end": 2.22
+      "start": 1.393,
+      "end": 2.074
     },
     {
       "word": "You'll",
-      "start": 2.22,
-      "end": 3.24
+      "start": 2.074,
+      "end": 2.456
     },
     {
       "word": "connect",
-      "start": 3.24,
-      "end": 3.573
+      "start": 2.456,
+      "end": 2.712
     },
     {
       "word": "tools",
-      "start": 3.573,
-      "end": 3.872
+      "start": 2.712,
+      "end": 3.052
     },
     {
       "word": "from",
-      "start": 3.872,
-      "end": 4.07
+      "start": 3.052,
+      "end": 3.223
     },
     {
       "word": "outside",
-      "start": 4.07,
-      "end": 4.58
+      "start": 3.223,
+      "end": 3.734
     },
     {
       "word": "the",
-      "start": 4.58,
-      "end": 4.72
+      "start": 3.734,
+      "end": 3.904
     },
     {
       "word": "app",
-      "start": 4.72,
-      "end": 5.22
+      "start": 3.904,
+      "end": 4.287
     },
     {
       "word": "and",
-      "start": 5.22,
-      "end": 5.32
+      "start": 4.287,
+      "end": 4.457
     },
     {
       "word": "a",
-      "start": 5.32,
-      "end": 5.429
+      "start": 4.457,
+      "end": 4.542
     },
     {
       "word": "plugin",
-      "start": 5.429,
-      "end": 5.872
+      "start": 4.542,
+      "end": 5.01
     },
     {
       "word": "that",
-      "start": 5.872,
-      "end": 6.046
+      "start": 5.01,
+      "end": 5.138
     },
     {
       "word": "brings",
-      "start": 6.046,
-      "end": 6.36
+      "start": 5.138,
+      "end": 5.436
     },
     {
       "word": "its",
-      "start": 6.36,
-      "end": 6.54
+      "start": 5.436,
+      "end": 5.563
     },
     {
       "word": "own",
-      "start": 6.54,
-      "end": 6.787
+      "start": 5.563,
+      "end": 5.819
     },
     {
       "word": "skill",
-      "start": 6.787,
-      "end": 7.037
+      "start": 5.819,
+      "end": 6.069
     }
   ]
 }

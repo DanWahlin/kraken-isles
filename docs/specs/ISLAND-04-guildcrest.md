@@ -835,7 +835,7 @@ the notice period in days). Add each to the account first if `generate.ts` needs
 | Ewan | Chris – Father's Legacy (`aKQdyEogZx5VoND0oujS`) | Welsh, middle-aged, 730 |
 | Fergus | Adam – Classic Scottish Storyteller (`U5UjeJMsOvyhYhXfZdvZ`); David (`1N4VgTBW1ZGBv5IHWRAf`) went to Desmond, 2026-12-02 | Scottish, older, 730 |
 | Rory | Steven – Warm Scottish English (`wnbtVuRBgnPmE1cCeLUN`) | Scottish, young, 730 |
-| Seren | Hannah – Welsh and friendly (`73fZMjboCm1aBVyxTbBp`) | Welsh, middle-aged, 730 |
+| Seren | Hannah – Welsh and friendly (`73fZMjboCm1aBVyxTbBp`); not used: Dan kept her Azure voice, `en-GB-Sonia:DragonHDLatestNeural` (2026-12-09) | Welsh, middle-aged, 730 |
 | Moira | Laura – Natural Scottish Conversational (`XaIM9neHiD6g6r88bMbY`) | Scottish, middle-aged, 730 |
 
 If a voice fails (removed, or the account can't add it), take the next from the same search
@@ -1510,7 +1510,8 @@ line). Every new player-facing word is in the pack; a review copy is in the sess
   (`en-GB-AlfieNeural` −8 % −2 st; `en-GB-NoahNeural` −4 % −1 st; `en-IE-ConnorNeural` −2 %, Pim's
   voice at another rate; `en-GB-Sonia:DragonHDLatestNeural` −6 %; `en-GB-Ada:DragonHDLatestNeural`).
   Their planned ElevenLabs voices and the one-command swap are in `docs/voices.md`. **Fixed 2026-12-09**
-  (issue 366): all five speak with their ElevenLabs voices (Fergus with Adam, as Desmond has David). 76 lines voiced,
+  (issue 366): Ewan, Fergus, Rory and Moira speak with their ElevenLabs voices (Fergus with Adam, as Desmond has
+  David). Seren keeps her Azure voice: Dan liked it better than Hannah. 76 lines voiced,
   lip-synced and `--check`ed. Speech-to-text (Azure) on 21 lines: "skill", "agent", "Guildcrest",
   "/agent", "/skills reload" all heard; Fergus at −3 st was muddy, so he's at −1 st.
 - **Music:** "Guildcrest Air", ElevenLabs Music, **one take** (the second and third hit the quota):
