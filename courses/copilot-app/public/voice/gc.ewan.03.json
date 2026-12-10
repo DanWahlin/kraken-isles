@@ -5,98 +5,98 @@
   "words": [
     {
       "word": "Some",
-      "start": 0.054333,
-      "end": 0.380416
+      "start": 0,
+      "end": 0.227
     },
     {
       "word": "books",
-      "start": 0.380416,
-      "end": 0.66575
+      "start": 0.227,
+      "end": 0.627
     },
     {
       "word": "carry",
-      "start": 0.66575,
-      "end": 0.964666
+      "start": 0.627,
+      "end": 1.03
     },
     {
       "word": "scripts",
-      "start": 0.964666,
-      "end": 1.644041
+      "start": 1.03,
+      "end": 1.733
     },
     {
       "word": "or",
-      "start": 1.644041,
-      "end": 1.766291
+      "start": 1.733,
+      "end": 1.888
     },
     {
       "word": "tell",
-      "start": 1.766291,
-      "end": 2.051625
+      "start": 1.888,
+      "end": 2.12
     },
     {
       "word": "you",
-      "start": 2.051625,
-      "end": 2.173916
+      "start": 2.12,
+      "end": 2.267
     },
     {
       "word": "to",
-      "start": 2.173916,
-      "end": 2.282625
+      "start": 2.267,
+      "end": 2.4
     },
     {
       "word": "use",
-      "start": 2.282625,
-      "end": 2.622291
+      "start": 2.4,
+      "end": 2.747
     },
     {
       "word": "tools",
-      "start": 2.622291,
-      "end": 4.171208
+      "start": 2.747,
+      "end": 3.616
     },
     {
       "word": "Read",
-      "start": 4.171208,
-      "end": 4.456541
+      "start": 3.616,
+      "end": 4.347
     },
     {
       "word": "an",
-      "start": 4.456541,
-      "end": 4.578791
+      "start": 4.347,
+      "end": 4.465
     },
     {
       "word": "unfamiliar",
-      "start": 4.578791,
-      "end": 5.163041
+      "start": 4.465,
+      "end": 5.2
     },
     {
       "word": "one",
-      "start": 5.163041,
-      "end": 5.434791
+      "start": 5.2,
+      "end": 5.52
     },
     {
       "word": "before",
-      "start": 5.434791,
-      "end": 5.706541
+      "start": 5.52,
+      "end": 6.04
     },
     {
       "word": "you",
-      "start": 5.706541,
-      "end": 5.869583
+      "start": 6.04,
+      "end": 6.208
     },
     {
       "word": "turn",
-      "start": 5.869583,
-      "end": 6.154875
+      "start": 6.208,
+      "end": 6.453
     },
     {
       "word": "it",
-      "start": 6.154875,
-      "end": 6.29075
+      "start": 6.453,
+      "end": 6.667
     },
     {
       "word": "on",
-      "start": 6.29075,
-      "end": 6.54075
+      "start": 6.667,
+      "end": 6.917
     }
   ]
 }

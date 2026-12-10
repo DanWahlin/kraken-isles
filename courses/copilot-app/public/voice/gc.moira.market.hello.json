@@ -5,88 +5,88 @@
   "words": [
     {
       "word": "Welcome",
-      "start": 0.03,
-      "end": 0.47
+      "start": 0,
+      "end": 0.715
     },
     {
       "word": "Captain",
-      "start": 0.47,
-      "end": 1.31
+      "start": 0.715,
+      "end": 1.253
     },
     {
       "word": "Moira's",
-      "start": 1.31,
-      "end": 1.87
+      "start": 1.253,
+      "end": 1.973
     },
     {
       "word": "Model",
-      "start": 1.87,
-      "end": 2.19
+      "start": 1.973,
+      "end": 2.331
     },
     {
       "word": "Market",
-      "start": 2.19,
-      "end": 3.19
+      "start": 2.331,
+      "end": 3.072
     },
     {
       "word": "Hire",
-      "start": 3.19,
-      "end": 3.71
+      "start": 3.072,
+      "end": 3.56
     },
     {
       "word": "a",
-      "start": 3.71,
-      "end": 3.75
+      "start": 3.56,
+      "end": 3.64
     },
     {
       "word": "model",
-      "start": 3.75,
-      "end": 4.27
+      "start": 3.64,
+      "end": 3.872
     },
     {
       "word": "that",
-      "start": 4.27,
-      "end": 4.47
+      "start": 3.872,
+      "end": 4.048
     },
     {
       "word": "fits",
-      "start": 4.47,
-      "end": 4.79
+      "start": 4.048,
+      "end": 4.28
     },
     {
       "word": "the",
-      "start": 4.79,
-      "end": 4.91
+      "start": 4.28,
+      "end": 4.5
     },
     {
       "word": "job",
-      "start": 4.91,
-      "end": 5.19
+      "start": 4.5,
+      "end": 5.211
     },
     {
       "word": "bigger",
-      "start": 5.19,
-      "end": 5.99
+      "start": 5.211,
+      "end": 5.584
     },
     {
       "word": "ones",
-      "start": 5.99,
-      "end": 6.35
+      "start": 5.584,
+      "end": 5.92
     },
     {
       "word": "cost",
-      "start": 6.35,
-      "end": 6.71
+      "start": 5.92,
+      "end": 6.272
     },
     {
       "word": "more",
-      "start": 6.71,
-      "end": 6.91
+      "start": 6.272,
+      "end": 6.48
     },
     {
       "word": "starfish",
-      "start": 6.91,
-      "end": 7.16
+      "start": 6.48,
+      "end": 6.73
     }
   ]
 }

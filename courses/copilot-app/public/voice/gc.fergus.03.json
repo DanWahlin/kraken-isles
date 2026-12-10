@@ -5,108 +5,108 @@
   "words": [
     {
       "word": "A",
-      "start": 0.052083,
-      "end": 0.15625
+      "start": 0,
+      "end": 0.133
     },
     {
       "word": "skill",
-      "start": 0.15625,
-      "end": 0.494791
+      "start": 0.133,
+      "end": 0.453
     },
     {
       "word": "supplies",
-      "start": 0.494791,
-      "end": 0.963541
+      "start": 0.453,
+      "end": 0.9
     },
     {
       "word": "the",
-      "start": 0.963541,
-      "end": 1.054708
+      "start": 0.9,
+      "end": 1.022
     },
     {
       "word": "workflow",
-      "start": 1.054708,
-      "end": 2.64325
+      "start": 1.022,
+      "end": 1.82
     },
     {
       "word": "The",
-      "start": 2.64325,
-      "end": 2.7995
+      "start": 1.82,
+      "end": 2.547
     },
     {
       "word": "agent",
-      "start": 2.7995,
-      "end": 3.151041
+      "start": 2.547,
+      "end": 2.933
     },
     {
       "word": "is",
-      "start": 3.151041,
-      "end": 3.26825
+      "start": 2.933,
+      "end": 3.06
     },
     {
       "word": "the",
-      "start": 3.26825,
-      "end": 3.372416
+      "start": 3.06,
+      "end": 3.184
     },
     {
       "word": "role",
-      "start": 3.372416,
-      "end": 3.658875
+      "start": 3.184,
+      "end": 3.472
     },
     {
       "word": "that",
-      "start": 3.658875,
-      "end": 3.815125
+      "start": 3.472,
+      "end": 3.632
     },
     {
       "word": "does",
-      "start": 3.815125,
-      "end": 3.997416
+      "start": 3.632,
+      "end": 3.84
     },
     {
       "word": "it",
-      "start": 3.997416,
-      "end": 4.388041
+      "start": 3.84,
+      "end": 4.68
     },
     {
       "word": "not",
-      "start": 4.388041,
-      "end": 4.648458
+      "start": 4.68,
+      "end": 4.84
     },
     {
       "word": "a",
-      "start": 4.648458,
-      "end": 4.726583
+      "start": 4.84,
+      "end": 4.94
     },
     {
       "word": "new",
-      "start": 4.726583,
-      "end": 4.987
+      "start": 4.94,
+      "end": 5.232
     },
     {
       "word": "mode",
-      "start": 4.987,
-      "end": 5.546875
+      "start": 5.232,
+      "end": 5.84
     },
     {
       "word": "or",
-      "start": 5.546875,
-      "end": 5.729166
+      "start": 5.84,
+      "end": 6.04
     },
     {
       "word": "a",
-      "start": 5.729166,
-      "end": 5.807291
+      "start": 6.04,
+      "end": 6.14
     },
     {
       "word": "new",
-      "start": 5.807291,
-      "end": 6.054708
+      "start": 6.14,
+      "end": 6.387
     },
     {
       "word": "model",
-      "start": 6.054708,
-      "end": 6.304708
+      "start": 6.387,
+      "end": 6.637
     }
   ]
 }

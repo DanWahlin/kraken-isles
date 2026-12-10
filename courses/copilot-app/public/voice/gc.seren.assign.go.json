@@ -5,63 +5,63 @@
   "words": [
     {
       "word": "Do",
-      "start": 0.031,
-      "end": 0.202
+      "start": 0,
+      "end": 0.187
     },
     {
       "word": "it",
-      "start": 0.202,
-      "end": 0.244
+      "start": 0.187,
+      "end": 0.293
     },
     {
       "word": "in",
-      "start": 0.244,
-      "end": 0.329
+      "start": 0.293,
+      "end": 0.42
     },
     {
       "word": "the",
-      "start": 0.329,
-      "end": 0.5
+      "start": 0.42,
+      "end": 0.54
     },
     {
       "word": "app",
-      "start": 0.5,
-      "end": 0.627
+      "start": 0.54,
+      "end": 0.87
     },
     {
       "word": "Captain",
-      "start": 0.627,
-      "end": 1.18
+      "start": 0.87,
+      "end": 1.568
     },
     {
       "word": "then",
-      "start": 1.18,
-      "end": 1.436
+      "start": 1.568,
+      "end": 1.808
     },
     {
       "word": "come",
-      "start": 1.436,
-      "end": 1.691
+      "start": 1.808,
+      "end": 2.032
     },
     {
       "word": "back",
-      "start": 1.691,
-      "end": 1.904
+      "start": 2.032,
+      "end": 2.2
     },
     {
       "word": "and",
-      "start": 1.904,
-      "end": 2.031
+      "start": 2.2,
+      "end": 2.368
     },
     {
       "word": "show",
-      "start": 2.031,
-      "end": 2.372
+      "start": 2.368,
+      "end": 2.667
     },
     {
       "word": "me",
-      "start": 2.372,
-      "end": 2.622
+      "start": 2.667,
+      "end": 2.917
     }
   ]
 }

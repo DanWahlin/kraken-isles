@@ -5,63 +5,63 @@
   "words": [
     {
       "word": "A",
-      "start": 0.03,
-      "end": 0.07
+      "start": 0,
+      "end": 0.126
     },
     {
       "word": "higher",
-      "start": 0.07,
-      "end": 0.47
+      "start": 0.126,
+      "end": 0.446
     },
     {
       "word": "Fusion",
-      "start": 0.47,
-      "end": 0.95
+      "start": 0.446,
+      "end": 0.787
     },
     {
       "word": "level",
-      "start": 0.95,
-      "end": 1.31
+      "start": 0.787,
+      "end": 1.16
     },
     {
       "word": "for",
-      "start": 1.31,
-      "end": 1.47
+      "start": 1.16,
+      "end": 1.32
     },
     {
       "word": "a",
-      "start": 1.47,
-      "end": 1.55
+      "start": 1.32,
+      "end": 1.4
     },
     {
       "word": "quick",
-      "start": 1.55,
-      "end": 1.87
+      "start": 1.4,
+      "end": 1.664
     },
     {
       "word": "look",
-      "start": 1.87,
-      "end": 2.71
+      "start": 1.664,
+      "end": 2.098
     },
     {
       "word": "Standard",
-      "start": 2.71,
-      "end": 3.389
+      "start": 2.098,
+      "end": 2.893
     },
     {
       "word": "would've",
-      "start": 3.389,
-      "end": 4.03
+      "start": 2.893,
+      "end": 3.088
     },
     {
       "word": "done",
-      "start": 4.03,
-      "end": 4.47
+      "start": 3.088,
+      "end": 3.344
     },
     {
       "word": "fine",
-      "start": 4.47,
-      "end": 4.508
+      "start": 3.344,
+      "end": 3.594
     }
   ]
 }

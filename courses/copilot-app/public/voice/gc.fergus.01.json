@@ -5,88 +5,88 @@
   "words": [
     {
       "word": "You",
-      "start": 0.052083,
-      "end": 0.234375
+      "start": 0,
+      "end": 0.18
     },
     {
       "word": "don't",
-      "start": 0.234375,
-      "end": 0.45575
+      "start": 0.18,
+      "end": 0.448
     },
     {
       "word": "call",
-      "start": 0.45575,
-      "end": 0.76825
+      "start": 0.448,
+      "end": 0.68
     },
     {
       "word": "one",
-      "start": 0.76825,
-      "end": 1.015625
+      "start": 0.68,
+      "end": 0.857
     },
     {
       "word": "helper",
-      "start": 1.015625,
-      "end": 1.40625
+      "start": 0.857,
+      "end": 1.24
     },
     {
       "word": "for",
-      "start": 1.40625,
-      "end": 1.588541
+      "start": 1.24,
+      "end": 1.4
     },
     {
       "word": "every",
-      "start": 1.588541,
-      "end": 1.835958
+      "start": 1.4,
+      "end": 1.657
     },
     {
       "word": "repair",
-      "start": 1.835958,
-      "end": 2.460958
+      "start": 1.657,
+      "end": 2.14
     },
     {
       "word": "Captain",
-      "start": 2.460958,
-      "end": 3.90625
+      "start": 2.14,
+      "end": 3.24
     },
     {
       "word": "You",
-      "start": 3.90625,
-      "end": 4.0495
+      "start": 3.24,
+      "end": 3.392
     },
     {
       "word": "call",
-      "start": 4.0495,
-      "end": 4.296875
+      "start": 3.392,
+      "end": 3.54
     },
     {
       "word": "the",
-      "start": 4.296875,
-      "end": 4.414083
+      "start": 3.54,
+      "end": 3.66
     },
     {
       "word": "plumber",
-      "start": 4.414083,
-      "end": 4.934916
+      "start": 3.66,
+      "end": 4.5
     },
     {
       "word": "the",
-      "start": 4.934916,
-      "end": 5.078125
+      "start": 4.5,
+      "end": 4.622
     },
     {
       "word": "electrician",
-      "start": 5.078125,
-      "end": 5.9375
+      "start": 4.622,
+      "end": 5.7
     },
     {
       "word": "the",
-      "start": 5.9375,
-      "end": 6.054708
+      "start": 5.7,
+      "end": 5.813
     },
     {
       "word": "roofer",
-      "start": 6.054708,
-      "end": 6.304708
+      "start": 5.813,
+      "end": 6.063
     }
   ]
 }

@@ -5,68 +5,68 @@
   "words": [
     {
       "word": "Not",
-      "start": 0.031,
-      "end": 0.329
+      "start": 0,
+      "end": 0.2
     },
     {
       "word": "yet",
-      "start": 0.329,
-      "end": 0.542
+      "start": 0.2,
+      "end": 0.46
     },
     {
       "word": "Captain",
-      "start": 0.542,
-      "end": 1.393
+      "start": 0.46,
+      "end": 1.168
     },
     {
       "word": "Read",
-      "start": 1.393,
-      "end": 1.734
+      "start": 1.168,
+      "end": 2.02
     },
     {
       "word": "the",
-      "start": 1.734,
-      "end": 1.861
+      "start": 2.02,
+      "end": 2.133
     },
     {
       "word": "books",
-      "start": 1.861,
-      "end": 2.117
+      "start": 2.133,
+      "end": 2.453
     },
     {
       "word": "again",
-      "start": 2.117,
-      "end": 2.584
+      "start": 2.453,
+      "end": 2.92
     },
     {
       "word": "and",
-      "start": 2.584,
-      "end": 2.755
+      "start": 2.92,
+      "end": 3.072
     },
     {
       "word": "come",
-      "start": 2.755,
-      "end": 2.967
+      "start": 3.072,
+      "end": 3.248
     },
     {
       "word": "back",
-      "start": 2.967,
-      "end": 3.179
+      "start": 3.248,
+      "end": 3.493
     },
     {
       "word": "to",
-      "start": 3.179,
-      "end": 3.308
+      "start": 3.493,
+      "end": 3.62
     },
     {
       "word": "the",
-      "start": 3.308,
-      "end": 3.436
+      "start": 3.62,
+      "end": 3.744
     },
     {
       "word": "bell",
-      "start": 3.436,
-      "end": 3.686
+      "start": 3.744,
+      "end": 3.994
     }
   ]
 }

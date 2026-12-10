@@ -176,35 +176,24 @@
       "voice": "WtSj8ZSBSK3JEi9xgqBG"
     },
     "Ewan": {
-      "voice": "en-GB-AlfieNeural",
-      "prosody": {
-        "rate": "-8%",
-        "pitch": "-2st"
-      }
+      "tts": "elevenlabs",
+      "voice": "aKQdyEogZx5VoND0oujS"
     },
     "Fergus": {
-      "voice": "en-GB-NoahNeural",
-      "prosody": {
-        "rate": "-4%",
-        "pitch": "-1st"
-      }
+      "tts": "elevenlabs",
+      "voice": "U5UjeJMsOvyhYhXfZdvZ"
     },
     "Rory": {
-      "voice": "en-IE-ConnorNeural",
-      "prosody": {
-        "rate": "-2%"
-      }
+      "tts": "elevenlabs",
+      "voice": "wnbtVuRBgnPmE1cCeLUN"
     },
     "Seren": {
-      "voice": "en-GB-Sonia:DragonHDLatestNeural",
-      "fallbackVoice": "en-GB-SoniaNeural",
-      "prosody": {
-        "rate": "-6%"
-      }
+      "tts": "elevenlabs",
+      "voice": "73fZMjboCm1aBVyxTbBp"
     },
     "Moira": {
-      "voice": "en-GB-Ada:DragonHDLatestNeural",
-      "fallbackVoice": "en-GB-AdaMultilingualNeural"
+      "tts": "elevenlabs",
+      "voice": "XaIM9neHiD6g6r88bMbY"
     },
     "Zahra": {
       "voice": "en-GB-BellaNeural",

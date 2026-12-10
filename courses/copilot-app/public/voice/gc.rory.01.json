@@ -5,88 +5,88 @@
   "words": [
     {
       "word": "The",
-      "start": 0.051,
-      "end": 0.191333
+      "start": 0,
+      "end": 0.13
     },
     {
       "word": "filters",
-      "start": 0.191333,
-      "end": 0.6505
+      "start": 0.13,
+      "end": 0.533
     },
     {
       "word": "go",
-      "start": 0.6505,
-      "end": 0.854583
+      "start": 0.533,
+      "end": 0.67
     },
     {
       "word": "through",
-      "start": 0.854583,
-      "end": 1.122458
+      "start": 0.67,
+      "end": 0.949
     },
     {
       "word": "filterBooks",
-      "start": 1.122458,
-      "end": 1.721958
+      "start": 0.949,
+      "end": 1.76
     },
     {
       "word": "to",
-      "start": 1.721958,
-      "end": 1.83675
+      "start": 1.76,
+      "end": 1.968
     },
     {
       "word": "make",
-      "start": 1.83675,
-      "end": 2.079083
+      "start": 1.968,
+      "end": 2.231
     },
     {
       "word": "filteredBooks",
-      "start": 2.079083,
-      "end": 3.7755
+      "start": 2.231,
+      "end": 3.424
     },
     {
       "word": "That",
-      "start": 3.7755,
-      "end": 3.954083
+      "start": 3.424,
+      "end": 4.064
     },
     {
       "word": "same",
-      "start": 3.954083,
-      "end": 4.234708
+      "start": 4.064,
+      "end": 4.384
     },
     {
       "word": "list",
-      "start": 4.234708,
-      "end": 4.540833
+      "start": 4.384,
+      "end": 4.707
     },
     {
       "word": "feeds",
-      "start": 4.540833,
-      "end": 4.885208
+      "start": 4.707,
+      "end": 5.09
     },
     {
       "word": "ReadingStats",
-      "start": 4.885208,
-      "end": 5.61225
+      "start": 5.09,
+      "end": 5.96
     },
     {
       "word": "and",
-      "start": 5.61225,
-      "end": 5.752541
+      "start": 5.96,
+      "end": 6.34
     },
     {
       "word": "the",
-      "start": 5.752541,
-      "end": 5.816333
+      "start": 6.34,
+      "end": 6.448
     },
     {
       "word": "book",
-      "start": 5.816333,
-      "end": 6.071416
+      "start": 6.448,
+      "end": 6.707
     },
     {
       "word": "cards",
-      "start": 6.071416,
-      "end": 6.321416
+      "start": 6.707,
+      "end": 6.957
     }
   ]
 }

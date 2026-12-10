@@ -5,83 +5,83 @@
   "words": [
     {
       "word": "A",
-      "start": 0.054333,
-      "end": 0.163041
+      "start": 0,
+      "end": 0.147
     },
     {
       "word": "skill",
-      "start": 0.163041,
-      "end": 0.529875
+      "start": 0.147,
+      "end": 0.547
     },
     {
       "word": "tells",
-      "start": 0.529875,
-      "end": 0.855958
+      "start": 0.547,
+      "end": 1
     },
     {
       "word": "Copilot",
-      "start": 0.855958,
-      "end": 1.467375
+      "start": 1,
+      "end": 1.66
     },
     {
       "word": "how",
-      "start": 1.467375,
-      "end": 1.657625
+      "start": 1.66,
+      "end": 1.893
     },
     {
       "word": "to",
-      "start": 1.657625,
-      "end": 1.820666
+      "start": 1.893,
+      "end": 2.044
     },
     {
       "word": "approach",
-      "start": 1.820666,
-      "end": 2.22825
+      "start": 2.044,
+      "end": 2.44
     },
     {
       "word": "a",
-      "start": 2.22825,
-      "end": 2.309791
+      "start": 2.44,
+      "end": 2.592
     },
     {
       "word": "task",
-      "start": 2.309791,
-      "end": 3.858708
+      "start": 2.592,
+      "end": 3.253
     },
     {
       "word": "It",
-      "start": 3.858708,
-      "end": 4.035333
+      "start": 3.253,
+      "end": 3.56
     },
     {
       "word": "doesn't",
-      "start": 4.035333,
-      "end": 4.361416
+      "start": 3.56,
+      "end": 3.897
     },
     {
       "word": "switch",
-      "start": 4.361416,
-      "end": 4.72825
+      "start": 3.897,
+      "end": 4.32
     },
     {
       "word": "off",
-      "start": 4.72825,
-      "end": 4.891291
+      "start": 4.32,
+      "end": 4.64
     },
     {
       "word": "a",
-      "start": 4.891291,
-      "end": 4.972833
+      "start": 4.64,
+      "end": 4.777
     },
     {
       "word": "single",
-      "start": 4.972833,
-      "end": 5.394041
+      "start": 4.777,
+      "end": 5.216
     },
     {
       "word": "tool",
-      "start": 5.394041,
-      "end": 5.644041
+      "start": 5.216,
+      "end": 5.466
     }
   ]
 }

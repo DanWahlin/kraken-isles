@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:50:37.180Z",
+  "generatedAt": "2026-12-10T04:35:59.628Z",
   "generator": "Rhubarb Lip Sync 1.14.0",
   "scope": "Every voiced islander (not Wingman)",
   "lines": {
@@ -4003,12 +4003,10 @@
       "v": "XBCBDBABDBCBABGFXBFECABCBCBFXABCBFCBCFEBCEBEFXBCBCABCBCBCXBDABCHBEFCEFBCBX"
     },
     "gc.rory.done": {
-      "h": "6db80487e0a40e85",
+      "h": "63e1e9271fdbfab4",
       "e": "neutral",
-      "t": [
-        0, 9, 21, 14, 21, 14, 28, 17, 8, 6, 26, 95, 22, 21, 7, 35, 44, 7, 20, 7, 7, 35, 7, 7, 35, 7, 22, 84
-      ],
-      "v": "XBCBEBCABCXBEHCBCEHCBGEBDAX"
+      "t": [0, 3, 32, 14, 7, 14, 8, 7, 21, 22, 16, 14, 7, 21, 21, 26, 8, 14, 7, 7, 21, 7, 28, 7, 8, 4],
+      "v": "XBEBCABCXBEHCBABEHCBGBDAX"
     },
     "gc.juno.arrive.01": {
       "h": "4b44824fc937a24d",
@@ -4225,387 +4223,376 @@
       "v": "XCBABACBCEBCBXBCACBGCBFBCBEFX"
     },
     "gc.ewan.wait": {
-      "h": "cec5d4aa926d4f97",
+      "h": "eb3056509ee08530",
       "e": "neutral",
       "t": [
-        0, 10, 28, 8, 14, 28, 9, 14, 13, 5, 5, 14, 6, 13, 21, 24, 17, 9, 4, 25, 104, 65, 8, 34, 21, 26, 23,
-        14, 28, 14, 28, 90
+        0, 6, 28, 8, 31, 8, 17, 21, 8, 9, 7, 21, 21, 10, 6, 27, 31, 58, 8, 6, 13, 7, 21, 28, 10, 7, 7, 14, 14,
+        14, 14, 7, 1
       ],
-      "v": "XBAEBAFBGEABGEBCABCXFAECXBFBCBX"
+      "v": "XBABAFBABGECABCXBABEFBADBFCBFECX"
     },
     "gc.ewan.01": {
-      "h": "1dc6c42998b144aa",
+      "h": "59bb278635cc431f",
       "e": "neutral",
       "t": [
-        0, 4, 8, 6, 13, 28, 21, 46, 17, 8, 5, 25, 106, 6, 27, 14, 21, 21, 7, 7, 21, 106, 7, 14, 14, 14, 7, 14,
-        47, 14, 21, 21, 91
+        0, 13, 7, 20, 8, 22, 14, 14, 9, 32, 36, 18, 19, 17, 7, 59, 7, 7, 21, 35, 7, 7, 28, 32, 38, 23, 28, 10,
+        7, 6, 35, 28, 21, 21
       ],
-      "v": "XACBDEBCABCXFBFBEFGEXBFCBFABGEBX"
+      "v": "XFBACBCABXBXBGFBCBDBGBXBFBABCBCBX"
     },
     "gc.ewan.02": {
-      "h": "b69e7acb02d86d66",
+      "h": "06190a0486a44c0b",
       "e": "neutral",
       "t": [
-        0, 9, 7, 28, 56, 8, 18, 7, 8, 24, 14, 8, 21, 7, 7, 8, 36, 14, 110, 39, 14, 42, 7, 28, 21, 28, 14, 94
+        0, 8, 7, 56, 7, 21, 21, 9, 18, 14, 26, 5, 18, 8, 20, 14, 7, 14, 21, 14, 41, 14, 28, 14, 7, 21, 14, 21,
+        28, 19, 5, 24, 8, 21, 11
       ],
-      "v": "XCBFAEBAEFAEFBAEBXFBFGFBFBX"
+      "v": "XCBCBEACBCEFAEFBCHBXBCBFBEGBCEFEHX"
     },
     "gc.ewan.03": {
-      "h": "a44092155e669359",
+      "h": "683934aefcda2c3e",
       "e": "neutral",
       "t": [
-        0, 10, 15, 7, 8, 13, 7, 28, 21, 7, 52, 41, 48, 42, 7, 14, 102, 30, 14, 42, 7, 14, 8, 13, 14, 7, 35,
-        14, 14, 21, 97
+        0, 12, 8, 11, 17, 14, 28, 35, 12, 42, 9, 7, 14, 112, 21, 65, 24, 42, 7, 7, 9, 7, 13, 7, 7, 33, 8, 9,
+        14, 14, 14, 21, 7, 7, 14, 21, 4
       ],
-      "v": "XFBAFBEBFBFBFEBXBDFCFABGEFBEFX"
+      "v": "XBAFBCBABEBCFBXBCGBABCEFCABGEFECBECX"
     },
     "gc.ewan.04": {
-      "h": "e21a3bc6ad4cad97",
+      "h": "114f295252eedee1",
       "e": "neutral",
       "t": [
-        0, 12, 21, 21, 14, 21, 7, 21, 7, 28, 22, 25, 2, 8, 8, 21, 21, 90, 45, 7, 7, 8, 10, 14, 7, 8, 35, 42,
-        8, 16, 8, 36, 21, 93
+        0, 6, 7, 7, 14, 7, 28, 14, 14, 49, 24, 7, 28, 8, 18, 49, 19, 41, 8, 9, 21, 14, 14, 7, 28, 14, 14, 8,
+        9, 14, 14, 35, 11
       ],
-      "v": "XBEBEFBCBXBABAFBXFEBABGEAFBAFACBX"
+      "v": "XBCBCBECFBDBAFBXBACBGECBCFACBEFX"
     },
     "gc.ewan.done": {
-      "h": "b5112c228e16bcbf",
+      "h": "c7af774ef5c66949",
       "e": "neutral",
       "t": [
-        0, 10, 20, 7, 21, 21, 35, 21, 65, 20, 8, 5, 26, 91, 46, 7, 7, 8, 13, 7, 14, 9, 34, 10, 4, 39, 14, 97
+        0, 7, 6, 47, 14, 28, 28, 7, 28, 14, 10, 6, 27, 14, 41, 8, 7, 20, 7, 21, 7, 28, 11, 9, 7, 14, 28, 4
       ],
-      "v": "XBCBEFEBCABCXFEBABGEABABCBX"
+      "v": "XCBCBECBCABCXBACBGECBABCEHX"
     },
     "gc.fergus.wait": {
-      "h": "f7031836f318d71a",
+      "h": "5354833db697c3cf",
       "e": "neutral",
       "t": [
-        0, 6, 9, 18, 19, 5, 25, 7, 7, 7, 7, 21, 14, 21, 14, 14, 26, 20, 8, 7, 20, 16, 19, 7, 8, 34, 7, 7, 21,
-        14, 26, 86
+        0, 4, 8, 6, 5, 14, 28, 14, 21, 7, 7, 7, 21, 7, 21, 7, 14, 7, 14, 8, 30, 47, 16, 7, 8, 44, 7, 7, 14, 7,
+        18, 14, 1
       ],
-      "v": "XABFECBCHCBGFGEBCABCXBCABCBHABX"
+      "v": "XABCBFCBCHCBGFGEBCABXBCABCBHCABX"
     },
     "gc.fergus.01": {
-      "h": "16c224d40fa89b09",
+      "h": "29540e92958495a3",
       "e": "concerned",
       "t": [
-        0, 11, 13, 56, 7, 28, 8, 19, 7, 7, 7, 7, 21, 8, 15, 26, 19, 8, 7, 20, 103, 5, 26, 7, 13, 11, 8, 11,
-        19, 19, 7, 35, 14, 26, 6, 20, 7, 14, 91
+        0, 14, 6, 6, 7, 7, 35, 7, 21, 8, 16, 14, 14, 7, 14, 8, 45, 8, 32, 63, 6, 20, 7, 8, 20, 7, 8, 18, 33,
+        17, 7, 7, 35, 21, 32, 5, 4, 21, 14, 14, 4
       ],
-      "v": "XBEFCAEGBCGBACBCABCXFEBABAECBHBCXBFGEX"
+      "v": "XBEFCEFCAEGCGBACABXFEBAHCAECBHCBCXBCFGEX"
     },
     "gc.fergus.02": {
-      "h": "d1f5a0efff14cb9b",
+      "h": "53525e72ae240fe8",
       "e": "neutral",
       "t": [
-        0, 11, 19, 7, 14, 8, 4, 39, 7, 8, 15, 70, 26, 7, 35, 24, 7, 14, 14, 32, 8, 8, 7, 13, 21, 21, 7, 8, 14,
-        49, 14, 86
+        0, 5, 29, 14, 8, 6, 40, 7, 8, 20, 7, 7, 7, 21, 47, 22, 42, 7, 31, 53, 14, 42, 7, 42, 7, 7, 7, 14, 9,
+        5, 47, 14, 4
       ],
-      "v": "XCBCACBCACBCBABCBCBCACBCGBACFBX"
+      "v": "XCBACBCACBCHBXBCBABCBCBCGCBABFBX"
     },
     "gc.fergus.03": {
-      "h": "192ebfa5d7766a2f",
+      "h": "0b231b8dfa0572a4",
       "e": "neutral",
       "t": [
-        0, 10, 43, 8, 20, 14, 14, 14, 7, 7, 7, 14, 7, 105, 8, 7, 49, 21, 7, 80, 7, 7, 14, 7, 21, 7, 53, 24,
-        21, 10, 6, 12, 7, 93
+        0, 7, 5, 47, 8, 11, 7, 14, 7, 7, 14, 7, 7, 14, 7, 83, 11, 14, 49, 7, 14, 14, 14, 14, 28, 63, 5, 19,
+        21, 13, 19, 14, 34, 6, 6, 7, 21, 9, 4, 4, 21, 4
       ],
-      "v": "XBAHBCFECGEFXBCBEFBEBCGBFBEFADCHX"
+      "v": "XCBAHCBCFECGEFXBCBCEFBCBXDBFAEFBEBCFADBCX"
     },
     "gc.fergus.04": {
-      "h": "158622174a565001",
+      "h": "5303ed1e234f5b70",
       "e": "neutral",
       "t": [
-        0, 11, 19, 7, 14, 19, 5, 25, 14, 7, 25, 111, 26, 8, 18, 14, 8, 17, 14, 14, 23, 7, 21, 14, 28, 89, 25,
-        8, 12, 14, 21, 8, 6, 27, 88
+        0, 6, 11, 7, 21, 7, 21, 14, 14, 7, 8, 10, 14, 78, 25, 8, 18, 14, 8, 11, 28, 40, 48, 21, 21, 21, 32,
+        17, 8, 9, 7, 14, 8, 7, 13, 4
       ],
-      "v": "XEFBDEFBEAXBAHBAFCABCBCBXCABGBACBX"
+      "v": "XEFBDFBEBACBXBAHBAFCABCBXBCABGBACBX"
     },
     "gc.fergus.belt": {
-      "h": "80b6d4ae07933d6e",
+      "h": "c2c4a42b10a65391",
       "e": "neutral",
-      "t": [
-        0, 11, 20, 7, 7, 28, 8, 8, 35, 14, 49, 7, 28, 7, 109, 7, 7, 14, 7, 7, 14, 7, 15, 21, 16, 9, 7, 20, 91
-      ],
-      "v": "XEFBFACBFBCDBXGDEFCHCABCABCX"
+      "t": [0, 8, 8, 21, 21, 8, 15, 28, 7, 42, 28, 14, 70, 7, 14, 7, 7, 7, 7, 14, 9, 19, 8, 19, 4],
+      "v": "XEBFACBFBDBXGDEBCHCACABX"
     },
     "gc.fergus.indenture": {
-      "h": "946fa7ed817e936b",
+      "h": "af05d80c9fe3780f",
       "e": "neutral",
       "t": [
-        0, 10, 22, 21, 28, 8, 25, 14, 7, 43, 24, 7, 27, 37, 10, 11, 14, 27, 35, 57, 7, 27, 7, 49, 8, 10, 28,
-        7, 88
+        0, 6, 32, 21, 14, 7, 21, 8, 17, 7, 14, 7, 21, 58, 34, 7, 15, 48, 42, 9, 10, 21, 44, 4, 39, 49, 42, 19,
+        52, 7, 21, 8, 8, 21, 7, 4
       ],
-      "v": "XBCBAEGCBCBABABCBFBCBCBABEFX"
+      "v": "XBCBEBAEFGCBXCBAXBABCXCFBCXBCBABEFX"
     },
     "gc.fergus.rack": {
-      "h": "7242328b0b12321f",
+      "h": "8d9998e8179e185a",
       "e": "neutral",
-      "t": [0, 8, 8, 7, 20, 56, 7, 35, 14, 108, 19, 8, 16, 14, 21, 42, 28, 49, 21, 21, 88],
-      "v": "XACBFBEBXBAHCEBFBEBX"
+      "t": [0, 2, 8, 17, 21, 63, 14, 28, 35, 105, 7, 13, 8, 20, 7, 7, 35, 7, 49, 28, 63, 14, 21, 4],
+      "v": "XACBFBCBXCBAHBCEFBFBEBX"
     },
     "gc.fergus.door": {
-      "h": "1c580a4ceb96c81b",
+      "h": "32efd817791a4091",
       "e": "neutral",
       "t": [
-        0, 12, 8, 7, 8, 20, 14, 21, 21, 8, 7, 34, 7, 35, 19, 5, 25, 89, 23, 28, 14, 7, 7, 14, 7, 35, 7, 28, 89
+        0, 5, 7, 14, 11, 30, 14, 21, 14, 8, 15, 14, 7, 14, 7, 21, 19, 5, 25, 43, 35, 21, 28, 7, 7, 7, 14, 7,
+        42, 7, 28, 36
       ],
-      "v": "XBCAEBCBACBFBDCBXEBCFBEFBFBX"
+      "v": "XBCAEBCBACBCBFBDCBXBEBCFBEFBFBX"
     },
     "gc.fergus.tests": {
-      "h": "3545ca1e58dbecee",
+      "h": "6bdd5d16794255da",
       "e": "neutral",
       "t": [
-        0, 14, 4, 8, 14, 7, 14, 14, 7, 7, 7, 14, 8, 14, 26, 16, 7, 14, 7, 8, 17, 8, 19, 14, 99, 17, 28, 7, 14,
-        14, 14, 7, 14, 7, 7, 14, 21, 14, 14, 21, 14, 89
+        0, 8, 10, 8, 40, 7, 7, 7, 21, 8, 16, 49, 7, 27, 7, 8, 11, 8, 20, 21, 37, 30, 28, 21, 14, 7, 7, 21, 14,
+        7, 7, 7, 7, 14, 14, 14, 21, 14, 14, 4
       ],
-      "v": "XBACHCBCEFCAECBCBEAEACBXFBGECBCBFBFBCBCBX"
+      "v": "XBACBCECAEXCBEAEACBXBFBGEBCBCBFBFBCBCBX"
     },
     "gc.fergus.05": {
-      "h": "de05aec86e0f02a2",
+      "h": "7eb8e29b39fe5a95",
       "e": "neutral",
-      "t": [0, 11, 6, 33, 35, 14, 28, 8, 7, 13, 98, 14, 7, 7, 14, 21, 21, 17, 35, 7, 42, 7, 14, 35, 89],
-      "v": "XBFBCBACBXBGBCBXBCGFBCBX"
+      "t": [0, 6, 5, 39, 56, 7, 14, 8, 19, 21, 10, 7, 7, 14, 42, 7, 42, 28, 14, 7, 42, 7, 7, 35, 4],
+      "v": "XBFBCBABXBGBCBCBCGBFBCBX"
     },
     "gc.fergus.06": {
-      "h": "1cfccf05132ad12f",
+      "h": "6f9e95ab9ac9194e",
       "e": "neutral",
-      "t": [
-        0, 4, 6, 6, 12, 35, 7, 21, 12, 11, 8, 18, 14, 18, 8, 9, 10, 21, 28, 7, 7, 103, 20, 21, 14, 35, 7, 28,
-        7, 21, 87
-      ],
-      "v": "XCACBCBABACHBCACBCECXBCBFGECBX"
+      "t": [0, 6, 8, 8, 12, 56, 10, 10, 8, 21, 24, 8, 12, 10, 14, 21, 21, 44, 44, 14, 14, 21, 7, 21, 14, 4],
+      "v": "XCACBABACHCACBCEXBCBFGEBX"
     },
     "gc.fergus.done": {
-      "h": "ebb8d77cce3ebaad",
+      "h": "e125d7e1477b2cd0",
       "e": "neutral",
       "t": [
-        0, 11, 14, 7, 14, 21, 7, 7, 26, 20, 8, 7, 21, 97, 8, 8, 4, 11, 7, 21, 21, 7, 7, 14, 14, 14, 21, 7, 7,
-        26, 8, 11, 22, 21, 14, 86
+        0, 7, 15, 7, 14, 21, 7, 7, 14, 8, 22, 47, 8, 8, 12, 14, 7, 8, 29, 7, 7, 21, 14, 7, 21, 7, 7, 49, 8,
+        11, 21, 21, 7, 1
       ],
-      "v": "XEFBCBEBCABCXCABCBEBECBCECBCBCABCBX"
+      "v": "XEFBCEBCABXCACBCABCBCEBCBCBCABCBX"
     },
     "gc.rory.01": {
-      "h": "b3ffc08e7603afa3",
+      "h": "b79f387becd3fcab",
       "e": "neutral",
       "t": [
-        0, 11, 13, 7, 14, 35, 35, 7, 14, 8, 41, 8, 11, 7, 7, 14, 8, 25, 21, 99, 30, 8, 35, 7, 63, 21, 14, 7,
-        7, 8, 14, 25, 7, 24, 85
+        0, 9, 7, 7, 28, 14, 35, 14, 14, 8, 17, 35, 13, 8, 11, 7, 14, 28, 8, 16, 35, 58, 30, 7, 7, 8, 38, 7,
+        70, 7, 49, 21, 14, 8, 8, 7, 14, 35, 4
       ],
-      "v": "XCGBEFGBAFACBGBAFBXBABGBCBCBAFDCBX"
+      "v": "XBGBEFGBAFBFACBGBAFBXBCBABGBCBCBAFBDBX"
     },
     "gc.rory.02": {
-      "h": "e5f2cee10cac4967",
+      "h": "1e7c5fb8968482e3",
       "e": "neutral",
       "t": [
-        0, 11, 5, 12, 14, 7, 7, 7, 28, 13, 8, 15, 7, 14, 14, 7, 7, 21, 21, 14, 8, 16, 28, 97, 12, 49, 28, 14,
-        11, 5, 25, 7, 14, 7, 7, 7, 33, 13, 7, 14, 7, 8, 48, 14, 83
+        0, 9, 7, 7, 21, 7, 28, 7, 8, 16, 14, 14, 14, 7, 7, 7, 14, 21, 14, 8, 20, 21, 45, 9, 42, 14, 14, 8, 39,
+        28, 7, 14, 14, 7, 7, 7, 7, 8, 34, 21, 4
       ],
-      "v": "XFBCBCBDCAEFBEFEBCBAFBXCBCBABCBEFBCABFBCACBX"
+      "v": "XFBCBECAEFBEFEFBCBAFBXCBCBACBCABEFBCACBX"
     },
     "gc.seren.wait": {
-      "h": "ae0ca19c77edc9ad",
+      "h": "f1d8a35ffd378c88",
       "e": "neutral",
       "t": [
-        0, 3, 11, 49, 14, 21, 21, 8, 12, 7, 21, 7, 14, 10, 6, 27, 32, 26, 10, 20, 28, 28, 14, 7, 21, 21, 14,
-        21
+        0, 12, 7, 7, 21, 28, 14, 14, 7, 29, 4, 8, 8, 7, 28, 7, 14, 10, 6, 26, 64, 22, 8, 16, 7, 7, 14, 7, 7,
+        56, 14, 21, 4
       ],
-      "v": "ACBCBCABGCBCABCBCACBFBGBCBX"
+      "v": "XBCBFCBFCABAHCBCABCXCACBFCEFBCBX"
     },
     "gc.seren.01": {
-      "h": "1bbebddef3e1e2d7",
+      "h": "8a0c40c40bd1c65a",
       "e": "neutral",
-      "t": [0, 3, 13, 7, 35, 21, 7, 49, 7, 8, 18, 14, 8, 22, 21, 14, 14, 7, 7, 14, 14, 8, 27, 10, 4, 25, 22],
-      "v": "XFGBCEFBACBAFBCBCBCBACABCX"
+      "t": [0, 10, 9, 35, 21, 14, 14, 7, 14, 14, 8, 11, 21, 8, 22, 21, 7, 7, 7, 7, 7, 14, 8, 30, 8, 6, 26, 4],
+      "v": "XFBCBFEHBACBAFBCBCBCBACABCX"
     },
     "gc.seren.02": {
-      "h": "abf24660a40af355",
+      "h": "ce207d79c3c699e9",
       "e": "neutral",
       "t": [
-        0, 4, 9, 7, 7, 7, 7, 13, 5, 13, 6, 11, 35, 28, 7, 7, 7, 7, 7, 28, 21, 21, 14, 7, 14, 7, 21, 7, 7, 21,
-        78, 5, 19, 8, 14, 21, 14, 56, 7, 7, 21, 28, 16
+        0, 4, 11, 7, 7, 14, 7, 14, 21, 7, 14, 46, 44, 7, 14, 35, 76, 8, 28, 7, 28, 7, 14, 7, 7, 35, 95, 52,
+        28, 8, 11, 7, 21, 7, 91, 7, 14, 21, 7, 14, 4
       ],
-      "v": "XBCBGBABDCABFBCBCBCBCBCBCBCHBXBFACBCBFBFDX"
+      "v": "XBCBGCBCGBXFCBCBCBCBCBCHBXBFACHBCBFCFDBX"
     },
     "gc.seren.retry": {
-      "h": "0adcc853d469a560",
+      "h": "32f641d42215040f",
       "e": "concerned",
-      "t": [0, 3, 5, 4, 7, 42, 9, 6, 26, 43, 29, 8, 12, 14, 77, 8, 7, 28, 8, 20, 14, 11],
-      "v": "XCDBCABCXBAFBCACFACHX"
+      "t": [0, 6, 5, 5, 21, 7, 14, 8, 5, 32, 84, 22, 8, 14, 14, 42, 16, 23, 8, 10, 28, 8, 20, 7, 1],
+      "v": "XCDCBCABCXBAFBCXBACFACHX"
     },
     "gc.seren.03": {
-      "h": "e4715ebf50e8440f",
+      "h": "87e49ad78b4ca92b",
       "e": "neutral",
       "t": [
-        0, 3, 17, 28, 15, 14, 9, 2, 8, 7, 20, 21, 14, 28, 16, 15, 7, 31, 8, 31, 14, 11, 10, 21, 7, 21, 14, 38,
-        8, 8, 20, 7, 28, 8, 42, 7, 21, 42, 14
+        0, 6, 20, 47, 21, 8, 12, 28, 14, 42, 79, 25, 19, 5, 22, 7, 31, 14, 8, 19, 7, 14, 7, 21, 7, 45, 7, 8,
+        19, 45, 8, 44, 7, 56, 6
       ],
-      "v": "XCBXBCABACBCBXBFCEFBACBCBCACAHCBABEFBX"
+      "v": "XCBCACBCBXBFECEFBACEBCBCACAHBABCBX"
     },
     "gc.seren.more": {
-      "h": "45ead4823a1367d8",
+      "h": "04c6624d4c23da3f",
       "e": "neutral",
-      "t": [0, 3, 4, 4, 7, 7, 7, 8, 9, 14, 11, 7, 6, 24, 8, 7, 14, 7, 28, 28, 7, 8, 14, 21, 7, 28, 15],
-      "v": "XCBGFCAEBAGBFBGFDBEGABFCBX"
+      "t": [
+        0, 3, 4, 4, 10, 5, 12, 9, 15, 7, 7, 11, 15, 21, 7, 14, 14, 7, 56, 122, 9, 21, 8, 60, 24, 7, 7, 35, 6
+      ],
+      "v": "XCBGFCAEBDAGFBGFDBXCBABFBCBX"
     },
     "gc.seren.assign.01": {
-      "h": "d852baf21a4fd579",
+      "h": "94906145cd3ced42",
       "e": "neutral",
       "t": [
-        0, 4, 9, 14, 9, 16, 14, 7, 14, 49, 9, 21, 7, 14, 21, 7, 7, 7, 8, 9, 14, 28, 7, 7, 8, 5, 5, 14, 7, 21,
-        11, 7, 7, 28, 14, 28, 28, 7, 21, 21, 6
+        0, 4, 7, 6, 9, 15, 7, 7, 16, 12, 39, 38, 35, 28, 41, 4, 14, 8, 9, 7, 14, 21, 14, 7, 7, 10, 7, 56, 35,
+        42, 14, 7, 35, 70, 7, 7, 7, 49, 14, 31, 18, 7, 14, 17
       ],
-      "v": "XFCAEBDAXBCBFCBCBABCBGBABCBGBFCBCBFBEFAX"
+      "v": "XFBAEBDABXBCEBCBACBCBCGBACBXBCBCBFBCBCDHCBX"
     },
     "gc.seren.assign.go": {
-      "h": "a1fe6523c70b4b2f",
+      "h": "6b67f6d5308181c2",
       "e": "neutral",
-      "t": [0, 11, 28, 7, 8, 21, 8, 5, 25, 14, 28, 8, 18, 35, 7, 7, 8, 17, 14],
-      "v": "FBCACABCBCACBEFABX"
+      "t": [0, 5, 21, 35, 7, 8, 23, 11, 7, 35, 15, 6, 13, 14, 8, 8, 35, 7, 16, 16, 6],
+      "v": "XFBCACABCXBCBACBCACX"
     },
     "gc.seren.assign.ask": {
-      "h": "080393fa59a54b61",
+      "h": "330c6459b6818c3e",
       "e": "neutral",
-      "t": [0, 4, 54, 9, 29, 28, 14, 7, 14, 7, 14, 21, 28, 21, 18],
-      "v": "ACABCBCBCBHBFX"
+      "t": [0, 1, 7, 58, 9, 5, 33, 27, 17, 35, 35, 7, 21, 14, 7, 7, 7, 7, 14, 14, 7, 4],
+      "v": "XACABCXBCBCBEBFCBFCBX"
     },
     "gc.seren.assign.back": {
-      "h": "dfaeb9ad972a0a8a",
+      "h": "f751fb4713b8e167",
       "e": "neutral",
       "t": [
-        0, 3, 9, 14, 7, 49, 14, 36, 4, 25, 28, 21, 66, 27, 35, 7, 14, 19, 7, 27, 14, 21, 35, 63, 60, 21, 7,
-        21, 15
+        0, 5, 8, 14, 7, 7, 7, 14, 28, 14, 65, 8, 18, 35, 28, 70, 7, 7, 14, 7, 7, 35, 14, 14, 9, 49, 7, 14, 34,
+        35, 154, 5, 5, 42, 18, 22, 14, 14, 21, 4
       ],
-      "v": "XCGEBCBACBCBCBFBGEBFBCXBCGBX"
+      "v": "XCGBCBCBCBACBCBCBCBCECGCBFEBCXBCBXBCGBX"
     },
     "gc.seren.done": {
-      "h": "39672f13c1fe0988",
+      "h": "2458c4928f4823d6",
       "e": "neutral",
       "t": [
-        0, 4, 6, 20, 8, 12, 28, 14, 56, 8, 35, 14, 14, 21, 9, 5, 26, 52, 47, 28, 21, 18, 8, 7, 21, 7, 7, 7, 7,
-        21, 14, 18
+        0, 4, 24, 8, 14, 14, 14, 14, 56, 8, 35, 14, 21, 21, 10, 6, 27, 117, 42, 7, 35, 62, 22, 7, 7, 7, 28,
+        14, 7, 7, 14, 28, 14, 4
       ],
-      "v": "XBCACBCBABDBCABCXBCXBAEFBCBCEBX"
+      "v": "XBACBGCBABDBCABCXBCBXBFEBEBDBCEBX"
     },
     "gc.moira.market.hello": {
-      "h": "033d194d13d00434",
+      "h": "478a9205e61504a3",
       "e": "happy",
       "t": [
-        0, 3, 26, 8, 18, 11, 7, 27, 35, 8, 6, 33, 9, 5, 4, 7, 7, 8, 7, 73, 48, 7, 7, 7, 9, 4, 4, 14, 20, 22,
-        7, 28, 7, 14, 7, 23, 29, 12, 4, 18, 7, 21, 7, 21, 14, 8, 15, 14, 14, 7, 7, 35, 17
+        0, 4, 6, 27, 8, 17, 12, 7, 28, 17, 34, 8, 6, 6, 14, 7, 8, 4, 4, 7, 7, 8, 9, 49, 12, 18, 21, 7, 7, 8,
+        6, 12, 7, 14, 7, 21, 7, 14, 7, 41, 22, 10, 4, 18, 14, 14, 7, 21, 14, 8, 16, 7, 14, 14, 7, 28, 4
       ],
-      "v": "XCACABCBACBADBCHADBCBECADBCHBGBCBDAXABEFCBEBAEBDBGBX"
+      "v": "XFCACABCXBACBCBADBCHADBXBCBCADCHBGBCBEABABEFCBEBAEBDBGBX"
     },
     "gc.moira.market.open": {
-      "h": "a183a24064bd9d9a",
+      "h": "7354637f2b1ae489",
       "e": "neutral",
       "t": [
-        0, 1, 4, 7, 14, 14, 7, 8, 13, 7, 7, 8, 33, 14, 40, 7, 51, 7, 7, 7, 9, 4, 4, 14, 14, 23, 23, 7, 21, 14,
-        7, 14, 14, 21, 15
+        0, 1, 7, 6, 19, 7, 7, 8, 27, 7, 8, 25, 14, 31, 6, 27, 7, 7, 7, 8, 6, 5, 14, 14, 7, 14, 7, 21, 14, 7,
+        14, 14, 14, 4
       ],
-      "v": "XABCBEAEGBAEBXBCBECADBCHXBCBCGBCBX"
+      "v": "XABCBDAEGAEBXBCBECADBCHCBCBCGBCBX"
     },
     "gc.moira.market.auto": {
-      "h": "cb5ab47afb3721cf",
+      "h": "9c9b9e684c12efe2",
       "e": "neutral",
       "t": [
-        0, 12, 8, 17, 28, 7, 42, 7, 7, 14, 7, 7, 21, 14, 7, 52, 55, 7, 7, 7, 21, 8, 4, 4, 14, 14, 35, 9, 8,
-        36, 10, 4, 4, 14, 14, 19, 18, 14, 7, 7, 21, 7, 14, 14, 7, 7, 42, 7, 23, 52, 35, 42, 14, 42, 8, 19, 35,
-        16
+        0, 4, 10, 8, 16, 28, 7, 14, 28, 7, 7, 7, 14, 7, 49, 70, 14, 14, 10, 7, 7, 14, 19, 12, 8, 38, 8, 6, 5,
+        14, 14, 14, 14, 7, 14, 7, 14, 7, 14, 7, 7, 7, 49, 7, 24, 22, 21, 35, 7, 7, 28, 8, 21, 21, 4
       ],
-      "v": "EACBGBEDEGBFCBXBCBFCADBCHXBABADBCHBCBFCBGCBGEBDAXCBCEACBX"
+      "v": "XEACBGFBECEGEFBFCADBCHBABADBCHBCBCFECGEFGBEABCBCBEACBX"
     },
     "gc.moira.market.right": {
-      "h": "e2e2691db1f4a463",
+      "h": "69c5998b17a01c81",
       "e": "happy",
-      "t": [0, 3, 10, 7, 35, 14, 42, 44, 22, 14, 37, 9, 35, 14, 7, 8, 24, 21, 14],
-      "v": "XBCBDBXBXBABGBACBX"
+      "t": [0, 4, 6, 6, 21, 14, 77, 8, 6, 13, 7, 7, 14, 8, 20, 21],
+      "v": "XBCBDBABDBGBACB"
     },
     "gc.moira.market.fair": {
-      "h": "839e44d518524a5d",
+      "h": "f0f3752e61648cf7",
       "e": "neutral",
-      "t": [0, 3, 7, 7, 28, 14, 47, 5, 12, 7, 7, 7, 7, 10, 14, 7, 7, 28, 9, 6, 26, 17],
-      "v": "XBCBDBCBGBCBABCBCABCX"
+      "t": [0, 3, 13, 7, 28, 7, 35, 28, 14, 14, 14, 8, 7, 7, 21, 8, 5, 25, 4],
+      "v": "XBCBDBCGCABCBCABCX"
     },
     "gc.moira.market.keep": {
-      "h": "9fe91192a11e74dd",
+      "h": "f212756e788700c2",
       "e": "neutral",
       "t": [
-        0, 4, 45, 7, 35, 35, 18, 14, 7, 7, 7, 21, 14, 14, 7, 7, 7, 14, 7, 8, 7, 6, 21, 7, 19, 5, 18, 17, 46,
-        7, 14, 21, 7, 7, 55, 12, 11, 18, 14, 7, 21, 14, 15, 17, 21, 14, 9, 25, 17
+        0, 6, 6, 5, 21, 14, 35, 32, 20, 14, 7, 14, 8, 6, 19, 7, 7, 7, 7, 7, 7, 8, 6, 12, 21, 19, 5, 74, 7, 7,
+        14, 7, 14, 7, 28, 12, 12, 21, 7, 14, 21, 19, 5, 18, 8, 27, 6
       ],
-      "v": "XBDBXBCBFBFBGCBCDBADBFGDCBXBGECGCBCABEFCBXBDBAEX"
+      "v": "XBCBDBXBCFBACBGCBCDBADBFDCBGEHCGEBABEFCBDCBAEX"
     },
     "gc.moira.market.over.effort": {
-      "h": "4885401072b6d6b8",
+      "h": "bb5ae094fda77d02",
       "e": "neutral",
       "t": [
-        0, 4, 14, 14, 14, 14, 7, 7, 7, 7, 7, 7, 28, 14, 43, 14, 13, 16, 14, 14, 21, 7, 7, 17, 6, 19, 28, 7,
-        14, 21, 20
+        0, 3, 17, 7, 14, 14, 14, 7, 7, 7, 14, 7, 7, 21, 7, 21, 42, 49, 7, 7, 7, 21, 7, 7, 7, 7, 14, 28, 7, 7,
+        28, 4
       ],
-      "v": "XCBGBGECBFBFBXBXBGECGEBFBCGCBX"
+      "v": "XCBCGBGBCBFBHCBXBGDHCGEBFBCGCBX"
     },
     "gc.moira.market.over.auto": {
-      "h": "e1e52a01c49f7d65",
+      "h": "a149fe61d3600be7",
       "e": "neutral",
-      "t": [
-        0, 3, 27, 14, 14, 21, 7, 14, 14, 14, 7, 7, 7, 7, 7, 7, 35, 14, 45, 29, 21, 14, 21, 14, 28, 7, 14, 21,
-        17
-      ],
-      "v": "XCBGFCHCHGECBFBFBXBCBFBCGCBX"
+      "t": [0, 4, 30, 14, 7, 14, 7, 14, 7, 7, 7, 7, 14, 14, 56, 25, 32, 14, 63, 14, 21, 5],
+      "v": "XCEGFBHCGCHGCBXBCBGBX"
     },
     "gc.moira.market.short": {
-      "h": "b9f7fee8394980dc",
+      "h": "02fc87306191525d",
       "e": "neutral",
       "t": [
-        0, 3, 16, 14, 7, 21, 28, 14, 28, 7, 21, 38, 24, 7, 7, 35, 35, 21, 7, 7, 8, 7, 21, 17, 11, 10, 4, 21,
-        14, 14, 28, 15
+        0, 5, 16, 7, 28, 14, 7, 7, 21, 7, 28, 41, 7, 7, 28, 21, 42, 8, 7, 14, 28, 11, 11, 21, 7, 7, 28, 4
       ],
-      "v": "XBFCBCGBFCXBCBCBECBADCHBFEHCGBX"
+      "v": "XBDBCGEBFCBCBCBEADCEAECGEBX"
     },
     "gc.moira.market.hard.auto": {
-      "h": "5226712812a2fc0c",
+      "h": "e6b941e8f531a8ae",
       "e": "happy",
       "t": [
-        0, 4, 7, 7, 17, 14, 7, 8, 38, 47, 21, 7, 25, 7, 59, 14, 7, 14, 28, 14, 14, 14, 7, 7, 14, 7, 7, 7, 14,
-        39, 8, 14, 14, 8, 9, 9, 12, 8, 6, 48, 14, 21, 8, 22, 56, 18
+        0, 6, 4, 4, 28, 14, 35, 60, 21, 6, 25, 7, 16, 6, 13, 28, 7, 14, 7, 14, 7, 14, 7, 7, 7, 14, 17, 32, 11,
+        6, 5, 21, 18, 9, 8, 6, 6, 14, 7, 7, 14, 21, 8, 23, 21, 7, 28, 4
       ],
-      "v": "XBCBGCABXBCDCBFDBDBGFBCHCGCHXAECACABADBCBAEBX"
+      "v": "XBCBDBXDCBDAEBCBEGFBHCGCHXBAEBCABADBCHBCBAEBCBX"
     },
     "gc.moira.market.broke": {
-      "h": "1cb2aacf8f385382",
+      "h": "f070b1b257888d79",
       "e": "neutral",
       "t": [
-        0, 3, 6, 19, 7, 7, 14, 14, 7, 7, 21, 46, 6, 6, 7, 8, 13, 7, 42, 21, 7, 7, 28, 7, 35, 40, 23, 9, 20,
-        14, 28, 14, 14, 14, 7, 28, 14
+        0, 4, 7, 28, 7, 14, 14, 14, 21, 56, 14, 7, 14, 7, 8, 29, 14, 35, 7, 7, 7, 14, 30, 23, 8, 13, 14, 21,
+        21, 21, 14, 14, 5
       ],
-      "v": "XCBGBCHGCBXBCBAHCBCBCBCBXCACBFGCBGFX"
+      "v": "XCFBDBGCBCBHCAFCBCBCHBCACBFBCGFX"
     },
     "gc.moira.market.done": {
-      "h": "07bb76ccfc18517b",
+      "h": "315db0638a26088f",
       "e": "happy",
-      "t": [
-        0, 4, 5, 12, 7, 8, 34, 21, 32, 9, 7, 28, 14, 28, 46, 8, 7, 7, 7, 7, 7, 8, 6, 26, 21, 9, 5, 26, 16
-      ],
-      "v": "XBEFAFBXBCBDBXFCEFCEADBCABCX"
+      "t": [0, 8, 5, 18, 7, 8, 35, 38, 7, 28, 25, 7, 31, 51, 17, 7, 7, 21, 8, 7, 6, 7, 7, 21, 10, 7, 27, 4],
+      "v": "XBEFAEBCBDCBXFCEFADBCHCABCX"
     },
     "gc.moira.market.early": {
-      "h": "0635c9ad81c43b0b",
+      "h": "096744e80d74dd6a",
       "e": "concerned",
       "t": [
-        0, 3, 7, 6, 28, 7, 21, 8, 6, 26, 55, 7, 6, 21, 10, 12, 5, 8, 25, 14, 8, 10, 28, 24, 35, 7, 7, 8, 6,
-        37, 8, 14, 14, 14, 37, 19, 28, 11, 15, 28, 14, 21, 7, 7, 35, 18
+        0, 4, 7, 7, 7, 42, 8, 4, 32, 25, 24, 7, 14, 7, 7, 8, 17, 7, 8, 8, 70, 8, 33, 7, 14, 28, 19, 16, 8, 25,
+        7, 28, 7, 7, 28, 4
       ],
-      "v": "XDBCBCABCXEFCBDCAEBAEBCBCBADBHCGBXBCACEFBHCBX"
+      "v": "XCDBCABCXBCBCDAEBAEBABGCBXBACGBHCBX"
     },
     "gc.moira.market.bye": {
-      "h": "c97a0edce2712fcc",
+      "h": "09a7ec85033369f8",
       "e": "neutral",
-      "t": [
-        0, 4, 11, 14, 7, 14, 4, 4, 11, 5, 19, 7, 60, 15, 42, 7, 7, 14, 14, 7, 7, 7, 14, 7, 15, 20, 7, 21, 21,
-        20
-      ],
-      "v": "XEGCABCABCBXFBGCBCBCEBDAEFBFX"
+      "t": [0, 5, 11, 14, 11, 8, 8, 8, 14, 14, 42, 15, 7, 21, 7, 7, 21, 14, 14, 7, 17, 18, 7, 21, 21, 4],
+      "v": "XEGABABCBXFBDBGBFBDAEFBFX"
     },
     "ss.zahra.wait": {
       "h": "5e86f9bcfc9a2d38",

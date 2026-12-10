@@ -5,73 +5,73 @@
   "words": [
     {
       "word": "Brother",
-      "start": 0.052083,
-      "end": 0.351583
+      "start": 0,
+      "end": 0.4
     },
     {
       "word": "Ewan",
-      "start": 0.351583,
-      "end": 0.664083
+      "start": 0.4,
+      "end": 0.76
     },
     {
       "word": "has",
-      "start": 0.664083,
-      "end": 0.872416
+      "start": 0.76,
+      "end": 0.92
     },
     {
       "word": "a",
-      "start": 0.872416,
-      "end": 0.950541
+      "start": 0.92,
+      "end": 1.006
     },
     {
       "word": "lesson",
-      "start": 0.950541,
-      "end": 1.341166
+      "start": 1.006,
+      "end": 1.32
     },
     {
       "word": "for",
-      "start": 1.341166,
-      "end": 1.458333
+      "start": 1.32,
+      "end": 1.48
     },
     {
       "word": "you",
-      "start": 1.458333,
-      "end": 1.640625
+      "start": 1.48,
+      "end": 1.653
     },
     {
       "word": "first",
-      "start": 1.640625,
-      "end": 2.291666
+      "start": 1.653,
+      "end": 2.19
     },
     {
       "word": "Captain",
-      "start": 2.291666,
-      "end": 2.890625
+      "start": 2.19,
+      "end": 2.907
     },
     {
       "word": "in",
-      "start": 2.890625,
-      "end": 3.007833
+      "start": 2.907,
+      "end": 2.98
     },
     {
       "word": "the",
-      "start": 3.007833,
-      "end": 3.138041
+      "start": 2.98,
+      "end": 3.1
     },
     {
       "word": "abbey's",
-      "start": 3.138041,
-      "end": 3.463541
+      "start": 3.1,
+      "end": 3.49
     },
     {
       "word": "chained",
-      "start": 3.463541,
-      "end": 3.802083
+      "start": 3.49,
+      "end": 3.9
     },
     {
       "word": "library",
-      "start": 3.802083,
-      "end": 4.052083
+      "start": 3.9,
+      "end": 4.15
     }
   ]
 }

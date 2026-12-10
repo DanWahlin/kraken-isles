@@ -5,78 +5,78 @@
   "words": [
     {
       "word": "I've",
-      "start": 0.031,
-      "end": 0.287
+      "start": 0,
+      "end": 0.2
     },
     {
       "word": "one",
-      "start": 0.287,
-      "end": 0.372
+      "start": 0.2,
+      "end": 0.352
     },
     {
       "word": "more",
-      "start": 0.372,
-      "end": 0.627
+      "start": 0.352,
+      "end": 0.56
     },
     {
       "word": "job",
-      "start": 0.627,
-      "end": 0.797
+      "start": 0.56,
+      "end": 0.84
     },
     {
       "word": "for",
-      "start": 0.797,
-      "end": 0.968
+      "start": 0.84,
+      "end": 1
     },
     {
       "word": "you",
-      "start": 0.968,
-      "end": 1.138
+      "start": 1,
+      "end": 1.227
     },
     {
       "word": "if",
-      "start": 1.138,
-      "end": 1.308
+      "start": 1.227,
+      "end": 1.32
     },
     {
       "word": "you",
-      "start": 1.308,
-      "end": 1.436
+      "start": 1.32,
+      "end": 1.504
     },
     {
       "word": "want",
-      "start": 1.436,
-      "end": 1.734
+      "start": 1.504,
+      "end": 1.867
     },
     {
       "word": "it",
-      "start": 1.734,
-      "end": 1.861
+      "start": 1.867,
+      "end": 2.6
     },
     {
       "word": "Ask",
-      "start": 1.861,
-      "end": 2.158
+      "start": 2.6,
+      "end": 3.76
     },
     {
       "word": "me",
-      "start": 2.158,
-      "end": 2.287
+      "start": 3.76,
+      "end": 4.032
     },
     {
       "word": "when",
-      "start": 2.287,
-      "end": 2.755
+      "start": 4.032,
+      "end": 4.5
     },
     {
       "word": "you're",
-      "start": 2.755,
-      "end": 3.052
+      "start": 4.5,
+      "end": 4.693
     },
     {
       "word": "ready",
-      "start": 3.052,
-      "end": 3.107
+      "start": 4.693,
+      "end": 4.943
     }
   ]
 }
