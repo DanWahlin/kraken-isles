@@ -72,6 +72,7 @@ export const TIDEWHEEL_ANCHORS = {
   // By the spyglass at the court's north-west corner.
   nerys: anchor(COURT.u - COURT.halfU + 3.2, COURT.v + COURT.halfV - 3.4, LOOK.court, PAVED),
   silas: anchor(TERRACE.u + 3.4, TERRACE.v - 3.2, LOOK.walkHead, PAVED),
+  farewell: anchor(TERRACE.u - 4, TERRACE.v + 4, LOOK.breach, PAVED),
   seal: anchor(LAST_LEVER.u, LAST_LEVER.v),
   light: anchor(LIGHTHOUSE.u, LIGHTHOUSE.v),
   // The Lever's stations (P7.1) and Gears & Bells' (P7.2).

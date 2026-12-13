@@ -16,16 +16,11 @@ await mkdir(out, { recursive: true });
 const browser = await launchChrome({ autoplay: true });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 collectLogs(page, { logs });
-await page.addInitScript(() => {
-  const seq = [0, 0.06, 0.12, 0.2, 0.3, 0.42, 0.55, 0.7, 0.85, 0.95];
-  let i = 0;
-  Math.random = () => seq[i++ % seq.length];
-});
 await page.goto(`${base}/devpages/play.html?auto&quiet&shot&tier=${tier}${webgl}`, { waitUntil: 'load' });
 await page.waitForFunction(() => window.__dev?.ready === true && window.__dev.session(), null, {
   timeout: 90000,
 });
-await page.waitForTimeout(1600);
+await page.waitForFunction(() => window.__dev.settled().ok, null, { timeout: 120000 });
 await page.evaluate(() => {
   const s = window.__dev.session();
   const n = s.npcs.list.find((v) => v.spec.id === 'nell');
@@ -34,7 +29,7 @@ await page.evaluate(() => {
   window.__dev.look(h + Math.PI + 0.28, 0.1);
   s.debug.talk('nell');
 });
-await page.waitForTimeout(520);
+await page.waitForTimeout(1300);
 await page.screenshot({ path: join(out, `nell-talk-${tier}${opt.webgl ? '-webgl' : ''}.png`) });
 await page.screenshot({
   path: join(out, `nell-face-${tier}${opt.webgl ? '-webgl' : ''}.png`),
@@ -58,3 +53,5 @@ await writeFile(
 );
 await browser.close();
 console.log(JSON.stringify({ out, tier, webgl: !!opt.webgl, logs: logs.slice(0, 10), metrics }, null, 2));
+if (logs.some((line) => /^\[(?:error|pageerror)\]/.test(line)) || metrics.hitches.length)
+  process.exitCode = 1;

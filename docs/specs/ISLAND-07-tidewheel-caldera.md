@@ -186,7 +186,7 @@ Stations are in the chapter's step order. Every wrong choice has a reason and it
 ## 6. Cast and voices
 
 Lyra Wren; Keeper Agnes Voss; Tobin Marsh; Wheelwright Ansel Roe; Bellmaster Greta Hale; Nerys
-Calder; Old Keeper Silas Thorne; Dot (the market). Islanders with barks: Lyra's two players (seated),
+Calder; Old Keeper Silas Thorne; Juno on the Lighthouse terrace; Dot (the market). Islanders with barks: Lyra's two players (seated),
 a net mender on the quay, a lamplighter on the lane, an oiler at the Works, a child with a paper
 boat at the basin, a bather's towel-keeper at the springs, a stargazer on the Lighthouse terrace.
 Contact gate Q1 applies to each: soles on the walk surface, seats on blocks.
@@ -237,7 +237,8 @@ PHASE-3 §7's eight gates, with `tools/tidewheeltest.mjs` (the shared play-throu
 4. **The kraken.** Back in the caldera's bay, it rises once beside your ship, calm, looks, and goes
    down. Without the 3D sighting, an ink tentacle appears beside the ship on the chart instead.
 5. **Master Captain.** Juno's last teaching line is the course's: human judgment stays in the loop at
-   every major control point. The Trial saves the Seal immediately. The certificate opens after
+   every major control point. The camera stays on the Lighthouse for that lesson and cuts to Juno
+   on the terrace for her goodbye. The Trial saves the Seal immediately. The certificate opens after
    the farewell, including when the captain skips it. The Logbook keeps a copy.
 
 Rules: no fail state, no fight, skippable at every step, reduced motion uses cuts, every line of

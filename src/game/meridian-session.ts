@@ -101,6 +101,8 @@ export function createMeridianContent(host: IslandContentHost<MeridianWorld>): I
     rheaIsAboard = on;
     if (on) makeRheaAboard();
     if (rheaAboard) {
+      rheaAboard.setSpotlight(on);
+      rheaAboard.lookAt(on ? (host.hero.group.getObjectByName('Head') ?? host.hero.group) : null);
       if (on) host.ship.group.add(rheaAboard.group);
       else rheaAboard.group.removeFromParent();
     }

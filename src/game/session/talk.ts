@@ -125,7 +125,7 @@ export function createTalk(host: TalkHost): Talk {
     clearGlances();
     if (!npc || aboard) return;
     // Staging: when someone beside your partner speaks (Pim and Pol), widen once to frame them both.
-    if (partner && npc !== partner && !twoShot && talkShot) {
+    if (partner && npc !== partner && !twoShot && talkShot && !learn?.getState().cinematic) {
       const shot = shots.pairShot(partner, npc);
       if (shot) {
         twoShot = true;

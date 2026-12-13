@@ -12,8 +12,15 @@ export const GUILDCREST_NPCS: NpcSpec[] = withCourseVoices([
   { id: 'aidan', name: 'Brother Aidan Kerr', anchor: 'aidan', clip: 'idle' },
   { id: 'brigid', name: 'Sister Brigid Moran', anchor: 'brigid', clip: 'idle', talkRadius: 5.5 },
   { id: 'ewan', name: 'Brother Ewan Rhys', anchor: 'ewan', clip: 'idle' },
-  { id: 'fergus', name: 'Guildmaster Fergus Munro', anchor: 'fergus', clip: 'idle', talkRadius: 5.5 },
-  { id: 'seren', name: 'Abbess Seren Pryce', anchor: 'seren', clip: 'idle' },
+  {
+    id: 'fergus',
+    name: 'Guildmaster Fergus Munro',
+    anchor: 'fergus',
+    clip: 'idle',
+    talkRadius: 5.5,
+    closeTalk: true,
+  },
+  { id: 'seren', name: 'Abbess Seren Pryce', anchor: 'seren', clip: 'idle', closeTalk: true },
 ]);
 
 /**

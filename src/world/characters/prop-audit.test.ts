@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { Mesh, Vector3 } from 'three/webgpu';
+import { Frustum, Matrix4, Mesh, PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { BODY_CONFIG } from './index';
 import {
@@ -61,6 +61,47 @@ const NPCS = Object.keys(BODY_CONFIG).filter((b) => b !== 'man' && b !== 'woman'
 const mode = (name: string) => AUDIT_MODES.find((m) => m.name === name)!;
 
 describe('held-prop audit', () => {
+  it.each(['idle', 'sit'] as const)(
+    'keeps the fretting hand on the neck as Lyra strums (%s)',
+    async (clip) => {
+      const lyra = buildAuditNpc(await source('anne_npc'), 'lyra');
+      const frame = lyra.group.getObjectByName('lute frame')!;
+      const finger = (name: string) =>
+        frame.worldToLocal(lyra.group.getObjectByName(name)!.getWorldPosition(new Vector3()));
+      lyra.play(clip, 0);
+      lyra.update(1 / 60);
+      const before = finger('Index3R');
+      lyra.strum();
+      for (let i = 0; i < 6; i++) lyra.update(1 / 60);
+      const after = finger('Index3R');
+      expect(before.y).toBeGreaterThan(0);
+      expect(after.y).toBeLessThan(0);
+      expect(Math.abs(after.x)).toBeLessThan(0.09);
+      expect(finger('Middle3L').distanceTo(new Vector3(0.45, 0, 0.05))).toBeLessThan(0.07);
+      lyra.dispose();
+    },
+  );
+
+  it.each(['dockhand_b', 'pol'] as const)('keeps %s’s headwear in view with the moving body', async (id) => {
+    const npc = buildAuditNpc(await source(BODY_CONFIG[id].source), id);
+    const hat = npc.group.getObjectByName('npc accessories');
+    if (!(hat instanceof Mesh)) throw new Error(`Missing headwear for ${id}`);
+    const camera = new PerspectiveCamera(55, 16 / 9, 0.1, 100);
+    camera.position.set(0, 1.46, 2.5);
+    camera.lookAt(0, 1.08, 0);
+    camera.updateMatrixWorld();
+    const view = new Frustum().setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    );
+    for (const x of [0, 12, 0]) {
+      npc.group.position.x = x;
+      npc.update(1 / 60);
+      npc.group.updateMatrixWorld(true);
+      expect(hat.intersectsFrustum(view)).toBe(x === 0);
+    }
+    npc.dispose();
+  });
+
   it('measures depth inside the skinned body, and nothing outside it', async () => {
     const npc = buildAuditNpc(await source('anne_npc'), 'rhea');
     npc.update(1 / 60);
@@ -133,6 +174,7 @@ describe('held-prop audit', () => {
         'fisherman',
         'anders',
         'fen',
+        'cass',
         'child',
       ];
       const faults: string[] = [];

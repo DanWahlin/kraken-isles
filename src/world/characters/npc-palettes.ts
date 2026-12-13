@@ -47,7 +47,7 @@ const SOURCE_FAMILY: Record<SourceKey, AtlasFamily> = {
 /**
  * UV audit of the Quaternius Pirate Kit chibi atlas (1024²; 32 px swatches).
  * Coordinates are `(column,row)` in image space, verified from primitive UV clusters:
- * - Captain body row 7: skin 0, beard/hair 5, tricorn 1/8, shirt 4, coat 7/11, trousers 3, eyes 6.
+ * - Captain body row 7: skin 0, beard/hair 5, tricorn 1, shirt 4, coat 7/11, trousers and hat edge 3, eyes 6.
  * - Anne body row 9: hair 5, skin 4, top 0, sleeve/vest 3/7, trousers/boots 2, belt/accent 1,
  *   eyes 8, lids 6.
  * - Henry body row 11: skin 4, hair 5, head cloth 2/9, shirt 3, vest 6, trousers 8, eyes 7.
@@ -1388,8 +1388,17 @@ function textureForSource(source: SourceKey, base: Texture, cache: CharacterPale
   if (existing) return existing;
   const built = buildCanvasTexture(base, `character-atlas-${source}`);
   if (!built) return base;
-  // Anne's macaw is repainted into free cells of her atlas copy.
-  if (source === 'anne') for (const [cell, color] of MACAW_PAINT) paint(built.ctx, [cell], color, built.cell);
+  // Separate the coats from the hair and the hat edges in the walk camera's rear view.
+  const { ctx, cell } = built;
+  if (source === 'anne') {
+    paint(ctx, [[7, 9]], 0x195561, cell);
+    paint(ctx, [[3, 9]], 0xe1c69a, cell);
+    for (const [spot, color] of MACAW_PAINT) paint(ctx, [spot], color, cell);
+  } else if (source === 'captain') {
+    paint(ctx, [[7, 7]], 0x223857, cell);
+    paint(ctx, [[11, 7]], 0x95623c, cell);
+    paint(ctx, [[3, 7]], 0xb33132, cell);
+  }
   cache.set(key, built.texture);
   return built.texture;
 }

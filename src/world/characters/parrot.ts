@@ -24,6 +24,7 @@ type Cell = readonly [col: number, row: number];
  */
 const ERNEST = {
   wing: [19, 7],
+  band: [18, 7],
   crest: [16, 7],
   grey: [17, 7],
   beak: [20, 7],
@@ -37,6 +38,16 @@ const MACAW_CELLS = {
   blue: [2, 20],
   horn: [3, 20],
 } as const satisfies Record<string, Cell>;
+
+export const WING_PALETTES = {
+  ernest: { covert: ERNEST.crest, band: ERNEST.band, flight: ERNEST.wing, tip: [21, 7] },
+  macaw: {
+    covert: MACAW_CELLS.scarlet,
+    band: MACAW_CELLS.gold,
+    flight: MACAW_CELLS.blue,
+    tip: MACAW_CELLS.blue,
+  },
+} as const;
 
 /** Scarlet macaw: red head and body, a gold wing band, blue flight feathers, and a pale beak. */
 export const MACAW_PAINT: readonly (readonly [Cell, Hex])[] = [
@@ -73,7 +84,7 @@ export function createMacawGeometry(captain: Group, repaint = true): BufferGeome
   geometry.deleteAttribute('skinIndex');
   geometry.deleteAttribute('skinWeight');
   toFloat32(geometry);
-  if (repaint) repaintMacaw(geometry);
+  paintPlumage(geometry, repaint);
 
   captain.updateMatrixWorld(true);
   const bone = source.skeleton.bones[boneIndex];
@@ -131,8 +142,8 @@ export function addShoulderMacaw(
   torso.attach(parrot);
 }
 
-/** Moves Ernest's blue, green, white, and orange onto the macaw cells, one triangle at a time. */
-function repaintMacaw(geometry: BufferGeometry): void {
+/** Keep a contrasting wing band on both birds, using only their existing atlas cells. */
+function paintPlumage(geometry: BufferGeometry, macaw: boolean): void {
   const uv = geometry.getAttribute('uv');
   const position = geometry.getAttribute('position');
   let minX = Infinity;
@@ -145,14 +156,15 @@ function repaintMacaw(geometry: BufferGeometry): void {
   for (let tri = 0; tri < uv.count; tri += 3) {
     const cell = cellOf(uv.getX(tri), uv.getY(tri));
     let target: Cell | null = null;
-    if (sameCell(cell, ERNEST.crest)) target = MACAW_CELLS.scarlet;
+    if (sameCell(cell, ERNEST.wing)) {
+      // The body runs tail (−x) to beak (+x).
+      const t = ((position.getX(tri) + position.getX(tri + 1) + position.getX(tri + 2)) / 3 - minX) / span;
+      if (t > 0.36 && t <= 0.56) target = macaw ? MACAW_CELLS.gold : ERNEST.band;
+      else if (macaw) target = t > 0.56 ? MACAW_CELLS.scarlet : MACAW_CELLS.blue;
+    } else if (!macaw) continue;
+    else if (sameCell(cell, ERNEST.crest)) target = MACAW_CELLS.scarlet;
     else if (sameCell(cell, ERNEST.grey) && uv.getX(tri) < CHEST_MAX_U) target = MACAW_CELLS.scarlet;
     else if (sameCell(cell, ERNEST.beak)) target = MACAW_CELLS.horn;
-    else if (sameCell(cell, ERNEST.wing)) {
-      // Ernest's body runs tail (−x) to beak (+x): red shoulders, a gold band, blue tips.
-      const t = ((position.getX(tri) + position.getX(tri + 1) + position.getX(tri + 2)) / 3 - minX) / span;
-      target = t > 0.56 ? MACAW_CELLS.scarlet : t > 0.36 ? MACAW_CELLS.gold : MACAW_CELLS.blue;
-    }
     if (!target) continue;
     const u = (target[0] * 32 + 16) / 1024;
     const v = (target[1] * 32 + 16) / 1024;

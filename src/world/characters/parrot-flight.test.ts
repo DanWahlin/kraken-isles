@@ -54,6 +54,27 @@ function flightRig() {
 }
 
 describe('Wingman flight', () => {
+  it('turns on the shoulder without moving the feet and restores the flight pose on takeoff', () => {
+    const { flight, perched, view } = flightRig();
+    const p = perched.geometry.getAttribute('position');
+    const initial = p.array.slice();
+    const head = new Vector3().fromBufferAttribute(p, 3);
+    const feet = new Vector3().fromBufferAttribute(p, 2);
+    flight.updatePerch(0.65, false, 1);
+    expect(new Vector3().fromBufferAttribute(p, 3).distanceTo(head)).toBeGreaterThan(0.02);
+    expect(new Vector3().fromBufferAttribute(p, 2)).toEqual(feet);
+    flight.updatePerch(0.89, false, 0);
+    expect(p.getY(0)).toBeGreaterThan(initial[1]!);
+    flight.takeOff(view);
+    expect(p.array).toEqual(initial);
+    flight.updatePerch(0.65, false, -1);
+    expect(p.array).toEqual(initial);
+    flight.landNow();
+    flight.updatePerch(0.65, true, 1);
+    expect(p.array).toEqual(initial);
+    flight.dispose();
+  });
+
   it('folds the wings when closed and spreads them to full size when open', () => {
     for (let phase = 0; phase < Math.PI * 2; phase += 0.3) {
       const folded = wingPose(phase, 0, 1);

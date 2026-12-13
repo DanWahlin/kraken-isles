@@ -51,6 +51,12 @@ describe('hero parrots', () => {
     expect(at(7)[0]).toBeCloseTo(0.702);
     expect(macaw.getAttribute('skinIndex')).toBeUndefined();
     expect(macaw.boundingBox!.min.y).toBeCloseTo(0);
+
+    const ernest = createMacawGeometry(captain, false)!.getAttribute('uv');
+    expect([ernest.getX(15), ernest.getY(15)]).toEqual(cellUv(18, 7));
+    expect(ernest.getX(12)).toBeCloseTo(0.61);
+    expect(ernest.getX(18)).toBeCloseTo(0.61);
+    expect(ernest.getX(0)).toBeCloseTo(0.512);
   });
 
   it("perches the macaw on Anne's torso, beside her right shoulder joint", () => {

@@ -10,7 +10,20 @@ export const KEELHAVEN_NPCS: NpcSpec[] = withCourseVoices([
   { id: 'lyra_keel', body: 'lyra', name: 'Lyra Wren', anchor: 'lyra', clip: 'idle' },
   { id: 'hester', name: 'Hester Vane', anchor: 'hester', clip: 'idle' },
   { id: 'dory', name: 'Dory Pascoe', anchor: 'dory', clip: 'idle' },
-  { id: 'cass', name: 'Cass Abara', anchor: 'cass', clip: 'idle' },
+  {
+    id: 'cass',
+    name: 'Cass Abara',
+    anchor: 'cass',
+    clip: 'idle',
+    closeTalk: true,
+    // Look along the yard, clear of the branch board immediately beside her.
+    talkShot: {
+      shotLocal: [-3.72, 1.66, 0.4],
+      targetLocal: [0, 1.14, 0],
+      faceLocal: [-3.72, 0.4],
+      standLocal: [-1.9, -0.95],
+    },
+  },
   { id: 'barty', name: 'Barty Quist', anchor: 'barty', clip: 'idle' },
   { id: 'stroud', name: 'Harbourmaster Stroud', anchor: 'stroud', clip: 'idle' },
   { id: 'arlo', name: 'Arlo Fenwick', anchor: 'arlo', clip: 'idle' },

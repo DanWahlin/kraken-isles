@@ -41,6 +41,22 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   await expect(page.getByRole('heading', { name: 'Choose your captain' })).toBeVisible();
   expect((await flow(page)).course).toBe(course);
 
+  const captain = page.getByRole('radio', { name: /long-haired/ });
+  const name = page.getByRole('textbox', { name: 'Your name' });
+  const ship = page.getByRole('textbox', { name: /Your ship/ });
+  if (!all) {
+    await captain.click();
+    await name.fill('Mira');
+    await expect(ship).toHaveValue('Mira’s Brigantine');
+    await page.getByRole('button', { name: 'Back' }).first().click();
+    await page.getByRole('button', { name: /New Voyage/ }).click();
+    await expect(captain).toBeChecked();
+    await expect(name).toHaveValue('Mira');
+    await name.fill('Rowan');
+    await expect(ship).toHaveValue('Rowan’s Brigantine');
+    await ship.fill('Sea Sprite');
+  }
+
   await page.getByRole('button', { name: 'Set sail' }).click();
   // Past the cabin and the living chart (Esc and the Skip button do this for a player).
   await page.waitForFunction(
@@ -73,6 +89,22 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   expect(keys).toContain(`kraken-isles.${course}.progress.v1`);
   expect(keys).toContain('kraken-isles.course');
   expect(await page.evaluate(() => localStorage.getItem('kraken-isles.course'))).toBe(course);
+  if (!all) {
+    await page.goto(`${query}&courses=all`);
+    await page.getByRole('button', { name: /New Voyage/ }).click({ timeout: CI ? 120_000 : 45_000 });
+    await page.click('[data-course="copilot-cli"]');
+    await expect(name).toHaveValue('');
+    await expect(page.getByRole('radio', { name: /bearded/ })).toBeChecked();
+    await page.getByRole('button', { name: 'Back' }).first().click();
+    await page.getByRole('button', { name: /New Voyage/ }).click();
+    await page.click(`[data-course="${course}"]`);
+    await expect(captain).toBeChecked();
+    await expect(captain).toBeFocused();
+    await expect(name).toHaveValue('Rowan');
+    await expect(ship).toHaveValue('Sea Sprite');
+    await name.fill('Mira');
+    await expect(ship).toHaveValue('Sea Sprite');
+  }
   expect(errors).toEqual([]);
 }
 

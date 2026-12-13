@@ -296,7 +296,8 @@ export class GameFlow implements GameBridge {
     this.course = known ? id : this.course;
     selectCourse(this.course);
     this.learn.useCourse(this.course);
-    this.set({ course: this.course, hasSave: !!this.readSave() });
+    const save = this.readSave();
+    this.set({ course: this.course, hasSave: !!save, captain: save?.captain ?? 'man' });
   }
 
   private readSave(): SaveData | null {

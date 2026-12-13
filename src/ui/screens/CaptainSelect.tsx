@@ -4,20 +4,17 @@ import type { CaptainBody, GameBridge, UiState } from '../bridge';
 import { CaptainPortrait } from '../components/CaptainPortrait';
 import { OverlayShell } from '../components/OverlayShell';
 
-export function CaptainSelect({
-  bridge,
-  current,
-  save,
-}: {
-  bridge: GameBridge;
-  current: CaptainBody;
-  /** The saved voyage a new one replaces, if any. */
-  save: UiState['save'];
-}) {
-  const [captain, setCaptain] = useState<CaptainBody>(current);
-  const [name, setName] = useState('');
+export function CaptainSelect({ bridge, state }: { bridge: GameBridge; state: UiState }) {
+  const { captainName, shipName } = state.learn;
+  const [captain, setCaptain] = useState<CaptainBody>(state.captain);
+  const [name, setName] = useState(captainName ?? '');
+  // Keep an automatic ship name linked to the captain when the player edits their name.
+  const [ship, setShip] = useState(() =>
+    shipName === cleanName(defaultShipName(captainName)) ? null : shipName,
+  );
+  if (state.screen !== 'captain') return null;
+  const save = state.hasSave ? state.save : null;
   const captainTitle = cleanName(name) ? `Captain ${cleanName(name)}` : 'Captain';
-  const [ship, setShip] = useState<string | null>(null);
   const shipShown = ship ?? defaultShipName(cleanName(name));
   const start = () => bridge.newVoyage(captain, { captain: name, ship: shipShown });
   return (
@@ -93,6 +90,7 @@ function CaptainCard({
       className={`ci-captain-card ${selected ? 'selected' : ''}`}
       role="radio"
       aria-checked={selected}
+      data-initial-focus={selected || undefined}
       aria-label={`${title}, ${id === 'man' ? 'bearded' : 'long-haired'}`}
       onClick={() => onSelect(id)}
     >

@@ -24,6 +24,9 @@ const WORN_PROPS: ReadonlySet<string> = new Set([
   'spyglass',
   'spyglass rim',
   'lute body',
+  'lute face',
+  'lute head',
+  'lute bridge',
   'lute soundhole',
   'lute neck',
   'lute string',
@@ -292,7 +295,8 @@ export function auditMode(
       clothing?.update();
       for (const part of parts) {
         const f = findings.get(part.name)!;
-        const skip = part.hand;
+        // Lyra frets the neck and strings with her left hand. The strap, not her hand, carries it.
+        const skip = part.name === 'lute neck' || part.name === 'lute string' ? 'L' : part.hand;
         if (part.palmBone) {
           // The palm's middle: halfway from the wrist to the knuckles.
           part.palmBone.getWorldPosition(palm);

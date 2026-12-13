@@ -26,6 +26,7 @@ export const TIDEWHEEL_NPCS: NpcSpec[] = withCourseVoices([
  */
 export function tidewheelExtras(anchors: Readonly<Record<string, { x: number; z: number }>>): NpcSpec[] {
   const extras: NpcSpec[] = [
+    { id: 'tw_juno', body: 'juno', name: 'Juno', anchor: 'farewell', clip: 'idle' },
     // On their seat blocks (seat-fit.ts: the seat's top is the anchor).
     { id: 'tw_player_a', name: 'Old Hob', anchor: 'lyraPlayerA', clip: 'sit', keepY: true },
     { id: 'tw_player_b', name: 'Sefa', anchor: 'lyraPlayerB', clip: 'sit', keepY: true },

@@ -3,7 +3,14 @@ import type { Npc } from '../npcs';
 import { createTalkShots, localNpcPoint, localNpcShot } from './talk-shots';
 
 const npc = (x: number, z: number, o: { heading?: number; spec?: object } = {}) =>
-  ({ x, y: 0, z, heading: o.heading ?? 0, spec: { name: 'Nell', ...o.spec } }) as unknown as Npc;
+  ({
+    x,
+    y: 0,
+    z,
+    heading: o.heading ?? 0,
+    home: { heading: o.heading ?? 0 },
+    spec: { name: 'Nell', ...o.spec },
+  }) as unknown as Npc;
 /** Flat dry ground with nothing in the way. */
 const open = { waterAt: () => -5, groundAt: () => 0, sightBlockedAt: () => false };
 /** How far `p` is from the line of sight from a shot to an islander's face. */
@@ -32,6 +39,17 @@ describe('the camera shots of a conversation', () => {
     const shot = createTalkShots(open, { x: 0, y: 0, z: -3 }).npcShot(npc(0, 0, { spec: { clip: 'sit' } }));
     expect(shot.ty).toBeCloseTo(0.98, 6);
     expect(shot.y).toBeCloseTo(2.1, 6);
+  });
+
+  it('moves closer for a solo speaker unless both near positions are blocked', () => {
+    const player = { x: 0, y: 0, z: 3 };
+    const speaker = npc(0, 0, { spec: { closeTalk: true } });
+    const wide = createTalkShots(open, player).npcShot(npc(0, 0));
+    const near = createTalkShots(open, player).npcShot(speaker);
+    expect(Math.hypot(near.x, near.z)).toBeLessThan(Math.hypot(wide.x, wide.z));
+    expect(offSight(near, speaker, player)).toBeGreaterThan(0.55);
+    const blocked = { ...open, sightBlockedAt: (x: number) => Math.abs(x) >= Math.abs(near.x) - 0.1 };
+    expect(createTalkShots(blocked, player).npcShot(speaker)).toEqual(wide);
   });
 
   it('takes the other shoulder when a wall is on the first side', () => {
@@ -71,6 +89,8 @@ describe('the camera shots of a conversation', () => {
     expect(shot.y).toBeCloseTo(2, 6);
     expect(shot.z).toBeCloseTo(4, 6);
     expect([shot.tx, shot.ty, shot.tz].map((v) => +v.toFixed(6))).toEqual([10, 1.5, 5]);
+    expect(localNpcShot(n, [1, 2, 3], [0, 1.5, 0])).toEqual(shot);
+    n.heading += Math.PI;
     expect(localNpcShot(n, [1, 2, 3], [0, 1.5, 0])).toEqual(shot);
   });
 

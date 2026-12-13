@@ -9,8 +9,9 @@
 
 ## Where it sits in the flow
 
-1. **Title** (unchanged) → **New Voyage** → **captain select** (captain, captain's name, ship's name;
-   unchanged) → **Set sail**.
+1. **Title** → **New Voyage** → **captain select** → **Set sail**. The selected course's saved
+   captain and names are editable defaults. **Back** keeps edits in the menu without replacing the
+   saved voyage. An automatic ship name follows edits to the captain's name.
 2. **The opening** (below) replaces the loading screen. The island pack streams while it plays: it's
    the loading screen in disguise.
 3. **Continue** (returning player) skips the cabin: a short (3–5 s) dive into the living chart, then

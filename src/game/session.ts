@@ -1115,7 +1115,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         if (paused) {
           hud.setPrompt(null);
           hero.update(dt);
-          wing.update(dt);
+          wing.update(dt, mode === 'walk' ? interactions.current : null);
           if (cove.anchorage.shown) npcs.update(dt, mode === 'walk' ? player : FAR);
           for (const c of contentList) c.updateNpcs(dt, mode === 'walk' ? player : FAR, camera.position);
           audio?.update(dt);

@@ -11,7 +11,7 @@ export const THOUSAND_BOUGH_NPCS: NpcSpec[] = withCourseVoices([
   { id: 'lyra_bough', body: 'lyra', name: 'Lyra Wren', anchor: 'lyra', clip: 'idle' },
   { id: 'saffi', name: 'Saffi Rootwell', anchor: 'saffi', clip: 'idle' },
   { id: 'oak', name: 'Bosun Oak Okoro', anchor: 'oak', clip: 'idle' },
-  { id: 'fen', name: 'Fen Marrow', anchor: 'fen', clip: 'idle' },
+  { id: 'fen', name: 'Fen Marrow', anchor: 'fen', clip: 'idle', closeTalk: true },
   { id: 'ines', name: 'Ines Calloway', anchor: 'ines', clip: 'idle' },
   { id: 'rook', name: 'Rook Tallow', anchor: 'rook', clip: 'idle' },
   { id: 'pip', name: 'Pip Hollow', anchor: 'pip', clip: 'idle' },

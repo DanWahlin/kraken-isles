@@ -84,6 +84,17 @@ describe('authored gestures', () => {
 });
 
 describe('planAccents', () => {
+  it('distinguishes a sailing order from a ledger check without changing the word timing', () => {
+    const line = 'The heading looks clear.';
+    const w = words(line);
+    const order = planAccents(w, line, 2, 'skipper')[0]!;
+    const check = planAccents(w, line, 2, 'clerk')[0]!;
+    expect(order.kind).toBe('point');
+    expect(check.kind).toBe('raise');
+    expect(order.t).toBe(check.t);
+    expect(planAccents(w, 'The heading looks clear?', 2, 'skipper')[0]!.kind).toBe('offer');
+  });
+
   it('lands strokes on stressed words, spaced out, never the same twice running', () => {
     const w = words(
       'Select the gear at the bottom of the sidebar, and there they all are. I keep a record of every one.',
@@ -112,6 +123,22 @@ describe('planAccents', () => {
 });
 
 describe('GesturePlanner', () => {
+  it('keeps measured gestures smaller without moving the stroke to a different word', () => {
+    const text = 'The journeyman is ready.';
+    const spoken = words(text);
+    const open = new GesturePlanner('right', true, 'open', seeded(2));
+    const measured = new GesturePlanner('right', true, 'measured', seeded(2));
+    for (const planner of [open, measured]) {
+      planner.start();
+      planner.plan(spoken, text, 2);
+    }
+    const at = planAccents(spoken, text, 2, 'open')[0]!.t;
+    const full = busy(open.update(at));
+    const small = busy(measured.update(at));
+    expect(small).toBeGreaterThan(0);
+    expect(small).toBeLessThan(full);
+  });
+
   it('stays still until started and after stopping', () => {
     const p = new GesturePlanner('either', true, 'open', seeded(1));
     let moved = 0;

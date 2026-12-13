@@ -20,7 +20,7 @@ export const MERIDIAN_NPCS: NpcSpec[] = withCourseVoices([
     talkRadius: 4.6,
   },
   { id: 'anders', name: 'Anders Holt', anchor: 'anders', clip: 'idle' },
-  { id: 'rhea', name: 'Captain Rhea Marlowe', anchor: 'rhea', clip: 'idle' },
+  { id: 'rhea', name: 'Captain Rhea Marlowe', anchor: 'rhea', clip: 'idle', closeTalk: true },
   { id: 'oren', name: 'Oren Vey', anchor: 'oren', clip: 'idle' },
   { id: 'pell', name: 'Pell Winthrop', anchor: 'pell', clip: 'idle' },
   { id: 'admiral', name: 'Admiral Vale', anchor: 'admiral', clip: 'idle' },
