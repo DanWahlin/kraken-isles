@@ -11,7 +11,8 @@ import {
 } from '../silhouette';
 import { tidewheelFloor, tidewheelHeight } from './height';
 import { LIGHTHOUSE, TIDEWHEEL as S, toWorld, WORKS } from './layout';
-import { HOUSES } from './town';
+import { upperRoom } from '../block-house';
+import { FORGE_COPPER, FORGE_WALL, forgeRise, HOUSES } from './town';
 
 /** The island's sky (the last sun, in the breach). */
 export const TIDEWHEEL_SILHOUETTE_SKY = S.sky;
@@ -64,7 +65,7 @@ function block(
   return { x: p.x, z: p.z, hx: su / 2, hz: sv / 2, rot: YAW_U, y0, y1, color };
 }
 
-/** The town's dark houses and the Works' wall as flat-roofed blocks; the Lighthouse as a prism with a copper cap. */
+/** Keep the workshop peaks below the Lighthouse as the town swaps to its distant model. */
 function masses(tier: Tier): { blocks: SilhouetteBlock[]; towers: SilhouetteTower[] } {
   const blocks: SilhouetteBlock[] = [];
   const sparse = tier === 'lite' || tier === 'low';
@@ -74,17 +75,20 @@ function masses(tier: Tier): { blocks: SilhouetteBlock[]; towers: SilhouetteTowe
     const sv = h.fu === 0 ? h.d : h.w;
     const p = toWorld(h.u, h.v);
     const base = tidewheelHeight(p.x, p.z) + 0.2;
-    blocks.push(
-      block(
-        h.u,
-        h.v,
-        su,
-        sv,
-        base - 0.5,
-        base + (h.storeys === 2 ? 6.4 : 3.6),
-        mixHex(h.tint, 0x4f9a86, 0.25),
-      ),
-    );
+    const colour = mixHex(h.tint, FORGE_COPPER, 0.25);
+    const rise = forgeRise(h);
+    const eaves = base + FORGE_WALL;
+    let top = block(h.u, h.v, su, sv, base - 0.5, eaves + (rise ? 0 : 0.46), colour);
+    blocks.push(top);
+    if (h.storeys === 2) {
+      const room = upperRoom(h);
+      top = block(room.u, room.v, room.su, room.sv, eaves, eaves + room.height, colour);
+      blocks.push(top);
+    }
+    if (rise) {
+      top.roof = FORGE_COPPER;
+      top.roofRise = rise;
+    }
   }
   const w = WORKS;
   blocks.push(block(w.u, w.v + w.halfV, w.halfU * 2, 0.8, w.y - 1, w.y + 3.5, 0x6a655f));

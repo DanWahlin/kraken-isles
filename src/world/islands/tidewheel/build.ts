@@ -1,12 +1,13 @@
 import { CylinderGeometry, SphereGeometry, type BufferGeometry } from 'three/webgpu';
 import { paint } from '../../village/kit';
-import { lanternPaint, rod, type Buckets } from '../../village/pieces';
+import { lanternPaint, pitchedRoof, rod, type Buckets } from '../../village/pieces';
 import { blockHouseBuilder, type BlockHouse } from '../block-house';
 import { frameBuilder, makeIslandOut, type IslandOut } from '../frame-build';
 import { frameProps } from '../frame-props';
 import { flatTriangles } from '../plate-geometry';
 import { tidewheelHeight } from './height';
 import { FRAME } from './layout';
+import { FORGE_COPPER, FORGE_WALL, forgeRise } from './town';
 
 /**
  * Tidewheel's building helpers (the town, the Works and the Lighthouse share them): the shared frame
@@ -40,7 +41,7 @@ export const TW_PAINT = {
   brass: 0xe0b040,
   bronze: 0xb07a3a,
   // Copper gone green: the roofs, the Lighthouse's cap.
-  copper: 0x4f9a86,
+  copper: FORGE_COPPER,
   ochre: 0xd89a3a,
   rust: 0xb5532c,
   ember: 0xe8742c,
@@ -260,69 +261,101 @@ function litWindow(b: Buckets, u: number, v: number, y: number, fu: number, fv: 
 }
 
 /**
- * A forge house (spec T14): a block of dark stone on a rubble footing that takes up the slope, a flat
- * copper roof behind a low parapet, a painted door with a hanging lantern over it, lit windows, and
+ * A forge house (spec T14): a block of dark stone on a rubble footing that takes up the slope, a
+ * copper roof, a painted door with a hanging lantern over it, lit windows, and
  * (on a two-storey house) a smaller upper room set back from the front. Its roof is a perch.
  */
-export const forgeHouse = blockHouseBuilder<ForgeHouse, TwShow>(B, awning, {
-  footing: TW_PAINT.rubble,
-  wall: 3.3,
-  parapetHeight: 0.46,
-  parapet,
-  door: [1.1, 2.15],
-  doorPaint: (h) => h.trim,
-  window: litWindow,
-  // A stone step at the door.
-  threshold(b, { h, base, door: [du, dv] }) {
-    const alongU = h.fu === 0;
-    ubox(
-      b,
-      'stone',
-      du + h.fu * 0.4,
-      base - 0.08,
-      dv + h.fv * 0.4,
-      alongU ? 1.5 : 0.8,
-      0.2,
-      alongU ? 0.8 : 1.5,
-      TW_PAINT.paleStone,
-    );
-  },
-  // A square chimney at the back of the highest roof: its smoke is the town's.
-  crown(b, { h, top }) {
-    if (!h.chimney) return undefined;
-    const cu = top.u - h.fu * 1.2 + 0.9;
-    const cv = top.v - h.fv * 1.2;
-    uvSpan(
-      b,
-      'stone',
-      cu - 0.35,
-      cu + 0.35,
-      cv - 0.35,
-      cv + 0.35,
-      top.roof - 0.02,
-      top.roof + 1.5,
-      TW_PAINT.rubble,
-    );
-    return undefined;
-  },
-  dress(b, out, { h, base, top, su, sv, door: [du, dv], across }) {
-    // A lit window in each end wall: a row's end, or the gap at a stair, shows a home and not a blank block.
-    const endU = h.fu === 0 ? 1 : 0;
-    for (const s of [-1, 1]) {
-      const fu = s * endU;
-      const fv = s * (1 - endU);
-      litWindow(b, h.u + fu * (su / 2 + 0.01), h.v + fv * (sv / 2 + 0.01), base + 1.7, fu, fv);
-    }
-    // The door's lantern, on an iron bracket over the lintel.
-    const p = at(du + h.fu * 0.55, base + 2.95, dv + h.fv * 0.55);
-    const root = at(du + h.fu * 0.05, base + 2.95, dv + h.fv * 0.05);
-    rod(b, 'metal', root, p, 0.025, 4, TW_PAINT.iron);
-    hangLantern(b, out, p.x, p.y, p.z, yawAlong(h.fu, h.fv));
-    if (h.chimney) out.chimneys.push(at(top.u - h.fu * 1.2 + 0.9, top.roof + 1.55, top.v - h.fv * 1.2));
-    if (h.jar) {
-      const [ju, jv] = across(h.w >= 7 ? 0.7 : 1.6, 0.55);
-      jar(b, out, ju, jv, 0.62, TW_PAINT.rust);
-    }
-  },
-  perchOnTop: true,
-});
+export function forgeHouseBuilder(lite: boolean) {
+  return blockHouseBuilder<ForgeHouse, TwShow>(B, awning, {
+    footing: TW_PAINT.rubble,
+    wall: FORGE_WALL,
+    parapetHeight: 0.46,
+    roof(b, u, v, su, sv, y, tint, highest) {
+      const rise = highest && forgeRise(highest);
+      if (!rise) return parapet(b, u, v, su, sv, y, tint);
+      const p = at(u, y, v);
+      // The Lite metal bucket uses the striped timber atlas, unsuitable for a whole roof.
+      pitchedRoof(
+        b,
+        lite ? 'plaster' : 'metal',
+        p.x,
+        y,
+        p.z,
+        YAW_U,
+        su + 0.28,
+        sv,
+        rise,
+        TW_PAINT.copper,
+        0.16,
+        0.16,
+      );
+      const ends = flatTriangles();
+      for (const side of [-1, 1]) {
+        const x = (side * su) / 2;
+        ends.tri([x, 0, -sv / 2], [x, 0, sv / 2], [x, rise, 0], side, 0, 0);
+      }
+      const g = ends.geometry();
+      g.rotateY(YAW_U).translate(p.x, y, p.z);
+      paint(g, tint);
+      b.plaster.push(g);
+      ubox(b, 'metal', u, y + rise, v, su + 0.3, 0.18, 0.24, TW_PAINT.brass);
+      return y + rise + 0.09;
+    },
+    door: [1.1, 2.15],
+    doorPaint: (h) => h.trim,
+    window: litWindow,
+    // A stone step at the door.
+    threshold(b, { h, base, door: [du, dv] }) {
+      const alongU = h.fu === 0;
+      ubox(
+        b,
+        'stone',
+        du + h.fu * 0.4,
+        base - 0.08,
+        dv + h.fv * 0.4,
+        alongU ? 1.5 : 0.8,
+        0.2,
+        alongU ? 0.8 : 1.5,
+        TW_PAINT.paleStone,
+      );
+    },
+    dress(b, out, { h, base, top, su, sv, door: [du, dv], across }) {
+      if (h.chimney) {
+        // Keep one smoking flue per forge and the ridge centre clear for gulls.
+        const cap = top.roof + forgeRise(h) + 1.28;
+        for (const side of [-1, 1]) {
+          const u = top.u + side * h.w * 0.28;
+          const v = top.v + 0.6;
+          uvSpan(b, 'stone', u - 0.32, u + 0.32, v - 0.32, v + 0.32, top.roof + 0.6, cap, TW_PAINT.rubble);
+          ubox(b, 'metal', u, cap, v, 0.8, 0.2, 0.8, TW_PAINT.brass);
+          out.cameraBoxes.push({
+            ...at(u, cap, v),
+            hx: 0.4,
+            hz: 0.4,
+            rot: YAW_U,
+            y0: top.roof,
+            y1: cap + 0.1,
+          });
+          if (side > 0) out.chimneys.push(at(u, cap + 0.1, v));
+        }
+      }
+      // A lit window in each end wall: a row's end, or the gap at a stair, shows a home and not a blank block.
+      const endU = h.fu === 0 ? 1 : 0;
+      for (const s of [-1, 1]) {
+        const fu = s * endU;
+        const fv = s * (1 - endU);
+        litWindow(b, h.u + fu * (su / 2 + 0.01), h.v + fv * (sv / 2 + 0.01), base + 1.7, fu, fv);
+      }
+      // The door's lantern, on an iron bracket over the lintel.
+      const p = at(du + h.fu * 0.55, base + 2.95, dv + h.fv * 0.55);
+      const root = at(du + h.fu * 0.05, base + 2.95, dv + h.fv * 0.05);
+      rod(b, 'metal', root, p, 0.025, 4, TW_PAINT.iron);
+      hangLantern(b, out, p.x, p.y, p.z, yawAlong(h.fu, h.fv));
+      if (h.jar) {
+        const [ju, jv] = across(h.w >= 7 ? 0.7 : 1.6, 0.55);
+        jar(b, out, ju, jv, 0.62, TW_PAINT.rust);
+      }
+    },
+    perchOnTop: true,
+  });
+}

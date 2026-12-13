@@ -669,6 +669,18 @@ function addBuilding(
   const placements = buildHouse(house);
   addBuildingFoundation(spec, heightField, house.footprint, baseY, buckets);
   for (const placement of placements) addKitPlacement(buckets, kit, placement);
+  if (spec.id === 'harbourmaster') {
+    // Carry the lighthouse bands down to the office steps, inside the existing facade blocker.
+    const p = houseDoorSideSpot(house, 0);
+    const lintel = localToWorld(p.x, p.z, p.heading, 0, 0.16);
+    for (const side of [-1, 1]) {
+      const post = localToWorld(lintel.x, lintel.z, p.heading, side * 0.78, 0);
+      addBox(buckets.plaster, post.x, baseY, post.z, 0.17, 2.52, 0.25, spec.rot, 0xfff1cf);
+      for (const y of [1.05, 1.94])
+        addBox(buckets.cloth, post.x, baseY + y, post.z, 0.21, 0.22, 0.28, spec.rot, 0xe55239);
+    }
+    addBox(buckets.plaster, lintel.x, baseY + 2.5, lintel.z, 1.95, 0.18, 0.28, spec.rot, 0xfff1cf);
+  }
   if (!low) addColonialBuildingDetails(spec, house.footprint, baseY, buckets);
   perches.push(...housePerches(house, placements));
 

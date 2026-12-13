@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Vector3, type Mesh } from 'three/webgpu';
+import { Mesh, Vector3 } from 'three/webgpu';
 import { tierSettings } from '../../engine/quality';
 import type { CircleObstacle, HeightField, WaveSampler } from '../contracts';
 import { MERIDIAN, meridianHeight, meridianMasks } from '../islands/meridian';
@@ -145,6 +145,43 @@ describe('createMeridianTown', () => {
     expect(town.metrics.buildingCount).toBeGreaterThanOrEqual(25);
     expect(town.colliders.boxes.length + town.colliders.circles.length).toBeGreaterThan(80);
 
+    town.dispose();
+    kit.dispose();
+  });
+
+  it('shows twelve radial marks and both hands in front of each clock face', () => {
+    const kit = testKit();
+    const town = createMeridianTown({ tier: tierSettings('high'), heightField, kit });
+    const tower = town.anchors.clockTower!;
+    const metal = town.group.children.filter(
+      (o): o is Mesh => o instanceof Mesh && o.name === 'meridian-town-metal',
+    );
+    for (const [nx, nz] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ] as const) {
+      const marks = new Set<number>();
+      const hands = new Set<number>();
+      for (const mesh of metal) {
+        const p = mesh.geometry.getAttribute('position');
+        for (let i = 0; i < p.count; i++) {
+          const dx = p.getX(i) - tower.tx!;
+          const dz = p.getZ(i) - tower.tz!;
+          const depth = dx * nx + dz * nz - 3.18;
+          if (depth < 0.03 || depth > 0.2) continue;
+          const across = dx * nz - dz * nx;
+          const up = p.getY(i) - (MERIDIAN.pads.plaza.height + 13.6);
+          const radius = Math.hypot(across, up);
+          if (radius > 1.3 && radius < 1.75)
+            marks.add((Math.round((Math.atan2(across, up) * 6) / Math.PI) + 12) % 12);
+          if (radius > 0.7 && radius < 1.3 && up > 0) hands.add(Math.sign(across));
+        }
+      }
+      expect(marks.size).toBe(12);
+      expect(hands).toEqual(new Set([-1, 1]));
+    }
     town.dispose();
     kit.dispose();
   });

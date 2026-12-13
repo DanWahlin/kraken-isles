@@ -86,6 +86,7 @@ export const { awning, pennants, jar, basket, barrel, crate, cart, pave, station
 /** An adobe house: a block house with, on some, a ladder to its roof on its right side. */
 export interface AdobeHouse extends BlockHouse {
   readonly ladder?: boolean;
+  readonly shade?: number;
 }
 
 /**
@@ -97,20 +98,46 @@ export const adobeHouse = blockHouseBuilder<AdobeHouse, SsShow>(B, awning, {
   footing: SS_PAINT.redStone,
   wall: 3.3,
   parapetHeight: 0.5,
-  parapet,
+  roof: parapet,
   door: [1.1, 2.15],
   doorPaint: () => SS_PAINT.cobalt,
-  window: (b, u, v, y, fu, fv) => windowPane(b, u, v, y, fu, fv, 0.7, 0.9),
+  window(b, u, v, y, fu, fv) {
+    windowPane(b, u, v, y, fu, fv, 0.7, 0.9);
+    ubox(
+      b,
+      'wood',
+      u + fu * 0.08,
+      y + 0.51,
+      v + fv * 0.08,
+      0.98,
+      0.12,
+      0.23,
+      SS_PAINT.timber,
+      yawAlong(-fv, fu) - YAW_U,
+    );
+  },
   // Roof beams (vigas) through the front wall, under the parapet.
   eaves(b, { h, roof, across }) {
     for (let t = -h.w / 2 + 0.7; t <= h.w / 2 - 0.69; t += 1.1) {
       const [bu, bv] = across(t, 0);
       const a = at(bu - h.fu * 0.3, roof - 0.32, bv - h.fv * 0.3);
-      const e = at(bu + h.fu * 0.45, roof - 0.32, bv + h.fv * 0.45);
+      const reach = h.shade ? 1.72 : 0.45;
+      const e = at(bu + h.fu * reach, roof - 0.32, bv + h.fv * reach);
       rod(b, 'wood', a, e, 0.085, 6, SS_PAINT.darkTimber);
     }
   },
-  dress(b, _out, { h, su, sv, roof }) {
+  dress(b, out, { h, su, sv, roof, across }) {
+    if (h.shade) {
+      const yaw = yawAlong(-h.fv, h.fu);
+      const [u, v] = across(0, 0.8);
+      const width = h.w - 0.5;
+      const y = roof - 0.23;
+      ubox(b, 'cloth', u, y, v, width, 0.06, 1.65, h.shade, yaw - YAW_U);
+      const [eu, ev] = across(0, 1.62);
+      ubox(b, 'cloth', eu, y - 0.13, ev, width, 0.24, 0.05, h.shade, yaw - YAW_U);
+      ubox(b, 'cloth', eu, y - 0.22, ev, width + 0.015, 0.055, 0.08, SS_PAINT.canvas, yaw - YAW_U);
+      out.cameraBoxes.push({ ...at(u, y, v), hx: width / 2, hz: 0.93, rot: yaw, y0: y - 0.25, y1: y + 0.03 });
+    }
     if (!h.ladder) return;
     // A ladder leaning on the right-hand wall, up to the roof.
     const alongU = h.fu === 0;
@@ -118,13 +145,22 @@ export const adobeHouse = blockHouseBuilder<AdobeHouse, SsShow>(B, awning, {
     const side = (alongU ? su : sv) / 2 + 0.25;
     const lu = alongU ? h.u + side : h.u + h.fu * (half - 1);
     const lv = alongU ? h.v + h.fv * (half - 1) : h.v + side;
-    const lean = alongU ? [0.5, 0] : [0, 0.5];
+    const du = alongU ? 0.5 : 0;
+    const dv = alongU ? 0 : 0.5;
+    const base = ground(lu + du, lv + dv);
+    const point = (o: number, t: number) =>
+      at(
+        lu + du * (1 - 1.2 * t) + (alongU ? 0 : o),
+        base + (roof + 0.7 - base) * t,
+        lv + dv * (1 - 1.2 * t) + (alongU ? o : 0),
+      );
     for (const o of [-0.22, 0.22]) {
-      const fu = alongU ? 0 : o;
-      const fv = alongU ? o : 0;
-      const foot = at(lu + lean[0]! + fu, ground(lu + lean[0]!, lv + lean[1]!), lv + lean[1]! + fv);
-      const head = at(lu - lean[0]! * 0.2 + fu, roof + 0.7, lv - lean[1]! * 0.2 + fv);
-      rod(b, 'wood', foot, head, 0.035, 5, SS_PAINT.timber);
+      rod(b, 'wood', point(o, 0), point(o, 1), 0.035, 5, SS_PAINT.timber);
+    }
+    const steps = Math.round((roof + 0.7 - base) / 0.34);
+    for (let k = 1; k < steps; k++) {
+      const t = k / steps;
+      rod(b, 'wood', point(-0.22, t), point(0.22, t), 0.025, 4, SS_PAINT.timber, 0.025, true);
     }
   },
 });

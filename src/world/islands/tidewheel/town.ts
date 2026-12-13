@@ -26,6 +26,14 @@ const RUST = 0xb5532c;
 const COPPER = 0x4f9a86;
 const CANVAS = 0xe9ddc6;
 
+export const FORGE_WALL = 3.3;
+export const FORGE_COPPER = 0x4f9a86;
+
+/** The same roof profile on the street and on the horizon. */
+export function forgeRise(h: ForgeHouse): number {
+  return h.chimney ? 1.86 : h.storeys === 2 ? 1.17 : 0;
+}
+
 /** The stretches of each terrace (frame u) that the Bandstand, the square, the stairs and Bounty Corner keep clear. */
 const KEEP_CLEAR: readonly (readonly (readonly [number, number])[])[] = [
   [[-162.5, -122]],

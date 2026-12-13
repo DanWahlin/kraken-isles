@@ -50,7 +50,7 @@ export function* buildTown(b: Buckets, out: GcOut, lite: boolean): Generator<voi
   innPorch(b, out);
   yield;
   for (const g of GUILDHALLS) {
-    guildhall(b, out, g);
+    guildhall(b, out, g, lite);
     yield;
   }
   square(b, out, lite);
@@ -241,7 +241,7 @@ const GUILD_SIGN: Readonly<Record<Guildhall['id'], string>> = {
 };
 
 /** A guildhall: a stone hall with crow-stepped gables, a door and windows to the square, a banner. */
-function guildhall(b: Buckets, out: GcOut, g: Guildhall): void {
+function guildhall(b: Buckets, out: GcOut, g: Guildhall, lite: boolean): void {
   const floor = SQUARE.y + 0.1;
   const { eaves } = stoneHall(
     b,
@@ -262,14 +262,69 @@ function guildhall(b: Buckets, out: GcOut, g: Guildhall): void {
   const fv = g.fv;
   const du = g.u + fu * (half + 0.02);
   const dv = g.v + fv * (half + 0.02);
-  door(b, du, dv, floor, fu, fv, 1.8, 2.9, GC_PAINT.door);
-  // Two windows either side, two up.
-  const across = (s: number) => [g.u + (fu === 0 ? s : 0), g.v + (fv === 0 ? s : 0)] as const;
+  const turn = yawAlong(-fv, fu) - YAW_U;
+  // Lite folds cloth into the wood atlas. Use painted plaster for the broad coloured panels.
+  const panel = lite ? 'plaster' : 'cloth';
+  const trim = (
+    key: keyof Buckets,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    colour: number,
+    roll = 0,
+  ) => ubox(b, key, du - fv * x + fu * z, floor + y, dv + fu * x + fv * z, w, h, d, colour, turn, 0, roll);
+  const stone = GC_PAINT.canvas;
+  const timber = g.id === 'millwrights';
+  const frame = timber ? 'wood' : 'stone';
+  const paint = timber ? GC_PAINT.ochre : stone;
+  // The plinth projects 12 cm and the square slopes across the three entrances.
+  const sill = ground(du + fu * 0.22, dv + fv * 0.22) - floor;
+  const height = 2.9 - sill;
+  const middle = sill + height / 2;
+  trim('stone', 0, sill, 0.1, 2.55, 0.18, 0.43, GC_PAINT.granite);
+  trim('wood', 0, middle, 0.08, 1.82, height, 0.12, GC_PAINT.tar);
+  trim(frame, 0, 3.04, 0.12, 2.74, 0.3, 0.44, paint);
+  trim('wood', 0, 6.17, 0.1, g.length, 0.2, 0.4, GC_PAINT.timber);
+  for (const side of [-1, 1]) {
+    trim(frame, side * 1.07, middle, 0.09, 0.32, height, 0.34, paint);
+    trim(panel, side * 0.45, middle, 0.15, 0.86, height - 0.08, 0.06, g.banner);
+    for (const y of [sill + 0.48, 2.35]) trim('metal', side * 0.58, y, 0.2, 0.62, 0.075, 0.06, GC_PAINT.iron);
+    if (g.id === 'masons') {
+      trim('stone', side * 1.07, sill + 0.26, 0.11, 0.49, 0.52, 0.48, GC_PAINT.granite);
+      trim('stone', side * 1.07, 2.79, 0.12, 0.48, 0.2, 0.46, stone);
+      trim('stone', side * 5.28, 2.95, 0.06, 0.52, 5.9, 0.39, GC_PAINT.granite);
+      trim('stone', side * 5.28, 0.57, 0.09, 0.78, 1.14, 0.54, stone);
+      trim('stone', side * 5.28, 5.9, 0.09, 0.7, 0.23, 0.5, stone);
+    } else if (g.id === 'weavers') {
+      const x = side * 2.2;
+      trim(panel, x, 3.34, 0.08, 0.77, 1.22, 0.12, g.banner);
+      for (const y of [2.86, 3.05, 3.72]) trim(panel, x, y, 0.15, 0.79, 0.068, 0.04, GC_PAINT.canvas);
+    } else {
+      trim('wood', side * 1.65, 2.55, 0.09, 0.16, 1.36, 0.23, paint, (side * Math.PI) / 4);
+      trim('metal', side * 2.2, 1.72, 0.1, 0.22, 0.22, 0.35, GC_PAINT.bronze);
+      const rim = (k: number) => {
+        const a = (k * Math.PI) / 4;
+        const x = side * 2.2 + Math.cos(a) * 0.52;
+        return at(du - fv * x + fu * 0.15, floor + 1.72 + Math.sin(a) * 0.52, dv + fu * x + fv * 0.15);
+      };
+      for (let k = 0; k < 8; k++) {
+        rod(b, 'wood', rim(k), rim(k + 1), 0.075, 5, paint);
+        if (k < 4) rod(b, 'wood', rim(k), rim(k + 4), 0.035, 4, paint, 0.035, true);
+      }
+    }
+  }
+  const window = (s: number, y: number, w: number, h: number) => {
+    windowPane(b, du - fv * s, dv + fu * s, floor + y, fu, fv, w, h);
+    trim('stone', s, y + h / 2 + 0.08, 0.06, w + 0.26, 0.16, 0.25, stone);
+    trim('wood', s, y, 0.08, 0.055, h, 0.065, GC_PAINT.ochre);
+    trim('wood', s, y + 0.12, 0.075, w, 0.055, 0.04, GC_PAINT.ochre);
+  };
   for (const s of [-4, -2.2, 2.2, 4]) {
-    const [wu, wv] = across(s);
-    if (Math.abs(s) > 3)
-      windowPane(b, wu + fu * (half + 0.01), wv + fv * (half + 0.01), floor + 1.7, fu, fv, 0.8, 1.2);
-    windowPane(b, wu + fu * (half + 0.01), wv + fv * (half + 0.01), floor + 4.6, fu, fv, 0.7, 1.0);
+    if (Math.abs(s) > 3) window(s, 1.7, 0.8, 1.2);
+    window(s, 4.6, 0.7, 1);
   }
   // The banner: a pole out over the door, its cloth in the guild's colour (its device is the pack's).
   const pole = at(du + fu * 0.05, eaves - 0.8, dv + fv * 0.05);

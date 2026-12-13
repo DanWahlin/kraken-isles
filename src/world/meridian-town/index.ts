@@ -3079,13 +3079,10 @@ function addClockTower(
   addBox(buckets, 'stone', x, y + 23.15, z, 7.4, 0.62, 7.4, 0, LIMESTONE_DARK);
   addBox(buckets, 'stone', x, y + 23.65, z, 6.8, 0.42, 6.8, 0, LIMESTONE_LIGHT);
   addCone(buckets.roofTile, x, y + 24.05, z, 5.15, 4.3, 4, Math.PI / 4, TERRACOTTA_WARM);
-  for (const [dx, dz, rot] of [
-    [0, -3.18, 0],
-    [3.18, 0, Math.PI / 2],
-    [0, 3.18, Math.PI],
-    [-3.18, 0, -Math.PI / 2],
-  ] as const)
-    addClockFace(buckets, x + dx, y + 13.6, z + dz, rot);
+  for (const rot of [Math.PI, Math.PI / 2, 0, -Math.PI / 2]) {
+    const p = localToWorld(x, z, rot, 0, 3.18);
+    addClockFace(buckets, p.x, y + 13.6, p.z, rot);
+  }
   colliders.boxes.push({ x, z, hx: 4.8, hz: 4.8, rot: 0, height: 29 });
   perches.push(new Vector3(x, y + 29.4, z));
 }
@@ -3093,13 +3090,32 @@ function addClockTower(
 function addClockFace(buckets: Buckets, x: number, y: number, z: number, rot: number): void {
   addDiscVertical(buckets, 'cloth', x, y, z, rot, 1.82, 0xf0dba9);
   addTorusGeom(buckets.metal, x, y, z, 1.86, 0.055, 32, METAL, 0, rot, 0);
-  addBox(buckets, 'metal', x, y - 0.02, z - 0.07, 0.1, 1.08, 0.045, rot, METAL, 0, -0.48);
-  addBox(buckets, 'metal', x, y - 0.02, z - 0.08, 0.1, 0.72, 0.045, rot, METAL, 0, 0.82);
+  // Local +z faces the street. Each box turns about its foot, not its centre.
+  const hand = (depth: number, width: number, length: number, angle: number) => {
+    const p = localToWorld(x, z, rot, 0, depth);
+    addBox(buckets, 'metal', p.x, y, p.z, width, length, 0.045, rot, METAL, 0, angle);
+  };
+  hand(0.09, 0.118, 1.22, -1.02);
+  hand(0.15, 0.145, 0.84, 1.03);
   for (let i = 0; i < 12; i += 1) {
-    const a = (i / 12) * Math.PI * 2;
-    const px = x + Math.sin(a) * 1.45 * Math.cos(rot);
-    const py = y + Math.cos(a) * 1.45;
-    addBox(buckets, 'metal', px, py - 0.03, z - Math.cos(rot) * 0.12, 0.09, 0.22, 0.045, rot, METAL);
+    const a = (i * Math.PI) / 6;
+    const quarter = i % 3 === 0;
+    const radius = quarter ? 1.35 : 1.45;
+    const p = localToWorld(x, z, rot, Math.sin(a) * radius, 0.07);
+    addBox(
+      buckets,
+      'metal',
+      p.x,
+      y + Math.cos(a) * radius,
+      p.z,
+      quarter ? 0.14 : 0.09,
+      quarter ? 0.31 : 0.21,
+      0.045,
+      rot,
+      METAL,
+      0,
+      -a,
+    );
   }
 }
 

@@ -55,7 +55,7 @@ island on the shared cove harbour writes its own layout, art and words, and none
 | `height-kit.ts` | The pieces of a height function: `coastDistance`, `coastProfile`, `table`, `pad`, `pathPads`, `coveCarver` (its `hold` lets high ground stand at the water), `quayPad`, `edgeApron`, `heightNormal`, `normalizeMasks`. |
 | `anchor-kit.ts` | `anchorKit(frame, heightAt)` (`anchor`, `seated`, `camera`, `spotAnchor`) and `stationSpot` for a circuit's stations. |
 | `frame-props.ts` | `frameProps(B, paints, cloths)`: awnings, pennants, jars, baskets, barrels, crates, a hand cart, `pave` (a paved place with its walk deck) and `stationLamps` (a lamp post at every station). |
-| `block-house.ts` | `blockHouseBuilder(B, awning, style)`: the flat-roofed house, with the island's style (paints, parapet, windows, and hooks for roof beams, a dome, a lantern). |
+| `block-house.ts` | `blockHouseBuilder(B, awning, style)`: the island supplies the paint, windows and roof. `style.roof` receives the house on the highest roof only. Return the ridge height for a pitched roof or use the default parapet height. Use `upperRoom` for the matching distant model. |
 | `cove-quay.ts`, `quay-booth.ts` | `buildCoveQuay` (the stone quay with fenders, rail, lamp and water steps) and the Model Market's booth on it (`quayBooth`, `addQuayBooth`, `reedRoof`). |
 | `terrace-town.ts` | `paveTerraces` (a town's terraces with stair wells) and `stairFlights` (railed steps along a path). |
 | `island-works.ts` | `raiseIslandWorks`: the course board, the lettering, the town's chunks and LODs, the lamp set, `show`/`showing`/`update`/`frame`/`dispose`. Also `runSliced`, `flatPaint`, `repaint` and `moveBright`. |
