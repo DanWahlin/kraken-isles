@@ -80,8 +80,9 @@ export function TitleMenu({ bridge }: TitleMenuProps) {
         />
       )}
       {state.screen === 'course' && <CourseSelect state={state} bridge={bridge} />}
-      {state.screen === 'captain' && (
-        <CaptainSelect bridge={bridge} current={state.captain} save={state.hasSave ? state.save : null} />
+      {/* Back keeps the draft for this course without changing the saved voyage. */}
+      {(state.screen === 'title' || state.screen === 'course' || state.screen === 'captain') && (
+        <CaptainSelect key={state.course} bridge={bridge} state={state} />
       )}
       {state.screen === 'voyage-loading' && <VoyageLoading state={state} bridge={bridge} />}
       {state.screen === 'paused' && <PausedScreen state={state} bridge={bridge} />}
