@@ -31,7 +31,7 @@
 | T11 | **Ids:** island `tidewheel`; quests `Q7.1`–`Q7.7`, `Q7.O` (optional stop), `Q7.A` (assignment); cards `A7.1`–`A7.5`; checks `K7.x`, `M7.1`, `H7.1`–`H7.3`; Trial `T7`; pages `pg7.*`; chests `C7.1`–`C7.3`; bottles `B7.1`–`B7.5`; puzzles `the-lever` (P7.1), `gears-and-bells` (P7.2), `drum-song` (Lyra's ceremony). No battle | The chart and `course.json` already use `tidewheel` |
 | T12 | **Two new terrain keys:** `basalt` (near-black rock with rust and sulphur streaks on the baked cliff and rock masks) and `blackSand` (the baked sand mask, dark). Both follow `chalk`'s pattern in `terrain-material.ts` | A caldera in the default sand and rock would be a brown hill. `chalk` showed the cost is small |
 | T13 | **Plants:** pine and cypress (dark, on the ring's top and the benches), scrub, the flower bush as fireweed (magenta) and broom (yellow). Flowers are flora rows: fireweed `#C2337A`, broom `#E8C440`, sea thrift `#E8A6B8`, white yarrow `#F0EEE2` | No new material. Bright flowers on black ground are the island's colour accent |
-| T14 | **Buildings:** the village kit's stone and plaster buckets painted dark basalt and soot-grey, copper-green roofs (flat, with a low parapet), brass and iron for the machines. Every door has a hanging lantern (`hangLantern`); the lane posts are lamps | No new material. Lamps at last light are the island's own look |
+| T14 | **Buildings:** dark basalt and soot-grey walls, pitched copper roofs on the forges and upper rooms, flat roofs with low parapets elsewhere. Each forge has two chimneys and one smoke source. Every door has a hanging lantern (`hangLantern`); the lane posts are lamps | No new material. Lamps at last light are the island's own look |
 | T15 | **Steam and hot springs:** three stepped pools on the south shore and fumaroles on the wall, as built basins (still water of the kit's glass-blue paint) with steam from the existing chimney-smoke system (`chimneys` in `IslandOut`) | Kinetic and cheap. No new material |
 | T16 | **Birds:** gulls over the bay; petrels (small, dark, fast) round the ring's top | PLAN §6 |
 | T17 | **Lyra** plays on the Bandstand and retells "Programming the Sequencer". **Dot** keeps the Model Market stall on the quay | PLAN §3; MODEL-MARKET §2 |
@@ -325,7 +325,7 @@ before and after the voices. What the runs and the gates found, and the fix:
 | The kraken never showed: the script's quiet sent it down at once | `SightingPlan.staged` (the row above) |
 | The night chart was small and grey | Its frame is the isles' own box; each lamp has a warm glow and four rays; each leg of the voyage turns gold as its isle lights |
 | The Wheel Works was dark stone in the wall's shade: the brass and the plates did not read | Its walls are limewashed over a dark plinth |
-| A row's end house was a blank block in the sun | A lit window in each end wall (`forgeHouse`'s `dress`) |
+| A row's end house was a blank block in the sun | A lit window in each end wall (`forgeHouseBuilder`'s `dress`) |
 | The quay's walk went through the market booth | `quay.pass`, seaward of the booth; the stall is a spur from the gangway |
 | Agnes and Ansel stood 10 m from a stair's head (wayfinding's rule: near a head means in talk reach) | Agnes by the third gear, 13 m from the head; Ansel beside his lever, 15 m in |
 | Grass grew at the springs keeper's feet | The pools' keep-clear box is 4.5 m |

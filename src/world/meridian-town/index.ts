@@ -899,11 +899,8 @@ function addEastArmArrivalDressing(
   ] as const)
     addBox(buckets, 'wood', x, deck + 0.06, z, 0.92, 0.78, 0.9, rot, colour);
   addDryingNetRack(buckets, arm.x1 + 4.6, deck + 0.1, -716, Math.PI / 2, 1.2);
-  addDryingNetRack(buckets, arm.x1 + 5.8, deck + 0.1, -700, Math.PI / 2, 0.95);
-  addLobsterPots(buckets, arm.x1 + 4.0, deck + 0.08, -700.5, 0.9);
+  // The stepped wall fills x1 + 1.7 to x1 + 6.5 up to deck + 3.32. Keep stores on the open side.
   addLobsterPots(buckets, arm.x0 + 2.4, deck + 0.08, -728.5, 0.75);
-  addBarrelCluster(buckets, colliders, arm.x1 + 4.7, deck, -742.5, 0.72);
-  addBarrelCluster(buckets, colliders, arm.x1 + 5.2, deck, -690.5, 0.55);
   addCargoGroup(buckets, colliders, arm.x0 + 2.6, deck, -756.5, 6 * DEG);
   addCargoGroup(buckets, colliders, arm.x0 + 2.7, deck, -682.5, -8 * DEG);
   addFishStall(buckets, arm.x1 + 5.4, deck, -760.5, Math.PI / 2, CLOTH_BLUE, colliders.camera);
@@ -2506,7 +2503,7 @@ function addTownHouse(
   }
   if (spec.balcony && floors > 1) addBalconyRail(buckets, spec, y + 0.55 + floorH + 0.08, colliders.camera);
   if (spec.seed % 5 === 0 || ((spec.seed * 7919) % 100) / 100 < vineShare)
-    addBougainvilleaOnFacade(buckets, spec, y + 2.2, colliders.camera);
+    addBougainvilleaOnFacade(buckets, spec, y, top, colliders.camera);
   perches.push(new Vector3(spec.x, top + 1.4, spec.z));
   colliders.boxes.push({
     x: spec.x,
@@ -2786,11 +2783,27 @@ function addBalconyRail(
 function addBougainvilleaOnFacade(
   buckets: Buckets,
   spec: TownHouseSpec,
-  y: number,
+  base: number,
+  top: number,
   camera: VillageBoxCollider[] | undefined,
 ): void {
   const p = facadeWorldPoint(spec, spec.doorSide, -sideSpan(spec, spec.doorSide) * 0.36, 0.15);
-  addBougainvillea(buckets, p.x, y, p.z, sideYaw(spec.rotY, spec.doorSide), 0.85, camera);
+  // Test only the vine's own solid wall, leaving 4 cm inside the edges for rounding and shadow bias.
+  const c = Math.cos(spec.rotY);
+  const s = Math.sin(spec.rotY);
+  const halfW = spec.footprint.w / 2 - 0.04;
+  const halfD = spec.footprint.d / 2 - 0.04;
+  const inside = (x: number, y: number, z: number) => {
+    const dx = x - spec.x;
+    const dz = z - spec.z;
+    return (
+      y > base + 0.55 + 0.04 &&
+      y < top - 0.04 &&
+      Math.abs(dx * c - dz * s) < halfW &&
+      Math.abs(dx * s + dz * c) < halfD
+    );
+  };
+  addBougainvillea(buckets, p.x, base + 2.2, p.z, sideYaw(spec.rotY, spec.doorSide), 0.85, camera, inside);
 }
 
 function addFlowerBox(buckets: Buckets, p: { x: number; z: number }, y: number, rot: number): void {
@@ -3079,13 +3092,10 @@ function addClockTower(
   addBox(buckets, 'stone', x, y + 23.15, z, 7.4, 0.62, 7.4, 0, LIMESTONE_DARK);
   addBox(buckets, 'stone', x, y + 23.65, z, 6.8, 0.42, 6.8, 0, LIMESTONE_LIGHT);
   addCone(buckets.roofTile, x, y + 24.05, z, 5.15, 4.3, 4, Math.PI / 4, TERRACOTTA_WARM);
-  for (const [dx, dz, rot] of [
-    [0, -3.18, 0],
-    [3.18, 0, Math.PI / 2],
-    [0, 3.18, Math.PI],
-    [-3.18, 0, -Math.PI / 2],
-  ] as const)
-    addClockFace(buckets, x + dx, y + 13.6, z + dz, rot);
+  for (const rot of [Math.PI, Math.PI / 2, 0, -Math.PI / 2]) {
+    const p = localToWorld(x, z, rot, 0, 3.18);
+    addClockFace(buckets, p.x, y + 13.6, p.z, rot);
+  }
   colliders.boxes.push({ x, z, hx: 4.8, hz: 4.8, rot: 0, height: 29 });
   perches.push(new Vector3(x, y + 29.4, z));
 }
@@ -3093,13 +3103,32 @@ function addClockTower(
 function addClockFace(buckets: Buckets, x: number, y: number, z: number, rot: number): void {
   addDiscVertical(buckets, 'cloth', x, y, z, rot, 1.82, 0xf0dba9);
   addTorusGeom(buckets.metal, x, y, z, 1.86, 0.055, 32, METAL, 0, rot, 0);
-  addBox(buckets, 'metal', x, y - 0.02, z - 0.07, 0.1, 1.08, 0.045, rot, METAL, 0, -0.48);
-  addBox(buckets, 'metal', x, y - 0.02, z - 0.08, 0.1, 0.72, 0.045, rot, METAL, 0, 0.82);
+  // Local +z faces the street. Each box turns about its foot, not its centre.
+  const hand = (depth: number, width: number, length: number, angle: number) => {
+    const p = localToWorld(x, z, rot, 0, depth);
+    addBox(buckets, 'metal', p.x, y, p.z, width, length, 0.045, rot, METAL, 0, angle);
+  };
+  hand(0.09, 0.118, 1.22, -1.02);
+  hand(0.15, 0.145, 0.84, 1.03);
   for (let i = 0; i < 12; i += 1) {
-    const a = (i / 12) * Math.PI * 2;
-    const px = x + Math.sin(a) * 1.45 * Math.cos(rot);
-    const py = y + Math.cos(a) * 1.45;
-    addBox(buckets, 'metal', px, py - 0.03, z - Math.cos(rot) * 0.12, 0.09, 0.22, 0.045, rot, METAL);
+    const a = (i * Math.PI) / 6;
+    const quarter = i % 3 === 0;
+    const radius = quarter ? 1.35 : 1.45;
+    const p = localToWorld(x, z, rot, Math.sin(a) * radius, 0.07);
+    addBox(
+      buckets,
+      'metal',
+      p.x,
+      y + Math.cos(a) * radius,
+      p.z,
+      quarter ? 0.14 : 0.09,
+      quarter ? 0.31 : 0.21,
+      0.045,
+      rot,
+      METAL,
+      0,
+      -a,
+    );
   }
 }
 
@@ -4294,6 +4323,7 @@ function addBougainvillea(
   rot: number,
   s: number,
   camera?: VillageBoxCollider[],
+  insideWall?: (x: number, y: number, z: number) => boolean,
 ): void {
   // A climbing vine: a woody stem from the ground, a mass of leaves over the door, and cascades of
   // magenta, cerise and coral bracts spilling down one side.
@@ -4327,8 +4357,7 @@ function addBougainvillea(
     const bottom = y + 0.5 * s - drop * s - size * 0.8;
     if (along * s - size < SPLIT) lowCascade = Math.min(lowCascade, bottom);
     if (along * s + size > SPLIT) lowDoor = Math.min(lowDoor, bottom);
-    addSphere(
-      buckets.cloth,
+    const clump = sphereGeometry(
       p.x,
       y + 0.5 * s - drop * s,
       p.z,
@@ -4339,6 +4368,24 @@ function addBougainvillea(
       liteTown ? 4 : 5,
       townDetail === 'lite' ? 2 : 3,
     );
+    if (insideWall && clump.index) {
+      // Keep every triangle that crosses the wall or wraps around its corner.
+      const pos = clump.getAttribute('position');
+      const hidden = (j: number) => insideWall(pos.getX(j), pos.getY(j), pos.getZ(j));
+      const indices = clump.index.array;
+      let n = 0;
+      for (let j = 0; j < indices.length; j += 3) {
+        const a = indices[j]!,
+          b = indices[j + 1]!,
+          c = indices[j + 2]!;
+        if (hidden(a) && hidden(b) && hidden(c)) continue;
+        indices[n++] = a;
+        indices[n++] = b;
+        indices[n++] = c;
+      }
+      if (n !== indices.length) clump.setIndex(new BufferAttribute(indices.subarray(0, n), 1));
+    }
+    buckets.cloth.push(clump);
   }
   // The leaves stand out from the wall further than a house's walking box; keep the camera out. Each
   // side's box starts at its own lowest leaf, so you can stand under the door side's leaves and the

@@ -2,9 +2,9 @@ import type { Buckets } from '../village/pieces';
 import type { FrameBuilder, IslandOut } from './frame-build';
 
 /**
- * The flat-roofed house every frame island's port is built of (Sunspire's adobe, Inkwell's whitewash,
- * Tidewheel's basalt): a block on a stone footing that takes up the slope, a flat roof behind a
- * parapet, a door, two windows, and (on a two-storey house) a smaller upper room set back from the
+ * The block house each frame island's port is built of (Sunspire's adobe, Inkwell's whitewash,
+ * Tidewheel's basalt): a block on a stone footing that takes up the slope, a roof, a door,
+ * two windows, and (on a two-storey house) a smaller upper room set back from the
  * front. An island gives its `BlockHouseStyle`: its paints and the pieces only it has (roof beams, a
  * dome, shutters, a lantern). Every piece goes into the village kit's material buckets, the house has
  * a collider, and its roof is a perch.
@@ -26,6 +26,19 @@ export interface BlockHouse {
   readonly awning?: number;
   /** Kept on Lite (the far ones go). */
   readonly lite: boolean;
+}
+
+/** The upper room leaves a third of the lower roof as a terrace, on the street side. */
+export function upperRoom(h: BlockHouse) {
+  const depth = h.d * 0.62;
+  const setback = (h.d - depth) / 2;
+  return {
+    u: h.u - h.fu * setback,
+    v: h.v - h.fv * setback,
+    su: h.fu === 0 ? h.w - 0.8 : depth,
+    sv: h.fu === 0 ? depth : h.w - 0.8,
+    height: 2.8,
+  };
 }
 
 /** What a style's pieces know of the house being built. */
@@ -52,8 +65,17 @@ export interface BlockHouseStyle<H extends BlockHouse, S extends string> {
   /** The walls' height (m), and the parapet's over the roof. */
   wall: number;
   parapetHeight: number;
-  /** The parapet round a flat roof at `y`. */
-  parapet(b: Buckets, u: number, v: number, su: number, sv: number, y: number, tint: number): void;
+  /** Only the highest roof receives the house and can return a ridge height instead of a parapet. */
+  roof(
+    b: Buckets,
+    u: number,
+    v: number,
+    su: number,
+    sv: number,
+    y: number,
+    tint: number,
+    highest?: H,
+  ): number | void;
   /** The door's width and height, and its paint. */
   door: readonly [number, number];
   doorPaint(h: H): number;
@@ -112,7 +134,7 @@ export function blockHouseBuilder<H extends BlockHouse, S extends string>(
     );
     const roof = base + style.wall;
     uvSpan(b, 'plaster', h.u - su / 2, h.u + su / 2, h.v - sv / 2, h.v + sv / 2, base - 0.02, roof, h.tint);
-    style.parapet(b, h.u, h.v, su, sv, roof, h.tint);
+    const ridge = style.roof(b, h.u, h.v, su, sv, roof, h.tint, h.storeys === 1 ? h : undefined);
     // The front: the frame direction across it, and a point `t` m along it.
     const half = (alongU ? sv : su) / 2;
     const across = (t: number, off = 0.01): [number, number] =>
@@ -127,20 +149,14 @@ export function blockHouseBuilder<H extends BlockHouse, S extends string>(
       const [wu, wv] = across(t);
       style.window(b, wu, wv, base + 1.65, h.fu, h.fv, h);
     }
-    let top = roof + style.parapetHeight;
+    let top = ridge ?? roof + style.parapetHeight;
     if (h.storeys === 2) {
-      // The upper room: set back from the front, a third of the roof left as a terrace.
-      const k = 0.62;
-      const cu = h.u - h.fu * (su * (1 - k)) * 0.5;
-      const cv = h.v - h.fv * (sv * (1 - k)) * 0.5;
-      const uu = alongU ? su - 0.8 : su * k;
-      const uv = alongU ? sv * k : sv - 0.8;
-      const upper = roof + 2.8;
+      const { u: cu, v: cv, su: uu, sv: uv, height } = upperRoom(h);
+      const upper = roof + height;
       uvSpan(b, 'plaster', cu - uu / 2, cu + uu / 2, cv - uv / 2, cv + uv / 2, roof - 0.02, upper, h.tint);
-      style.parapet(b, cu, cv, uu, uv, upper, h.tint);
+      top = style.roof(b, cu, cv, uu, uv, upper, h.tint, h) ?? upper + style.parapetHeight;
       const fd = (alongU ? uv : uu) / 2 + 0.01;
       style.window(b, cu + h.fu * fd, cv + h.fv * fd, roof + 1.5, h.fu, h.fv, h);
-      top = upper + style.parapetHeight;
       parts.top = { u: cu, v: cv, roof: upper };
     }
     top = style.crown?.(b, parts) ?? top;

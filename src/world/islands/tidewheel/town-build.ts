@@ -8,7 +8,7 @@ import {
   basket,
   cart,
   crate,
-  forgeHouse,
+  forgeHouseBuilder,
   gear,
   ground,
   hangLantern,
@@ -57,6 +57,7 @@ export function* buildTown(b: Buckets, out: TwOut, lite: boolean): Generator<voi
     paving: TW_PAINT.paving,
   });
   yield;
+  const forgeHouse = forgeHouseBuilder(lite);
   for (const h of HOUSES) {
     if (lite && !h.lite) continue;
     forgeHouse(b, out, h);

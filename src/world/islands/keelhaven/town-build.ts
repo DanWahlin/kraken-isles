@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry, Color } from 'three/webgpu';
 import { HOUSE_STOREY_HEIGHT, type HouseSide } from '../../village/house-builder';
-import type { MaterialKey, VillageKit } from '../../village/kit';
+import { paint, type MaterialKey, type VillageKit } from '../../village/kit';
+import { flatTriangles } from '../plate-geometry';
 import { box, cone, lanternPaint, rod, rope, type Buckets } from '../../village/pieces';
 import { lampHead } from './lamps';
 import { KEELHAVEN_ANCHORS } from './anchors';
@@ -18,7 +19,6 @@ import {
   at,
   ground,
   lampGlass,
-  ropeCoil,
   shadeBlockers,
   stores,
   ubox,
@@ -51,6 +51,7 @@ import {
 
 const SHUTTERS = [0x3f7a5a, 0x2f7f86, 0x4f78a8, 0xa94a3c, 0x2e5d4b, 0xd9b24a, 0xf2efe6] as const;
 const TRIM = [0xf2efe6, 0xf2efe6, 0xf2efe6, 0xe8dcc0] as const;
+const SHOP_PAINT = { chandler: 0x236479, sailmaker: 0xb44435, cooper: 0x755033, tavern: 0x2f7f86 };
 const AWNINGS = [
   [0xb85a3c, 0xefe6d2],
   [0x3f6e7a, 0xefe6d2],
@@ -109,6 +110,49 @@ function footOf(h: TownHouse): { low: number; base: number } {
   return { low, base: high + 0.18 };
 }
 
+/** Trade marks on the front beam or door, in place of the loose coil across the square. */
+function shopMark(b: Buckets, h: TownHouse, base: number, yaw: number): void {
+  if (!h.role || h.role === 'tavern') return;
+  const cooper = h.role === 'cooper';
+  const out = h.d / 2 + h.porch.front + (h.role === 'sailmaker' ? 0.28 : 0.04);
+  const y = base + (cooper ? 0.78 : h.role === 'sailmaker' ? 3.05 : 2.75);
+  const p = housePoint(h, 0, out);
+  const centre = at(p.u, y, p.v);
+  box(b, 'plaster', centre.x, y, centre.z, cooper ? 0.77 : 1.24, 0.82, 0.13, yaw, SHOP_PAINT[h.role]);
+  const mark = flatTriangles();
+  const point = (x: number, y: number) => [x, y, -0.082] as const;
+  if (h.role === 'chandler') {
+    const coil = (i: number, edge: number) => {
+      const a = (i * Math.PI) / 4;
+      const r = 0.024 + i * 0.016 + edge;
+      return point(Math.cos(a) * r, Math.sin(a) * r);
+    };
+    for (let i = 0; i < 16; i++)
+      mark.quad(coil(i, 0), coil(i + 1, 0), coil(i + 1, 0.073), coil(i, 0.073), 0, 0, -1);
+  } else if (h.role === 'sailmaker') {
+    mark.tri(point(-0.39, -0.13), point(-0.04, 0.34), point(-0.04, -0.13), 0, 0, -1);
+    mark.tri(point(0.02, -0.13), point(0.02, 0.24), point(0.34, -0.13), 0, 0, -1);
+    mark.quad(point(-0.44, -0.19), point(0.44, -0.19), point(0.26, -0.31), point(-0.26, -0.31), 0, 0, -1);
+  } else {
+    // Three bands of staves with the painted board showing through as the hoops.
+    for (const side of [-1, 1])
+      mark.quad(
+        point(-0.2, side * 0.31),
+        point(0.2, side * 0.31),
+        point(0.24, side * 0.17),
+        point(-0.24, side * 0.17),
+        0,
+        0,
+        -1,
+      );
+    mark.quad(point(-0.25, -0.12), point(0.25, -0.12), point(0.25, 0.12), point(-0.25, 0.12), 0, 0, -1);
+  }
+  const g = mark.geometry();
+  g.rotateY(yaw).translate(centre.x, y, centre.z);
+  paint(g, 0xffedb6);
+  b.plaster.push(g);
+}
+
 /** One house: a coral-stone plinth to the ground, the kit's walls and roof, and its own weathering. */
 function house(
   b: Buckets,
@@ -143,17 +187,23 @@ function house(
   // Seen from the street, the house's left is its local +x (its front faces local −z).
   if (h.porch.side) sides.push(h.porch.side < 0 ? 'right' : 'left');
   const look = townHouseLook(h);
+  const shop = h.role && SHOP_PAINT[h.role];
+  // Keep the seeded choices in sequence even when a shop uses its own paint.
+  const walls = tavern || yard ? 'plaster' : h.w === 4 || rand() < 0.4 ? 'boards' : 'plaster';
+  const trim = pick(TRIM, rand());
+  const shutter = tavern ? SHOP_PAINT.tavern : pick(SHUTTERS, rand());
+  const door = pick(SHUTTERS, rand());
   const info = addVerandaHouse(b, kit, {
     footprint: { w: h.w, d: h.d },
     storeys: h.storeys === 3 ? 2 : h.storeys,
     origin: { x: c.x, y: base, z: c.z },
     rotY: yaw,
     seed: h.seed,
-    walls: tavern || yard ? 'plaster' : h.w === 4 || rand() < 0.4 ? 'boards' : 'plaster',
+    walls,
     wall: look.wall,
-    trim: pick(TRIM, rand()),
-    shutter: tavern ? 0x2f7f86 : pick(SHUTTERS, rand()),
-    door: pick(SHUTTERS, rand()),
+    trim,
+    shutter: shop ?? shutter,
+    door: shop ?? door,
     roof: {
       shape: look.hip ? 'hip' : 'gable',
       ridge: look.along ? 'along' : 'across',
@@ -167,6 +217,7 @@ function house(
     lite,
     groundAt: (x, z) => keelhavenHeight(x, z),
   });
+  shopMark(b, h, base, yaw);
   for (const p of info.posts)
     out.circles.push({ x: p.x, z: p.z, r: 0.14, y0: low - 0.5, y1: base + 3, height: 3 });
   for (const d of info.decks) out.decks.push(verandaDeck(d));
@@ -1437,7 +1488,6 @@ export function* buildTown(
   barrels(b, out, SQUARE.u0 + 2, SQUARE.v1 - 2, 0x5b2);
   if (!lite) barrels(b, out, SQUARE.u0 + 6.5, SQUARE.v0 + 2, 0x5b3);
   stores(b, SQUARE.u1 + 2.6, SQUARE.v0 + 4, ground(SQUARE.u1 + 2.6, SQUARE.v0 + 4), 0x5a1, out.cameraBoxes);
-  ropeCoil(b, SQUARE.u0 + 1.5, SQUARE.v0 + 6, ground(SQUARE.u0 + 1.5, SQUARE.v0 + 6));
   // Lanterns at its corners.
   for (const [u, v] of [
     [SQUARE.u0 + 0.8, SQUARE.v0 + 0.8],

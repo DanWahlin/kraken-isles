@@ -154,7 +154,7 @@ export const cubeHouse = blockHouseBuilder<CubeHouse, IwShow>(B, awning, {
   footing: IW_PAINT.chalk,
   wall: 3.2,
   parapetHeight: 0.3,
-  parapet,
+  roof: parapet,
   door: [1.05, 2.1],
   doorPaint: (h) => h.trim,
   window: (b, u, v, y, fu, fv, h) => shutteredWindow(b, u, v, y, fu, fv, h.trim),
@@ -274,20 +274,29 @@ export function bougainvillea(
   bloom: number = IW_PAINT.magenta,
 ): void {
   const n = Math.max(5, Math.round(w * drop * 1.6));
+  const phase = u * 0.7 + v;
   for (let k = 0; k < n; k++) {
-    // A fixed scatter: wide at the top, a ragged point below.
-    const fx = ((k * 0.618034) % 1) - 0.5;
-    const fy = (k * 0.381966) % 1;
-    const t = fx * w * (1 - 0.55 * fy);
-    const r = 0.26 + 0.2 * ((k * 0.754877) % 1);
-    const pu = u - fv * t + fu * (0.12 + 0.1 * ((k * 0.57) % 1));
-    const pv = v + fu * t + fv * (0.12 + 0.1 * ((k * 0.57) % 1));
-    const p = at(pu, top - fy * drop - 0.1, pv);
-    const g = new SphereGeometry(r, 7, 5);
-    g.scale(1, 0.8, 1);
+    // Overlapping leaves form a tapering stem. The blooms sit on its outer face.
+    const t = k / (n - 1);
+    const along = w * (0.12 * Math.sin(phase + t * 5) + (k % 2 ? 0.08 : -0.08) * (1 - t));
+    const r = 0.48 - 0.16 * t;
+    const p = at(u - fv * along + fu * 0.07, top - 0.24 - t * (drop - 0.5), v + fu * along + fv * 0.07);
+    const g = new SphereGeometry(r, 5, 3);
+    g.scale(1.1, 1.05, 0.87);
+    g.rotateY(k * 1.53);
     g.translate(p.x, p.y, p.z);
-    paint(g, k % 4 === 0 ? IW_PAINT.leaf : bloom);
+    paint(g, k % 2 ? IW_PAINT.leaf : 0x356331);
     b.plaster.push(g);
+    for (const side of [-1, 1]) {
+      const offset = along + side * r * 0.38;
+      const front = 0.07 + r * 0.7;
+      const q = at(u - fv * offset + fu * front, p.y + side * 0.09, v + fu * offset + fv * front);
+      const flower = new SphereGeometry(r * (side > 0 ? 0.49 : 0.42), 5, 2);
+      flower.rotateZ(phase + k + side);
+      flower.translate(q.x, q.y, q.z);
+      paint(flower, (k + side) % 3 ? bloom : 0xff6292);
+      b.plaster.push(flower);
+    }
   }
 }
 

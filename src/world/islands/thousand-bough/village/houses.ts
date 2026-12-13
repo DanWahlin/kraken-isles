@@ -26,6 +26,8 @@ import { hasActiveCourse, islandSign } from '../../../../course/active';
 import { byActs, puzzleMaybe } from '../../../../course/puzzles';
 import type { PuzzleFile } from '../../../../course/pack';
 import type { Crew } from '../contract';
+import { plateGeometry } from '../../plate-geometry';
+import { paint } from '../../../village/kit';
 
 /**
  * The island's lettering that's the course's (`puzzles/channel-routing.json`): each crew's
@@ -72,6 +74,7 @@ interface HutStyle {
   trim: number;
   /** Wall sides. */
   sides: number;
+  crest: string;
 }
 
 function addBox(
@@ -175,7 +178,7 @@ function crewHut(
     const p1 = { x: h.x + Math.sin(a1) * (plat - 0.1), y: y - 0.15, z: h.z + Math.cos(a1) * (plat - 0.1) };
     beam(buckets, 'wood', p0, p1, 0.12, 0.3, PAINT.weathered);
     box(buckets, 'wood', p0.x, y + 0.5, p0.z, 0.1, 1, 0.1, 0, PAINT.weathered);
-    beam(buckets, 'wood', { ...p0, y: y + 1 }, { ...p1, y: y + 1 }, 0.09, 0.08, style.trim);
+    beam(buckets, 'cloth', { ...p0, y: y + 1 }, { ...p1, y: y + 1 }, 0.09, 0.08, style.trim);
   }
   // Walls: vertical planks, a trim band in the crew's colour, the door facing the trunk.
   const sides = style.sides;
@@ -199,7 +202,7 @@ function crewHut(
     );
     box(
       buckets,
-      'wood',
+      'cloth',
       wx + Math.sin(a) * 0.06,
       y + wallH - 0.25,
       wz + Math.cos(a) * 0.06,
@@ -266,26 +269,19 @@ function crewHut(
   const fx = Math.sin(face);
   const fz = Math.cos(face);
   if (style.crew === 'blue') {
-    // A star-shaped window over the door, and two blue sails on spars.
-    const sx = h.x + fx * (R + 0.1);
-    const sz = h.z + fz * (R + 0.1);
-    for (let i = 0; i < 5; i++) {
-      const g = box(
-        buckets,
-        'glow',
-        sx,
-        y + wallH + 0.55,
-        sz,
-        0.16,
-        0.62,
-        0.05,
-        face,
-        0xffffff,
-        0,
-        (i / 5) * Math.PI,
-      );
-      lanternPaint(g, 4.6);
-    }
+    // Hang the star from the eave. At the wall radius the thatch hides its lower half.
+    const star = plateGeometry(
+      Array.from({ length: 10 }, (_, i) => {
+        const a = (i / 10) * TAU;
+        const r = i % 2 ? 0.16 : 0.36;
+        return [Math.sin(a) * r, Math.cos(a) * r] as const;
+      }),
+      0.06,
+    );
+    star.rotateY(face).translate(h.x + fx * (roofR - 0.1), y + wallH - 0.32, h.z + fz * (roofR - 0.1));
+    paint(star, PAINT.cream);
+    lanternPaint(star, 3.6);
+    buckets.glow.push(star);
     for (const s of [-1, 1]) {
       const base = {
         x: h.x + Math.cos(face) * s * R * 1.25,
@@ -374,7 +370,13 @@ function crewHut(
     }
   }
   // The crew's sign: a folder-tab board on the platform's front rail.
-  const board = signs.add([sign], 1.5, 0.42, { twoSided: true, colors: ['#f6e7c8'] });
+  const board = signs.add([sign], 2.1, 0.52, {
+    twoSided: true,
+    fill: h.color,
+    crest: style.crest,
+    colors: ['#ffffff'],
+    size: 0.15,
+  });
   board.object.position.set(h.x + fx * (plat - 0.05), y + 1.35, h.z + fz * (plat - 0.05));
   board.object.rotation.y = face;
   // The basket lift's rope from the platform's edge down to its wheel at the trunk's foot.
@@ -992,9 +994,25 @@ export function buildHouses(
   out: StructureOut,
 ): { wheels: ReturnType<typeof wheelFrames>; practiceSign: PaintedSign } {
   const styles: Record<string, HutStyle> = {
-    blue: { crew: 'blue', trim: PAINT.blue, sides: 10 },
-    green: { crew: 'green', trim: PAINT.green, sides: 8 },
-    teal: { crew: 'teal', trim: PAINT.teal, sides: 12 },
+    blue: {
+      crew: 'blue',
+      trim: 0x6596c6,
+      sides: 10,
+      crest: 'M20 1L25 14H39L28 23L32 37L20 29L8 37L12 23L1 14H15Z',
+    },
+    green: {
+      crew: 'green',
+      trim: PAINT.green,
+      sides: 8,
+      crest:
+        'M20 36C6 36 6 9 20 9S34 36 20 36ZM20 36V16M11 16H29M14 10L10 4M26 10L30 4M9 21H2M31 21H38M10 28L4 33M30 28L36 33',
+    },
+    teal: {
+      crew: 'teal',
+      trim: PAINT.teal,
+      sides: 12,
+      crest: 'M1 17L20 26L39 17L31 32H9ZM10 21L20 6L30 21M20 6V26',
+    },
   };
   const words = courseSigns();
   for (const h of CREW_HOUSES) crewHut(buckets, signs, out, h, styles[h.crew]!, words.crew(h.crew));
