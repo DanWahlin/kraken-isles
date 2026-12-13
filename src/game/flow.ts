@@ -361,10 +361,17 @@ export class GameFlow implements GameBridge {
     const from = this.state.screen;
     this.session?.setPaused(true);
     const anchors = this.cove ? { ...this.cove.village.anchors, ...this.cove.sites.anchors } : {};
+    // At the title the world hasn't restored its story gates. Use the saved port and Seals for display only.
+    const here = this.session?.island ?? ISLAND_LIST.find((i) => i.name === this.state.save?.location)?.id;
     this.set({
       screen: 'chart',
       returnTo: from === 'playing' ? 'playing' : from === 'paused' ? 'paused' : 'title',
-      chart: buildChart(anchors, this.session?.where() ?? null, this.session?.island),
+      chart: buildChart(
+        anchors,
+        this.session?.where() ?? null,
+        here,
+        this.session ? undefined : this.state.learn.seals,
+      ),
     });
   }
 

@@ -243,21 +243,17 @@ export function wrapTitle(title: string): string[] {
  * The carved header and the parchment notes (their text from the course pack's boards.json), into the
  * island's sign atlas (one draw for the lettering).
  */
-export function addCourseBoardNotices(signs: SignSet, pose: CourseBoardPose, board: CourseBoard): void {
+export function addCourseBoardNotices(signs: SignSet, pose: CourseBoardPose, board: CourseBoard) {
   const at = (lx: number, ly: number, lz: number) => ({
     x: pose.x + lx * Math.cos(pose.rot) + lz * Math.sin(pose.rot),
     y: pose.y + ly,
     z: pose.z - lx * Math.sin(pose.rot) + lz * Math.cos(pose.rot),
   });
-  const header = signs.add(
-    COURSE_BOARDS_DATA.header.sign.map((t) => boardText(t, board)),
-    BOARD.w - 0.16,
-    0.34,
-    {
-      scales: [1, 0.62],
-      size: 0.11,
-    },
-  );
+  const title = COURSE_BOARDS_DATA.header.sign.map((t) => boardText(t, board));
+  const header = signs.add(title, BOARD.w - 0.16, 0.34, {
+    scales: [1, 0.62],
+    size: 0.11,
+  });
   const h = at(0, (HEADER.y0 + HEADER.y1) / 2, HEADER.d / 2 + 0.008);
   header.object.position.set(h.x, h.y, h.z);
   header.object.rotation.set(0, pose.rot, 0);
@@ -280,4 +276,11 @@ export function addCourseBoardNotices(signs: SignSet, pose: CourseBoardPose, boa
     // Pinned up by hand: each a degree or two off square.
     sign.object.rotation.set(0, pose.rot, (((i * 37) % 7) - 3) * 0.011, 'YXZ');
   });
+  // Once per resident board. Reuse the header's atlas rectangle, mesh and material.
+  let stamped = false;
+  return (crest: string) => {
+    if (stamped) return;
+    header.redraw(title, { crest, fill: '#14494b', colors: ['#ffda85', '#fff4cf'] });
+    stamped = true;
+  };
 }

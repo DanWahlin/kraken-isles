@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { imageUrl } from '../../learn/content/index';
 import { excerptBlocks, parseMarkdown, type Block, type Inline } from '../../learn/course/markdown';
 import { COURSE_BLOB, courseDoc } from '../../learn/course/chapters';
 import { createSlugger } from '../../learn/course/sections';
@@ -217,11 +218,10 @@ export function CourseImg({
   if (!resolved)
     return <span className={`ci-course-img-wait ${className ?? ''}`} style={style} aria-hidden="true" />;
   const live = resolved.origin === 'live' && failed !== resolved.src;
-  const base = import.meta.env.BASE_URL || '/';
   return (
     <img
       className={className}
-      src={live ? resolved.src : `${base}${img.src}`}
+      src={live ? resolved.src : imageUrl(img.id)}
       alt={live ? (resolved.alt ?? img.alt) : img.alt}
       data-origin={live ? 'live' : 'snapshot'}
       // CORS mode gives the Service Worker a readable response it can cache (raw GitHub allows it).

@@ -26,6 +26,8 @@ export interface SignStyle {
   layout?: 'centered' | 'list';
   /** Paints the board's face this colour (a crew's painted board) instead of bare timber or cream canvas. */
   fill?: string;
+  /** A matching pair of engraved marks, in the margins of a wide sign. */
+  crest?: string;
   /** Per-line letter size (× `size`), e.g. a big icon over a name. */
   scales?: readonly (number | undefined)[];
 }
@@ -97,6 +99,25 @@ function paintSign(
     ctx.strokeStyle = 'rgba(30, 16, 6, 0.8)';
     ctx.lineWidth = 14;
     ctx.strokeRect(7, 7, px - 14, ch - 14);
+  }
+  if (o.crest) {
+    const crest = new Path2D(o.crest);
+    for (const x of [ch * 0.63, px - ch * 0.63]) {
+      ctx.save();
+      ctx.translate(x, ch / 2);
+      ctx.scale(ch / 72, ch / 72);
+      ctx.strokeStyle = '#ffda85';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 0, 24, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.translate(-20, -20);
+      ctx.stroke(crest);
+      ctx.restore();
+    }
+    ctx.translate(ch, 0);
+    px -= ch * 2;
   }
   // Shrink the lettering until the longest line fits inside the frame (and the lines fit the height).
   let size = Math.round(px * (o.size ?? 0.085));

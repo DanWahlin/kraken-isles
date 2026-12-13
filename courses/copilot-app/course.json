@@ -63,6 +63,7 @@
       "label": "00 · Setup",
       "minutes": 20,
       "seal": "Seal of Anchorage",
+      "homecoming": "The light you lit on the point still guides ships home.",
       "topics": [
         "Install the app and sign in",
         "Add your fork and start a project session",
@@ -79,6 +80,8 @@
       "chapter": "01-tour-the-app",
       "label": "01 · Tour the App",
       "minutes": 30,
+      "seal": "Seal of Meridian",
+      "homecoming": "Your light still shines at the end of the harbour wall.",
       "topics": [
         "Why the app, not just your editor or CLI",
         "Key features, Chats, and settings",
@@ -95,6 +98,8 @@
       "chapter": "02-sessions-worktrees-context",
       "label": "02 · Sessions, Worktrees & Context",
       "minutes": 30,
+      "seal": "Seal of Thousand-Bough",
+      "homecoming": "The lanterns you lit still shine from the crown to the wharf.",
       "topics": [
         "Worktree-backed sessions from a branch",
         "Why isolation protects your main branch",
@@ -112,6 +117,7 @@
       "label": "03 · Dev & GitHub Workflows",
       "minutes": 75,
       "seal": "Seal of Keelhaven",
+      "homecoming": "Every lock you cleared still shows a green lamp.",
       "topics": [
         "Review panel, tests, and browser preview",
         "Regression tests and the rubber duck agent",
@@ -130,6 +136,7 @@
       "label": "04 · Skills & Custom Agents",
       "minutes": 60,
       "seal": "Seal of Guildcrest",
+      "homecoming": "Rory’s banner still hangs in the yard where you hired him.",
       "topics": [
         "Instructions vs. skills vs. custom agents",
         "Updating the book-app-reviewer skill",
@@ -147,6 +154,7 @@
       "label": "05 · MCP Servers & Plugins",
       "minutes": 45,
       "seal": "Seal of Sunspire",
+      "homecoming": "The mirror you turned still sends its beam to the Sunspire.",
       "topics": [
         "What an MCP server is, and how it differs from a plugin",
         "Connecting a server and checking its tools",
@@ -164,6 +172,7 @@
       "label": "06 · Canvases",
       "minutes": 80,
       "seal": "Seal of Inkwell",
+      "homecoming": "The chart you inked still lies open above the town.",
       "topics": [
         "When a long chat thread gets in the way",
         "A session board with /create-canvas",
@@ -180,6 +189,7 @@
       "label": "07 · Automations",
       "minutes": 50,
       "seal": "Seal of Tidewheel",
+      "homecoming": "The clock you set still turns the light over the bay.",
       "topics": [
         "When to automate recurring agent work",
         "On-demand local automations",

@@ -40,6 +40,8 @@ export const THOUSAND_BOUGH_ARRIVAL: IslandArrival = {
 export const THOUSAND_BOUGH_ISLAND: IslandEntry = {
   id: 'thousand-bough',
   name: 'Thousand-Bough Isle',
+  sealPath:
+    'M4 19a7 7 0 0 1 7-10 10 10 0 0 1 18 0 7 7 0 0 1 7 10ZM9 19v7m22-7v7M14 19l4 6-2 7-5 3h18l-5-3-2-7 4-6M20 19v-7',
   flag: 'thousandbough',
   berthLabel: 'Thousand-Bough Isle',
   dockLabel: 'Dock at the Root Wharf',

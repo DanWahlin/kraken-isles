@@ -5,6 +5,7 @@ import { loadGlossary, prefetchChapter } from '../../learn/course/source';
 import { chartedIslands, type LearnState, type LearnStore } from '../../learn/store';
 import { usePadFocus } from '../hooks/pad-focus';
 import { SoundButton } from '../SoundButton';
+import { IslandSeal } from '../components/IslandSeal';
 import { CourseBoardPanel } from './CourseBoard';
 import { ForkForm } from './ForkForm';
 import { Logbook, PageReveal, Spyglass } from './PageViews';
@@ -165,12 +166,13 @@ function LearnLayer({
 /** The Seal banner (and other short banners): Onward, and a Seal card for one of the course's Seals. */
 function SealBanner({ store, banner }: { store: LearnStore; banner: NonNullable<LearnState['banner']> }) {
   const root = useRef<HTMLDivElement>(null);
+  const award = chartedIslands().find((i) => i.seal === banner.title);
   usePadFocus(root, store.closeBanner);
   return (
     <div className="ci-learn-backdrop">
       <div ref={root} className="ci-seal" role="dialog" aria-modal="true" aria-labelledby="ci-seal-title">
         <div className="ci-seal-medal" aria-hidden>
-          ⚓
+          {award ? <IslandSeal island={award.island} size={72} /> : '⚓'}
         </div>
         <h2 id="ci-seal-title">{banner.title}</h2>
         <p>{banner.body}</p>
@@ -178,7 +180,7 @@ function SealBanner({ store, banner }: { store: LearnStore; banner: NonNullable<
           <button type="button" className="ci-btn primary" onClick={store.closeBanner} autoFocus>
             <kbd>E</kbd> Onward
           </button>
-          {chartedIslands().some((i) => i.seal === banner.title) && (
+          {award && (
             <button type="button" className="ci-btn ghost" onClick={store.sealCard}>
               Seal card
             </button>

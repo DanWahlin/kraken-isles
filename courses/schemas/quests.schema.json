@@ -374,6 +374,10 @@
           "additionalProperties": false,
           "required": ["cue"],
           "properties": {
+            "certificateAfter": {
+              "description": "Present the first course completion certificate after this scene, not before it.",
+              "const": true
+            },
             "cue": {
               "description": "A world beat the island's session plays (the game's).",
               "type": "string",

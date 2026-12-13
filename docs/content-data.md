@@ -167,6 +167,14 @@ so VS Code and other editors check your edit as you type and show each field's d
 - **What's next** (`tracker.next`): the tracker's line once every task's done. `tracker.nextSail`
   (Anchorage and Thousand-Bough) replaces it once the next island is open: the island whose registry
   entry opens after this island's Seal.
+- **Return visits:** Set each island’s `seal` in `course.json` to the exact reward of its Trial.
+  `homecoming` is a short reminder of one change the captain can still see. The chart and the
+  welcome on a return visit use it only after the player earns the Seal. Keep the wording true
+  on Lite and with reduced motion. The game reads existing saves without a migration.
+- **Final scene:** If a Trial leads into a farewell, put `"certificateAfter": true` on the
+  farewell’s `cue` in the same expanded script. The game saves the Seal immediately, then offers
+  the first course certificate after the scene plays or the player skips it. Without that flag,
+  the certificate follows the last Seal banner. The Logbook keeps it available in both cases.
 
 ### `puzzles/<name>.json`
 

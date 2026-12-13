@@ -37,6 +37,7 @@ import { inkwellPlantsSliced } from './vegetation';
  * rail (`marker`), slates hang on the rack, and ink washes off the chart.
  */
 export interface InkwellWorld {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   /** Colliders, camera boxes, ship obstacles, walk decks and perches (for the wiring). */
   works: IwOut;
@@ -324,16 +325,28 @@ export async function createInkwellWorldAsync(
   cardMesh.rotation.y = YAW_U;
   const cardV = { backlog: g.v - g.w / 3, plan: g.v, ready: g.v + g.w / 3 } as const;
   const cardY = {
-    backlog: LOGGIA.y + 0.03 + g.y - 0.82,
+    backlog: LOGGIA.y + 0.03 + g.y + g.rowY(g.issueRow),
     plan: LOGGIA.y + 0.03 + g.y + 0.36,
     ready: LOGGIA.y + 0.03 + g.y + 0.36,
   } as const;
   let cardWhere: 'backlog' | 'plan' | 'ready' = 'backlog';
   let cardPos: number = cardV.backlog;
   let cardH: number = cardY.backlog;
+  const shown: Record<IwShow, boolean> = {
+    borrowed: false,
+    returned: false,
+    shared: false,
+    inked: false,
+    sealed: false,
+  };
   const placeCard = () => {
     const p = at(LOGGIA_WALLS.back + 0.16, cardH, cardPos);
     cardMesh.position.set(p.x, p.y, p.z);
+    const returned = cardPos === cardV.ready && cardH === cardY.ready;
+    if (returned !== shown.returned) {
+      shown.returned = returned;
+      works.show('returned', returned);
+    }
   };
   placeCard();
 
@@ -372,7 +385,6 @@ export async function createInkwellWorldAsync(
 
   let sealed = false;
   let lit = false;
-  const shown: Record<IwShow, boolean> = { borrowed: false, shared: false, inked: false, sealed: false };
   const paintSlates = () => {
     slateMeshes.forEach(([m, l], i) => {
       m.visible = i < slateCount;
@@ -419,6 +431,7 @@ export async function createInkwellWorldAsync(
     works: out,
     anchors: INKWELL_ANCHORS,
     circuit: works.circuit,
+    stampBoard: works.stampBoard,
     shipObstacles: () => out.shipObstacles,
     birds: [
       { center: new Vector3(cove.x, 0, cove.z), radius: 170, seed: 0x1b0b1, perches: [] },

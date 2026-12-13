@@ -158,6 +158,8 @@ export interface IslandInBuild {
  * comes in through `code`, a dynamic import, so each island is a chunk of its own.
  */
 export interface IslandEntry extends IslandBerth {
+  /** The landmark engraved on its Seal. Stroked SVG path, centred in a 40 × 40 square. */
+  sealPath: string;
   /** The URL name: `?<flag>` opens it in a built game, `?no<flag>` leaves it out of the world. */
   flag: string;
   /** The middle of its land: its light's reach and its detail range go from here. */

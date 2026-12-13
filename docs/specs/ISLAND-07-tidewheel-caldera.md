@@ -230,14 +230,15 @@ PHASE-3 §7's eight gates, with `tools/tidewheeltest.mjs` (the shared play-throu
    the breach.
 2. **Night falls.** The sky runs forward from 17.8 h to 21.5 h over six seconds (a cut with reduced
    motion). "The Long Light" starts.
-3. **The chart again.** The opening's living chart, without its fog. The eight lights turn on in
+3. **The chart again.** The night chart shows the ship’s name and sail colours. The eight island Seals light in
    voyage order. For each of the seven areas of `course-complete`, Juno says what you practised
    there, in the table's words; Anchorage Cay and Port Meridian share the first line (setup and the
    tour are the course's orientation).
 4. **The kraken.** Back in the caldera's bay, it rises once beside your ship, calm, looks, and goes
-   down. Juno: "It never wanted the captain who checks."
+   down. Without the 3D sighting, an ink tentacle appears beside the ship on the chart instead.
 5. **Master Captain.** Juno's last teaching line is the course's: human judgment stays in the loop at
-   every major control point. Then the certificate and the credits.
+   every major control point. The Trial saves the Seal immediately. The certificate opens after
+   the farewell, including when the captain skips it. The Logbook keeps a copy.
 
 Rules: no fail state, no fight, skippable at every step, reduced motion uses cuts, every line of
 step 3 cites `course-complete`, it plays once (a story flag), and the game goes on after it.

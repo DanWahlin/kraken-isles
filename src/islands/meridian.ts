@@ -50,6 +50,7 @@ export const MERIDIAN_ARRIVAL: IslandArrival = {
 export const MERIDIAN_ISLAND: IslandEntry = {
   id: 'meridian',
   name: 'Port Meridian',
+  sealPath: 'M5 34V14h7v6h3V9h10v11h3v-6h7v20H5ZM20 9V3l7 2-7 2M16 34v-5a4 4 0 0 1 8 0v5M20 15v3',
   flag: 'meridian',
   berthLabel: 'Port Meridian',
   dockLabel: 'Dock at Port Meridian',

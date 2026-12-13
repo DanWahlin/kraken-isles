@@ -28,6 +28,7 @@ export interface IslandCircuitWorld {
 
 /** The island's standing works, raised from its buckets. */
 export interface IslandWorks<S extends string> {
+  readonly stampBoard?: (crest: string) => void;
   /** The lamps that change, one mesh in the kit's glow. */
   lamps: LampSet;
   circuit: IslandCircuitWorld;
@@ -67,9 +68,10 @@ export async function raiseIslandWorks<S extends string>(
   const signs = typeof document === 'undefined' ? null : new SignSet(`${id}-signs`);
   const courseBoard = signs ? islandCourseBoard(id) : null;
   const pose = COURSE_BOARDS[id];
+  let stampBoard;
   if (signs && courseBoard && pose) {
     const parts = addCourseBoardTimber(buckets, pose, courseBoard);
-    addCourseBoardNotices(signs, pose, courseBoard);
+    stampBoard = addCourseBoardNotices(signs, pose, courseBoard);
     out.colliders.push(parts.box);
     out.cameraBoxes.push(parts.camera);
   }
@@ -95,6 +97,7 @@ export async function raiseIslandWorks<S extends string>(
   await breathe();
   return {
     lamps,
+    stampBoard,
     circuit: { lamp: (key, look) => lamps.set(key, look), look: (key) => lamps.look(key) },
     show: (what, on, unroll = false) => lettering?.show(what, on, unroll),
     showing: (what) => lettering?.showing(what) ?? false,

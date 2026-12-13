@@ -33,7 +33,15 @@ export const LOGGIA_WALLS = {
 } as const;
 
 /** The visiting guild's board on the Loggia's back wall: its middle (frame v), its width and height. */
-export const GUILD_BOARD = { v: LOGGIA.v + 0.4, w: 6.4, h: 2.3, y: 1.75 } as const;
+export const GUILD_BOARD = {
+  v: LOGGIA.v + 0.4,
+  w: 6.4,
+  h: 2.3,
+  y: 1.75,
+  // Keep the moving card above the captain's hat, even in portrait.
+  issueRow: 1,
+  rowY: (row: number) => 0.5 - row * 0.44,
+} as const;
 
 /** The Great Chart's brass rail along its north edge: its line (frame v) and its five posts (frame u). */
 export const RAIL = {

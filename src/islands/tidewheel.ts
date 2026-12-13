@@ -36,6 +36,8 @@ const board = toWorld(COURSE_BOARD_UV.u, COURSE_BOARD_UV.v);
 export const TIDEWHEEL_ISLAND: IslandEntry = {
   id: 'tidewheel',
   name: 'Tidewheel Caldera',
+  sealPath:
+    'M6 20a14 14 0 1 0 28 0 14 14 0 1 0-28 0M16 20a4 4 0 1 0 8 0 4 4 0 1 0-8 0M20 2v14m0 8v14M2 20h14m8 0h14M7 7l10 10m6 6 10 10M7 33l10-10m6-6L33 7',
   flag: 'tidewheel',
   berthLabel: 'Tidewheel Caldera',
   dockLabel: "Dock at Tidewheel's quay",

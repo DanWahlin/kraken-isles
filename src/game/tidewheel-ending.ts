@@ -1,6 +1,7 @@
 import { COURSE } from '../course/catalog';
 import { islandSign } from '../course/active';
-import { ISLAND_IDS, type IslandId } from '../islands/registry';
+import { ISLAND_IDS, islandEntry, isIslandId, type IslandId } from '../islands/registry';
+import { sailPalette } from '../world/ship/sail-palettes';
 import { ARCH_H, ARCH_W, archipelagoFor } from '../ui/chart/archipelago';
 import { TIDEWHEEL_ANCHORS } from '../world/islands/tidewheel/anchors';
 import type { TidewheelWorld } from '../world/islands/tidewheel/index';
@@ -88,24 +89,33 @@ export function createLongLight(
   };
 
   /** The night chart: the isles in their chart places, the voyage's line, and a lamp for each. */
-  function buildChart(): { root: HTMLDivElement; light(id: IslandId): void } {
+  function buildChart() {
     const root = document.createElement('div');
     root.className = 'hud-ending';
+    root.classList.toggle('reduced', reduced());
     const title = document.createElement('div');
     title.className = 'hud-ending-title';
     title.textContent = islandSign('tidewheel', 'lastLeverPlate');
-    const isles = archipelagoFor(COURSE).filter((i) => (ISLAND_IDS as readonly string[]).includes(i.id));
+    const isles = archipelagoFor(COURSE).flatMap((i) =>
+      isIslandId(i.id) && i.seal ? [{ ...i, path: islandEntry(i.id).sealPath }] : [],
+    );
     const pts = isles.map((i) => [i.x * ARCH_W, i.y * ARCH_H] as const);
     // The chart's frame is the isles' own box, so they fill the screen at any size.
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const x0 = Math.min(...xs) - 110;
     const y0 = Math.min(...ys) - 90;
-    const viewBox = [x0, y0, Math.max(...xs) + 110 - x0, Math.max(...ys) + 100 - y0]
-      .map(Math.round)
-      .join(' ');
+    const width = Math.max(...xs) + 110 - x0;
+    const height = Math.max(...ys) + 100 - y0;
+    const viewBox = [x0, y0, width, height].map(Math.round).join(' ');
     const chart = svg('svg', { viewBox, class: 'hud-ending-chart', role: 'img' });
-    chart.setAttribute('aria-label', title.textContent);
+    const captain = host.learn?.progress;
+    const sails = sailPalette(captain?.data.sails);
+    const colour = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
+    chart.setAttribute(
+      'aria-label',
+      [title.textContent, captain?.shipName, ...isles.map((i) => i.name)].filter(Boolean).join(' · '),
+    );
     // A lamp's glow: warm at the lamp, gone at its edge.
     const glow = svg('radialGradient', { id: 'hud-ending-glow' });
     for (const [offset, color, opacity] of [
@@ -134,21 +144,48 @@ export function createLongLight(
         class: 'hud-ending-isle',
         transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`,
       });
-      // A low island under its light: two soft humps, each isle a little different.
       g.append(
         svg('circle', { class: 'glow', r: 78, fill: 'url(#hud-ending-glow)' }),
-        svg('ellipse', { class: 'land', cx: -6 + (k % 3) * 5, cy: 14, rx: 34 + (k % 4) * 5, ry: 13 }),
-        svg('ellipse', { class: 'land', cx: 12 - (k % 2) * 20, cy: 8, rx: 18 + (k % 3) * 4, ry: 10 }),
-        svg('path', { class: 'tower', d: 'M-3 6 L-2 -12 L2 -12 L3 6 Z' }),
-        svg('path', { class: 'rays', d: 'M0 -33 V-21 M0 -9 V3 M-18 -15 H-6 M6 -15 H18' }),
-        svg('circle', { class: 'lamp', cy: -15, r: 4.5 }),
+        svg('circle', { class: 'land', r: 32 }),
+        svg('path', { class: 'engraving', transform: 'translate(-20 -20)', d: isle.path }),
+        svg('path', { class: 'rays', d: 'M0 -47 V-39 M-11 -43 L-6 -37 M11 -43 L6 -37' }),
+        svg('circle', { class: 'lamp', cy: -32, r: 3 }),
       );
-      const name = svg('text', { class: 'name', y: 46, 'text-anchor': 'middle' });
+      const name = svg('text', { class: 'name', y: 55, 'text-anchor': 'middle' });
       name.textContent = isle.name;
       g.append(name);
       chart.append(g);
       lamps.set(isle.id, g);
     }
+    // The captain's own colours, without bringing the cabin or its 3D chart back into memory.
+    const ship = svg('g', { transform: `translate(${x0 + width / 2} ${y0 + height / 2})` });
+    const shipName = svg('text', { class: 'ship-name', y: 55, 'text-anchor': 'middle' });
+    shipName.textContent = captain?.shipName ?? '';
+    if (shipName.textContent.length > 17) {
+      shipName.setAttribute('textLength', '230');
+      shipName.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    }
+    ship.append(
+      svg('path', {
+        d: 'M-47 10Q-20 16 47 8L30 24H-34Z M-7 -50H-4V12H-7Z M-4 -49L20 -44L-4 -39Z',
+        fill: '#ffd889',
+      }),
+      svg('path', {
+        d: 'M-12 -35Q-39 -15 -38 5H-12Z M2 -37Q32 -22 35 4H2Z',
+        fill: colour(sails.cloth),
+        stroke: '#ffe7ac',
+        'stroke-width': 1.5,
+      }),
+      svg('path', { d: 'M-35 -10H-12V-5H-36Z M2 -10H30L32 -5H2Z', fill: colour(sails.stripe) }),
+      svg('path', {
+        d: 'M-55 28q9 -4 18 0t18 0t18 0t18 0t18 0t18 0',
+        fill: 'none',
+        stroke: '#9cdbd7',
+        'stroke-width': 2,
+      }),
+      shipName,
+    );
+    chart.append(ship);
     const skip = document.createElement('button');
     skip.type = 'button';
     skip.className = 'hud-ending-skip';
@@ -159,7 +196,8 @@ export function createLongLight(
     root.append(title, chart, skip);
     return {
       root,
-      light(id) {
+      ship,
+      light(id: IslandId) {
         const g = lamps.get(id);
         if (!g || g.classList.contains('lit')) return;
         g.classList.add('lit');
@@ -206,6 +244,8 @@ export function createLongLight(
     skipped = false;
     lit = 0;
     const world = o.world();
+    const cinematic = host.learn?.getState().cinematic ?? false;
+    host.learn?.setCinematic(true);
     window.addEventListener('keydown', onKey, true);
     host.setModal(true);
     host.audio?.music.setIsland('ending', { fade: 2.5 });
@@ -236,19 +276,30 @@ export function createLongLight(
         await say(`ending.light.${group[0]}`);
       }
       await pause(1800);
+      // Lite has no distant kraken. Let it curl out of the ink beside the ship instead.
+      const sighting = host.cove.sightings;
+      if (!sighting && !skipped) {
+        chart.ship.append(
+          svg('path', {
+            d: 'M46 27Q79 13 69 -9C56 -39 105 -43 94 -15Q89 -7 83 -14Q93 -14 88 -22C79 -30 74 -19 80 -5Q90 15 66 27Z',
+            fill: '#8dced0',
+            stroke: '#cbf2e5',
+          }),
+        );
+        await say('ending.kraken');
+      }
       chart.root.classList.remove('show');
       await pause(900);
       chart.root.remove();
       overlay = null;
 
-      // The kraken: once more, off your ship's bow in the bay, calm; then down for good. (Lite has no
-      // second kraken: Juno says her lines to the dark water.)
-      if (!skipped) {
+      // The kraken: once more, off your ship's bow in the bay, calm; then down for good.
+      if (!skipped && sighting) {
         const from = toWorld(QUAY_END.u, QUAY_END.v);
         const bay = toWorld(KRAKEN_AT.u, KRAKEN_AT.v);
         host.cut({ x: from.x, y: 9, z: from.z, tx: bay.x, ty: 9, tz: bay.z });
         const shown = performance.now();
-        host.cove.sightings?.showAt(bay.x, bay.z, 0, KRAKEN_SECONDS);
+        sighting.showAt(bay.x, bay.z, 0, KRAKEN_SECONDS);
         // Her arms take four seconds to rise; Juno speaks as the first one stands.
         await hold(3600);
         await say('ending.kraken');
@@ -272,7 +323,7 @@ export function createLongLight(
         await pause(1200);
       }
     } catch (err) {
-      // The ending is the Seal's last cue: a fault in it must not stop the Seal's script.
+      // A fault in the farewell must not prevent the certificate or the rest of the Seal's script.
       console.error('The Long Light stopped early', err);
     } finally {
       // Back to the island's own hour and its theme, through a fade.
@@ -285,6 +336,7 @@ export function createLongLight(
       host.audio?.music.setIsland('tidewheel', { fade: 2.5 });
       host.backToTalk();
       await host.fade(false, 320);
+      if (!host.disposed()) host.learn?.setCinematic(cinematic);
       host.setModal(false);
       window.removeEventListener('keydown', onKey, true);
       playing = false;

@@ -111,6 +111,7 @@ export interface MeridianTownMetrics {
 }
 
 export interface MeridianTownSystem {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   colliders: { circles: CircleObstacle[]; boxes: VillageBoxCollider[] };
   /**
@@ -443,6 +444,7 @@ function* buildMeridianTown({
 
   return {
     group,
+    stampBoard: courseBoard.stampBoard,
     colliders: { circles: colliders.circles, boxes: colliders.boxes },
     cameraBlockers: colliders.camera ?? [],
     shipObstacles,

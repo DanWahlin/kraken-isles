@@ -1,8 +1,14 @@
 import { INKWELL_ANCHORS } from '../world/islands/inkwell/anchors';
 import type { IwShow } from '../world/islands/inkwell/build';
-import { CIRCUIT_SPOTS, RAIL, type IwCircuit } from '../world/islands/inkwell/circuit';
+import {
+  CIRCUIT_SPOTS,
+  GUILD_BOARD,
+  LOGGIA_WALLS,
+  RAIL,
+  type IwCircuit,
+} from '../world/islands/inkwell/circuit';
 import type { InkwellWorld } from '../world/islands/inkwell/index';
-import { DOME, KITE_WALK, TERRACE, toWorld } from '../world/islands/inkwell/layout';
+import { DOME, KITE_WALK, LOGGIA, TERRACE, toWorld } from '../world/islands/inkwell/layout';
 import { RAIL_STAGES } from '../world/islands/inkwell/plaza';
 import type { ChoiceAsk } from './choice-card';
 import type { CameraShot } from './follow-camera';
@@ -21,6 +27,24 @@ import { INKWELL_QUESTS } from './inkwell-quests';
  */
 
 type Kind = IwCircuit;
+
+/** Keep all three columns in view as the question gives way to the runner's return. */
+function boardShot(aspect: number): CameraShot {
+  const sheet = innerWidth <= 760 || innerHeight <= 560;
+  const offset = sheet ? 0 : Math.min(3.7, 2700 / innerWidth);
+  const distance = Math.min(14.5, Math.max(6.5, (sheet ? 7.7 : 14.6) / aspect));
+  const eye = toWorld(LOGGIA_WALLS.back + distance, GUILD_BOARD.v + offset);
+  const target = toWorld(LOGGIA_WALLS.back, GUILD_BOARD.v + offset);
+  const y = LOGGIA.y + GUILD_BOARD.y;
+  return {
+    x: eye.x,
+    y: y + (sheet ? 2 : 1.4),
+    z: eye.z,
+    tx: target.x,
+    ty: y - (sheet ? distance * 0.27 : 0),
+    tz: target.z,
+  };
+}
 
 /**
  * What the Great Chart shows once a place's station has passed: the slates on the rack, the rail
@@ -88,8 +112,10 @@ export function createInkwellCircuits(
     },
     toWorld,
     script: INKWELL_QUESTS.script,
-    // The rail is watched along its length (the marker slides across the shot).
-    shot: (kind, place) => (kind === 'chart' && place === 'rail' ? railShot(2) : null),
+    shot(kind, place) {
+      if (kind === 'board' && (place === 'frame' || place === 'card')) return boardShot(host.camera.aspect);
+      return kind === 'chart' && place === 'rail' ? railShot(2) : null;
+    },
     station({ world, kind, at, event, seconds, where }, { reduced }) {
       if (kind === 'board') {
         if (at.place === 'bell' && event === 'pass') host.audio?.sfx.oneShot('gondola_bell', where, 0.8);
@@ -139,6 +165,16 @@ export function createInkwellCircuits(
       ['chartInked', 'inked'],
     ],
     sealed: ['sealed', 'sealed'],
+    settle(world, holds) {
+      // A save between moving the card and asking the runner to return it.
+      if (
+        !holds('boardBorrowed') &&
+        world.circuit.look('board:card') === 'ready' &&
+        world.cardAt() === 'backlog'
+      ) {
+        world.card('plan', true);
+      }
+    },
     light: (world) => world.setSealLit(true),
     /** The Seal's moment: the Dome lights, its banners unroll, and the kites go up over the cliff. */
     async playSeal(w, { reduced, wait, cutTo, sealLamps, backToTalk }) {
@@ -165,7 +201,7 @@ export function createInkwellCircuits(
       // The runner's on the way back with the card.
       if (cardBack <= 0) return;
       cardBack -= dt;
-      if (cardBack <= 0) world.card('ready');
+      if (cardBack <= 0) world.card('ready', host.reducedMotion());
     },
     reset() {
       cardBack = -1;

@@ -119,6 +119,7 @@ regions (TSL masks), and its flora palette. Put layout data in a file of its own
 | `ranges` | `load`, `show`, `unload` and `detail` in metres (`footprintDistance`). Keep `show` < `load` < `unload`. Keep `unload` less than the distance to the next island's berth, so the island is freed while you are there. |
 | `footprint` | The outline, 32 bearings (`measureFootprint`). Add it to `island-silhouettes.test.ts`. |
 | `starfish`, `courseBoard`, `chartLabelDy` | The starfish to find, where the course notice board stands, and the name's offset on the opening's 3D chart. |
+| `sealPath` | Draw the island’s landmark as one stroked SVG path in a 40 × 40 square. The chart, Logbook, night chart, certificate and town board use it. Expose the board’s `stampBoard` callback from the island world (`raiseIslandWorks` returns it). |
 | `chart` | Its miniature on the opening's 3D chart: position, scale, the sampled box and cell, the terrain pack, and `terrain()`, a dynamic import of its height and masks (`<id>/chart.ts`). |
 | `theme` | Its music track (`{ file, lufs }`). `MUSIC_TRACKS` comes from it. |
 | `terrainRegions`, `floraPalette` | Where its ground looks different (TSL masks for the shared terrain material) and its grass and flower palette (for the shared flora graphs). |

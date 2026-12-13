@@ -18,7 +18,7 @@ import { FRAME } from './layout';
  * What the story shows: the card on Ready in the Loggia, the draughting slate's marks, the Great
  * Chart's slates and green posts, the Seal's banners.
  */
-export type IwShow = 'borrowed' | 'shared' | 'inked' | 'sealed';
+export type IwShow = 'borrowed' | 'returned' | 'shared' | 'inked' | 'sealed';
 
 export type IwOut = IslandOut<IwShow>;
 export const makeOut = (): IwOut => makeIslandOut<IwShow>();

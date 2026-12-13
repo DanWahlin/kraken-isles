@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { coursePack, setActiveCourse } from '../course/active';
+import { coursePack, courseScript, setActiveCourse } from '../course/active';
 import { COURSE } from '../course/catalog';
 import { runScript } from '../game/script';
 import type { Dialogue } from '../game/dialogue';
@@ -35,7 +35,11 @@ function answerRight(l: LearnStore): void {
   const q = l.getState().quiz!.quiz;
   if (q.type === 'mc' || q.type === 'scenario') l.submit({ type: q.type, option: q.answer });
   else if (q.type === 'multi') l.submit({ type: 'multi', options: q.answers });
-  else throw new Error(`recap asked a ${q.type}`);
+  else if (q.type === 'ordering') l.submit({ type: 'ordering', order: q.items.map((x) => x.id) });
+  else if (q.type === 'matching')
+    l.submit({ type: 'matching', pairs: Object.fromEntries(q.pairs.map((p) => [p.left.id, p.right.id])) });
+  else if (q.type === 'hotspot')
+    l.submit({ type: 'hotspot-target', target: q.targets.find((t) => t.correct)!.id });
 }
 
 describe('"Do this in the app" (learning.json app tasks)', () => {
@@ -249,18 +253,7 @@ describe('the reflection before a Seal, the Seal card and the certificate', () =
     const run = l.runTrial(trial.id);
     for (let i = 0; i < trial.items.length; i++) {
       await tick();
-      const q = l.getState().quiz!.quiz;
-
-      if (q.type === 'mc' || q.type === 'scenario') l.submit({ type: q.type, option: q.answer });
-      else if (q.type === 'multi') l.submit({ type: 'multi', options: q.answers });
-      else if (q.type === 'ordering') l.submit({ type: 'ordering', order: q.items.map((x) => x.id) });
-      else if (q.type === 'matching')
-        l.submit({
-          type: 'matching',
-          pairs: Object.fromEntries(q.pairs.map((p) => [p.left.id, p.right.id])),
-        });
-      else if (q.type === 'hotspot')
-        l.submit({ type: 'hotspot-target', target: q.targets.find((t) => t.correct)!.id });
+      answerRight(l);
       l.closeQuiz();
     }
     await tick();
@@ -281,6 +274,48 @@ describe('the reflection before a Seal, the Seal card and the certificate', () =
     await l.askReflection('00-setup');
     expect(l.getState().reflection).toBeNull();
   });
+
+  it.each([true, false])(
+    'saves the last Seal before presenting the certificate (farewell: %s)',
+    async (ending) => {
+      const l = store();
+      const trial = coursePack().chapters.at(-1)!.trials[0]!;
+      for (const port of chartedIslands()) {
+        if (port.seal && port.seal !== trial.reward.seal) l.progress.add('seals', port.seal);
+      }
+      const script = courseScript('tidewheel', 'silas');
+      const start = script.findIndex((s) => 'trial' in s);
+      const end = script.findIndex((s) => 'cue' in s && s.cue === 'tw-ending');
+      const cues: string[] = [];
+      const run = runScript(script.slice(start, ending ? end + 1 : start + 1), {
+        learn: l,
+        dialogue: silent,
+        speaker: 'Silas',
+        onCue(name) {
+          cues.push(name);
+          expect(l.courseComplete()).toBe(true);
+          expect(l.getState().badge).toBeNull();
+        },
+      });
+      for (const item of trial.items) {
+        await tick();
+        expect(l.getState().quiz?.quiz.id).toBe(item);
+        answerRight(l);
+        l.closeQuiz();
+      }
+      await tick();
+      l.chooseReflection(null);
+      await tick();
+      expect(l.getState().banner?.title).toBe(trial.reward.seal);
+      expect(l.courseComplete()).toBe(true);
+      l.closeBanner();
+      await tick();
+      expect(cues).toEqual(ending ? ['tw-seal', 'tw-ending'] : []);
+      expect(l.getState().badge?.kind).toBe('course');
+      l.closeBadge();
+      expect(await run).toBe(true);
+    },
+  );
 
   it('opens the certificate with the last charted Seal', () => {
     const l = store();

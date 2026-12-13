@@ -124,6 +124,9 @@
           "seal": {
             "$ref": "#/$defs/text"
           },
+          "homecoming": {
+            "$ref": "#/$defs/text"
+          },
           "topics": {
             "type": "array",
             "minItems": 1,

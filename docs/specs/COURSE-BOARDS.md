@@ -7,6 +7,10 @@ chapter's topics pinned up as parchment notes. Walk up, press **E** (or A, or ta
 GitHub in a new tab. It's separate from Port Meridian's Bounty Board, which stays the app's
 **Pull requests** and **Issues** views in Mina's tour.
 
+After the captain earns a Seal, the town paints the board’s header teal and gold with the
+island’s mark. The open notices show the Seal and the ship’s name. The header reuses the existing
+sign atlas rectangle. A newly loaded island reads the award from the current course’s save.
+
 ## Where the boards stand
 
 | Island         | Chapter | Where                                                                                       |

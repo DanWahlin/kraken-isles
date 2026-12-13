@@ -324,6 +324,7 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
         ordered: true,
       });
       if (!go || go === LEAVE) return leaveStation(s);
+      host.card.message('', 'info');
       host.sfx('lamp', host.player);
       demoStarts(s);
     }

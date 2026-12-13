@@ -202,6 +202,7 @@ export const ISLAND_SIGNS: Readonly<Record<string, readonly string[]>> = {
     'boardName',
     'colPlan',
     'colReady',
+    'returnedIssue',
     'borrowedFlag',
     'rollHead',
     'bellPlate',

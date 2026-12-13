@@ -31,6 +31,7 @@ const DEFAULT_SKY_REACH = { reach: 1300, full: 800 };
 
 /** What a streamed island's world (its town, village or works) gives the stream that builds it. */
 export interface StreamedWorld {
+  readonly stampBoard?: (crest: string) => void;
   readonly group: Group;
   /** Its quays, piles and rocks, for the ship. */
   shipObstacles(): CircleObstacle[];
@@ -274,6 +275,9 @@ export function createStreamedIsland<W extends StreamedWorld>(
     },
     get world() {
       return self.system;
+    },
+    get stampBoard() {
+      return self.system?.stampBoard;
     },
     get state() {
       return life.state;

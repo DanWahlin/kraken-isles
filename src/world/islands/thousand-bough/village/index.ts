@@ -18,6 +18,7 @@ import { COURSE_BOARDS } from '../../course-boards';
 import { addThousandBoughMarket } from './model-market';
 
 export interface TreeVillage {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   /** R3's planks and ropes, shown when it unrolls (marked to prewarm). */
   r3: Group;
@@ -91,10 +92,11 @@ export async function createTreeVillage(
   group.add(pieces.group);
   // The course notice board on Bough Landing (docs/specs/COURSE-BOARDS.md).
   const courseBoard = islandCourseBoard('thousand-bough');
+  let stampBoard;
   if (courseBoard) {
     const pose = COURSE_BOARDS['thousand-bough'];
     const parts = addCourseBoardTimber(buckets, pose, courseBoard);
-    addCourseBoardNotices(signs, pose, courseBoard);
+    stampBoard = addCourseBoardNotices(signs, pose, courseBoard);
     out.colliders.push(parts.box);
     out.cameraBoxes.push(parts.camera);
   }
@@ -139,6 +141,7 @@ export async function createTreeVillage(
   for (const child of [] as never[]) void child;
   return {
     group,
+    stampBoard,
     r3,
     out,
     signs,

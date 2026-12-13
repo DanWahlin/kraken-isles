@@ -52,6 +52,7 @@ import { createEventLog } from './session/event-log';
 import { createSessionCompass } from './session/compass';
 import { createHomePuzzles } from './session/home-puzzles';
 import { createIslandSetups } from './session/island-setups';
+import { createHonours } from './session/honours';
 import { createLighthouseStair } from './session/lighthouse';
 import { createMarkets } from './session/markets';
 import { createPassageSky } from './session/passage-sky';
@@ -486,6 +487,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     },
   });
 
+  const honours = createHonours(learn, cove);
   /**
    * An island's course notice board (docs/specs/COURSE-BOARDS.md): walk up and read its chapter's
    * topics, each a link into the course. Anchorage's is there from the start; a streamed island's
@@ -497,6 +499,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     const chapter = islandChapter(id);
     interactions.remove(iid);
     if (!chapter) return iid;
+    honours.stamp(id);
     interactions.add({
       id: iid,
       label: () => 'Read the notices',
@@ -946,6 +949,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     const landfall = firstLandfall();
     input.enabled = !landfall;
     if (landfall) arrival.start(berth.arrival, false);
+    else welcome.returned();
     audio?.music.setIsland(berth.music);
     crewAtHelm = false;
     for (const c of contentList) c.onLand?.();
@@ -1020,6 +1024,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   let resumedAt = 0;
   // Wingman's welcome to an island, and the learning systems' pauses at a quiet moment ashore.
   const welcome = createWelcome({
+    homecoming: () => honours.returnTo(island, player, talk.everyone()),
     status,
     hud,
     input,
@@ -1345,6 +1350,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       setIsland(to.id);
       moorShip();
       audio?.music.setIsland(berth.music);
+      if (!firstLandfall()) welcome.returned(3);
     }
     placePlayer(x, z, heading);
     cam.snapBehind(heading);
@@ -1564,6 +1570,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       // Anchorage's cast and chests while it's dormant are out of the scene (the voyage's end doesn't
       // see them): told they're disposed once they're freed below.
       const parkedContent = setups.dispose();
+      honours.dispose();
       battles.dispose(cam);
       learn?.reset();
       for (const p of puzzles) p.dispose();

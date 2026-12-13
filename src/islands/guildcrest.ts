@@ -35,6 +35,8 @@ const board = toWorld(COURSE_BOARD_UV.u, COURSE_BOARD_UV.v);
 export const GUILDCREST_ISLAND: IslandEntry = {
   id: 'guildcrest',
   name: 'Guildcrest',
+  sealPath:
+    'M7 28q4-4 4-11a9 9 0 0 1 18 0q0 7 4 11ZM12 23h16M17 29a3 4 0 0 0 6 0M17 8V6a3 3 0 0 1 6 0v2M6 12l-2-2m30 2 2-2',
   flag: 'guildcrest',
   berthLabel: 'Guildcrest',
   dockLabel: "Dock at Guildcrest's quay",

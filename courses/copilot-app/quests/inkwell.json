@@ -437,6 +437,7 @@
     "boardName": "Repository Issues Kanban",
     "colPlan": "Plan",
     "colReady": "Ready",
+    "returnedIssue": "#4",
     "borrowedFlag": "Ready",
     "rollHead": "Installed",
     "bellPlate": "Restart canvas extensions",

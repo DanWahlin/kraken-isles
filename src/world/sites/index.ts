@@ -23,6 +23,7 @@ export type { MillCellWater, MillSite } from './mill';
 
 /** Anchorage Cay's puzzle set pieces (POC §4.5), built with the world so vegetation keeps off them. */
 export interface CoveSites {
+  readonly stampBoard?: (crest: string) => void;
   readonly group: Group;
   readonly mill: MillSite;
   readonly crane: CraneSite;
@@ -84,13 +85,14 @@ export async function createCoveSites(o: {
   const bottles = createBottles({ kit, ground: o.ground, lite: o.tier.tier === 'lite' });
   // The course notice board's header and notes (its timber is the village's).
   const courseBoard = islandCourseBoard('anchorage');
-  if (courseBoard) addCourseBoardNotices(signs, COURSE_BOARDS.anchorage, courseBoard);
+  const stampBoard = courseBoard && addCourseBoardNotices(signs, COURSE_BOARDS.anchorage, courseBoard);
   const group = new Group();
   group.name = 'puzzle sites';
   group.add(mill.group, crane.group, gear.group, palette.group, hammock.group, bottles.group);
   group.add(await signs.finalizeAsync(buildSlice));
   return {
     group,
+    stampBoard: stampBoard ?? undefined,
     mill,
     crane,
     gear,

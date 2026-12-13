@@ -22,7 +22,7 @@ export type ScriptStep =
   /** Runs a Trial; failing or leaving it ends the script (the NPC offers it again). */
   | { trial: string }
   /** A world beat the session plays and awaits (the christening's coconut, say). */
-  | { cue: string }
+  | { cue: string; certificateAfter?: true }
   /**
    * Asks for the player's fork (the form always offers Skip for now), only if they haven't given it
    * yet. `line` is a voiced line played first, only when the form opens.
@@ -81,6 +81,7 @@ export function opensCard(s: ScriptStep | undefined): boolean {
 /** Runs a script; resolves false if a quiz was abandoned (the NPC will ask again next time). */
 export async function runScript(steps: readonly ScriptStep[], ctx: ScriptContext): Promise<boolean> {
   const { dialogue, learn } = ctx;
+  let certificateDue = false;
   // The whole conversation's voice loads as it starts, so no line waits for a download.
   dialogue.preload(voicedLines(steps));
   try {
@@ -99,14 +100,26 @@ export async function runScript(steps: readonly ScriptStep[], ctx: ScriptContext
         if (!out.completed) return false;
       } else if ('trial' in s) {
         if (!learn) continue;
-        const out = await learn.runTrial(s.trial);
+        // Store the Seal now. Only the presentation waits for the farewell, if this script has one.
+        const farewell = steps.some((step, j) => j > i && 'cue' in step && step.certificateAfter);
+        const out = await learn.runTrial(s.trial, farewell);
         if (!out.passed) return false;
+        certificateDue = !!out.certificateDue;
       } else if ('page' in s) await learn?.grantPage(s.page, s.doubloons ?? 0);
       else if ('file' in s) learn?.filePage(s.file, s.doubloons ?? 0);
       else if ('term' in s) learn?.learnTerm(s.term);
       else if ('quest' in s) ctx.onQuest?.(s.quest, s.step);
-      else if ('cue' in s) await ctx.onCue?.(s.cue);
-      else if ('askFork' in s) {
+      else if ('cue' in s) {
+        try {
+          await ctx.onCue?.(s.cue);
+        } finally {
+          if (certificateDue && s.certificateAfter && learn && !ctx.cancelled?.()) {
+            certificateDue = false;
+            learn.openBadge('course');
+            await learn.badgeClosed();
+          }
+        }
+      } else if ('askFork' in s) {
         if (!learn || learn.getState().fork) continue;
         if (s.line) await dialogue.play([s.line]);
         if (ctx.cancelled?.()) return false;

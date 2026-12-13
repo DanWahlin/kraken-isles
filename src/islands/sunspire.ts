@@ -35,6 +35,8 @@ const board = toWorld(COURSE_BOARD_UV.u, COURSE_BOARD_UV.v);
 export const SUNSPIRE_ISLAND: IslandEntry = {
   id: 'sunspire',
   name: 'Sunspire Sands',
+  sealPath:
+    'M6 33h23M11 33l6-9 6 9M8 19a9 9 0 1 0 18-6 9 9 0 1 0-18 6M12 18l5-6M27 7l4-4M30 13l7-2M31 19l6 2',
   flag: 'sunspire',
   berthLabel: 'Sunspire Sands',
   dockLabel: "Dock at Sunspire's quay",

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { ChartIsland } from '../bridge';
 import { ARCH_H, ARCH_W, chapterParts } from './archipelago';
 import { mulberry32 } from '../../util/math';
+import { islandEntry, isIslandId } from '../../islands/registry';
 
 /**
  * The archipelago page of the Captain's Chart: each chapter's island drawn with its own shape,
@@ -9,32 +10,35 @@ import { mulberry32 } from '../../util/math';
  */
 export function ArchipelagoMap({
   islands,
+  seals,
   selected,
   onSelect,
   onOpen,
 }: {
   islands: readonly ChartIsland[];
+  seals: readonly string[];
   selected: ChartIsland | null;
   onSelect: (island: ChartIsland) => void;
   onOpen: (island: ChartIsland) => void;
 }) {
   const pts = islands.map((i) => [i.x * ARCH_W, i.y * ARCH_H] as [number, number]);
-  const current = Math.max(
+  const reached = islands.reduce(
+    (last, i, index) => (i.status === 'current' || (i.seal && seals.includes(i.seal)) ? index : last),
     0,
-    islands.findIndex((i) => i.status === 'current'),
   );
   return (
     <g className="ci-arch">
       <Rhumbs x={COMPASS.x} y={COMPASS.y} />
       <Cartouche />
       <path className="ci-arch-route" d={openCurve(pts)} />
-      {current > 0 && <path className="ci-arch-route done" d={openCurve(pts.slice(0, current + 1))} />}
+      {reached > 0 && <path className="ci-arch-route done" d={openCurve(pts.slice(0, reached + 1))} />}
       <CompassRose x={COMPASS.x} y={COMPASS.y} r={64} />
       {islands.map((island, index) => {
         const art = ART[island.id] ?? ART.anchorage!;
         const [x, y] = pts[index]!;
         const { num, title } = chapterParts(island.chapter);
         const locked = island.status === 'locked';
+        const earned = island.seal && seals.includes(island.seal);
         const act = () => (onSelect(island), !locked && selected?.id === island.id && onOpen(island));
         return (
           <g
@@ -44,7 +48,7 @@ export function ArchipelagoMap({
             tabIndex={0}
             role="button"
             aria-pressed={selected?.id === island.id}
-            aria-label={`Chapter ${num}, ${island.name}: ${title}. ${statusLabel(island.status)}.`}
+            aria-label={`Chapter ${num}, ${island.name}: ${title}. ${statusLabel(island.status)}.${earned ? ` ${island.seal} earned.` : ''}`}
             onClick={act}
             onFocus={() => onSelect(island)}
             onMouseEnter={() => onSelect(island)}
@@ -60,6 +64,21 @@ export function ArchipelagoMap({
               {locked && <LockGlyph />}
             </g>
             {island.status === 'current' && <Pennant x={art.rx * 0.55} y={-art.ry * 0.55} />}
+            {earned && isIslandId(island.id) && (
+              <g transform={`translate(${art.rx},${art.ry * 0.35})`} aria-hidden="true">
+                <circle r="22" fill="#183d40" stroke="#7c4520" strokeWidth="2" />
+                <circle r="19" fill="none" stroke="#ffda85" strokeWidth="2" />
+                <path
+                  transform="scale(.78) translate(-20 -20)"
+                  d={islandEntry(island.id).sealPath}
+                  fill="none"
+                  stroke="#ffda85"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
+            )}
             <g className="ci-arch-label" transform={`translate(0 ${art.ry * 1.25 + 24})`}>
               <text className="name">{island.name}</text>
               <text className="topic" dy="19">

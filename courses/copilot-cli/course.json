@@ -64,6 +64,7 @@
       "label": "00 · Quick Start",
       "minutes": 10,
       "seal": "Seal of Anchorage",
+      "homecoming": "The light you lit on the point still guides ships home.",
       "topics": [
         "Install GitHub Copilot CLI",
         "Sign in with your GitHub account",

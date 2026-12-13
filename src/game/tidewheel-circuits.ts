@@ -89,10 +89,11 @@ export function createTidewheelCircuits(
       // The ring is set: its marker stands on eight.
       if (at.place === 'ring' && event === 'pass') {
         world.ring(EIGHT, reduced());
+        world.hours('both');
         sfx?.oneShot('chime_solve', where, 0.6);
       }
       if (at.place === 'pegs' && event === 'pass') {
-        world.clearNine(true);
+        world.hours('eight');
         sfx?.oneShot('lever', where, 0.6);
       }
       // Saved: the figures strike once.
@@ -128,6 +129,12 @@ export function createTidewheelCircuits(
       ['reportScheduled', 'scheduled'],
     ],
     sealed: ['sealed', 'sealed'],
+    settle(world) {
+      if (world.circuit.look('clock:ring') === 'ready') {
+        world.ring(EIGHT, true);
+        world.hours(world.circuit.look('clock:pegs') === 'ready' ? 'eight' : 'both');
+      }
+    },
     light: (world) => world.setSealLit(true),
     /**
      * The Seal's moment: you pull the last lever; the Works run, the figures strike, the lamp turns on

@@ -93,7 +93,7 @@ export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBri
             className={mode === 'island' ? 'active' : ''}
             onClick={() => setMode('island')}
           >
-            Island detail
+            {chart.island.name} detail
           </button>
         </div>
         <div className="ci-chart-map">
@@ -119,6 +119,7 @@ export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBri
             {mode === 'archipelago' ? (
               <ArchipelagoMap
                 islands={islands}
+                seals={state.learn.seals}
                 selected={selectedIsland}
                 onSelect={setSelectedIsland}
                 // Only an island with a detail chart opens one; the others keep their card (and Travel).

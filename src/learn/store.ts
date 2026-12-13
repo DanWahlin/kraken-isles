@@ -195,8 +195,10 @@ export function chartedIslands(): { island: string; chapter: string; label: stri
   });
 }
 
-function badgeIslands(): { label: string; seal: string }[] {
-  return chartedIslands().flatMap((i) => (i.seal ? [{ label: i.label, seal: i.seal }] : []));
+function badgeIslands() {
+  return chartedIslands().flatMap((i) =>
+    i.seal ? [{ island: i.island, label: i.label, seal: i.seal }] : [],
+  );
 }
 
 export class LearnStore {
@@ -391,7 +393,10 @@ export class LearnStore {
   };
 
   /** Runs a Trial's items in order; every item must be passed. Returns first-try stars (0-3). */
-  runTrial = async (trialId: string): Promise<{ passed: boolean; stars: number }> => {
+  runTrial = async (
+    trialId: string,
+    deferCertificate = false,
+  ): Promise<{ passed: boolean; stars: number; certificateDue?: boolean }> => {
     const t = TRIALS.get(trialId);
     if (!t) throw new Error(`unknown trial ${trialId}`);
     let firstTry = 0;
@@ -417,6 +422,7 @@ export class LearnStore {
     await this.badgeClosed();
     // The last charted chapter's Seal: the course certificate.
     if (!wasComplete && this.courseComplete()) {
+      if (deferCertificate) return { passed: true, stars, certificateDue: true };
       this.openBadge('course');
       await this.badgeClosed();
     }
@@ -905,6 +911,7 @@ export class LearnStore {
     this.set({
       badge: badgeData({
         kind,
+        sails: d.sails,
         seal: seal ?? d.seals[d.seals.length - 1],
         captain: d.captainName,
         ship: this.progress.shipName,

@@ -38,6 +38,7 @@ const GATE_LIGHT = 'gateLight';
  * `KEELHAVEN_FLORA` and `KEELHAVEN_PLANT_LOOK`).
  */
 export interface KeelhavenWorld {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   /** The works' fences, camera boxes, ship obstacles, the dock hull's pose and the berth (for the wiring). */
   works: ShipyardOut;
@@ -129,10 +130,11 @@ export async function createKeelhavenWorldAsync(
   buildKeelhavenProps(buckets, signs, works);
   buildCircuitProps(buckets, works, o.tier.tier === 'lite');
   addKeelhavenMarket(buckets, works, o.tier.tier === 'lite' || o.tier.tier === 'low');
+  let stampBoard;
   if (signs && courseBoard) {
     const pose = COURSE_BOARDS.keelhaven;
     const parts = addCourseBoardTimber(buckets, pose, courseBoard);
-    addCourseBoardNotices(signs, pose, courseBoard);
+    stampBoard = addCourseBoardNotices(signs, pose, courseBoard);
     works.colliders.push(parts.box);
     works.cameraBoxes.push(parts.camera);
   }
@@ -217,6 +219,7 @@ export async function createKeelhavenWorldAsync(
   const reef = toWorld(-310, -170);
   return {
     group,
+    stampBoard,
     works,
     anchors: KEELHAVEN_ANCHORS,
     toolChest,

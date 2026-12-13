@@ -45,6 +45,17 @@
   color: #3a2310;
   font: 600 clamp(1.6rem, 3vw, 2.2rem) / 1.1 var(--ci-display, Fraunces, Georgia, 'Times New Roman', serif);
 }
+.ci-cb-honour {
+  display: inline-block;
+  margin-inline-start: 0.7em;
+  padding: 0.18em 0.65em;
+  border-radius: 0.45em;
+  background: #14494b;
+  color: #ffda85;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
 .ci-cb-intro {
   margin: 0;
   max-width: 44rem;

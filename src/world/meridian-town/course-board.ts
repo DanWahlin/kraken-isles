@@ -14,7 +14,7 @@ export function* addMeridianCourseBoard(
   buckets: Record<MaterialKey, BufferGeometry[]>,
   colliders: { boxes: VillageBoxCollider[]; camera?: VillageBoxCollider[] },
   group: Group,
-): Generator<void, { dispose(): void }, void> {
+): Generator<void, { stampBoard?: (crest: string) => void; dispose(): void }, void> {
   const board = islandCourseBoard('meridian');
   if (!board) return { dispose() {} };
   const pose = COURSE_BOARDS.meridian;
@@ -24,8 +24,8 @@ export function* addMeridianCourseBoard(
   // The lettering needs a canvas (none in the town's Node tests).
   if (typeof document === 'undefined') return { dispose() {} };
   const signs = new SignSet('meridian course board');
-  addCourseBoardNotices(signs, pose, board);
+  const stampBoard = addCourseBoardNotices(signs, pose, board);
   const mesh = yield* signs.finalizeSteps();
   group.add(mesh);
-  return { dispose: () => signs.dispose() };
+  return { stampBoard, dispose: () => signs.dispose() };
 }

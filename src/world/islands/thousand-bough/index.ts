@@ -160,6 +160,7 @@ const HALO_REST = 0.12;
 
 /** What the stream needs beyond the contract: the ship's obstacles, the plants, and a per-frame camera. */
 export interface ThousandBoughWorld extends ThousandBoughSystem {
+  readonly stampBoard?: (crest: string) => void;
   /** The wharf's piles and the cove's rocks, for the ship. */
   shipObstacles(): CircleObstacle[];
   /** The island's plants (the jungle), built a slice at a time, for `vegetation.addPlants`. */
@@ -227,6 +228,7 @@ export async function createThousandBoughAsync(
   let practiceSignShows = branchSignLines(null).join('\n');
   return {
     ...base,
+    stampBoard: village.stampBoard,
     walkable: (x, z, y) => villageWalkable(x, z, y, undefined, closed),
     surfaceKind(x, z, y) {
       return villageWalkable(x, z, y, hit, closed) === null ? 'grass' : hit.kind;

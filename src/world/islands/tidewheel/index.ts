@@ -10,6 +10,7 @@ import {
   type Material,
 } from 'three/webgpu';
 import { seatBlock } from '../../characters/seat-fit';
+import { merge } from '../../sites/geo';
 import type { CircleObstacle, HeightField } from '../../contracts';
 import type { TierSettings } from '../../../engine/quality';
 import {
@@ -66,6 +67,7 @@ import { buildWorks } from './works';
  * runs, the levers swing, the figures strike, and (once sealed, or after dark) the lamp turns its beam.
  */
 export interface TidewheelWorld {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   /** Colliders, camera boxes, ship obstacles, walk decks and perches (for the wiring). */
   works: TwOut;
@@ -96,8 +98,8 @@ export interface TidewheelWorld {
   ring(index: number, snap?: boolean): void;
   ringAt(): number;
   ringSettled(): boolean;
-  /** Clears the nine peg from the peg board (or puts it back). */
-  clearNine(on: boolean): void;
+  /** The selected hours on the peg board, not a preview on the dial. */
+  hours(selection: 'nine' | 'both' | 'eight'): void;
   /** Meshes the day gear with the clock train (it turns from then). */
   dayGear(on: boolean): void;
   /** The striking figures ring the bell once. */
@@ -310,22 +312,26 @@ export async function createTidewheelWorldAsync(
   const crank = piece('tidewheel-crank', crankGeometry());
   const cp = at(COURT_PIECES.ring.u, courtY + 1.02, COURT_PIECES.ring.v);
   crank.position.set(cp.x, cp.y, cp.z);
-  const pegGeo = pegGeometry();
-  const pegAt = (k: number) => {
+  // Both pins in one draw. Show a contiguous range of the two identical non-indexed parts.
+  const pins = [8, 7].map((k) => {
     const an = Math.PI * (0.08 + (0.84 * k) / 11);
-    return at(
+    const p = at(
       COURT_WALLS.east - 0.09,
       courtY + 1.15 + Math.sin(an) * 0.95,
       COURT_PIECES.pegs.v + Math.cos(an) * 1.05,
     );
-  };
-  const pegs = [8, 7].map((hole, i) => {
-    const m = piece(`tidewheel-peg-${i ? 'eight' : 'nine'}`, pegGeo, 'cloth', i === 1);
-    const p = pegAt(hole);
-    m.position.set(p.x, p.y, p.z);
-    m.rotation.y = YAW_U;
-    return m;
+    return pegGeometry().rotateY(YAW_U).translate(p.x, p.y, p.z);
   });
+  const pinVertices = pins[0]!.getAttribute('position').count;
+  const pegs = merge(pins);
+  piece('tidewheel-hour-pegs', pegs);
+  const hours: TidewheelWorld['hours'] = (selection) => {
+    pegs.setDrawRange(
+      selection === 'eight' ? pinVertices : 0,
+      selection === 'both' ? pinVertices * 2 : pinVertices,
+    );
+  };
+  hours('nine');
   const float = piece('tidewheel-float', floatGeometry());
   let tideLevel = 0.75;
   let tideGoal = 0.75;
@@ -466,10 +472,6 @@ export async function createTidewheelWorldAsync(
       placeMachines();
     }
   };
-  const setNine = (cleared: boolean) => {
-    pegs[0]!.visible = !cleared;
-    pegs[1]!.visible = cleared;
-  };
   const setLastLever = (down: boolean, snap = false) => {
     lastDown = down;
     if (snap) {
@@ -501,6 +503,7 @@ export async function createTidewheelWorldAsync(
     works: out,
     anchors: TIDEWHEEL_ANCHORS,
     circuit: works.circuit,
+    stampBoard: works.stampBoard,
     shipObstacles: () => out.shipObstacles,
     birds: [
       { center: new Vector3(bay.x, 0, bay.z), radius: 150, seed: 0x7d0b1, perches: [] },
@@ -521,7 +524,7 @@ export async function createTidewheelWorldAsync(
     ring: setRing,
     ringAt: () => ringIndex,
     ringSettled: () => Math.abs(ringAngle - hourAngle(RING_HOURS[ringIndex]!)) < 0.01,
-    clearNine: setNine,
+    hours,
     dayGear(on) {
       dayGearOn = on;
     },
@@ -547,7 +550,7 @@ export async function createTidewheelWorldAsync(
       if (what === 'ran') setPinned(on);
       if (what === 'scheduled') {
         setRing(on ? RING_HOURS.indexOf(8) : RING_START, !unroll);
-        setNine(on);
+        hours(on ? 'eight' : 'nine');
         dayGearOn = on;
       }
       if (what === 'sealed') setLastLever(on, !unroll);
