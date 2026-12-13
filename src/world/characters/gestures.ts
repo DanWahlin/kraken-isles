@@ -14,9 +14,9 @@ export type GestureHand = 'left' | 'right' | 'either';
 
 /**
  * How a teacher talks with their hands: `ledger` keeps one hand on what they carry, `open` uses both
- * hands, `commander` sets a fist on the hip and gestures with the other hand.
+ * hands, `commander` sets a fist on the hip, `measured` uses small beats and offers.
  */
-export type GestureStyle = 'ledger' | 'open' | 'commander';
+export type GestureStyle = 'ledger' | 'open' | 'commander' | 'measured';
 
 /** +1 is the character's left arm, -1 the right. */
 export type Side = 1 | -1;
@@ -137,6 +137,7 @@ const STYLE_KINDS: Record<GestureStyle, readonly Exclude<GestureKind, 'nod'>[]> 
   ledger: ['point', 'offer', 'beat', 'raise'],
   open: ['spread', 'offer', 'point', 'beat'],
   commander: ['point', 'beat', 'offer', 'raise'],
+  measured: ['beat', 'offer'],
 };
 
 export interface SpokenWord {
@@ -481,6 +482,7 @@ export class GesturePlanner {
       f.nod = f.nod * (1 - w) + nod * w;
       return;
     }
+    if (this.style === 'measured') w *= 0.62;
     const pose = sampleGesture(s.kind, t, this.a);
     const both = GESTURES[s.kind].bothHands;
     const main = s.side === 1 ? f.left : f.right;

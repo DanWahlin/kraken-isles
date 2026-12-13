@@ -12,6 +12,7 @@ import {
   type Object3D,
 } from 'three/webgpu';
 import { unreflected } from '../reflection';
+import { WING_PALETTES } from './parrot';
 
 /**
  * Wingman's flight. The shoulder parrot is a static baked mesh, so for a flight the perched one
@@ -44,12 +45,6 @@ interface WingPalette {
   readonly flight: Cell;
   readonly tip: Cell;
 }
-
-/** Ernest is blue with a green head and dark flight-feather tips; the macaw scarlet, gold, and blue. */
-const PALETTES: Record<'ernest' | 'macaw', WingPalette> = {
-  ernest: { covert: [16, 7], band: [19, 7], flight: [19, 7], tip: [21, 7] },
-  macaw: { covert: [0, 20], band: [1, 20], flight: [2, 20], tip: [2, 20] },
-};
 
 /**
  * The right wing's outline seen from above, in the baked parrot's units (it stands 0.57 tall and
@@ -225,7 +220,7 @@ export class ParrotFlight {
     this.align.updateMatrix();
     this.alignInverse.copy(this.align.matrix).invert();
 
-    const palette = PALETTES[geometry.name === 'macaw' ? 'macaw' : 'ernest'];
+    const palette = WING_PALETTES[geometry.name === 'macaw' ? 'macaw' : 'ernest'];
     const right = new Mesh(buildWing(palette, 1), material);
     const left = new Mesh(buildWing(palette, -1), material);
     right.position.set(frame.halfWidth, 0, 0);

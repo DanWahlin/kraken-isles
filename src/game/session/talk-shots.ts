@@ -9,6 +9,7 @@ const TALK_CAMERA_SHORT_PULLBACK_M = 2.15;
 const TALK_CAMERA_EYE_LIFT_M = 2.4;
 const TALK_CAMERA_SEATED_EYE_LIFT_M = 2.1;
 const TALK_CAMERA_HEAD_CLEARANCE_M = 1.2;
+const PORTRAIT_AIM_M = 0.68;
 
 type Point = { x: number; y: number; z: number };
 
@@ -68,18 +69,37 @@ export function createTalkShots(
   });
 
   function npcShot(n: Npc): CameraShot {
-    if (n.spec.talkShot) return localNpcShot(n, n.spec.talkShot.shotLocal, n.spec.talkShot.targetLocal);
+    if (n.spec.talkShot) {
+      const shot = localNpcShot(n, n.spec.talkShot.shotLocal, n.spec.talkShot.targetLocal);
+      if (n.spec.closeTalk) shot.portraitTy = n.y + PORTRAIT_AIM_M;
+      return shot;
+    }
     const dx = player.x - n.x;
     const dz = player.z - n.z;
-    const len = Math.hypot(dx, dz) || 1;
-    const fx = dx / len;
-    const fz = dz / len;
+    const len = Math.hypot(dx, dz);
+    const fx = len ? dx / len : Math.sin(n.heading);
+    const fz = len ? dz / len : Math.cos(n.heading);
     const rightX = fz;
     const rightZ = -fx;
     const seated = n.spec.clip === 'sit';
     const targetY = n.y + (seated ? 0.98 : 1.52);
     const eyeLift = n.spec.talkEyeLift ?? (seated ? TALK_CAMERA_SEATED_EYE_LIFT_M : TALK_CAMERA_EYE_LIFT_M);
     const target = { x: n.x, y: targetY, z: n.z };
+    if (n.spec.closeTalk && !seated) {
+      // Check the sight line to the face, not the lower point the camera aims at.
+      for (const side of [1.95, -1.95]) {
+        const shot = talkShotAt(
+          n.x + fx * 3.65 + rightX * side,
+          n.z + fz * 3.65 + rightZ * side,
+          n.y + 1.8,
+          target,
+        );
+        if (!validTalkShot(shot, target) || blocksView(shot, n)) continue;
+        shot.ty = n.y + 1.21;
+        shot.portraitTy = n.y + PORTRAIT_AIM_M;
+        return shot;
+      }
+    }
     const candidates: CameraShot[] = [
       talkShotAt(
         player.x + fx * TALK_CAMERA_PULLBACK_M + rightX * TALK_CAMERA_SIDE_M,

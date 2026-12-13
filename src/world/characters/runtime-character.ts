@@ -21,6 +21,7 @@ import {
   type Material,
 } from 'three/webgpu';
 import { smoothstep, wrapAngle } from '../../util/math';
+import { world } from '../../engine/uniforms';
 import { CharacterFace, type FacialLine } from './facial-animation';
 import { FACE_FITS, faceColors, faceFamily } from './face-fit';
 import { GesturePlanner, newPose, type ArmPose, type GestureFrame, type Side } from './gestures';
@@ -340,8 +341,16 @@ export class RuntimeCharacter implements Character {
     this.head = bone(group, 'Head');
     this.neck = bone(group, 'Neck');
     this.face = this.npc ? createFace(this.head, group, body, config) : null;
+    // The shared skin's bind-pose sphere can sit tens of metres from the drawn hat.
+    // Test the body and its clothes together, before FarCull adds its distance test.
+    const bounds = new Sphere(new Vector3(0, 0.9, 0), body === 'fisherman' ? 4.6 : 1.35);
+    const inView: Mesh['intersectsFrustum'] = (frustum) =>
+      frustum.intersectsSphere(OFFSCREEN_SPHERE.copy(bounds).applyMatrix4(group.matrixWorld));
     group.traverse((object) => {
-      if (object instanceof Mesh) object.userData.stage = this.stage;
+      if (object instanceof Mesh) {
+        object.userData.stage = this.stage;
+        if (this.npc && object.geometry.hasAttribute('skinIndex')) object.intersectsFrustum = inView;
+      }
       if (object.userData.stowAfloat) this.stowAfloat.push(object);
     });
     this.proceduralRests = proceduralBones([
@@ -535,8 +544,9 @@ export class RuntimeCharacter implements Character {
     this.applyLookNod();
     this.updateFace(dt + late, step);
     const ks = 1 - Math.exp(-(dt + late) * 2.5);
-    this.stage.key += ((this.spotlit ? 0.18 : STAGE_REST.key) - this.stage.key) * ks;
-    this.stage.rim += ((this.spotlit ? 0.4 : STAGE_REST.rim) - this.stage.rim) * ks;
+    const night = world.night.value;
+    this.stage.key += ((this.spotlit ? 0.18 + 0.21 * night : STAGE_REST.key) - this.stage.key) * ks;
+    this.stage.rim += ((this.spotlit ? 0.4 + 0.28 * night : STAGE_REST.rim) - this.stage.rim) * ks;
     this.lastVerticalSpeed = this.verticalSpeed;
   }
 
@@ -1033,7 +1043,8 @@ export class RuntimeCharacter implements Character {
       this.seatFoot(this.footR, this.lowerLegEndR, this.footOffR);
       this.shoulderL?.rotateZ(0.1);
       this.shoulderR?.rotateZ(-0.1);
-      this.torso?.rotateY(settle * 0.025);
+      // Turn Lyra's instrument shoulder into view without moving her off the hammock.
+      this.torso?.rotateY(settle * 0.025 + (this.characterBody === 'lyra' ? 0.22 : 0));
       this.neck?.rotateY(-settle * 0.035);
       if (!this.lookTarget) this.head?.rotateY(-settle * 0.045);
     } else if (this.activeClip === 'helm') {

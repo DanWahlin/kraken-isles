@@ -4,6 +4,7 @@ import {
   BoxGeometry,
   BufferAttribute,
   BufferGeometry,
+  Color,
   CylinderGeometry,
   Group,
   Matrix4,
@@ -35,10 +36,10 @@ const PERIOD_PROP_NAMES = ['Weapon_Cutlass', 'Weapon_DoubleAxe', 'Weapon_Lute', 
 
 const HAT_FIT: TricornFit = {
   base: 0.19,
-  rx: 0.27,
-  front: 0.25,
-  back: 0.29,
-  crown: 0.27,
+  rx: 0.32,
+  front: 0.3,
+  back: 0.35,
+  crown: 0.32,
   brim: 0.23,
   tilt: 0.08,
 };
@@ -57,14 +58,14 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       addLedgerInHand(root, 0x5a3925, 1);
       break;
     case 'merchant':
-      addWatchCap(root, 0x26384a);
+      addWatchCap(root, 0x376585);
       addSpectacles(root, SPECTACLES.merchant);
       addSatchel(root, 0x5c3b23, -1);
       addLedgerInHand(root, 0x23445f, -1);
       addScroll(root, 1);
       break;
     case 'dockhand_b':
-      addWatchCap(root, 0x6a3728);
+      addWatchCap(root, 0x9b3826, true);
       break;
     case 'dockhand_a':
       addBandana(root, 0xb33a2f, 0xf0dfbd);
@@ -357,7 +358,7 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       break;
     case 'seren':
       addAstronomerRobe(root, 0x24242a, 0xe9e3d3);
-      addHeadscarf(root, 0xf0eee6, 0xf0eee6);
+      addHeadscarf(root, 0xf0eee6, 0x44465c);
       break;
     case 'gc_market':
       addFlatCap(root, 0x2f5d8a);
@@ -625,41 +626,64 @@ function hideSourceProps(root: Group): void {
 }
 
 function addBicorne(root: Group, felt: ColorHex, trim: ColorHex): void {
-  const hat = mesh(
-    createTricornGeometry(HAT_FIT, { felt: [0, 0], trim: [0, 0], band: [0, 0] }),
-    mat(felt),
-    'bicorne',
-  );
-  hat.position.set(0, 0.085, -0.035);
+  // Use the tricorn's existing swatch boundaries for a piped edge, not another mesh.
+  const g = createTricornGeometry(HAT_FIT, { felt: [0, 0], trim: [1, 0], band: [0, 1] });
+  const uv = g.getAttribute('uv');
+  const colors = new BufferAttribute(new Float32Array(uv.count * 3), 3);
+  const piping = new Color(trim);
+  const wool = new Color(felt);
+  const band = wool.clone().lerp(piping, 0.25);
+  for (let i = 0; i < uv.count; i++) {
+    const c = uv.getX(i) ? piping : uv.getY(i) ? band : wool;
+    colors.setXYZ(i, c.r, c.g, c.b);
+  }
+  g.setAttribute('color', colors);
+  const hat = mesh(g, mat(felt), 'bicorne');
+  hat.position.set(0, 0.085, -0.015);
   hat.rotation.x = -0.08;
   addHead(root, hat);
   const cockade = mesh(new SphereGeometry(0.045, 6, 4), mat(trim), 'bicorne cockade');
-  cockade.position.set(0.18, 0.37, 0.18);
+  cockade.position.set(0.23, 0.39, 0.25);
   cockade.scale.set(1, 0.55, 0.25);
   addHead(root, cockade);
 }
 
 function addBandana(root: Group, cloth: ColorHex, tie: ColorHex): void {
-  const band = mesh(new CylinderGeometry(0.28, 0.3, 0.095, 12), mat(cloth), 'bandana');
-  band.position.set(0, 0.2, 0.01);
-  band.scale.set(1, 0.52, 0.92);
+  const band = mesh(new CylinderGeometry(0.325, 0.343, 0.09, 12), mat(cloth), 'bandana');
+  band.position.set(0, 0.24, -0.035);
+  band.scale.z = 1.01;
+  band.rotation.z = -0.045;
   addHead(root, band);
 
   const knot = mesh(new SphereGeometry(0.055, 6, 4), mat(tie), 'bandana knot');
-  knot.position.set(-0.24, 0.19, -0.13);
+  knot.position.set(-0.31, 0.22, -0.13);
   knot.scale.set(1, 0.75, 0.65);
   addHead(root, knot);
 
   const tail = mesh(new BoxGeometry(0.09, 0.22, 0.018), mat(cloth), 'bandana tail');
-  tail.position.set(-0.31, 0.09, -0.17);
+  tail.position.set(-0.36, 0.13, -0.15);
   tail.rotation.z = -0.42;
   addHead(root, tail);
 }
 
-function addWatchCap(root: Group, wool: ColorHex): void {
-  const cap = mesh(new SphereGeometry(0.265, 12, 7), mat(wool), 'watch cap crown');
-  cap.position.set(0, 0.24, 0.0);
-  cap.scale.set(1, 0.48, 0.92);
+/** Keep a closed underside above the brows while the crown clears the hair. */
+function capCrown(segments: number, rows: number, peak: number, lean = 0): SphereGeometry {
+  const g = new SphereGeometry(1, segments, rows);
+  const p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) {
+    const h = p.getY(i);
+    p.setX(i, p.getX(i) + lean * Math.max(0, h));
+    p.setY(i, Math.max(-0.045, h * peak));
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function addWatchCap(root: Group, wool: ColorHex, slouch = false): void {
+  const cap = mesh(capCrown(12, 7, slouch ? 0.31 : 0.27, slouch ? -0.25 : 0), mat(wool), 'watch cap crown');
+  cap.position.set(0, 0.256, -0.025);
+  cap.scale.set(0.338, 1, 0.362);
+  cap.rotation.z = slouch ? 0 : 0.055;
   addHead(root, cap);
 }
 
@@ -729,41 +753,42 @@ function addSunHat(root: Group, straw: ColorHex, ribbon: ColorHex): void {
 }
 
 function addHeadscarf(root: Group, cloth: ColorHex, trim: ColorHex): void {
-  const scarf = mesh(new SphereGeometry(0.29, 14, 7), mat(cloth), 'headscarf wrap');
-  scarf.position.set(0, 0.205, 0.0);
-  scarf.scale.set(1.02, 0.38, 0.88);
+  const scarf = mesh(capCrown(14, 7, 0.302), mat(cloth), 'headscarf wrap');
+  scarf.position.set(0, 0.268, -0.027);
+  scarf.scale.set(0.358, 1, 0.36);
   addHead(root, scarf);
 
-  const band = mesh(new CylinderGeometry(0.285, 0.292, 0.04, 16), mat(trim), 'headscarf band');
-  band.position.set(0, 0.155, 0.01);
-  band.scale.set(1, 0.45, 0.85);
+  const band = mesh(new CylinderGeometry(0.36, 0.365, 0.044, 16), mat(trim), 'headscarf band');
+  band.position.set(0, 0.216, -0.027);
   addHead(root, band);
 
   const knot = mesh(new SphereGeometry(0.06, 7, 5), mat(cloth), 'headscarf knot');
-  knot.position.set(-0.22, 0.14, -0.11);
+  knot.position.set(-0.32, 0.202, -0.135);
   knot.scale.set(1, 0.78, 0.65);
   addHead(root, knot);
 
   const tail = mesh(new BoxGeometry(0.08, 0.2, 0.02), mat(cloth), 'headscarf tail');
-  tail.position.set(-0.29, 0.035, -0.16);
+  tail.position.set(-0.357, 0.115, -0.16);
   tail.rotation.z = -0.3;
   addHead(root, tail);
 }
 
 function addFlatCap(root: Group, wool: ColorHex): void {
-  const crown = mesh(new SphereGeometry(0.29, 14, 6), mat(wool), 'flat cap crown');
-  crown.position.set(0, 0.205, 0.0);
-  crown.scale.set(1.26, 0.2, 0.9);
+  const crown = mesh(capCrown(14, 6, 0.218), mat(wool), 'flat cap crown');
+  crown.position.set(0, 0.31, -0.012);
+  crown.scale.set(0.362, 1, 0.366);
+  crown.rotation.x = 0.1;
   addHead(root, crown);
 
   const button = mesh(new SphereGeometry(0.026, 6, 4), mat(0x3e2f1f), 'flat cap button');
-  button.position.set(0, 0.26, 0.02);
+  button.position.set(0, 0.527, 0.01);
   button.scale.set(1, 0.3, 1);
   addHead(root, button);
 
-  const bill = mesh(new BoxGeometry(0.24, 0.02, 0.12), mat(wool), 'flat cap bill');
-  bill.position.set(0, 0.19, 0.22);
-  bill.rotation.x = -0.08;
+  const bill = mesh(new CylinderGeometry(0.19, 0.19, 0.023, 12), mat(wool), 'flat cap bill');
+  bill.position.set(0, 0.245, 0.265);
+  bill.scale.z = 0.69;
+  bill.rotation.x = 0.12;
   addHead(root, bill);
 }
 
@@ -1248,13 +1273,26 @@ function addSatchel(root: Group, color: ColorHex, side: -1 | 1): void {
   addRoot(root, bag, 'Hips');
 }
 
+/** Bow the leather around the waist and taper the bib towards the straps. */
+function apronPanel(width: number, height: number, taper: number): BoxGeometry {
+  const g = new BoxGeometry(width, height, 0.022, 4);
+  const p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i) * (1 - taper * (p.getY(i) / height + 0.5));
+    p.setX(i, x);
+    p.setZ(i, p.getZ(i) - x * x * 1.65);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
 function addApron(root: Group, leather: ColorHex, straps: ColorHex): void {
-  const bib = mesh(new BoxGeometry(0.24, 0.28, 0.025), mat(leather), 'merchant apron bib');
-  bib.position.set(0, 0.64, 0.115);
+  const bib = mesh(apronPanel(0.305, 0.265, 0.38), mat(leather), 'merchant apron bib');
+  bib.position.set(0, 0.643, 0.137);
   addRoot(root, bib, 'Torso');
 
-  const skirt = mesh(new BoxGeometry(0.3, 0.34, 0.026), mat(leather), 'merchant apron skirt');
-  skirt.position.set(0, 0.4, 0.105);
+  const skirt = mesh(apronPanel(0.35, 0.34, 0.1), mat(leather), 'merchant apron skirt');
+  skirt.position.set(0, 0.4, 0.153);
   addRoot(root, skirt, 'Hips');
 
   for (const side of [-1, 1] as const) {
@@ -1750,29 +1788,42 @@ function addNavalCoat(
 }
 
 function addAstronomerRobe(root: Group, cloth: ColorHex, trim: ColorHex): void {
-  const robe = mesh(new CylinderGeometry(0.2, 0.29, 0.62, 16), mat(cloth), 'astronomer long robe');
-  robe.position.set(0, 0.31, 0.0);
-  robe.scale.set(1, 1, 0.78);
+  // Both rigs carry the hips and heels behind the root. Centre the hem on them.
+  const waist = 0.24;
+  const hemRadius = 0.335;
+  const back = -0.085;
+  const folds = new CylinderGeometry(waist, hemRadius, 0.62, 16);
+  const p = folds.getAttribute('position');
+  const dye = new Color(cloth);
+  const colors = new BufferAttribute(new Float32Array(p.count * 3), 3);
+  for (let i = 0; i < p.count; i++) {
+    const angle = Math.atan2(p.getX(i), p.getZ(i));
+    const shade = 1 - 0.36 * Math.sin(4 * angle) ** 2;
+    colors.setXYZ(i, dye.r * shade, dye.g * shade, dye.b * shade);
+  }
+  folds.setAttribute('color', colors);
+  const robe = mesh(folds, mat(cloth), 'astronomer long robe');
+  robe.position.set(0, 0.31, back);
   addRoot(root, robe, 'Hips');
 
-  const mantle = mesh(new CylinderGeometry(0.25, 0.22, 0.16, 16), mat(cloth), 'astronomer shoulder mantle');
-  mantle.position.set(0, 0.66, 0.015);
-  mantle.scale.set(1.06, 1, 0.72);
+  const mantle = mesh(new CylinderGeometry(0.163, 0.26, 0.195, 16), mat(cloth), 'astronomer shoulder mantle');
+  mantle.position.set(0, 0.699, -0.061);
+  mantle.scale.set(1.06, 1, 1.01);
   addRoot(root, mantle, 'Torso');
 
-  const hem = mesh(new TorusGeometry(0.29, 0.012, 5, 24), mat(trim), 'robe gold hem');
-  hem.position.set(0, 0.01, 0);
+  const hem = mesh(new TorusGeometry(hemRadius, 0.012, 5, 24), mat(trim), 'robe gold hem');
+  hem.position.set(0, 0.01, back);
   hem.rotation.x = Math.PI / 2;
-  hem.scale.set(1, 0.78, 1);
   addRoot(root, hem, 'Hips');
 
-  const collar = mesh(new BoxGeometry(0.28, 0.08, 0.028), mat(trim), 'robe brass collar');
-  collar.position.set(0, 0.75, 0.12);
+  const collar = mesh(new CylinderGeometry(0.156, 0.183, 0.052, 16), mat(trim), 'robe brass collar');
+  collar.position.set(0, 0.79, 0.015);
+  collar.scale.z = 0.76;
   addRoot(root, collar, 'Torso');
 
-  const star = mesh(new SphereGeometry(0.02, 5, 4), mat(trim), 'robe star clasp');
-  star.position.set(0, 0.68, 0.14);
-  star.scale.set(1, 0.55, 0.35);
+  const star = mesh(new SphereGeometry(0.032, 6, 4), mat(trim), 'robe star clasp');
+  star.position.set(0, 0.731, 0.157);
+  star.scale.set(1, 1.12, 0.4);
   addRoot(root, star, 'Torso');
 
   for (const [x, y] of [
@@ -1781,8 +1832,9 @@ function addAstronomerRobe(root: Group, cloth: ColorHex, trim: ColorHex): void {
     [-0.04, 0.25],
   ] as const) {
     const embroidered = mesh(new SphereGeometry(0.018, 5, 4), mat(trim), 'robe gold star');
-    embroidered.position.set(x, y, 0.225);
-    embroidered.scale.set(1, 0.55, 0.25);
+    const radius = hemRadius - ((hemRadius - waist) * y) / 0.62;
+    embroidered.position.set(x, y, back + Math.sqrt(radius * radius - x * x) - 0.003);
+    embroidered.scale.set(1, 0.8, 0.42);
     addRoot(root, embroidered, 'Hips');
   }
 }
@@ -2053,11 +2105,15 @@ function accessoryGeometry(part: Mesh, toAnchor: Matrix4): BufferGeometry {
   g.setIndex(index);
   g.applyMatrix4(matrix);
   const color = (part.material as MeshStandardMaterial).color;
+  const paint = source.getAttribute('color');
+  const normals = source.getAttribute('normal');
   const colors = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    colors[i * 3] = color.r;
-    colors[i * 3 + 1] = color.g;
-    colors[i * 3 + 2] = color.b;
+    // Bake a soft underside shadow into the colours the merged mesh already stores.
+    const shade = 1 + 0.24 * Math.min(0, normals?.getY(i) ?? 0);
+    colors[i * 3] = (paint?.getX(i) ?? color.r) * shade;
+    colors[i * 3 + 1] = (paint?.getY(i) ?? color.g) * shade;
+    colors[i * 3 + 2] = (paint?.getZ(i) ?? color.b) * shade;
   }
   g.setAttribute('color', new BufferAttribute(colors, 3));
   return g;

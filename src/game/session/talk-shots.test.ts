@@ -34,6 +34,17 @@ describe('the camera shots of a conversation', () => {
     expect(shot.y).toBeCloseTo(2.1, 6);
   });
 
+  it('moves closer for a solo speaker unless both near positions are blocked', () => {
+    const player = { x: 0, y: 0, z: 3 };
+    const speaker = npc(0, 0, { spec: { closeTalk: true } });
+    const wide = createTalkShots(open, player).npcShot(npc(0, 0));
+    const near = createTalkShots(open, player).npcShot(speaker);
+    expect(Math.hypot(near.x, near.z)).toBeLessThan(Math.hypot(wide.x, wide.z));
+    expect(offSight(near, speaker, player)).toBeGreaterThan(0.55);
+    const blocked = { ...open, sightBlockedAt: (x: number) => Math.abs(x) >= Math.abs(near.x) - 0.1 };
+    expect(createTalkShots(blocked, player).npcShot(speaker)).toEqual(wide);
+  });
+
   it('takes the other shoulder when a wall is on the first side', () => {
     const player = { x: 0, y: 0, z: -3 };
     const first = createTalkShots(open, player).npcShot(npc(0, 0));

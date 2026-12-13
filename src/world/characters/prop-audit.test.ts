@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { Mesh, Vector3 } from 'three/webgpu';
+import { Frustum, Matrix4, Mesh, PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { BODY_CONFIG } from './index';
 import {
@@ -61,6 +61,26 @@ const NPCS = Object.keys(BODY_CONFIG).filter((b) => b !== 'man' && b !== 'woman'
 const mode = (name: string) => AUDIT_MODES.find((m) => m.name === name)!;
 
 describe('held-prop audit', () => {
+  it.each(['dockhand_b', 'pol'] as const)('keeps %s’s headwear in view with the moving body', async (id) => {
+    const npc = buildAuditNpc(await source(BODY_CONFIG[id].source), id);
+    const hat = npc.group.getObjectByName('npc accessories');
+    if (!(hat instanceof Mesh)) throw new Error(`Missing headwear for ${id}`);
+    const camera = new PerspectiveCamera(55, 16 / 9, 0.1, 100);
+    camera.position.set(0, 1.46, 2.5);
+    camera.lookAt(0, 1.08, 0);
+    camera.updateMatrixWorld();
+    const view = new Frustum().setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    );
+    for (const x of [0, 12, 0]) {
+      npc.group.position.x = x;
+      npc.update(1 / 60);
+      npc.group.updateMatrixWorld(true);
+      expect(hat.intersectsFrustum(view)).toBe(x === 0);
+    }
+    npc.dispose();
+  });
+
   it('measures depth inside the skinned body, and nothing outside it', async () => {
     const npc = buildAuditNpc(await source('anne_npc'), 'rhea');
     npc.update(1 / 60);

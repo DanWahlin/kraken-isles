@@ -46,6 +46,8 @@ export interface NpcSpec {
   };
   /** Camera eye lift for generic talk framing. */
   talkEyeLift?: number;
+  /** Frame a solo speaker more closely, leaving room below the hands for tall captions. */
+  closeTalk?: boolean;
   /** How close you need to be to talk (default 2.6 m); wider for someone up on a stage. */
   talkRadius?: number;
 }
@@ -74,17 +76,19 @@ export const COVE_NPCS: NpcSpec[] = withCourseVoices([
     // At the foot of her door stairs (they run 2.25 m out from the wall; the anchor's 0.9 out).
     out: 1.9,
     clip: 'idle',
+    closeTalk: true,
     talkShot: {
-      // Keep the door-stair view, but leave room behind the captain's shoulder.
-      shotLocal: [4.5, 2.4, 4.8],
-      targetLocal: [0, 1.52, 0.02],
-      faceLocal: [4.5, 4.8],
+      // Look past the captain's hat and keep the chest beside Nell, not behind her.
+      shotLocal: [2.47, 1.73, 3.65],
+      targetLocal: [0, 1.21, 0],
+      faceLocal: [2.47, 3.65],
       standLocal: [3.2, 2.2],
     },
   },
   {
     id: 'merchant',
     name: 'Ezra Quill',
+    closeTalk: true,
     // At his chart table on the quay by the pier foot, facing the way you come from Nell.
     anchor: 'chartTable',
     clip: 'idle',
@@ -92,6 +96,7 @@ export const COVE_NPCS: NpcSpec[] = withCourseVoices([
   {
     id: 'dockhand_b',
     name: 'Bo Marlin',
+    closeTalk: true,
     // In front of his gear rack, beside Ezra at the pier foot.
     anchor: 'boRack',
     clip: 'idle',

@@ -369,6 +369,10 @@ export class CharacterFace {
   }
 
   private updateDarts(dt: number): void {
+    if (this.body === 'juno' && this.speaking) {
+      this.dartX = this.dartY = 0;
+      return;
+    }
     this.dartAt -= dt;
     if (this.dartAt > 0) return;
     this.dartAt = 0.45 + Math.random() * 1.6;

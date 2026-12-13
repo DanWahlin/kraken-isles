@@ -112,6 +112,22 @@ describe('planAccents', () => {
 });
 
 describe('GesturePlanner', () => {
+  it('keeps measured gestures smaller without moving the stroke to a different word', () => {
+    const text = 'The journeyman is ready.';
+    const spoken = words(text);
+    const open = new GesturePlanner('right', true, 'open', seeded(2));
+    const measured = new GesturePlanner('right', true, 'measured', seeded(2));
+    for (const planner of [open, measured]) {
+      planner.start();
+      planner.plan(spoken, text, 2);
+    }
+    const at = planAccents(spoken, text, 2, 'open')[0]!.t;
+    const full = busy(open.update(at));
+    const small = busy(measured.update(at));
+    expect(small).toBeGreaterThan(0);
+    expect(small).toBeLessThan(full);
+  });
+
   it('stays still until started and after stopping', () => {
     const p = new GesturePlanner('either', true, 'open', seeded(1));
     let moved = 0;

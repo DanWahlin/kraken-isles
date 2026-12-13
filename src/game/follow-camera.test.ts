@@ -1,4 +1,4 @@
-import { PerspectiveCamera } from 'three/webgpu';
+import { PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import type { HeightField } from '../world/contracts';
 import { CollisionWorld, type WalkSurface } from './collision';
@@ -12,6 +12,23 @@ function run(cam: FollowCamera, three: PerspectiveCamera, seconds: number, look 
 }
 
 describe('FollowCamera.frame', () => {
+  it('keeps a speaker above tall captions when the screen rotates during a conversation', () => {
+    const cam = new FollowCamera();
+    const three = new PerspectiveCamera(55, 16 / 9);
+    cam.cut({ x: 0, y: 1.8, z: 4, tx: 0, ty: 1.2, tz: 0, portraitTy: 0.68 });
+    const hand = new Vector3(0, 0.55, 0);
+    const height = (aspect: number) => {
+      three.aspect = aspect;
+      three.updateProjectionMatrix();
+      run(cam, three, 0.1);
+      three.updateMatrixWorld();
+      return hand.clone().project(three).y;
+    };
+    const wide = height(16 / 9);
+    expect(height(390 / 844)).toBeGreaterThan(wide + 0.2);
+    expect(height(16 / 9)).toBeCloseTo(wide);
+  });
+
   it('eases into a held shot, ignores look input, and hands back to the follow camera', () => {
     const cam = new FollowCamera();
     const three = new PerspectiveCamera();

@@ -93,6 +93,8 @@ export interface CameraShot {
   tx: number;
   ty: number;
   tz: number;
+  /** Lower aim on narrow screens to put the subject above the captions. */
+  portraitTy?: number;
 }
 
 /** Seconds to ease into a held shot and back out to the follow camera. */
@@ -351,6 +353,8 @@ export class FollowCamera {
     this.shotMix = Math.min(1, Math.max(0, this.shotMix + (this.shot ? dt : -dt) / SHOT_EASE));
     if (this.shotMix > 0 && this.held) {
       let h = this.held;
+      let ty = h.ty;
+      if (h.portraitTy !== undefined) ty += (h.portraitTy - ty) * (1 - smoothstep(0.55, 1, cam.aspect));
       if (this.switchMix < 1) {
         this.switchMix = Math.min(1, this.switchMix + dt / SHOT_EASE);
         const k = this.switchMix * this.switchMix * (3 - 2 * this.switchMix);
@@ -360,7 +364,7 @@ export class FollowCamera {
         s.y = f.y + (h.y - f.y) * k;
         s.z = f.z + (h.z - f.z) * k;
         s.tx = f.tx + (h.tx - f.tx) * k;
-        s.ty = f.ty + (h.ty - f.ty) * k;
+        ty = f.ty + (ty - f.ty) * k;
         s.tz = f.tz + (h.tz - f.tz) * k;
         h = s;
       }
@@ -369,7 +373,7 @@ export class FollowCamera {
       y += (h.y - y) * e;
       z += (h.z - z) * e;
       lx += (h.tx - lx) * e;
-      ly += (h.ty - ly) * e;
+      ly += (ty - ly) * e;
       lz += (h.tz - lz) * e;
     } else if (!this.shot) {
       this.held = null;
