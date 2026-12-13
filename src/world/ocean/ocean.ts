@@ -254,12 +254,15 @@ export function createOcean({
     const uv2 = pr.div(3.3).add(drift.mul(0.011));
     const r1 = texture(ripple, uv1);
     const r2 = texture(ripple, uv2);
+    // The spindrift sample also carries broad slopes that survive the flyover's mip levels.
+    const windPatch = texture(ripple, p.div(96).add(drift.mul(0.0015)));
     const s1 = r1.xy.mul(2).sub(1);
     const s2raw = r2.xy.mul(2).sub(1);
     const s2 = vec2(s2raw.x.mul(ca).add(s2raw.y.mul(sa)), s2raw.x.mul(sa).negate().add(s2raw.y.mul(ca)));
     const windK = clamp(world.windSpeed.div(6.5), 0.3, 2.0);
     const nearRipple = float(1).add(float(0.24).mul(float(1).sub(smoothstep(8, 58, dist))));
-    const rippleFootprint = max(fwidth(uv1).length(), fwidth(uv2).length());
+    const broadFootprint = fwidth(uv1).length();
+    const rippleFootprint = max(broadFootprint, fwidth(uv2).length());
     const rippleFilter = smoothstep(0.018, 0.07, rippleFootprint);
     const rippleDistanceFilter = smoothstep(110, 240, dist);
     const rippleCull = max(rippleFilter.mul(0.92), rippleDistanceFilter);
@@ -267,7 +270,17 @@ export function createOcean({
       .mul(exp(dist.negate().div(700)))
       .mul(smoothstep(6.0, 1.2, vSpan).mul(0.35).add(0.65))
       .mul(nearRipple);
-    const rip = s1.mul(0.17).add(s2.mul(0.1)).mul(ripK).mul(float(1).sub(rippleCull));
+    let rip = s1.mul(0.17).add(s2.mul(0.1)).mul(ripK).mul(float(1).sub(rippleCull));
+    if (useTerrainDepth) {
+      // The small tile fades before the larger one. Keep the larger ripples while they
+      // still resolve, then let the broad wind slopes break up the harbour reflections.
+      const approach = smoothstep(5, 12, cameraPosition.y)
+        .mul(smoothstep(22, 60, dist))
+        .mul(float(1).sub(smoothstep(170, 330, dist)));
+      const broad = s1.mul(0.17).mul(float(1).sub(smoothstep(0.04, 0.16, broadFootprint)));
+      const chop = windPatch.xy.mul(2).sub(1).mul(0.34);
+      rip = rip.add(broad.add(chop).mul(approach).mul(rippleCull).mul(ripK));
+    }
     const N = normalize(
       vec3(sx.mul(vFade).add(rip.x).negate(), float(1).sub(sy.mul(vFade)), sz.mul(vFade).add(rip.y).negate()),
     );
@@ -426,7 +439,7 @@ export function createOcean({
     const streakFilter = float(1).sub(smoothstep(0.012, 0.05, fwidth(streakUv2).length()));
     const lineA = smoothstep(0.075, 0.0, texture(ripple, streakUv).w.sub(0.5).abs());
     const lineB = smoothstep(0.055, 0.0, texture(ripple, streakUv2).w.sub(0.5).abs()).mul(0.7);
-    const patches = smoothstep(0.38, 0.72, texture(ripple, p.div(96).add(drift.mul(0.0015))).w);
+    const patches = smoothstep(0.38, 0.72, windPatch.w);
     const streak = max(lineA, lineB)
       .mul(patches)
       .mul(smoothstep(0.12, 0.5, pattern))
