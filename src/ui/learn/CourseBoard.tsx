@@ -6,6 +6,8 @@ import { courseBoard } from '../../learn/course-board';
 import type { ChapterId } from '../../learn/course/chapters';
 import type { LearnStore } from '../../learn/store';
 import { isTyping } from '../typing';
+import { COURSE } from '../../course/catalog';
+import { IslandSeal } from '../components/IslandSeal';
 import './course-board.css';
 
 const NEW_TAB = 'opens the course on GitHub in a new tab';
@@ -97,6 +99,7 @@ export function CourseBoardPanel({
   }, [store]);
 
   if (!board) return null;
+  const port = COURSE.islands.find((entry) => entry.chapter === chapter);
   const done = new Set(covered);
   const ticked = board.topics.filter((t) => done.has(t.anchor)).length;
   return (
@@ -111,7 +114,14 @@ export function CourseBoardPanel({
       >
         <div className="ci-cb-paper" aria-hidden />
         <div className="ci-cb-body">
-          <p className="ci-cb-kicker">{boardText(COURSE_BOARDS_DATA.header.kicker, board)}</p>
+          <p className="ci-cb-kicker">
+            {boardText(COURSE_BOARDS_DATA.header.kicker, board)}
+            {port?.seal && store.progress.has('seals', port.seal) && (
+              <span className="ci-cb-honour">
+                <IslandSeal island={port.island} size={24} /> {port.seal} · {store.progress.shipName}
+              </span>
+            )}
+          </p>
           <h2 id="ci-cb-title">{board.title}</h2>
           <p id="ci-cb-intro" className="ci-cb-intro">
             Pick a topic to read it in the course. Each one opens the course on GitHub in a new tab, so your

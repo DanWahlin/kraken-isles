@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { coveTravelPoints } from './chart';
+import { buildChart, coveTravelPoints } from './chart';
+
+describe('the saved voyage on the title chart', () => {
+  it('keeps the earned landmark when the captain is back at an earlier port', () => {
+    const chart = buildChart({}, null, 'meridian', [
+      'Seal of Anchorage',
+      'Seal of Meridian',
+      'Seal of Thousand-Bough',
+    ]);
+    expect(chart.islands.filter((i) => i.status === 'current').map((i) => i.id)).toEqual(['meridian']);
+    expect(chart.islands.find((i) => i.id === 'thousand-bough')).toMatchObject({
+      seal: 'Seal of Thousand-Bough',
+      status: 'visited',
+    });
+  });
+});
 
 describe('Anchorage chart travel points', () => {
   it('uses the landmark and quest giver names for Nell’s marker', () => {

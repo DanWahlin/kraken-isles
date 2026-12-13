@@ -6,11 +6,13 @@
  */
 
 export interface BadgeIsland {
+  island: string;
   label: string;
   seal: string;
 }
 
 export interface BadgeInput {
+  sails: string | null;
   kind: 'seal' | 'course';
   /** For a Seal card: the seal it celebrates. */
   seal?: string;
@@ -28,12 +30,13 @@ export interface BadgeInput {
 }
 
 export interface BadgeData {
+  sails: string | null;
   kind: 'seal' | 'course';
   heading: string;
   who: string;
   what: string;
   /** Each charted island's line and whether its Seal is held. */
-  seals: readonly { label: string; seal: string; held: boolean }[];
+  seals: readonly (BadgeIsland & { held: boolean })[];
   courseTitle: string;
   courseUrl: string;
   date: string;
@@ -50,7 +53,7 @@ export function courseComplete(islands: readonly BadgeIsland[], earned: readonly
 
 export function badgeData(b: BadgeInput): BadgeData {
   const who = b.captain ? `Captain ${b.captain} of ${b.ship}` : `The captain of ${b.ship}`;
-  const seals = b.islands.map((i) => ({ label: i.label, seal: i.seal, held: b.earned.includes(i.seal) }));
+  const seals = b.islands.map((i) => ({ ...i, held: b.earned.includes(i.seal) }));
   const d = b.date;
   const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const island = b.islands.find((i) => i.seal === b.seal);
@@ -61,6 +64,7 @@ export function badgeData(b: BadgeInput): BadgeData {
   const heading = b.kind === 'course' ? 'Voyage complete' : (b.seal ?? 'Seal earned');
   const list = b.kind === 'course' ? `: ${seals.map((s) => s.seal).join(', ')}` : '';
   return {
+    sails: b.sails,
     kind: b.kind,
     heading,
     who,

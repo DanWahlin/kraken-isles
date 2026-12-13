@@ -784,7 +784,8 @@
         "cue": "tw-seal"
       },
       {
-        "cue": "tw-ending"
+        "cue": "tw-ending",
+        "certificateAfter": true
       },
       {
         "cue": "celebrate"

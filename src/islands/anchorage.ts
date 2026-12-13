@@ -53,6 +53,7 @@ export const ANCHORAGE_ARRIVAL: IslandArrival = {
 export const ANCHORAGE: IslandEntry = {
   id: 'anchorage',
   name: 'Anchorage Cay',
+  sealPath: 'M7 35h26M11 35l4-21h10l4 21M13 26l14-5M14 14h12V8H14zM12 8l8-5 8 5M9 11l-6 2M31 11l6 2',
   flag: 'anchorage',
   berthLabel: 'Anchorage pier',
   dockLabel: 'Dock at the pier',

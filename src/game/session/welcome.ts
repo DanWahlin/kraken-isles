@@ -16,8 +16,10 @@ import type { Wingman } from './wingman';
 
 /** How long Wingman's framed welcome holds before moving can cut it short. */
 const INTRO_HOLD_MS = 1600;
+const HOMECOMING_SECONDS = 6;
 
 export interface WelcomeHost {
+  homecoming(): string | null;
   status: SessionStatus;
   hud: Hud;
   input: Input;
@@ -50,6 +52,7 @@ export function createWelcome(host: WelcomeHost) {
   const flightView = wing.view;
   /** Seconds until the welcome plays (-1: not waiting; an arrival flight holds it, then plays it itself). */
   let hintTimer = host.quiet ? -1 : 2.2;
+  let returnIn = 0;
   /** Ends Wingman's framed welcome early when the player moves (null when it isn't running). */
   let introCut: (() => void) | null = null;
   // A fresh voyage (Nell not met yet) gets Wingman's welcome and the first step; later sessions a
@@ -194,6 +197,21 @@ export function createWelcome(host: WelcomeHost) {
 
   /** Each frame while you play: the opening welcome's wait, a learning pause's quiet moment, a cut. */
   function update(dt: number, stirring: boolean, arriving: boolean): void {
+    if (
+      returnIn > 0 &&
+      (returnIn -= dt) <= 0 &&
+      status.mode === 'walk' &&
+      !arriving &&
+      !dialogue.active &&
+      !status.scripting &&
+      !status.overlayModal
+    ) {
+      const message = host.homecoming();
+      if (message) {
+        hud.toast(message, HOMECOMING_SECONDS, 'homecoming');
+        learningIdle = -HOMECOMING_SECONDS;
+      }
+    }
     if (hintTimer > 0 && (hintTimer -= dt) <= 0 && !dialogue.active) void welcome();
     // A learning pause waits for a quiet moment ashore (no talk, script, welcome or battle).
     if (
@@ -230,6 +248,11 @@ export function createWelcome(host: WelcomeHost) {
     /** Something else has the screen first (an arrival flight): the opening welcome doesn't play on its own. */
     hold(): void {
       hintTimer = -1;
+      returnIn = 0;
+    },
+    /** After the docking or chart fade. Never take the controls on a return visit. */
+    returned(afterFade = 0.8): void {
+      returnIn = afterFade;
     },
     /** The welcome plays after this many seconds. */
     soon(seconds: number): void {

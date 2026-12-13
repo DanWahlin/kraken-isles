@@ -8,6 +8,7 @@ import { chartedIslands, type LearnState, type LearnStore } from '../../learn/st
 import { CheckButton } from './LearningCards';
 import { CourseLink } from './CourseMarkdown';
 import { Rich } from './Rich';
+import { IslandSeal } from '../components/IslandSeal';
 
 /**
  * The Logbook's learning views: the Course map (each chapter's learning objectives with what the
@@ -209,7 +210,7 @@ export function CourseMapView({ store, state }: { store: LearnStore; state: Lear
             {isl.seal && (
               <p className="ci-lj-sealrow">
                 <span className={sealed ? 'held' : ''}>
-                  <b aria-hidden>{sealed ? '⚓' : '○'}</b> {isl.seal}
+                  {sealed ? <IslandSeal island={isl.island} size={24} /> : <b aria-hidden>○</b>} {isl.seal}
                   {sealed ? '' : ': not yet'}
                 </span>
                 {sealed && (

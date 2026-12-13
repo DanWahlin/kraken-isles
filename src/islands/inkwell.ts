@@ -35,6 +35,8 @@ const board = toWorld(COURSE_BOARD_UV.u, COURSE_BOARD_UV.v);
 export const INKWELL_ISLAND: IslandEntry = {
   id: 'inkwell',
   name: 'Inkwell Bluffs',
+  sealPath:
+    'M20 2l4 13 14 5-14 4-4 14-4-14-14-4 14-5ZM20 2v36M2 20h36M13 9a13 13 0 0 0-4 4m18-4a13 13 0 0 1 4 4M9 27a13 13 0 0 0 4 4m14 0a13 13 0 0 0 4-4',
   flag: 'inkwell',
   berthLabel: 'Inkwell Bluffs',
   dockLabel: "Dock at Inkwell's quay",

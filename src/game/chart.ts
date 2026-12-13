@@ -132,13 +132,16 @@ export function buildChart(
   anchors: Record<string, { x: number; z: number; heading: number }>,
   player: { x: number; z: number; heading: number; onShip: boolean } | null,
   here: string = 'anchorage',
+  savedSeals?: readonly string[],
 ): ChartData {
   const { coast, reef } = coveCoast();
   const points = coveTravelPoints(anchors).map(({ id, label, kind, x, y }) => ({ id, label, kind, x, y }));
   // The island you're on is current; the others you can reach are charted.
   const open = new Set<string>(ISLAND_IDS.filter(islandOpen));
   const islands = ARCHIPELAGO.map((i) =>
-    open.has(i.id) ? { ...i, status: i.id === here ? ('current' as const) : ('visited' as const) } : i,
+    open.has(i.id) || (savedSeals && (i.id === here || (i.seal && savedSeals.includes(i.seal))))
+      ? { ...i, status: i.id === here ? ('current' as const) : ('visited' as const) }
+      : i,
   );
   let p: ChartData['player'] = null;
   // The island detail is Anchorage's chart, so only mark the player there.

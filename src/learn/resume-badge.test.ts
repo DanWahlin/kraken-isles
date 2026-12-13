@@ -53,10 +53,11 @@ describe('where you left off', () => {
 
 describe('the Seal card and the certificate', () => {
   const islands = [
-    { label: '00 · One', seal: 'Seal of One' },
-    { label: '01 · Two', seal: 'Seal of Two' },
+    { island: 'one', label: '00 · One', seal: 'Seal of One' },
+    { island: 'two', label: '01 · Two', seal: 'Seal of Two' },
   ];
   const base = {
+    sails: null,
     captain: 'Robin',
     ship: 'The Gull',
     courseTitle: 'A Course',

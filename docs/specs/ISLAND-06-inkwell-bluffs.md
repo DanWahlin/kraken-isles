@@ -184,7 +184,8 @@ every flight, and a balustrade on every rim the route passes within 4 m of.
 **Story conditions** (`STORY_CONDITIONS.inkwell`): `firstVisit`, `boardBorrowed`, `slateShared`,
 `chartInked`, `sealed`. After a reload the world shows them from the save: the card hangs on **Ready**
 in the loggia, the slate's ticks stand, the rail's five posts are green with their slates on the
-rack, the Seal's banners and kites are up.
+rack, the Seal's banners and kites are up. Between the captain’s move and the runner’s return,
+the card stays on **Plan**. The returned card shows the issue number from `signs.returnedIssue`.
 
 **Cast:** Juno and Wingman (as always), Lyra and two players, Thea, Nikos, Calla, Petra, Doran, Iris,
 Kosta (the stall), eight islanders (a washerwoman, a fisher, two kite flyers, a surveyor with a

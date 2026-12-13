@@ -452,6 +452,24 @@ function loggia(b: Buckets, out: IwOut): void {
       { lines: ['colReady'], w: 1.5, h: 0.3, fill: '#86664a', colors: SIGN_CREAM },
       0.1,
     ),
+    // The returned plan keeps its issue number when the captain comes back to the Loggia.
+    signAt(
+      face,
+      y + g.y + 0.36,
+      g.v + g.w / 3,
+      1,
+      0,
+      {
+        lines: ['returnedIssue'],
+        w: 1.3,
+        h: 0.34,
+        fill: '#efbe51',
+        colors: ['#232438'],
+        size: 0.17,
+        show: 'returned',
+      },
+      0.15,
+    ),
     // The guild's pennant beside the board: it unrolls once a card has come back on Ready.
     signAt(
       face,
@@ -487,18 +505,20 @@ function loggia(b: Buckets, out: IwOut): void {
   );
   ubox(b, 'wood', face + 0.02, y + g.y + g.h / 2 + 0.34, g.v, 0.04, 0.56, 4.8, IW_PAINT.cobalt);
   // The guild's cards waiting in the first column (the story's own card is the world's mesh).
-  for (let k = 0; k < 4; k++)
+  for (let k = 0; k < 4; k++) {
+    if (k === g.issueRow) continue;
     ubox(
       b,
       'cloth',
       face + 0.085,
-      y + g.y + 0.5 - k * 0.44,
+      y + g.y + g.rowY(k),
       g.v - g.w / 3 + (k % 2 ? 0.08 : -0.06),
       0.02,
       0.34,
       1.3,
       k % 2 ? IW_PAINT.cream : IW_PAINT.whitewash,
     );
+  }
   // The roll on the north wall: a board of brass tags under its heading.
   const roll = CIRCUIT_SPOTS.board.roll!;
   ubox(b, 'wood', roll.look.u, y + 1.5, W.north - 0.05, 2.2, 1.5, 0.08, IW_PAINT.darkTimber);

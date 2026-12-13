@@ -27,6 +27,7 @@ import { createGuildcrestWaterMesh } from './water-mesh';
  * `GUILDCREST_PLANT_LOOK`).
  */
 export interface GuildcrestWorld {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   /** Colliders, camera boxes, ship obstacles, walk decks and perches (for the wiring). */
   works: GcOut;
@@ -137,6 +138,7 @@ export async function createGuildcrestWorldAsync(
     works: out,
     anchors: GUILDCREST_ANCHORS,
     circuit: works.circuit,
+    stampBoard: works.stampBoard,
     shipObstacles: () => out.shipObstacles,
     birds: [
       { center: new Vector3(loch.x, 0, loch.z), radius: 160, seed: 0x6c0b1, perches: [] },

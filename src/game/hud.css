@@ -528,6 +528,24 @@ body.ci-battle .hud-prompt {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+.hud-toast.homecoming {
+  overflow-wrap: anywhere;
+  border-radius: 1rem;
+  background: rgba(10, 22, 32, 0.85);
+}
+@media (max-width: 1220px) {
+  .hud .hud-toast.homecoming,
+  .hud:has(.hud-compass.show.has-second) .hud-toast.homecoming {
+    top: auto;
+    bottom: 16vh;
+    box-sizing: border-box;
+    width: min(28rem, 90vw);
+    max-width: none;
+  }
+  .hud:has(.hud-prompt.show, .hud-subtitle.show) .hud-toast.homecoming {
+    visibility: hidden;
+  }
+}
 
 .hud-term {
   position: absolute;
@@ -814,9 +832,10 @@ body.ci-battle .hud-prompt {
 }
 .hud-ending-title {
   position: absolute;
-  top: 6%;
+  top: 4%;
   left: 50%;
   transform: translateX(-50%);
+  white-space: nowrap;
   font-family: var(--ci-display, Fraunces, Georgia, 'Times New Roman', serif);
   font-style: italic;
   font-size: clamp(1.4rem, 3vw, 2.4rem);
@@ -825,8 +844,12 @@ body.ci-battle .hud-prompt {
   text-shadow: 0 1px 10px rgba(255, 190, 110, 0.35);
 }
 .hud-ending-chart {
-  width: min(92vw, 150vh);
-  max-height: 78vh;
+  /* Keep the southernmost island above Juno's captions, including large subtitles. */
+  position: absolute;
+  top: 12%;
+  left: 2%;
+  width: 96%;
+  height: 61%;
   overflow: visible;
 }
 .hud-ending-leg {
@@ -847,9 +870,17 @@ body.ci-battle .hud-prompt {
     fill 1400ms ease,
     stroke 1400ms ease;
 }
-.hud-ending-isle .tower {
-  fill: #2c3d57;
-  transition: fill 900ms ease;
+.hud-ending-isle .engraving {
+  fill: none;
+  stroke: #647895;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 900ms ease;
+}
+.hud-ending-chart .ship-name {
+  font: italic 22px var(--ci-display, Georgia, serif);
+  fill: #ffdf9c;
 }
 .hud-ending-isle .lamp {
   fill: #2c3d57;
@@ -884,8 +915,8 @@ body.ci-battle .hud-prompt {
   fill: #3a4460;
   stroke: rgba(255, 214, 150, 0.5);
 }
-.hud-ending-isle.lit .tower {
-  fill: #f1e3c8;
+.hud-ending-isle.lit .engraving {
+  stroke: #ffdf92;
 }
 .hud-ending-isle.lit .lamp {
   fill: #fff6d8;
@@ -922,6 +953,7 @@ body.ci-battle .hud-prompt {
   top: max(16px, env(safe-area-inset-top));
   pointer-events: auto;
   padding: 8px 16px;
+  min-height: 44px;
   border: 1px solid rgba(251, 233, 214, 0.4);
   border-radius: 999px;
   background: rgba(10, 18, 36, 0.6);
@@ -929,9 +961,31 @@ body.ci-battle .hud-prompt {
   font: inherit;
   cursor: pointer;
 }
+@media (max-width: 560px) {
+  .hud-ending-title {
+    top: 11%;
+  }
+  .hud-ending-chart {
+    top: 16%;
+    height: 50%;
+  }
+  .hud-ending-chart .name {
+    font-size: 23px;
+    letter-spacing: 0;
+  }
+  .hud-ending-chart .ship-name {
+    font-size: 30px;
+  }
+}
 .hud-ending-skip:hover,
 .hud-ending-skip:focus-visible {
   background: rgba(251, 233, 214, 0.16);
+}
+.hud-ending.reduced,
+.hud-ending.reduced .hud-ending-leg,
+.hud-ending.reduced .hud-ending-isle * {
+  transition-duration: 1ms;
+  animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .hud-ending,

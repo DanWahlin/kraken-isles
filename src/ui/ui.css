@@ -1609,6 +1609,14 @@
   color: #fff4d8;
   font: 800 0.95rem/1 var(--ci-ui);
 }
+.ci-island-card .num svg {
+  width: 78%;
+  height: 78%;
+}
+.ci-island-card .ci-earned-seal {
+  color: #285746;
+  font: 700 0.94rem/1.25 var(--ci-ui);
+}
 
 .ci-island-card.current .num {
   background: #b88422;

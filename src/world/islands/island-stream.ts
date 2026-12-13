@@ -40,6 +40,8 @@ export interface ResidentIsland {
  * (Port Meridian's town, Thousand-Bough's tree village), which its content (game side) builds on.
  */
 export interface IslandStream<W = unknown> extends ResidentIsland {
+  /** Stamps the resident notice board, if this course has one here. */
+  readonly stampBoard?: (crest: string) => void;
   /** The far shape, drawn until the island is near. */
   readonly silhouette: Group;
   /** Resolves once the silhouette's mesh is built (a few grid rows a breath). */

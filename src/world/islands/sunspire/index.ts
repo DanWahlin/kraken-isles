@@ -40,6 +40,7 @@ import { createSunspireWaterMesh } from './water-mesh';
  * beam; the Sunspire's mirror flashes.
  */
 export interface SunspireWorld {
+  readonly stampBoard?: (crest: string) => void;
   group: Group;
   /** Colliders, camera boxes, ship obstacles, walk decks and perches (for the wiring). */
   works: SsOut;
@@ -329,6 +330,7 @@ export async function createSunspireWorldAsync(
     works: out,
     anchors: SUNSPIRE_ANCHORS,
     circuit: works.circuit,
+    stampBoard: works.stampBoard,
     shipObstacles: () => out.shipObstacles,
     birds: [
       { center: new Vector3(cove.x, 0, cove.z), radius: 170, seed: 0x5a0b1, perches: [] },

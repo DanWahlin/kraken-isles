@@ -500,8 +500,9 @@ export class Hud {
     return new Promise((resolve) => window.setTimeout(resolve, ms));
   }
 
-  toast(message: string, seconds = 3): void {
+  toast(message: string, seconds = 3, kind?: 'homecoming'): void {
     clearTimeout(this.toastTimer);
+    this.toastEl.classList.toggle('homecoming', kind === 'homecoming');
     this.toastEl.textContent = message;
     this.toastEl.classList.add('show');
     this.toastTimer = window.setTimeout(() => this.toastEl.classList.remove('show'), seconds * 1000);

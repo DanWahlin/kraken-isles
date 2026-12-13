@@ -74,6 +74,7 @@ export function createMeridianStream(ctx: IslandStreamCreateContext): MeridianSt
       const town = await createMeridianTownAsync({ tier, heightField, kit }, breathe);
       return {
         town,
+        stampBoard: town.stampBoard,
         group: town.group,
         rockCameraBlockers: step.value,
         shipObstacles: () => [...town.shipObstacles, ...meridianRockShipObstacles(heightField)],

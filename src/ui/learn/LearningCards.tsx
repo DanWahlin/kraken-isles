@@ -1,5 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { COURSE } from '../../course/catalog';
+import { islandEntry, isIslandId } from '../../islands/registry';
+import { sailPalette } from '../../world/ship/sail-palettes';
 import { courseUrl } from '../../learn/content/index';
 import { LEARNING } from '../../learn/learning';
 import { quizOptions } from '../../learn/option-order';
@@ -326,6 +328,18 @@ export function ReflectionCard({ store, state }: { store: LearnStore; state: Lea
 const W = 1200;
 const H = 630;
 
+function engraving(ctx: CanvasRenderingContext2D, island: string, x: number, y: number, size: number) {
+  if (!isIslandId(island)) return;
+  ctx.save();
+  ctx.translate(x - size / 2, y - size / 2);
+  ctx.scale(size / 40, size / 40);
+  ctx.strokeStyle = '#ffda85';
+  ctx.lineWidth = 2.6;
+  ctx.lineJoin = ctx.lineCap = 'round';
+  ctx.stroke(new Path2D(islandEntry(island).sealPath));
+  ctx.restore();
+}
+
 /** Draws the card (no network: system fonts, shapes, the course's words). */
 export function drawBadge(ctx: CanvasRenderingContext2D, b: BadgeData): void {
   const g = ctx.createLinearGradient(0, 0, W, H);
@@ -342,6 +356,17 @@ export function drawBadge(ctx: CanvasRenderingContext2D, b: BadgeData): void {
   // The medal.
   const mx = 190;
   const my = 250;
+  const palette = sailPalette(b.sails);
+  ctx.fillStyle = `#${palette.cloth.toString(16).padStart(6, '0')}`;
+  ctx.beginPath();
+  ctx.moveTo(mx - 54, my);
+  ctx.lineTo(mx + 54, my);
+  ctx.lineTo(mx + 54, my + 201);
+  ctx.lineTo(mx, my + 164);
+  ctx.lineTo(mx - 54, my + 201);
+  ctx.fill();
+  ctx.fillStyle = `#${palette.stripe.toString(16).padStart(6, '0')}`;
+  for (const x of [mx - 46, mx + 34]) ctx.fillRect(x, my, 12, 186);
   ctx.fillStyle = '#d9b271';
   ctx.beginPath();
   for (let i = 0; i < 24; i++) {
@@ -355,11 +380,21 @@ export function drawBadge(ctx: CanvasRenderingContext2D, b: BadgeData): void {
   ctx.beginPath();
   ctx.arc(mx, my, 74, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#f1d49b';
-  ctx.font = '700 86px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('⚓', mx, my + 4);
+  const port = b.kind === 'seal' && b.seals.find((s) => s.seal === b.heading);
+  if (port) engraving(ctx, port.island, mx, my, 112);
+  else {
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.lineWidth = 7;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.strokeStyle = '#ffda85';
+    ctx.stroke(
+      new Path2D(
+        'M-11 -38a11 11 0 1 0 22 0 11 11 0 1 0-22 0M0 -27V47M-25 -16H25M-46 9Q-36 40 0 47Q36 40 46 9M-50 25L-46 9L-30 18M50 25L46 9L30 18',
+      ),
+    );
+    ctx.restore();
+  }
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   const x = 340;
@@ -381,14 +416,20 @@ export function drawBadge(ctx: CanvasRenderingContext2D, b: BadgeData): void {
   ctx.font = '700 22px system-ui, sans-serif';
   ctx.fillStyle = '#e8c88a';
   ctx.fillText('KRAKEN ISLES', x, 120);
-  let y = wrap(b.heading, 190, '600 56px Georgia, serif', '#fff6de', W - x - 80, 62);
-  y = wrap(`${b.who} ${b.what}.`, y + 8, '400 28px system-ui, sans-serif', '#fbefd6', W - x - 80, 38);
-  y += 6;
-  ctx.font = '600 22px system-ui, sans-serif';
+  let y = wrap(b.heading, 183, '600 48px Georgia, serif', '#fff6de', W - x - 80, 54);
+  y = wrap(`${b.who} ${b.what}.`, y, '400 25px system-ui, sans-serif', '#fbefd6', W - x - 80, 31);
+  y += 10;
+  ctx.font = '600 20px system-ui, sans-serif';
+  const spacing = Math.min(32, (H - 100 - y) / Math.max(1, b.seals.length - 1));
   for (const s of b.seals) {
-    ctx.fillStyle = s.held ? '#3fd0c9' : 'rgba(251, 239, 214, 0.45)';
-    ctx.fillText(`${s.held ? '✓' : '○'}  ${s.label} · ${s.seal}`, x, y);
-    y += 34;
+    if (s.held) engraving(ctx, s.island, x + 12, y - 7, 24);
+    else {
+      ctx.fillStyle = 'rgba(251, 239, 214, 0.45)';
+      ctx.fillText('○', x + 6, y);
+    }
+    ctx.fillStyle = s.held ? '#a1eadc' : 'rgba(251, 239, 214, 0.55)';
+    ctx.fillText(`${s.label} · ${s.seal}`, x + 36, y, W - x - 110);
+    y += spacing;
   }
   ctx.font = '500 20px system-ui, sans-serif';
   ctx.fillStyle = 'rgba(251, 239, 214, 0.75)';

@@ -60,6 +60,7 @@ export const KEELHAVEN_ARRIVAL: IslandArrival = {
 export const KEELHAVEN_ISLAND: IslandEntry = {
   id: 'keelhaven',
   name: 'Keelhaven',
+  sealPath: 'M5 6v26h6V6zM29 6v26h6V6zM11 10l9 4 9-4M11 18l9 4 9-4M11 26l9 4 9-4M20 14v16M14 36h12',
   flag: 'keelhaven',
   berthLabel: 'Keelhaven',
   dockLabel: 'Dock at the Old Town quay',

@@ -160,7 +160,16 @@ export function createIslandCircuits<
     const sp = set.spots[kind][place]!;
     const p = set.toWorld(sp.u, sp.v);
     const y = host.world.groundAt(p.x, p.z, sp.y + 1.5);
-    s = { x: p.x, y, z: p.z, lamp: sp.lamp, shot: set.shot?.(kind, place) ?? shoulderShot(kind, sp, y) };
+    s = {
+      x: p.x,
+      y,
+      z: p.z,
+      lamp: sp.lamp,
+      // A station can open after a resize. Only its camera depends on the current view.
+      get shot() {
+        return set.shot?.(kind, place) ?? shoulderShot(kind, sp, y);
+      },
+    };
     spotCache.set(key, s);
     return s;
   }

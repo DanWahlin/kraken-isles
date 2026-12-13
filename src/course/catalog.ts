@@ -27,6 +27,8 @@ export interface CourseIslandMeta {
   /** The course's estimated minutes. */
   minutes: number;
   seal?: string;
+  /** The change the captain can see on returning with this Seal. */
+  homecoming?: string;
   topics: readonly string[];
   /** The arrival card's lines over the island's name. */
   arrival?: { eyebrow: string; line: string };

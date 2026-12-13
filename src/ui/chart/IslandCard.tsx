@@ -1,6 +1,8 @@
 import type { ChartIsland } from '../bridge';
 import { chapterParts } from './archipelago';
 import { statusLabel } from './ArchipelagoMap';
+import { courseIsland } from '../../course/catalog';
+import { IslandSeal } from '../components/IslandSeal';
 
 /** The chart's side card for one island: what the chapter teaches and whether you can go there. */
 export function IslandCard({
@@ -23,11 +25,12 @@ export function IslandCard({
   const before = index > 0 ? islands[index - 1]! : null;
   const prev = before ? chapterParts(before.chapter).num : null;
   const prevSealed = !!before?.seal && seals.includes(before.seal);
+  const earned = island.seal && seals.includes(island.seal);
   return (
     <aside className={`ci-island-card ${island.status}`} aria-live="polite">
       <header>
         <span className="num" aria-hidden="true">
-          {num}
+          {earned ? <IslandSeal island={island.id} size={30} /> : num}
         </span>
         <div>
           <p className="eyebrow">
@@ -38,7 +41,8 @@ export function IslandCard({
       </header>
       <p className="topic">{title}</p>
       <span className={`status ${island.status}`}>{statusLabel(island.status)}</span>
-      <p className="blurb">{island.blurb}</p>
+      {earned && <strong className="ci-earned-seal">{island.seal} earned</strong>}
+      <p className="blurb">{(earned && courseIsland(island.id)?.homecoming) || island.blurb}</p>
       <h4>What you’ll learn</h4>
       <ul>
         {island.topics.map((t) => (
