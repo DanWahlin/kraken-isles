@@ -162,7 +162,7 @@ export const BODY_CONFIG: Record<CharacterBody, BodyConfig> = {
     height: 1.74,
     tint: 0xffffff,
     hand: 'right',
-    gestures: 'commander',
+    gestures: 'skipper',
   },
   oren: {
     source: 'henry_npc',
@@ -244,7 +244,15 @@ export const BODY_CONFIG: Record<CharacterBody, BodyConfig> = {
     hand: 'right',
     gestures: 'commander',
   },
-  fen: { source: 'henry_npc', scale: 0.96, radius: 0.32, height: 1.7, tint: 0xffffff, hand: 'left' },
+  fen: {
+    source: 'henry_npc',
+    scale: 0.96,
+    radius: 0.32,
+    height: 1.7,
+    tint: 0xffffff,
+    hand: 'left',
+    gestures: 'commander',
+  },
   ines: { source: 'anne_npc', scale: 0.96, radius: 0.3, height: 1.66, tint: 0xffffff, hand: 'right' },
   rook: { source: 'henry_npc', scale: 1, radius: 0.33, height: 1.76, tint: 0xffffff, hand: 'right' },
   pip: {
@@ -274,7 +282,16 @@ export const BODY_CONFIG: Record<CharacterBody, BodyConfig> = {
   // Keelhaven's cast (docs/specs/ISLAND-03-keelhaven.md §4.3) and islanders.
   hester: { source: 'anne_npc', scale: 1.02, radius: 0.33, height: 1.74, tint: 0xffffff, hand: 'right' },
   dory: { source: 'anne_npc', scale: 0.93, radius: 0.3, height: 1.6, tint: 0xffffff, hand: 'right' },
-  cass: { source: 'anne_npc', scale: 0.98, radius: 0.32, height: 1.7, tint: 0xffffff, hand: 'right' },
+  cass: {
+    source: 'anne_npc',
+    scale: 0.98,
+    radius: 0.32,
+    height: 1.7,
+    tint: 0xffffff,
+    hand: 'right',
+    reads: true,
+    gestures: 'clerk',
+  },
   barty: {
     source: 'henry_npc',
     scale: 0.95,

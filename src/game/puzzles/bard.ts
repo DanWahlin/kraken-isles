@@ -22,7 +22,12 @@ const STRUM_SPREAD = 6;
  * itself is Lyra's script in the course pack; this plays her strums, announces the quest
  * `puzzleQuest('bard')` names when it reaches its `start` step, and gives Wingman something to say.
  */
-export function createBard(host: PuzzleHost, site: BardSite, talking: () => boolean): Puzzle {
+export function createBard(
+  host: PuzzleHost,
+  site: BardSite,
+  talking: () => boolean,
+  strum?: () => void,
+): Puzzle {
   const quest = puzzleQuest('bard');
   const S = puzzleSteps('bard');
   const step = () => host.quests()[quest];
@@ -55,6 +60,7 @@ export function createBard(host: PuzzleHost, site: BardSite, talking: () => bool
       strumIn = STRUM_MIN + Math.random() * STRUM_SPREAD;
       if (!near(EARSHOT) || talking()) return;
       strums++;
+      strum?.();
       host.audio?.sfx.oneShot('lute_strum', { x: site.seat.x, y: site.seat.y + 0.8, z: site.seat.z }, 0.7);
     },
     debug: {

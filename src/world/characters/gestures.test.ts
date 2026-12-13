@@ -84,6 +84,17 @@ describe('authored gestures', () => {
 });
 
 describe('planAccents', () => {
+  it('distinguishes a sailing order from a ledger check without changing the word timing', () => {
+    const line = 'The heading looks clear.';
+    const w = words(line);
+    const order = planAccents(w, line, 2, 'skipper')[0]!;
+    const check = planAccents(w, line, 2, 'clerk')[0]!;
+    expect(order.kind).toBe('point');
+    expect(check.kind).toBe('raise');
+    expect(order.t).toBe(check.t);
+    expect(planAccents(w, 'The heading looks clear?', 2, 'skipper')[0]!.kind).toBe('offer');
+  });
+
   it('lands strokes on stressed words, spaced out, never the same twice running', () => {
     const w = words(
       'Select the gear at the bottom of the sidebar, and there they all are. I keep a record of every one.',

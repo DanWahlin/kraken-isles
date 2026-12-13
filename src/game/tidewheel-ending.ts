@@ -8,6 +8,7 @@ import type { TidewheelWorld } from '../world/islands/tidewheel/index';
 import { LIGHTHOUSE, TERRACE, toWorld } from '../world/islands/tidewheel/layout';
 import type { CameraShot } from './follow-camera';
 import type { IslandContentHost } from './island-code';
+import type { Npc } from './npcs';
 import type { ScriptStep } from './script';
 
 /**
@@ -58,6 +59,7 @@ export function createLongLight(
   host: IslandContentHost,
   o: {
     world(): TidewheelWorld | null;
+    mate(): Npc | undefined;
     /** A script of the island's by name (`ending.open`, `ending.light.<island>`, …). */
     script(name: string): readonly ScriptStep[];
     wait(ms: number): Promise<unknown>;
@@ -74,9 +76,11 @@ export function createLongLight(
   const lines = (name: string) =>
     o.script(name).flatMap((s) => ('say' in s && typeof s.say === 'string' ? [s.say] : []));
   /** Says a script's lines (nothing once skipped). */
-  const say = async (name: string) => {
-    for (const id of lines(name)) {
+  const say = async (name: string, beforeLast?: () => void) => {
+    const ids = lines(name);
+    for (const [i, id] of ids.entries()) {
       if (skipped || host.disposed()) return;
+      if (i === ids.length - 1) beforeLast?.();
       await host.say([id]);
     }
   };
@@ -319,8 +323,31 @@ export function createLongLight(
           ty: LIGHTHOUSE.lamp - 4,
           tz: lamp.z,
         });
-        await say('ending.last');
-        await pause(1200);
+        // Keep the tower for the lesson, then let the first mate say goodbye in person.
+        const mate = o.mate();
+        const priorTarget = mate?.faceTarget;
+        try {
+          await say('ending.last', () => {
+            if (!mate) return;
+            const eye = toWorld(TERRACE.u - 7.2, TERRACE.v + 5.7);
+            mate.faceTarget = eye;
+            mate.character.setSpotlight(true);
+            host.cut({
+              ...eye,
+              y: mate.y + 1.52,
+              tx: mate.x,
+              ty: mate.y + 1.1,
+              portraitTy: mate.y + 0.81,
+              tz: mate.z,
+            });
+          });
+          await pause(1200);
+        } finally {
+          if (mate) {
+            mate.faceTarget = priorTarget ?? null;
+            mate.character.setSpotlight(false);
+          }
+        }
       }
     } catch (err) {
       // A fault in the farewell must not prevent the certificate or the rest of the Seal's script.

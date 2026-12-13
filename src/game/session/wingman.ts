@@ -1,6 +1,8 @@
 import { Vector3, type Camera, type Object3D } from 'three/webgpu';
 import type { Character } from '../../world/characters';
 import { ParrotFlight, type FlightView } from '../../world/characters/parrot-flight';
+import { world } from '../../engine/uniforms';
+import type { Interactable } from '../interaction';
 
 /** What Wingman flies by: the captain and the camera, and where he's wanted. */
 export interface WingmanView {
@@ -18,6 +20,7 @@ export type Wingman = ReturnType<typeof createWingman>;
 
 export function createWingman(hero: Character, scene: Object3D, camera: Camera) {
   const flight = ParrotFlight.attach(hero.group, scene);
+  let noticed: string | undefined;
   const view: WingmanView = {
     captain: new Vector3(),
     height: hero.capsule.height,
@@ -39,8 +42,20 @@ export function createWingman(hero: Character, scene: Object3D, camera: Camera) 
       look();
       flight.takeOff(view as FlightView);
     },
-    update(dt: number): void {
-      if (!flight || flight.phase === 'perched') return;
+    update(dt: number, focus?: Interactable | null): void {
+      if (!flight) return;
+      if (flight.phase === 'perched') {
+        let side = 0;
+        if (focus && focus.id !== noticed) {
+          const { position, rotation } = hero.group;
+          side =
+            (focus.x - position.x) * Math.cos(rotation.y) - (focus.z - position.z) * Math.sin(rotation.y);
+          if (side === 0) side = 1;
+        }
+        noticed = focus?.id;
+        flight.updatePerch(dt, world.reducedMotion.value > 0.5, side);
+        return;
+      }
       look();
       flight.update(dt, view);
     },

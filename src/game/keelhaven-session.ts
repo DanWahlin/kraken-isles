@@ -149,6 +149,7 @@ export function createKeelhavenContent(host: IslandContentHost): KeelhavenConten
         for (const n of bars) {
           for (let i = 0; i < n; i++) {
             if (!world) return;
+            site.npcs.find((n) => n.spec.body === 'lyra')?.character.strum();
             sfx('lute_strum', lyraAt, i === 0 ? 0.9 : 0.6);
             await wait(beat);
           }

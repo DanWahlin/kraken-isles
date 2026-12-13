@@ -238,6 +238,8 @@ export class RuntimeCharacter implements Character {
   private handPoseL: ArmPose = REST_POSE;
   private handPoseR: ArmPose = REST_POSE;
   private readonly reads: boolean;
+  private readonly lute?: Object3D;
+  private strumTime = 1;
   /** Carries something in a hand: the wave clip would swing it through the arm, so they nod hello. */
   private readonly holding: boolean;
   /** A one-shot clip (a wave hello, a nod) blended over a standing idle, then handed back. */
@@ -311,6 +313,7 @@ export class RuntimeCharacter implements Character {
     this.hips = bone(group, 'Hips');
     this.abdomen = bone(group, 'Abdomen');
     this.torso = bone(group, 'Torso');
+    if (body === 'lyra') this.lute = group.getObjectByName('lute frame');
     this.shoulderL = bone(group, 'ShoulderL');
     this.shoulderR = bone(group, 'ShoulderR');
     this.upperArmL = bone(group, 'UpperArmL');
@@ -508,7 +511,11 @@ export class RuntimeCharacter implements Character {
 
   greet(): void {
     if (this.talking || !this.npc) return;
-    this.startOverlay(this.holding ? 'nod' : 'wave', 1);
+    this.startOverlay(this.holding || this.lute ? 'nod' : 'wave', 1);
+  }
+
+  strum(): void {
+    if (this.lute) this.strumTime = 0;
   }
 
   update(dt: number): void {
@@ -533,6 +540,7 @@ export class RuntimeCharacter implements Character {
       }
       this.handPoseL = this.handPoseR = REST_POSE;
       this.applyProceduralPolish(step);
+      if (this.lute) this.playLute(this.lute, step);
       if (this.swim && this.afloat * this.stroke > 0.001) this.applyCrawl(this.afloat * this.stroke);
       else this.crawlPhase = -1;
       this.applyHands();
@@ -797,6 +805,15 @@ export class RuntimeCharacter implements Character {
     this.applyArmMask(move, npcScale, dry);
     this.applyFootPlant(move, dt);
     this.applyIdleLife(dt, move, npcScale);
+    if (this.characterBody === 'cass') {
+      // Carry the work order up at the waist, with the right hand free to count off checks.
+      this.rotateInRoot(this.lowerArmL, AXIS_X, -0.77);
+      this.torso?.rotateY(-0.09);
+    } else if (this.characterBody === 'fen' && !this.talking && !this.overlay) {
+      this.shoulderR?.rotateZ(-0.1);
+      this.lowerArmL?.rotateX(0.32);
+      this.torso?.rotateY(0.12);
+    }
     if (this.gesture?.active) this.applyGesture(this.gesture);
     else if (this.talking) this.applyTalkBeat(npcScale);
   }
@@ -888,8 +905,10 @@ export class RuntimeCharacter implements Character {
    * head-only.
    */
   private applyGesture(g: GestureFrame): void {
-    this.poseArm(1, g.left);
-    this.poseArm(-1, g.right);
+    if (!this.lute) {
+      this.poseArm(1, g.left);
+      this.poseArm(-1, g.right);
+    }
     if (g.turn) this.rotateInRoot(this.torso, AXIS_Y, g.turn);
     if (g.tilt) this.rotateInRoot(this.head, AXIS_Z, -g.tilt);
     this.nodPitch = g.nod;
@@ -897,6 +916,19 @@ export class RuntimeCharacter implements Character {
       this.rotateInRoot(this.neck, AXIS_X, g.nod * 0.35);
       this.rotateInRoot(this.head, AXIS_X, g.nod * 0.65);
     }
+  }
+
+  /** Both hands follow the torso-mounted lute, even on the hammock. */
+  private playLute(frame: Object3D, dt: number): void {
+    this.strumTime += dt;
+    const t = this.strumTime;
+    const stroke =
+      world.reducedMotion.value > 0.5 ? 0 : smoothstep(0, 0.095, t) * (1 - smoothstep(0.11, 0.31, t));
+    frame.updateWorldMatrix(true, false);
+    this.reachArm(1, GRIP_TARGET.set(0.468, -0.092, -0.012), FRET_POLE, frame);
+    this.reachArm(-1, GRIP_TARGET.set(-0.157, 0.123 - stroke * 0.118, 0.108), PICK_POLE, frame);
+    this.handPoseL = LUTE_GRIP;
+    this.handPoseR = LUTE_PICK;
   }
 
   private poseArm(side: Side, pose: ArmPose): void {
@@ -912,17 +944,20 @@ export class RuntimeCharacter implements Character {
 
   /**
    * Two-bone reach: bends the elbow to span the distance, swings the arm so the wrist lands on
-   * `target` (the character's own frame, metres from the feet), then rolls the elbow toward the pole
+   * `target` (in `frame`, or metres from the feet), then rolls the elbow toward the pole
    * (`pole` in the same frame, else down, out and back).
    */
-  private reachArm(side: Side, target: Vector3, pole?: Vector3): void {
+  private reachArm(side: Side, target: Vector3, pole?: Vector3, frame?: Object3D): void {
     const upper = side === 1 ? this.upperArmL : this.upperArmR;
     const lower = side === 1 ? this.lowerArmL : this.lowerArmR;
     const wrist = side === 1 ? this.wristL : this.wristR;
     if (!upper || !lower || !wrist) return;
     this.group.getWorldQuaternion(ROOT_Q);
-    this.group.getWorldPosition(IK_T);
-    IK_T.add(IK_U.copy(target).applyQuaternion(ROOT_Q));
+    if (frame) IK_T.copy(target).applyMatrix4(frame.matrixWorld);
+    else {
+      this.group.getWorldPosition(IK_T);
+      IK_T.add(IK_U.copy(target).applyQuaternion(ROOT_Q));
+    }
     const s = upper.getWorldPosition(IK_S);
     const e = lower.getWorldPosition(IK_E);
     const h = wrist.getWorldPosition(IK_H);
@@ -1256,6 +1291,24 @@ const DELTA_Q = new Quaternion();
 const LOCAL_Q = new Quaternion();
 const WORLD_AXIS = new Vector3();
 const GRIP_TARGET = new Vector3();
+const FRET_POLE = new Vector3(1, -0.547, 0.094);
+const PICK_POLE = new Vector3(-1, -0.126, 0.262);
+const LUTE_GRIP: ArmPose = {
+  ...newPose(),
+  curl: 1.466,
+  index: 0.251,
+  thumb: 0.308,
+  wrist: 0.516,
+  twist: 0.919,
+};
+const LUTE_PICK: ArmPose = {
+  ...newPose(),
+  curl: 0.892,
+  index: 0.267,
+  thumb: -0.122,
+  wrist: 1.188,
+  twist: 0.72,
+};
 const IK_S = new Vector3();
 const IK_E = new Vector3();
 const IK_H = new Vector3();

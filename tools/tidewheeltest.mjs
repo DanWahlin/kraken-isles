@@ -53,7 +53,7 @@ const P = await islandPlay({
   seated: ['tw_player_a', 'tw_player_b'],
   // Dot stands on the booth's boards, which the walk surface under her doesn't count.
   onBoards: { dot: 0.22 },
-  cast: 18,
+  cast: 19,
 });
 const { fail, isle, shot, learnState, talk, drive, after } = P;
 

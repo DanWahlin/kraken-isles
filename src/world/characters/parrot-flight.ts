@@ -13,9 +13,10 @@ import {
 } from 'three/webgpu';
 import { unreflected } from '../reflection';
 import { WING_PALETTES } from './parrot';
+import { ParrotPerch } from './parrot-perch';
 
 /**
- * Wingman's flight. The shoulder parrot is a static baked mesh, so for a flight the perched one
+ * Wingman's flight. When he leaves the shoulder the perched bird
  * hides and a flyer takes its exact place: the same geometry and material (+0 programs) plus two
  * spread wings built here, which flap about the shoulders. It lifts off, hovers in front of and
  * above the captain facing the camera while he talks, then glides back and lands on the shoulder.
@@ -195,6 +196,7 @@ export class ParrotFlight {
   private readonly perchScale = new Vector3();
   private readonly target = new Vector3();
   private readonly flyQ = new Quaternion();
+  private readonly perch: ParrotPerch;
 
   /** Finds the hero's shoulder parrot; null for characters without one. */
   static attach(hero: Object3D, scene: Object3D): ParrotFlight | null {
@@ -207,6 +209,7 @@ export class ParrotFlight {
     private readonly perched: Mesh,
     scene: Object3D,
   ) {
+    this.perch = new ParrotPerch(perched);
     const geometry = perched.geometry as BufferGeometry;
     const frame = bodyFrame(geometry);
     const material = perched.material as Material;
@@ -245,9 +248,16 @@ export class ParrotFlight {
     return this.state;
   }
 
+  updatePerch(dt: number, reduced: boolean, notice: number): void {
+    if (this.state !== 'perched') return;
+    if (notice && !reduced) this.perch.notice(notice);
+    this.perch.update(dt, reduced);
+  }
+
   /** Lifts off the shoulder (no-op unless perched). */
   takeOff(view: FlightView): void {
     if (this.state !== 'perched') return;
+    this.perch.reset();
     this.readPerch();
     // He hovers on the side his shoulder's on, as the camera sees it.
     this.side = perchSide(view, this.perchPos);
@@ -288,6 +298,7 @@ export class ParrotFlight {
 
   /** Back on the shoulder at once (boarding, travel, teardown). */
   landNow(): void {
+    if (this.state === 'perched') this.perch.reset();
     this.state = 'perched';
     this.root.visible = false;
     this.perched.visible = true;
@@ -388,6 +399,7 @@ export class ParrotFlight {
 
   dispose(): void {
     this.landNow();
+    this.perch.dispose();
     unreflected.delete(this.root);
     this.root.removeFromParent();
     for (const w of this.wings) w.geometry.dispose();

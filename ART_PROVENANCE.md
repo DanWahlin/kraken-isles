@@ -72,6 +72,11 @@ under the Azure terms, with the AI-voice disclosure shown in the game.
 
 ## Runtime character artwork
 
+2026-12-13 · GitHub Copilot (GPT-6.3 Astra). Brief: give Wingman small reactions on the shoulder
+and let Lyra hold and play her lute. `src/world/characters/parrot-perch.ts` animates the existing
+kit bird. `npc-accessories.ts` builds the instrument and costume from geometry and vertex colours.
+No external artwork, new recordings or texture files.
+
 2026-12-12 · GitHub Copilot (GPT-6.3 Astra). Brief: make the cast easier to recognize at walking
 distance without replacing the rigs. Procedural headwear, aprons, robes and colour changes for
 the captains and Wingman in `src/world/characters/`. These use the existing Quaternius Pirate Kit

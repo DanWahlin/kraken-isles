@@ -65,6 +65,7 @@ export interface BottleSpot {
 /** What an island's set pieces work with. */
 export interface PieceTools<W> {
   host: IslandContentHost;
+  readonly npcs: readonly Npc[];
   /** The streamed world (null until it's there, and once it's gone). */
   world(): W | null;
   /** The set pieces' card: it has the keys while it's up. */
@@ -171,6 +172,7 @@ export async function playBandSong<W>(t: PieceTools<W>, song: BandSong): Promise
   const file = puzzleContent<RoundsFile>(song.puzzle);
   const T = (k: string) => textOf(file, k);
   const strum = async (volume: number, gapMs: number, reducedGapMs = 260) => {
+    t.npcs.find((n) => n.spec.body === 'lyra')?.character.strum();
     host.audio?.sfx.oneShot('lute_strum', song.at, volume);
     await wait(host.reducedMotion() ? reducedGapMs : gapMs);
   };
@@ -240,6 +242,9 @@ export function createFrameIslandContent<W extends ContentWorld>(
   const cue = (name: string, run: () => Promise<void>) => void host.cues.set(`${plan.prefix}-${name}`, run);
   const pieces = plan.pieces({
     host,
+    get npcs() {
+      return site.npcs;
+    },
     world: () => world,
     ask,
     card,

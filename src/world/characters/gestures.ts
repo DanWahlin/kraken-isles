@@ -15,8 +15,9 @@ export type GestureHand = 'left' | 'right' | 'either';
 /**
  * How a teacher talks with their hands: `ledger` keeps one hand on what they carry, `open` uses both
  * hands, `commander` sets a fist on the hip, `measured` uses small beats and offers.
+ * A skipper points on an order; a clerk raises a finger on the first check.
  */
-export type GestureStyle = 'ledger' | 'open' | 'commander' | 'measured';
+export type GestureStyle = 'ledger' | 'open' | 'commander' | 'measured' | 'skipper' | 'clerk';
 
 /** +1 is the character's left arm, -1 the right. */
 export type Side = 1 | -1;
@@ -138,6 +139,8 @@ const STYLE_KINDS: Record<GestureStyle, readonly Exclude<GestureKind, 'nod'>[]> 
   open: ['spread', 'offer', 'point', 'beat'],
   commander: ['point', 'beat', 'offer', 'raise'],
   measured: ['beat', 'offer'],
+  skipper: ['point', 'raise', 'beat', 'offer'],
+  clerk: ['raise', 'beat', 'offer'],
 };
 
 export interface SpokenWord {
@@ -201,10 +204,12 @@ export function planAccents(
   let last: GestureKind | null = null;
   return picked.map((p, n) => {
     let kind: GestureKind;
-    if (DEICTIC.has(p.bare) && kinds.includes('point')) kind = 'point';
+    if (style === 'skipper' && n === 0 && !question) kind = 'point';
+    else if (DEICTIC.has(p.bare) && kinds.includes('point')) kind = 'point';
     else if (COUNTING.has(p.bare) && kinds.includes('raise')) kind = 'raise';
     else if (question && n === picked.length - 1) kind = 'offer';
     else if (exclaim && n === 0) kind = kinds.includes('spread') ? 'spread' : 'offer';
+    else if (style === 'clerk' && n === 0) kind = 'raise';
     else kind = n % 2 === 0 ? 'beat' : 'offer';
     if (kind === last)
       kind = (['beat', 'offer', 'point'] as const).find((k) => k !== last && kinds.includes(k))!;

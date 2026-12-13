@@ -100,6 +100,8 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       addSpyglass(root, 1);
       break;
     case 'lyra':
+      addSash(root, 0xdb9637, 1);
+      addHeadscarf(root, 0x86355f, 0xe2a943);
       addLute(root);
       break;
     case 'tobias':
@@ -1484,34 +1486,34 @@ function addSpyglass(root: Group, side: -1 | 1): void {
 }
 
 function addLute(root: Group): void {
-  // Slung across the back, the neck up over the right shoulder.
-  const body = mesh(new CylinderGeometry(0.16, 0.2, 0.055, 14), mat(0x9a5f2e), 'lute body');
-  body.position.set(0.05, 0.58, -0.36);
+  // The merge bakes the parts into the torso. Keep their frame for the hands to follow.
+  const frame = new Object3D();
+  frame.name = 'lute frame';
+  frame.position.set(-0.065, 0.602, 0.122);
+  frame.rotation.z = 0.31;
+  frame.updateMatrix();
+  const place = (part: Mesh, x: number, y: number, z: number) => {
+    part.position.set(x, y, z);
+    part.applyMatrix4(frame.matrix);
+    addRoot(root, part, 'Torso');
+  };
+  const body = mesh(new CylinderGeometry(0.132, 0.144, 0.058, 16), mat(0x7b3821), 'lute body');
   body.rotation.x = Math.PI / 2;
-  body.scale.set(0.85, 1.1, 1);
-  addRoot(root, body, 'Torso');
-
-  const soundHole = mesh(new CylinderGeometry(0.05, 0.05, 0.061, 8), mat(0x382619), 'lute soundhole');
-  soundHole.position.set(0.05, 0.59, -0.39);
-  soundHole.rotation.x = Math.PI / 2;
-  addRoot(root, soundHole, 'Torso');
-
-  // From the body's rim up and out to the right (-x), past the shoulder, clear of the head.
-  const tilt = 0.75;
-  const up = new Vector3(-Math.sin(tilt), Math.cos(tilt), 0);
-  const neck = mesh(new BoxGeometry(0.045, 0.5, 0.035), mat(0x7a4625), 'lute neck');
-  neck.position.set(0.05, 0.58, -0.36).addScaledVector(up, 0.42);
-  neck.rotation.z = tilt;
-  addRoot(root, neck, 'Torso');
-
-  for (const x of [-0.025, 0, 0.025]) {
-    const string = mesh(new BoxGeometry(0.006, 0.46, 0.006), mat(0xe5d6a4), 'lute string');
-    string.position
-      .set(0.05 + x * Math.cos(tilt), 0.58 + x * Math.sin(tilt), -0.392)
-      .addScaledVector(up, 0.23);
-    string.rotation.z = tilt;
-    addRoot(root, string, 'Torso');
-  }
+  body.scale.x = 1.12;
+  place(body, 0, 0, 0);
+  const top = mesh(new CylinderGeometry(0.128, 0.128, 0.012, 16), mat(0xe1a44a), 'lute face');
+  top.rotation.x = Math.PI / 2;
+  top.scale.x = 1.12;
+  place(top, 0, 0, 0.03);
+  const hole = mesh(new CylinderGeometry(0.055, 0.055, 0.01, 12), mat(0x3f1c19), 'lute soundhole');
+  hole.rotation.x = Math.PI / 2;
+  place(hole, 0.035, 0, 0.036);
+  place(mesh(new BoxGeometry(0.49, 0.06, 0.049), mat(0x713720), 'lute neck'), 0.39, 0, 0.016);
+  place(mesh(new BoxGeometry(0.085, 0.095, 0.058), mat(0xb16a30), 'lute head'), 0.63, 0, 0.016);
+  place(mesh(new BoxGeometry(0.02, 0.1, 0.018), mat(0x542b20), 'lute bridge'), -0.089, 0, 0.047);
+  for (const y of [-0.02, 0, 0.02])
+    place(mesh(new BoxGeometry(0.711, 0.005, 0.005), mat(0xffe6ad), 'lute string'), 0.267, y, 0.051);
+  addRoot(root, frame, 'Torso');
 }
 
 /**

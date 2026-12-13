@@ -3,7 +3,14 @@ import type { Npc } from '../npcs';
 import { createTalkShots, localNpcPoint, localNpcShot } from './talk-shots';
 
 const npc = (x: number, z: number, o: { heading?: number; spec?: object } = {}) =>
-  ({ x, y: 0, z, heading: o.heading ?? 0, spec: { name: 'Nell', ...o.spec } }) as unknown as Npc;
+  ({
+    x,
+    y: 0,
+    z,
+    heading: o.heading ?? 0,
+    home: { heading: o.heading ?? 0 },
+    spec: { name: 'Nell', ...o.spec },
+  }) as unknown as Npc;
 /** Flat dry ground with nothing in the way. */
 const open = { waterAt: () => -5, groundAt: () => 0, sightBlockedAt: () => false };
 /** How far `p` is from the line of sight from a shot to an islander's face. */
@@ -82,6 +89,8 @@ describe('the camera shots of a conversation', () => {
     expect(shot.y).toBeCloseTo(2, 6);
     expect(shot.z).toBeCloseTo(4, 6);
     expect([shot.tx, shot.ty, shot.tz].map((v) => +v.toFixed(6))).toEqual([10, 1.5, 5]);
+    expect(localNpcShot(n, [1, 2, 3], [0, 1.5, 0])).toEqual(shot);
+    n.heading += Math.PI;
     expect(localNpcShot(n, [1, 2, 3], [0, 1.5, 0])).toEqual(shot);
   });
 

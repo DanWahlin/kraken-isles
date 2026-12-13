@@ -215,6 +215,8 @@ export interface Character {
   setSpotlight(on: boolean): void;
   /** A one-off wave hello (standing NPCs, not mid-conversation); a nod when a hand carries a prop. */
   greet(): void;
+  /** Strike the strings on the next beat, if carrying a lute. */
+  strum(): void;
   update(dt: number): void;
   /** Swimming the crawl: the hands that went into the water since last asked (bit 1 left, 2 right). */
   strokeEntries(): number;

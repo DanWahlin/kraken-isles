@@ -1,6 +1,6 @@
 import type { CollisionWorld } from '../collision';
 import type { CameraShot } from '../follow-camera';
-import type { Npc } from '../npcs';
+import { npcHeading, type Npc } from '../npcs';
 
 // Metres: keep the captain's head clear of the lens and the shoulder at the frame edge.
 const TALK_CAMERA_PULLBACK_M = 2.55;
@@ -15,10 +15,12 @@ type Point = { x: number; y: number; z: number };
 
 /** A point in an islander's own space (x to their right, z ahead of them), in the world. */
 export function localNpcPoint(n: Npc, local: readonly [x: number, z: number]): { x: number; z: number } {
-  const rightX = Math.cos(n.heading);
-  const rightZ = -Math.sin(n.heading);
-  const forwardX = Math.sin(n.heading);
-  const forwardZ = Math.cos(n.heading);
+  // Authored shots belong to the anchor. The islander may have turned to greet the player.
+  const heading = npcHeading(n.spec, n.home);
+  const rightX = Math.cos(heading);
+  const rightZ = -Math.sin(heading);
+  const forwardX = Math.sin(heading);
+  const forwardZ = Math.cos(heading);
   return {
     x: n.x + rightX * local[0] + forwardX * local[1],
     z: n.z + rightZ * local[0] + forwardZ * local[1],

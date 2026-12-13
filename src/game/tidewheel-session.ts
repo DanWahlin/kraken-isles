@@ -122,6 +122,7 @@ export function createTidewheelContent(host: IslandContentHost): TidewheelConten
       // The ending (spec §10): the Long Light, once, after the Seal.
       const longLight = createLongLight(host, {
         world: t.world,
+        mate: () => t.npcs.find((n) => n.spec.body === 'juno'),
         script: TIDEWHEEL_QUESTS.script,
         wait: t.wait,
       });

@@ -540,6 +540,7 @@ Efficiency is a **Phase 0 gate**. The spike has to hit these budgets on referenc
 - **Terrain:** chunked. Opt-in per island (issue 305): coarse levels prefiltered (the mean height over each vertex's footprint) and a chunk easing to its new level over a few frames (`morphFrames`, its vertex buffers only), so a tall wall doesn't pop. Lite and Low merge far chunks into blocks (cap per island).
 - **Characters:** skinned-mesh LODs. Test the body and merged clothes against the same character-local sphere, not the mesh's bind pose. Keep the distance cutoff for small accessories. Distant NPCs update their animation at a lower rate. Offscreen NPCs stop animating when they cannot cast a visible shadow.
 - **Conversations:** `NpcSpec.closeTalk` opts a solo speaker into closer framing with a lower aim on portrait screens. Check both shoulders before falling back to the wide shot. Seated and paired scenes keep their own framing. At night, raise the speaker's existing fill and rim, not the scene lighting.
+- **Companions:** Wingman turns toward a new interaction and flicks his tail in short bursts on the shoulder. Only the active bird's vertex buffers move, at most 30 times a second. Restore the rest pose before flight. Lyra's hands follow the lute in her merged outfit; the game's chord cues trigger the picking hand even with audio off. Reduced motion leaves the perched bird and the pick at rest.
 
 ### 12.4 Culling *(your "object culling")*
 - **Frustum culling** with correct bounds on instanced and batched chunks.

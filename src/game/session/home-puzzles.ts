@@ -83,7 +83,16 @@ export function createHomePuzzles(host: HomePuzzlesHost): Puzzle[] {
   const lyra = npcs.list.find((n) => n.spec.id === 'lyra');
   const puzzles: Puzzle[] = [
     ...(puzzleOn('palette') ? [createPaintSails(puzzleHost, sites.palette, ship)] : []),
-    ...(puzzleOn('bard') ? [createBard(puzzleHost, sites.hammock, () => lyra?.talking ?? false)] : []),
+    ...(puzzleOn('bard')
+      ? [
+          createBard(
+            puzzleHost,
+            sites.hammock,
+            () => lyra?.talking ?? false,
+            () => lyra?.character.strum(),
+          ),
+        ]
+      : []),
     ...(puzzleOn('sluice') ? [createSluice(puzzleHost, sites.mill)] : []),
     ...(puzzleOn('crane') ? [createCrane(puzzleHost, sites.crane)] : []),
     ...(gearRack ? [gearRack] : []),

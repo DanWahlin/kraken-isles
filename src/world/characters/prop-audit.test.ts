@@ -61,6 +61,27 @@ const NPCS = Object.keys(BODY_CONFIG).filter((b) => b !== 'man' && b !== 'woman'
 const mode = (name: string) => AUDIT_MODES.find((m) => m.name === name)!;
 
 describe('held-prop audit', () => {
+  it.each(['idle', 'sit'] as const)(
+    'keeps the fretting hand on the neck as Lyra strums (%s)',
+    async (clip) => {
+      const lyra = buildAuditNpc(await source('anne_npc'), 'lyra');
+      const frame = lyra.group.getObjectByName('lute frame')!;
+      const finger = (name: string) =>
+        frame.worldToLocal(lyra.group.getObjectByName(name)!.getWorldPosition(new Vector3()));
+      lyra.play(clip, 0);
+      lyra.update(1 / 60);
+      const before = finger('Index3R');
+      lyra.strum();
+      for (let i = 0; i < 6; i++) lyra.update(1 / 60);
+      const after = finger('Index3R');
+      expect(before.y).toBeGreaterThan(0);
+      expect(after.y).toBeLessThan(0);
+      expect(Math.abs(after.x)).toBeLessThan(0.09);
+      expect(finger('Middle3L').distanceTo(new Vector3(0.45, 0, 0.05))).toBeLessThan(0.07);
+      lyra.dispose();
+    },
+  );
+
   it.each(['dockhand_b', 'pol'] as const)('keeps %s’s headwear in view with the moving body', async (id) => {
     const npc = buildAuditNpc(await source(BODY_CONFIG[id].source), id);
     const hat = npc.group.getObjectByName('npc accessories');
@@ -153,6 +174,7 @@ describe('held-prop audit', () => {
         'fisherman',
         'anders',
         'fen',
+        'cass',
         'child',
       ];
       const faults: string[] = [];

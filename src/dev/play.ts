@@ -17,7 +17,7 @@ import '../ui/ui.css';
 import { compileAndStart, createDevHarness } from './harness';
 import { activateCourse } from '../course/load';
 import { COURSE } from '../course/catalog';
-import { HOME_ISLAND } from '../islands/registry';
+import { HOME_ISLAND, ISLAND_LIST } from '../islands/registry';
 import { isSeaStateId, seaState, type SeaStateId } from '../world/ocean/sea-state';
 const COURSE_ID = () => COURSE.id;
 
@@ -123,6 +123,8 @@ async function begin(unlock: boolean): Promise<void> {
   cove.setLateWarm((roots) => counted(warmLate({ engine, cove, roots, post, live })));
   for (const { setup } of s.islandSetups()) setup.reveal();
   s.onIslandSetup((id, setup) => void counted(warmIsland({ engine, cove, id, setup, post, live })));
+  // Match GameFlow: the night sky must already be resident when Juno says goodbye.
+  await cove.sky.prefetch(ISLAND_LIST.map((e) => e.sky.hours));
   await counted(warmWorld({ engine, cove, post, frame, terrains: [cove.terrain] }));
   engine.counters.hitches.length = 0;
   engine.counters.stalls.length = 0;

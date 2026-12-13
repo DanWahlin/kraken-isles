@@ -164,6 +164,7 @@ export const COVE_NPCS: NpcSpec[] = withCourseVoices([
   {
     id: 'juno',
     name: 'Juno',
+    closeTalk: true,
     anchor: 'juno',
     clip: 'idle',
     keepY: true,
@@ -175,10 +176,10 @@ export const COVE_NPCS: NpcSpec[] = withCourseVoices([
     clip: 'sit',
     keepY: true,
     talkShot: {
-      shotLocal: [4.5, 1.35, -3.0],
-      targetLocal: [0, 1.0, 0],
-      faceLocal: [0, -6],
-      standLocal: [0, -1.45],
+      shotLocal: [1.28, 1.25, 3.3],
+      targetLocal: [0, 0.65, 0],
+      faceLocal: [1.28, 3.3],
+      standLocal: [-1.18, 2.48],
     },
   },
   {
@@ -428,6 +429,6 @@ function seatedVisualDrop(spec: NpcSpec): number {
   return spec.clip === 'sit' ? SIT.drop : 0;
 }
 
-function npcHeading(spec: NpcSpec, home: VillageAnchor): number {
+export function npcHeading(spec: NpcSpec, home: VillageAnchor): number {
   return wrapAngle(home.heading + (spec.headingOffset ?? 0));
 }
