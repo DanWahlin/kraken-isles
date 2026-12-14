@@ -834,10 +834,29 @@ export function checkContent(
       });
       return seen;
     };
+    for (const id of Object.keys(l.letters ?? {}))
+      if (!meta!.islands.some((entry) => entry.island === id))
+        issue(rel, `letters.${id}`, 'not a course island');
+    const stages = new Set<string>();
+    l.commission?.stages.forEach((stage, i) => {
+      if (!ids.appTask.has(stage.task)) issue(rel, `commission.stages[${i}].task`, 'unknown app task');
+      if (stages.has(stage.task)) issue(rel, `commission.stages[${i}].task`, 'use each task once');
+      stages.add(stage.task);
+    });
     l.appTasks.forEach((t, i) => {
       const path = `appTasks[${i}]`;
       inCourse(`${path}.chapter`, t.chapter);
       source(`${path}.source`, t.chapter, t.source);
+      if (t.promptPage) {
+        const page = chapters
+          .find(([, ch]) => ch.chapter === t.chapter)?.[1]
+          .pages.find((p) => p.id === t.promptPage);
+        if (!page || page.source.anchor !== t.source.anchor)
+          issue(rel, `${path}.promptPage`, 'use a page from the same chapter and section as the task');
+      }
+      for (const command of t.commands ?? [])
+        if (command.includes('\n') || !t.steps.some((step) => step.includes('`' + command + '`')))
+          issue(rel, `${path}.commands`, 'each command must be a single inline code span in a step');
       if (t.quest) questStep(rel, `${path}.quest`, t.quest, null);
       if (t.seen && !optionIds(`${path}.seen.options`, t.seen.options).has(t.seen.answer))
         issue(rel, `${path}.seen.answer`, `"${t.seen.answer}" isn't one of its options`);

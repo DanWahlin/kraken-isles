@@ -30,14 +30,14 @@ export function inlineParts(text: string): InlinePart[] {
     .map(inlinePart);
 }
 
-const escape = (s: string) =>
+export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** The text as safe HTML (every character escaped; only `<b>`, `<i>` and `<code>` made). */
 export function inlineHtml(text: string): string {
   let out = '';
   for (const p of inlineParts(text)) {
-    const t = escape(p.text);
+    const t = escapeHtml(p.text);
     out +=
       p.kind === 'bold'
         ? `<b>${t}</b>`

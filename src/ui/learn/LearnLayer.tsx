@@ -175,6 +175,11 @@ function SealBanner({ store, banner }: { store: LearnStore; banner: NonNullable<
           {award ? <IslandSeal island={award.island} size={72} /> : '⚓'}
         </div>
         <h2 id="ci-seal-title">{banner.title}</h2>
+        {award && (
+          <p className="ci-seal-memory">
+            This mark now flies on the flag of <strong>{store.progress.shipName}</strong>.
+          </p>
+        )}
         <p>{banner.body}</p>
         <span className="ci-seal-actions">
           <button type="button" className="ci-btn primary" onClick={store.closeBanner} autoFocus>

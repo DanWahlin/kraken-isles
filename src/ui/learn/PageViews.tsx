@@ -43,6 +43,7 @@ import { CourseGlossaryEntry, CourseImg, CourseLink, FromTheCourse, useCourseIma
 import { LEARNING, questLogLine } from '../../learn/learning';
 import { AppChecklistView, CourseMapView } from './LogbookLearning';
 import { ForkContext, Rich, SetupContext, useSetupText } from './Rich';
+import { usePadFocus } from '../hooks/pad-focus';
 
 /** Chapters to look in for a course picture (the one whose folder holds it is tried first). */
 const CHAPTER_IDS = CHAPTERS.map((c) => c.chapter);
@@ -487,6 +488,16 @@ function PageLoading({ id }: { id: string }) {
 
 export function Logbook({ store, state }: { store: LearnStore; state: LearnState }) {
   const { tab, page } = state.logbook;
+  const root = useRef<HTMLElement>(null);
+  const covered = !!(
+    state.spyglass?.full ||
+    state.forkForm ||
+    state.setupForm ||
+    state.appTask ||
+    state.badge
+  );
+  const back = () => (page ? store.openLogbook(tab, null) : store.closeLogbook());
+  usePadFocus(root, back, false);
   useCourseParts();
   const allPages = [...PAGE_INDEX.values()];
   const open = page ? PAGES.get(page) : undefined;
@@ -502,13 +513,19 @@ export function Logbook({ store, state }: { store: LearnStore; state: LearnState
     if (e.repeat || state.spyglass?.full || now.forkForm || now.setupForm || now.appTask || now.badge) return;
     if (e.key === 'Escape' || e.code === 'KeyJ') {
       e.preventDefault();
-      if (open || opening) store.openLogbook(tab, null);
-      else store.closeLogbook();
+      back();
     }
   });
   return (
     <div className="ci-learn-backdrop">
-      <section className="ci-logbook" role="dialog" aria-modal="true" aria-label="Logbook">
+      <section
+        ref={covered ? null : root}
+        inert={covered}
+        className="ci-logbook"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Logbook"
+      >
         <header className="ci-logbook-head">
           <h2>Captain’s Logbook</h2>
           <span className="ci-coin big" title="Doubloons">

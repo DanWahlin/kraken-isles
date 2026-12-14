@@ -49,6 +49,8 @@ export interface MarketSave {
 /** What the player said about a real-app task (src/learn/learning.ts): done, or later. */
 export interface AppTaskRecord {
   status: 'done' | 'later';
+  /** Original course text by position. A revised instruction must be checked again. */
+  steps?: (string | null)[];
   /** When they last said so (ms since 1970). */
   at: number;
   /** GitHub's public API showed the task's evidence (an opt-in check). */
@@ -129,6 +131,8 @@ export interface ProgressData {
   labels: string[];
   /** Real-app tasks the player answered (learning.json ids). Not answered yet: not reached. */
   appTasks: Record<string, AppTaskRecord>;
+  /** Optional final exercise. Its stages never count as completed course tasks. */
+  commission: string[];
   /** Wingman's spaced recap. */
   recap: RecapSave;
   /** Chapter → the takeaway picked before its Seal (null: skipped). */
@@ -163,6 +167,7 @@ function emptyProgress(now = Date.now()): ProgressData {
     market: { jobs: {}, greeted: false },
     labels: [],
     appTasks: {},
+    commission: [],
     recap: { items: {}, last: 0, runs: 0 },
     reflections: {},
     lastLearned: null,
@@ -245,6 +250,7 @@ export function parseProgress(raw: string | null, course: string = DEFAULT_COURS
       market: parseMarket(d.market),
       labels: strings(d.labels),
       appTasks: parseAppTasks(d.appTasks),
+      commission: strings(d.commission),
       recap: parseRecap(d.recap),
       reflections: parseReflections(d.reflections),
       lastLearned: parseLastLearned(d.lastLearned),
@@ -268,6 +274,8 @@ function parseAppTasks(v: unknown): Record<string, AppTaskRecord> {
     const r = record(raw);
     if (r.status !== 'done' && r.status !== 'later') continue;
     const rec: AppTaskRecord = { status: r.status, at: time(r.at) };
+    if (Array.isArray(r.steps))
+      rec.steps = r.steps.slice(0, 4).map((s) => (typeof s === 'string' ? s : null));
     if (r.verified === true) rec.verified = true;
     if (r.seen === 'right' || r.seen === 'wrong') rec.seen = r.seen;
     out[id] = rec;

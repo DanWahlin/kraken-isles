@@ -10,6 +10,8 @@ import type { ActiveQuiz, LearnStore } from '../../learn/store';
 import type { ChoiceQuiz, MatchingQuiz, MultiQuiz, Option, OrderingQuiz } from '../../learn/types';
 import { Hotspot } from './Hotspot';
 import { Rich, useSetupText } from './Rich';
+import { guideTerm } from '../../learn/field-guide';
+import { objectivesOf, APP_TASKS } from '../../learn/learning';
 
 const TYPE_LABEL = {
   mc: 'Choose one',
@@ -51,10 +53,10 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
         e.preventDefault();
         store.closeQuiz();
       } else if (e.key === 'Enter' || e.code === 'KeyE') {
-        if (tag === 'BUTTON' && e.key === 'Enter' && !last) return; // let focused option buttons act
+        if ((tag === 'BUTTON' || tag === 'A') && e.key === 'Enter') return;
         e.preventDefault();
         primary();
-      } else if (e.code === 'KeyQ') {
+      } else if (e.code === 'KeyQ' && !last?.correct) {
         store.hint();
       } else if (!last && (quiz.type === 'mc' || quiz.type === 'scenario')) {
         const n = Number(e.key);
@@ -66,7 +68,16 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
     return () => window.removeEventListener('keydown', key);
   });
 
-  const canHint = !!quiz.hints && active.hintTier < (trial ? 2 : 3);
+  const canHint = !!quiz.hints?.[active.hintTier] && active.hintTier < (trial ? 2 : 3);
+  const term = !trial && !last && active.attempts >= 2 && !active.hint && guideTerm(quiz.prompt);
+  const priorTask =
+    last?.correct && (recap || active.attempts > 1)
+      ? objectivesOf(quiz.source.chapter)
+          .filter((o) => o.covers.quizzes?.includes(quiz.id))
+          .flatMap((o) => o.covers.appTasks ?? [])
+          .map((id) => APP_TASKS.get(id))
+          .find((t) => t && store.progress.data.appTasks[t.id]?.status === 'done')
+      : undefined;
 
   return (
     <div className="ci-quiz-backdrop">
@@ -130,12 +141,20 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
           {quiz.type === 'matching' && <MatchingBody quiz={quiz} active={active} onChange={setPending} />}
         </div>
 
-        {active.hint && !last?.correct && (
+        {(active.hint || term) && !last?.correct && (
           <p className="ci-quiz-hint" role="status">
             <span className="ci-quiz-parrot" aria-hidden>
               🦜
             </span>
-            <Rich text={active.hint} />
+            {active.hint ? (
+              <Rich text={active.hint} />
+            ) : (
+              term && (
+                <>
+                  <strong>{term.term}:</strong> <Rich text={term.definition} />
+                </>
+              )
+            )}
           </p>
         )}
 
@@ -147,12 +166,17 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
           >
             <span className="ci-quiz-verdict">
               <b aria-hidden>{last.correct ? '✓' : '✕'}</b>
-              {last.correct ? (active.attempts === 1 ? 'First try!' : 'Correct') : 'Not quite'}
+              {last.correct ? (active.attempts === 1 ? 'First try!' : 'You worked it out!') : 'Not quite'}
               {last.correct && active.earned > 0 && <em className="ci-coin">+{active.earned}</em>}
             </span>
             <p>
               <Rich text={last.feedback} />
             </p>
+            {priorTask && (
+              <p>
+                Wingman remembers your work: <Rich text={priorTask.title} />.
+              </p>
+            )}
           </div>
         )}
 

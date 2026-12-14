@@ -2,13 +2,15 @@ import type { ReactNode } from 'react';
 import { hasActiveCourse, coursePack } from '../../course/active';
 import { courseUrl } from '../../learn/content/index';
 import { chapterUrl } from '../../learn/course/chapters';
-import { LEARNING, REFLECTIONS, objectivesOf, type AppTask } from '../../learn/learning';
+import { APP_TASKS, LEARNING, REFLECTIONS, objectivesOf, type AppTask } from '../../learn/learning';
 import { chapterMastery, nextQuestFor, type MarkState, type ObjectiveProgress } from '../../learn/mastery';
 import { chartedIslands, type LearnState, type LearnStore } from '../../learn/store';
 import { CheckButton } from './LearningCards';
 import { CourseLink } from './CourseMarkdown';
 import { Rich } from './Rich';
 import { IslandSeal } from '../components/IslandSeal';
+import { fieldSteps } from '../../learn/field-guide';
+import { HandbookButton } from './HandbookButton';
 
 /**
  * The Logbook's learning views: the Course map (each chapter's learning objectives with what the
@@ -105,12 +107,17 @@ export function CourseMapView({ store, state }: { store: LearnStore; state: Lear
   const d = store.progress.data;
   const p = { quests: d.quests, quizzes: d.quizzes, appTasks: state.appTasks };
   const complete = store.courseComplete();
+  const challenge = complete && LEARNING.file.commission;
   return (
     <div className="ci-lj-map">
       <p className="ci-lj-intro">
         Each chapter’s learning objectives, and how far you’ve got with each. It’s a map, not a grade:{' '}
         <b aria-hidden>✓</b> done, <b aria-hidden>◐</b> started, <b aria-hidden>○</b> not yet.
       </p>
+      <div className="ci-lj-sealrow">
+        <HandbookButton store={store} />
+        <small>Includes your captain, ship and progress. Your repository details stay out.</small>
+      </div>
       {complete && (
         <p className="ci-lj-complete">
           <span aria-hidden>⚓</span> Every charted chapter is done.{' '}
@@ -122,6 +129,39 @@ export function CourseMapView({ store, state }: { store: LearnStore; state: Lear
             Your certificate
           </button>
         </p>
+      )}
+      {challenge && (
+        <details className="ci-commission">
+          <summary tabIndex={0}>
+            <strong>{challenge.title}</strong> · Optional assignment
+          </summary>
+          <p>{challenge.brief}</p>
+          <ol>
+            {challenge.stages.map((s) => {
+              const task = APP_TASKS.get(s.task)!;
+              const checked = state.commission.includes(s.task);
+              return (
+                <li key={s.task}>
+                  <button
+                    type="button"
+                    className="ci-lj-option"
+                    role="checkbox"
+                    aria-checked={checked}
+                    onClick={() => store.toggleStage(s.task)}
+                  >
+                    <b aria-hidden>{checked ? '✓' : '○'}</b> <Rich text={s.goal} />
+                  </button>
+                  <CourseLink source={task.source} fallback={courseUrl(task.source)} />
+                </li>
+              );
+            })}
+          </ol>
+          <p role="status">
+            {challenge.stages.every((s) => state.commission.includes(s.task))
+              ? 'Your watch is complete. Your handbook now includes the finished assignment.'
+              : 'Take this at your own pace. Your certificate is already yours.'}
+          </p>
+        </details>
       )}
       {chartedIslands().map((isl) => {
         const objectives = objectivesOf(isl.chapter);
@@ -267,12 +307,22 @@ export function AppChecklistView({ store, state }: { store: LearnStore; state: L
               {list.map((t) => {
                 const s = taskStatus(t, state);
                 const reached = s.cls !== 'unreached';
+                const steps = fieldSteps(t, state.appTasks[t.id]);
                 return (
                   <li key={t.id} className={`ci-lj-task ${s.cls}`} data-task={t.id}>
                     <span className="ci-lj-task-state">
                       <b aria-hidden>{s.sym}</b> {s.word}
                     </span>
-                    <span className="ci-lj-task-title">{t.title}</span>
+                    <span className="ci-lj-task-title">
+                      {t.title}
+                      {s.cls === 'later' && steps.count > 0 && (
+                        <small className="ci-guide-next">
+                          {steps.next < 0
+                            ? 'Ready to confirm'
+                            : `Resume at step ${steps.next + 1} of ${t.steps.length}`}
+                        </small>
+                      )}
+                    </span>
                     <span className="ci-lj-task-actions">
                       {reached && (
                         <button

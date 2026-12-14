@@ -53,7 +53,7 @@ export function usePadFocus(root: RefObject<HTMLElement | null>, back: () => voi
       raf = requestAnimationFrame(tick);
       const gp = standardPad();
       const el = root.current;
-      if (!gp || !el || !edges.look(gp)) return;
+      if (!gp || !edges.look(gp, !el) || !el) return;
       const edge = (i: number) => edges.edge(gp, i);
       if (edge(DOWN) || edge(RIGHT)) moveFocus(el, 1);
       if (edge(UP) || edge(LEFT)) moveFocus(el, -1);

@@ -11,6 +11,9 @@ import type { ResumeSummary } from '../../learn/resume';
 import { usePadFocus } from '../hooks/pad-focus';
 import { CourseLink } from './CourseMarkdown';
 import { Rich } from './Rich';
+import { FieldGuide } from './FieldGuide';
+import { HandbookButton } from './HandbookButton';
+import { fieldSteps } from '../../learn/field-guide';
 import './learning.css';
 
 /**
@@ -32,7 +35,10 @@ function useCardKeys(primary: (() => void) | null, back: () => void): void {
         e.preventDefault();
         e.stopImmediatePropagation();
         ref.current.back();
-      } else if (e.code === 'KeyE' || (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A')) {
+      } else if (
+        tag !== 'TEXTAREA' &&
+        (e.code === 'KeyE' || (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SUMMARY'))
+      ) {
         if (!ref.current.primary) return;
         e.preventDefault();
         ref.current.primary();
@@ -141,25 +147,19 @@ export function AppTaskCard({ store, state }: { store: LearnStore; state: LearnS
         data-phase={phase}
       >
         <p className="ci-page-kicker">
-          <span aria-hidden>🧭</span> {labels.kicker}
+          <span aria-hidden>🧭</span> Captain’s Field Guide · {labels.kicker}
         </p>
         <h2 id={`${ids}-title`}>{task.title}</h2>
         <div id={`${ids}-body`}>
           {phase === 'ask' && (
             <>
-              <ol className="ci-lj-steps">
-                {task.steps.map((s, i) => (
-                  <li key={i}>
-                    <Rich text={s} />
-                  </li>
-                ))}
-              </ol>
+              <FieldGuide task={task} record={rec} store={store} />
               <p className="ci-lj-why">
                 <span className="ci-course-kicker">Why</span> <Rich text={task.why} />
               </p>
               <p className="ci-lj-links">
                 <CourseLink source={task.source} fallback={courseUrl(task.source)} />
-                {task.link && (
+                {task.link && task.link.url !== courseUrl(task.source) && (
                   <a
                     className="ci-course-link"
                     href={task.link.url}
@@ -504,6 +504,7 @@ export function BadgeCard({ store, badge }: { store: LearnStore; badge: BadgeDat
               : 'Made on this device. Nothing is uploaded: save the picture or copy the words, and post them where you like.'}
         </p>
         <footer className="ci-lj-actions">
+          {badge.kind === 'course' && <HandbookButton store={store} />}
           {img && (
             <a className="ci-btn ghost ci-lj-btn" href={img} download={file}>
               Save the picture
@@ -529,6 +530,10 @@ export function BadgeCard({ store, badge }: { store: LearnStore; badge: BadgeDat
 // ---- Where you left off ----
 
 export function ResumeCard({ store, resume }: { store: LearnStore; resume: ResumeSummary }) {
+  const records = store.getState().appTasks;
+  const pending = LEARNING.file.appTasks
+    .filter((t) => records[t.id]?.status === 'later' && fieldSteps(t, records[t.id]).count > 0)
+    .sort((a, b) => records[b.id]!.at - records[a.id]!.at)[0];
   const root = useRef<HTMLElement>(null);
   const ids = useId();
   useCardKeys(store.closeResume, store.closeResume);
@@ -585,12 +590,24 @@ export function ResumeCard({ store, resume }: { store: LearnStore; resume: Resum
         </dl>
         {resume.later > 0 && (
           <p className="ci-lj-note">
-            {resume.later === 1 ? 'One step' : `${resume.later} steps`} for{' '}
+            {resume.later === 1 ? 'One task' : `${resume.later} tasks`} for{' '}
             {LEARNING.file.labels.tool || 'the app'} {resume.later === 1 ? 'waits' : 'wait'} in your{' '}
             {LEARNING.file.labels.checklist || 'checklist'}, whenever you’re ready.
           </p>
         )}
         <footer className="ci-lj-actions">
+          {pending && (
+            <button
+              type="button"
+              className="ci-btn ghost ci-lj-btn"
+              onClick={() => {
+                openApp();
+                void store.askAppTask(pending.id, 'logbook');
+              }}
+            >
+              Resume: {pending.title}
+            </button>
+          )}
           {resume.later > 0 && (
             <button type="button" className="ci-btn ghost ci-lj-btn" onClick={openApp}>
               Open the {LEARNING.file.labels.checklist || 'checklist'}

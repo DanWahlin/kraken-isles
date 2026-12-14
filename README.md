@@ -27,6 +27,12 @@ storage keys when it starts.
   order, or give each crew its own worktree.
 - **Take quizzes on real screenshots of the app**, fight sea battles with review questions between
   waves, and fill a Logbook with pages that quote the course.
+- **Use the Captain’s Field Guide** beside the real app or terminal. Tick individual steps, copy a
+  prompt or command, and select **Later** to return to the same task. Only confirm work you did.
+- **Keep a Captain’s Handbook.** Open **Logbook → Course map → Download handbook** for a printable
+  HTML file with your captain, ship, Seals, review topics and practical work. Your fork, issue,
+  branch and model are not included. In the app course, the last Seal also unlocks an optional
+  assignment. The first starfish on each island reveals a letter in **Logbook → Starfish**.
 
 Every lesson cites its course chapter and section. A desktop browser with WebGPU or WebGL2 works
 best. Use the keyboard and mouse or a gamepad; the **Controls** screen lists every key.

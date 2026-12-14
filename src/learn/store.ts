@@ -33,7 +33,7 @@ import type { SourceAnchor } from '../course/pack';
 import { coveredTopics } from './course-board';
 import type { ChapterId } from './course/chapters';
 import { COURSE } from '../course/catalog';
-import { APP_TASKS, questLogLine, REFLECTIONS, type AppTask, type Reflection } from './learning';
+import { APP_TASKS, LEARNING, questLogLine, REFLECTIONS, type AppTask, type Reflection } from './learning';
 import type { AppTaskRecord } from './progress';
 import { pickRecap, recapCandidates, recapGapOk } from './recap';
 import { runCheck, type CheckResult } from './github-check';
@@ -154,6 +154,7 @@ export interface LearnState {
   } | null;
   /** What the player said about each real-app task (the checklist's ticks). */
   appTasks: Readonly<Record<string, AppTaskRecord>>;
+  commission: readonly string[];
   /** The opt-in GitHub checks are on (Settings). */
   githubChecks: boolean;
   /** Each task's GitHub check, while running or once run this session. */
@@ -252,6 +253,7 @@ export class LearnStore {
       spotlight: NO_SPOTLIGHT,
       appTask: null,
       appTasks: { ...progress.data.appTasks },
+      commission: progress.data.commission,
       githubChecks: false,
       checks: {},
       reflection: null,
@@ -366,7 +368,14 @@ export class LearnStore {
   /** Clears the last wrong answer so the player can try again. */
   retry = (): void => {
     const a = this.state.quiz;
-    if (a && a.last && !a.last.correct) this.set({ quiz: { ...a, last: null } });
+    if (!a?.last || a.last.correct) return;
+    // A second miss earns a nudge, then a direction. Never reveal the answer automatically.
+    const history = this.progress.data.quizzes[a.quiz.id];
+    const misses = !a.recap && history && !history.passed ? history.attempts : a.attempts;
+    const tier = Math.min(2, misses - 1);
+    const hint = a.quiz.hints?.[tier - 1];
+    const help = hint && tier > a.hintTier ? { hint, hintTier: tier } : {};
+    this.set({ quiz: { ...a, last: null, ...help } });
   };
 
   /** Wingman's next hint tier. Tier 3 (the answer) is locked inside Trials. */
@@ -731,6 +740,18 @@ export class LearnStore {
     this.set({ appTasks: { ...this.progress.data.appTasks } });
   };
 
+  /** A tick is a bookmark, not a claim that the player finished the task. */
+  toggleAppStep = (id: string, index: number): void => {
+    const active = this.state.appTask;
+    if (!active || active.phase !== 'ask' || active.task.id !== id) return;
+    const r = this.progress.data.appTasks[id];
+    if (r?.status === 'done' || !Number.isInteger(index) || !active.task.steps[index]) return;
+    const steps = active.task.steps.map((text, i) => (r?.steps?.[i] === text ? text : null));
+    steps[index] = steps[index] ? null : active.task.steps[index]!;
+    this.progress.setAppTask(id, { steps });
+    this.set({ appTasks: { ...this.progress.data.appTasks } });
+  };
+
   /** I did it: saved as done, then "What did you see?" if the task asks. */
   appTaskDid = (): void => {
     const a = this.state.appTask;
@@ -904,6 +925,15 @@ export class LearnStore {
 
   /** Every charted chapter's Seal is held. */
   courseComplete = (): boolean => courseComplete(badgeIslands(), this.progress.data.seals);
+
+  toggleStage = (id: string): void => {
+    if (!this.courseComplete() || !LEARNING.file.commission?.stages.some((s) => s.task === id)) return;
+    const current = this.progress.data.commission;
+    const commission = current.includes(id) ? current.filter((k) => k !== id) : [...current, id];
+    this.progress.data.commission = commission;
+    this.progress.save();
+    this.set({ commission });
+  };
 
   /** Opens a Seal card (the seal given, or the last one earned) or the course certificate. */
   openBadge = (kind: 'seal' | 'course', seal?: string): void => {
@@ -1082,6 +1112,7 @@ export class LearnStore {
       setup: d.setup,
       logbookOpened: d.logbookOpened,
       appTasks: { ...d.appTasks },
+      commission: d.commission,
       reflections: { ...d.reflections },
     });
   };
@@ -1102,6 +1133,7 @@ export class LearnStore {
       setup: { ...EMPTY_SETUP },
       logbookOpened: false,
       appTasks: {},
+      commission: [],
       reflections: {},
     });
   };

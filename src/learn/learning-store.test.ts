@@ -8,6 +8,8 @@ import { resetCheckLimit } from './github-check';
 import { APP_TASKS, questLogLine } from './learning';
 import { Progress, type ProgressStorage } from './progress';
 import { chartedIslands, LearnStore } from './store';
+import { fieldSteps } from './field-guide';
+import { handbook } from './handbook';
 
 class MemStorage implements ProgressStorage {
   m = new Map<string, string>();
@@ -43,6 +45,67 @@ function answerRight(l: LearnStore): void {
 }
 
 describe('"Do this in the app" (learning.json app tasks)', () => {
+  it('restores the next unchecked instruction, not an obsolete step or a completed task', async () => {
+    const storage = new MemStorage();
+    const l = new LearnStore(new Progress(storage, COURSE.id));
+    const task = APP_TASKS.get('A0.7')!;
+    const result = l.askAppTask(task.id);
+    l.toggleAppStep(task.id, 1);
+    l.toggleAppStep(task.id, 0);
+    l.toggleAppStep(task.id, 1);
+    l.toggleAppStep('A0.1', 0);
+    l.appTaskLater();
+    expect(await result).toBe('later');
+    const restored = new LearnStore(new Progress(storage, COURSE.id));
+    const record = restored.getState().appTasks[task.id]!;
+    expect(record.status).toBe('later');
+    expect(restored.getState().appTasks['A0.1']).toBeUndefined();
+    expect(fieldSteps(task, record).next).toBe(1);
+    expect(fieldSteps({ ...task, steps: ['changed'] }, record).count).toBe(0);
+    void restored.askAppTask(task.id, 'logbook');
+    restored.toggleAppStep(task.id, 1);
+    restored.toggleAppStep(task.id, 2);
+    expect(restored.getState().appTasks[task.id]?.status).toBe('later');
+    restored.appTaskDid();
+    expect(restored.getState().appTask?.phase).toBe('seen');
+    restored.appTaskContinue();
+  });
+
+  it('offers progressively stronger help on retries but never gives the Trial answer', () => {
+    const l = store();
+    const quiz = QUIZZES.get('K2.2')!;
+    void l.ask(quiz.id, { id: 'trial', title: 'Trial', index: 0, total: 1 });
+    for (const tier of [0, 1, 2, 2]) {
+      l.submit({ type: 'mc', option: 'incorrect' });
+      l.retry();
+      expect(l.getState().quiz?.hintTier).toBe(tier);
+    }
+    expect(l.hint()).toBe(quiz.hints![1]);
+    l.closeQuiz();
+  });
+
+  it('keeps the optional final exercise separate and exports only the captain’s public study record', async () => {
+    const l = store();
+    const stage = coursePack().learning.commission!.stages[0]!;
+    l.toggleStage(stage.task);
+    expect(l.getState().commission).toEqual([]);
+    for (const island of chartedIslands()) l.progress.add('seals', island.seal!);
+    l.toggleStage(stage.task);
+    expect(l.getState().commission).toEqual([stage.task]);
+    expect(l.getState().appTasks[stage.task]).toBeUndefined();
+    l.progress.setNames('<img src=x>', 'Blue & Gold');
+    l.progress.setSetup({ branch: 'private-branch-name' });
+    l.setAppTaskDone('A0.4', true);
+    const html = await handbook(l);
+    expect(html).toContain('Blue &amp; Gold');
+    expect(html).toContain('&lt;img src=x&gt;');
+    expect(html).not.toContain('private-branch-name');
+    expect(html).toContain('Name the top-level folders');
+    expect(html).toContain(stage.goal);
+    l.newGame();
+    expect(l.getState().commission).toEqual([]);
+  });
+
   it('hands a task off on a card: I did it, what did you see, then the story goes on', async () => {
     const l = store();
     const out = l.askAppTask('A0.3');

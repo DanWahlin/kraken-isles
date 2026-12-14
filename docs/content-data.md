@@ -270,6 +270,16 @@ so VS Code and other editors check your edit as you type and show each field's d
   assignment), hand it off `quiet` at the brief and show the card at the return beat, with the
   NPC's own "what did you see?" gated on `app:<id>`: one prompt for one app moment. Task ids are
   saved in players' progress: don't rename them.
+- **Field Guide**: set `promptPage` to a page in the same chapter and section. Use a page whose
+  `code` is one prompt, or whose `caption` is the prompt if the page has no code. `commands` lists
+  individual inline code spans the player can copy. Never combine a preview and a write in one
+  command. `expected` supplies a result when there is no `seen.explain`. `challenge` gives the
+  goal first and puts the walkthrough behind “Show the steps”. All use the task's source.
+  A saved step matches its original instruction and position. A step tick never confirms a task.
+- **`commission`** (optional): a final assignment in the Course map after all Seals. Each stage has
+  a `goal` and cites an existing `task` for its reference. Use each task id once. Its completion
+  does not change the checklist or certificate. **`letters`** (optional): a story fragment keyed by
+  island id. The first starfish found there reveals the fragment, even on an earlier save.
 - **`learned`** (optional): quest → its Logbook line once it's done but its app tasks aren't all
   confirmed, for a quest whose `done` step says what you did in the app ("Your fork is added under
   Sessions."). Better: write the `done` step as what you learned ("You know how to fork the course…"),

@@ -246,6 +246,11 @@ export function withoutIslandsAhead<P>(
   if (learning)
     core['learning.json'] = {
       ...learning,
+      commission: learning.commission?.stages.every((stage) =>
+        learning.appTasks.some((t) => t.id === stage.task && !chapters.has(t.chapter)),
+      )
+        ? learning.commission
+        : undefined,
       appTasks: learning.appTasks.filter((t) => !chapters.has(t.chapter)),
       objectives: learning.objectives.filter((o) => !chapters.has(o.chapter)),
       reflections: learning.reflections.filter((r) => !chapters.has(r.chapter)),

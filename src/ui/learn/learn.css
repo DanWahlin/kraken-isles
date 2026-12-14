@@ -1510,6 +1510,12 @@
   font-size: 1.1rem;
   letter-spacing: 0.08em;
 }
+.ci-seal .ci-seal-memory {
+  overflow-wrap: anywhere;
+  font: 1rem/1.5 var(--ci-ui);
+  color: var(--ci-cream);
+  letter-spacing: normal;
+}
 
 @media (max-width: 720px) {
   .ci-match {

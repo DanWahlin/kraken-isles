@@ -27,7 +27,13 @@ export function useSetupText(): (text: string) => string {
  * (https only, opened in a new tab). `{fork}` becomes the player's `owner/repo`, and the setup tokens
  * their own values (src/learn/setup.ts `fillSetup`). No HTML is ever injected.
  */
-export function Rich({ text }: { text: string }): ReactNode {
+export function Rich({
+  text,
+  code,
+}: {
+  text: string;
+  code?: (value: string, key: number) => ReactNode;
+}): ReactNode {
   const fork = useContext(ForkContext);
   const { setup, detected } = useContext(SetupContext);
   const filled = fillSetup(text, setup, detected);
@@ -39,7 +45,7 @@ export function Rich({ text }: { text: string }): ReactNode {
       const part = inlinePart(p);
       if (part.kind === 'bold') return <strong key={i}>{part.text}</strong>;
       if (part.kind === 'italic') return <em key={i}>{part.text}</em>;
-      if (part.kind === 'code') return <code key={i}>{part.text}</code>;
+      if (part.kind === 'code') return code ? code(part.text, i) : <code key={i}>{part.text}</code>;
       return p;
     }
     if (link)

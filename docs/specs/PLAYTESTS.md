@@ -531,3 +531,21 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
 | PR gate time      | ≤ 12 min (proposed).                                                       |
 | L4 frequency      | To be decided before P5.                                                   |
 | First step        | P0 and P1, then a check-in.                                                |
+
+## First-time learner pilot
+
+Invite five beginners to play individually. Get consent before taking notes. Use a fresh browser
+profile and a practice repository. Do not record names, accounts, repository details or sign-in
+screens. Let each person decide when to stop. Do not demonstrate the controls.
+
+1. Start at New Voyage. Note the time to the first action the player identifies as a success.
+2. Ask the player to do one practical task. Observe how they switch to the real tool, check the
+   result and return. Record where they pause, skip text or need help. Do not count a tick as proof.
+3. Ask them to stop partway through the next task. On their return, observe whether they can
+   find the first unfinished step without a hint from the observer.
+4. After a Seal, ask what changed in the world and what they did to cause it. Do not suggest examples.
+5. The next day, ask them to apply one concept to a different task without reading the guide.
+   Note what they remember and whether they choose to play again.
+
+Report counts out of five, observed obstacles and direct comments separately. Keep scripted
+playtest results separate. Prioritize a blocker even if only one person encounters it.
