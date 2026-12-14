@@ -45,8 +45,8 @@ export const HULL_REST: Readonly<Record<FlightHull, { u: number; v: number; du: 
   note: { u: 26, v: CANAL.v + 2.3, du: -1, dv: 0 },
   stats: { u: 26, v: CANAL.v - 2.3, du: -1, dv: 0 },
 };
-/** Where your hull waits after part 1: in the cut, above the shut Sea Gate. */
-export const HULL_WAIT = { u: -10, v: CANAL.v, du: -1, dv: 0 } as const;
+/** The mooring line in the cut, above the shut Sea Gate. */
+export const HULL_WAIT = { u: -10, v: HULL_REST.note.v, du: -1, dv: 0 } as const;
 /**
  * The repair barge's mooring in the cut: on its far side, so the hulls pass and the inner loop's
  * camera on the near coping sees her over the wall.

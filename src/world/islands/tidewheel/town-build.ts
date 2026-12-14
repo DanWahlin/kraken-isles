@@ -60,7 +60,10 @@ export function* buildTown(b: Buckets, out: TwOut, lite: boolean): Generator<voi
   const forgeHouse = forgeHouseBuilder(lite);
   for (const h of HOUSES) {
     if (lite && !h.lite) continue;
-    forgeHouse(b, out, h);
+    const house = h.chimney ? { ...b, glow: [] } : b;
+    forgeHouse(house, out, h);
+    // The working forges answer the last lever together, in the existing lamp draw.
+    if (h.chimney) for (const geo of house.glow) out.lamps.push({ key: 'forge:windows', geo });
     yield;
   }
   bandstand(b, out);

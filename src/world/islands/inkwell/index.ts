@@ -472,6 +472,7 @@ export async function createInkwellWorldAsync(
       if (what === 'borrowed') setCard(on ? 'ready' : 'backlog', !unroll);
       if (what === 'shared') setTicks(on ? 1 : 0, on);
       if (what === 'inked') {
+        lamps.set('chart:route', on ? 'kindled' : 'dark');
         setSlates(on ? RACK.slots.length : 0);
         for (const stage of RAIL_STAGES) lamps.set(`rail:${stage}`, on ? 'ready' : 'dark');
         setMarker(on ? RAIL.posts.length - 1 : -1, !unroll);

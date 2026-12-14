@@ -153,7 +153,10 @@ export async function createGuildcrestWorldAsync(
     setSailPace(p) {
       pace = p;
     },
-    show: works.show,
+    show(what, on, unroll) {
+      works.show(what, on, unroll);
+      if (what === 'sealed') works.lamps.set('guild:windows', on ? 'running' : 'dark');
+    },
     showing: works.showing,
     swifts: null,
     update(dt) {

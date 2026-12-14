@@ -126,6 +126,7 @@ export interface SignalMastView {
 }
 
 export interface TreeVillageFx {
+  markCrew(crew: Crew): void;
   sealCascade(reducedMotion: boolean): Promise<void>;
   gondolaSend(): Promise<void>;
   lanternHouse(mode: 'day' | 'night'): void;

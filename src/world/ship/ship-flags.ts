@@ -280,11 +280,14 @@ function drawSkull(
 }
 
 /** Canvas artwork for the jolly roger (512 × 360, the flag's 2.1 × 1.47 m aspect). */
-function paintJollyRoger(): HTMLCanvasElement {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 360;
+function paintJollyRoger(
+  canvas = document.createElement('canvas'),
+  seals: readonly string[] = [],
+): HTMLCanvasElement {
+  if (canvas.width !== 512) canvas.width = 512;
+  if (canvas.height !== 360) canvas.height = 360;
   const ctx = canvas.getContext('2d')!;
+  ctx.save();
   const rand = mulberry32(1715);
 
   ctx.fillStyle = '#0f0f11';
@@ -309,6 +312,8 @@ function paintJollyRoger(): HTMLCanvasElement {
   ctx.fillStyle = 'rgba(0,0,0,0.35)';
   ctx.fillRect(12, 0, 2, 360);
 
+  ctx.save();
+  if (seals.length) ctx.translate(0, -25);
   const bone = '#ece5d3';
   const edge = '#8f877a';
   const bones: [number, number, number, number][] = [
@@ -341,6 +346,23 @@ function paintJollyRoger(): HTMLCanvasElement {
   ctx.fill();
   for (let i = -2; i <= 2; i++) ctx.fillRect(sx + i * 11 - 1.5, sy + 56, 3, 16);
   ctx.fillRect(sx - 27, sy + 63, 54, 2);
+  ctx.restore();
+  if (seals.length) {
+    // Leave the weathered fly edge clear. Each port adds its own gold embroidery.
+    const step = Math.min(60, 432 / seals.length);
+    ctx.strokeStyle = '#ffce65';
+    ctx.lineWidth = 3.3;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    for (let i = 0; i < seals.length; i++) {
+      ctx.save();
+      ctx.translate(246 + (i - (seals.length - 1) / 2) * step, 328);
+      ctx.scale(step / 48, step / 48);
+      ctx.translate(-20, -20);
+      ctx.stroke(new Path2D(seals[i]!));
+      ctx.restore();
+    }
+  }
+  ctx.restore();
   return canvas;
 }
 
@@ -451,10 +473,7 @@ export interface FlagUniforms {
  * the wind reads even in a still frame. Flags are built streaming along ship-local +x, then swung
  * about their own mast by `yaw`.
  */
-export function makeFlagMaterial(
-  u: FlagUniforms,
-  design: 'jolly' | 'raider' = 'jolly',
-): MeshStandardNodeMaterial {
+export function makeFlagMaterial(u: FlagUniforms, design: 'jolly' | 'raider' = 'jolly') {
   const material = new MeshStandardNodeMaterial({ side: DoubleSide, roughness: 0.74, metalness: 0 });
   const jolly = makeColoursTexture(design);
   material.addEventListener('dispose', () => jolly.dispose());
@@ -508,7 +527,14 @@ export function makeFlagMaterial(
   const painted = attribute('flagPainted', 'float') as AnyNode;
   const cloth = attribute('color', 'vec3') as AnyNode;
   material.colorNode = mix(cloth, (texture(jolly, uv()) as AnyNode).rgb, painted).mul(fold);
-  return plainShadowColor(material);
+  return {
+    material: plainShadowColor(material),
+    setHonours(seals: readonly string[]) {
+      if (design !== 'jolly' || !(jolly instanceof CanvasTexture)) return;
+      paintJollyRoger(jolly.image, seals);
+      jolly.needsUpdate = true;
+    },
+  };
 }
 
 /**

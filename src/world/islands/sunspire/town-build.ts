@@ -295,16 +295,6 @@ function square(b: Buckets, out: SsOut, lite: boolean): void {
   );
   rod(
     b,
-    'glow',
-    { x: fp.x, y: y + 0.645, z: fp.z },
-    { x: fp.x, y: y + 0.675, z: fp.z },
-    1.3,
-    8,
-    0x2f6f7f,
-    1.3,
-  );
-  rod(
-    b,
     'stone',
     { x: fp.x, y: y + 0.6, z: fp.z },
     { x: fp.x, y: y + 1.5, z: fp.z },

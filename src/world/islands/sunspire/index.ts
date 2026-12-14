@@ -124,7 +124,7 @@ export async function createSunspireWorldAsync(
   const lite = o.tier.tier === 'lite';
   const group = new Group();
   group.name = 'sunspire';
-  const water = createSunspireWaterMesh((x, z) => o.heightField.heightAt(x, z));
+  const { water, fountain } = createSunspireWaterMesh((x, z) => o.heightField.heightAt(x, z));
   group.add(water.mesh);
   await breathe();
   const out = makeOut();
@@ -360,6 +360,7 @@ export async function createSunspireWorldAsync(
     landed: () => beamOn && aimIndex === spireIndex,
     setSealLit(on) {
       sealed = on;
+      fountain(on);
       paintBeam();
     },
     sealLit: () => sealed,

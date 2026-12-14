@@ -316,8 +316,9 @@ function guildhall(b: Buckets, out: GcOut, g: Guildhall, lite: boolean): void {
       }
     }
   }
+  const panes: Buckets = { ...b, glow: [] };
   const window = (s: number, y: number, w: number, h: number) => {
-    windowPane(b, du - fv * s, dv + fu * s, floor + y, fu, fv, w, h);
+    windowPane(panes, du - fv * s, dv + fu * s, floor + y, fu, fv, w, h);
     trim('stone', s, y + h / 2 + 0.08, 0.06, w + 0.26, 0.16, 0.25, stone);
     trim('wood', s, y, 0.08, 0.055, h, 0.065, GC_PAINT.ochre);
     trim('wood', s, y + 0.12, 0.075, w, 0.055, 0.04, GC_PAINT.ochre);
@@ -326,6 +327,7 @@ function guildhall(b: Buckets, out: GcOut, g: Guildhall, lite: boolean): void {
     if (Math.abs(s) > 3) window(s, 1.7, 0.8, 1.2);
     window(s, 4.6, 0.7, 1);
   }
+  for (const geo of panes.glow) out.lamps.push({ key: 'guild:windows', geo });
   // The banner: a pole out over the door, its cloth in the guild's colour (its device is the pack's).
   const pole = at(du + fu * 0.05, eaves - 0.8, dv + fv * 0.05);
   const tip = at(du + fu * 1.9, eaves - 0.5, dv + fv * 1.9);

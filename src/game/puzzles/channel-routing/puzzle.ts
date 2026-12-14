@@ -6,7 +6,7 @@ import type { CameraShot } from '../../follow-camera';
 import { PadEdges, standardPad } from '../pad-edges';
 import type { HintTier, Puzzle, PuzzleHost } from '../types';
 import type { ScriptStep } from '../../script';
-import { COLS, CREW_LOOK, CREWS, ROWS, routingContent } from './boards';
+import { COLS, CREW_LOOK, CREWS, ROWS, roundLive, routingContent } from './boards';
 import { tileLabel } from './logic';
 import {
   ChannelRoutingModel,
@@ -174,6 +174,12 @@ export function createChannelRouting(
 
   const sfx = (id: SliceName, gain: number) => host.audio?.sfx.oneShot(id, at, gain);
 
+  const markCrews = (round: 1 | 2) => {
+    for (const crew of CREWS) if (roundLive(round)[crew]) sys.fx.markCrew(crew);
+  };
+  if (startRound === 3 || step() === S.solved || step() === S.twist) markCrews(2);
+  else if (startRound === 2) markCrews(1);
+
   // Before Fen's demo the old shared trough still stands over the board.
   if (!step() || step() === S.start) sys.flume.showSharedTrough(true);
 
@@ -328,6 +334,7 @@ export function createChannelRouting(
       await host.say([L('round1')]);
       model.startRound(2);
       host.setQuest(SAVE, 'r2');
+      markCrews(1);
       await sys.flume.setRound(2);
       sys.flume.resetWater();
       sync({ busy: false, message: null, announce: T('round', { n: 2, rest: liveCrews() }) });
@@ -337,6 +344,7 @@ export function createChannelRouting(
       await host.say([L('round2')]);
       model.startRound(3);
       host.setQuest(SAVE, 'r3');
+      markCrews(2);
       await sys.flume.setRound(3);
       sys.flume.setBoard(model.state.board, !host.reducedMotion());
       sys.flume.resetWater();

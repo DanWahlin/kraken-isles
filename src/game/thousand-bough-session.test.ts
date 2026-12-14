@@ -86,9 +86,13 @@ describe('Channel Routing in the session (on the recording stub)', () => {
     };
     await solveRound();
     expect(h.quests['P2.1']).toBe('r2');
+    expect(calls.filter((c) => c.fn === 'markCrew').map((c) => c.args[0])).toEqual(['blue']);
     expect(h.said).toContain('tb.fen.round1');
     await solveRound();
     expect(h.quests['P2.1']).toBe('r3');
+    expect(new Set(calls.filter((c) => c.fn === 'markCrew').map((c) => c.args[0]))).toEqual(
+      new Set(['blue', 'green', 'teal']),
+    );
     expect(h.said).toEqual(expect.arrayContaining(['tb.fen.round2', 'tb.fen.r3.intro']));
     // Round 3: where each crew works. A wrong place first (the Great Hall for Feature), then the right ones.
     expect(p.debug.wrong()).toBeNull();

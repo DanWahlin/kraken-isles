@@ -67,7 +67,7 @@ export function createThousandBoughStub(): ThousandBoughSystem {
     },
     spire: { playJam: done, openSecondBridge: done, preview: none },
     mast: { hoist: done, lowerAll: none },
-    fx: { sealCascade: done, gondolaSend: done, lanternHouse: none, skyBasketEnabled: none },
+    fx: { markCrew: none, sealCascade: done, gondolaSend: done, lanternHouse: none, skyBasketEnabled: none },
     setPracticeBranch: none,
     update: none,
     dispose: none,
@@ -269,6 +269,7 @@ export async function createThousandBoughAsync(
     mast: village.pieces,
     fx: {
       ...base.fx,
+      markCrew: village.markCrew,
       async sealCascade(reducedMotion) {
         village.pieces.beacon(true);
         await glowsCascade(glows, mist, reducedMotion);

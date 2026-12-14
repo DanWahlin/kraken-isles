@@ -25,6 +25,7 @@ export interface TreeVillage {
   out: StructureOut;
   signs: SignSet;
   wheels: ReturnType<typeof buildHouses>['wheels'];
+  markCrew: ReturnType<typeof buildHouses>['markCrew'];
   /** The Practice Bough house's sign (the practice session's branch). */
   practiceSign: PaintedSign;
   flume: FlumeTerrace;
@@ -84,7 +85,7 @@ export async function createTreeVillage(
   const out = r.value;
   await breathe();
   const signs = new SignSet('thousand-bough-signs');
-  const { wheels, practiceSign } = buildHouses(buckets, signs, out);
+  const { wheels, practiceSign, markCrew } = buildHouses(buckets, signs, out);
   await breathe();
   const flume = createFlumeTerrace(o.kit, buckets, wheels, signs);
   await breathe();
@@ -146,6 +147,7 @@ export async function createTreeVillage(
     out,
     signs,
     wheels,
+    markCrew,
     practiceSign,
     flume,
     pieces,

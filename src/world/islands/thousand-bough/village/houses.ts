@@ -147,7 +147,7 @@ function crewHut(
   h: (typeof CREW_HOUSES)[number],
   style: HutStyle,
   sign: string,
-): void {
+) {
   const scale = 0.9;
   const R = h.half * scale;
   const y = h.floor;
@@ -379,6 +379,16 @@ function crewHut(
   });
   board.object.position.set(h.x + fx * (plat - 0.05), y + 1.35, h.z + fz * (plat - 0.05));
   board.object.rotation.y = face;
+  const pennant = signs.add(['✓'], 0.46, 0.7, {
+    look: 'cloth',
+    fill: '#ffce68',
+    colors: ['#143e43'],
+    size: 0.72,
+    pixels: 128,
+  });
+  pennant.object.position.set(h.x + fx * (plat + 0.04), y + 0.76, h.z + fz * (plat + 0.04));
+  pennant.object.rotation.y = face;
+  pennant.object.visible = false;
   // The basket lift's rope from the platform's edge down to its wheel at the trunk's foot.
   const wheel = TB.water.wheels.find((w) => w.crew === h.crew)!;
   const wp = atBearing(wheel.bearing, wheel.r);
@@ -406,6 +416,7 @@ function crewHut(
     y0: y + wallH - 0.1,
     y1: y + wallH + 1.4 * scale,
   });
+  return pennant.object;
 }
 
 /** A rectangular cottage on a deck's outer end (the Practice Bough's, the top deck's loft). */
@@ -988,11 +999,7 @@ function fernWalkLanterns(
  * Builds the houses and set pieces; returns the wheels' axles (the flume view turns them) and the
  * Practice Bough house's branch sign.
  */
-export function buildHouses(
-  buckets: Buckets,
-  signs: SignSet,
-  out: StructureOut,
-): { wheels: ReturnType<typeof wheelFrames>; practiceSign: PaintedSign } {
+export function buildHouses(buckets: Buckets, signs: SignSet, out: StructureOut) {
   const styles: Record<string, HutStyle> = {
     blue: {
       crew: 'blue',
@@ -1015,7 +1022,11 @@ export function buildHouses(
     },
   };
   const words = courseSigns();
-  for (const h of CREW_HOUSES) crewHut(buckets, signs, out, h, styles[h.crew]!, words.crew(h.crew));
+  const crews = new Map(
+    CREW_HOUSES.map(
+      (h) => [h.crew, crewHut(buckets, signs, out, h, styles[h.crew]!, words.crew(h.crew))] as const,
+    ),
+  );
   const practiceSign = deckHouse(buckets, signs, out, 'L2S');
   deckHouse(buckets, signs, out, 'L3SE', words.loft);
   scaffold(buckets, signs, out, words.scaffold);
@@ -1028,7 +1039,14 @@ export function buildHouses(
   // The Mirror Pool path's lanterns lead on round the pool to the ledge's pair at the falls.
   fernWalkLanterns(buckets, out, TB.sidePaths.mirror, 2.4, 14);
   const wheels = wheelFrames(buckets, out);
-  return { wheels, practiceSign };
+  return {
+    wheels,
+    practiceSign,
+    markCrew(crew: Crew) {
+      crews.get(crew)!.visible = true;
+      signs.update();
+    },
+  };
 }
 
 export type { Rect };

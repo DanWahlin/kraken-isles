@@ -1,5 +1,11 @@
 import { puzzleMaybe, puzzleOn, textOf } from '../course/puzzles';
-import { CIRCUIT_SPOTS, FLIGHT_HULLS, HULL_REST, type FlightHull } from '../world/islands/keelhaven/circuit';
+import {
+  CIRCUIT_SPOTS,
+  FLIGHT_HULLS,
+  HULL_REST,
+  HULL_WAIT,
+  type FlightHull,
+} from '../world/islands/keelhaven/circuit';
 import type { KeelhavenWorld } from '../world/islands/keelhaven/index';
 import type { LampLook } from '../world/islands/keelhaven/lamps';
 import { toWorld } from '../world/islands/keelhaven/layout';
@@ -135,6 +141,9 @@ export function createKeelhavenCircuits(
     lockHigh: { u: 62, v: CANAL.v, y: LEVEL.basin! },
     lockLow: { u: 62, v: CANAL.v, y: LEVEL.pound! },
     wait: { u: 44, v: CANAL.v, y: LEVEL.pound! },
+    // Stay in the near lane, alongside the repair barge rather than through it.
+    launch: { u: 6, v: HULL_REST.note.v, y: 0 },
+    moored: { ...HULL_WAIT, y: 0 },
   };
 
   // ---- The stage ----
@@ -215,7 +224,9 @@ export function createKeelhavenCircuits(
     // Your hull: down in the pound once part 1's through; along the flight by the station that waits.
     let pose: { u: number; v: number; y: number } = POSE.rest;
     let lock1 = LEVEL.lock1!;
-    if (down) {
+    if (storyHolds('keelhaven', 'sealed', quests)) {
+      pose = POSE.moored;
+    } else if (down) {
       pose = POSE.wait;
     } else if (part1 && st) {
       const order = ['ledger', 'bell', 'slate', 'gate1', 'petition', 'lamps', 'seaGate'];
@@ -325,9 +336,9 @@ export function createKeelhavenCircuits(
       const e = toWorld(GATE_LIGHT.u - 60, GATE_LIGHT.v - 26);
       const lantern = GATE_LIGHT.y + 30;
       const light: CameraShot = { x: e.x, y: lantern + 14, z: e.z, tx: L.x, ty: lantern - 6, tz: L.z };
-      const fe = toWorld(62, -36);
-      const ft = toWorld(36, -62);
-      const locks: CameraShot = { x: fe.x, y: yard + 13, z: fe.z, tx: ft.x, ty: 3, tz: ft.z };
+      const fe = toWorld(18, -32);
+      const ft = toWorld(10, CANAL.v);
+      const locks: CameraShot = { x: fe.x, y: yard + 19, z: fe.z, tx: ft.x, ty: 2, tz: ft.z };
       await host.fade(true, 260);
       host.cut(light);
       await host.fade(false, 260);
@@ -336,7 +347,11 @@ export function createKeelhavenCircuits(
       host.audio?.sfx.oneShot('chime_solve', host.player, 1);
       await wait(r ? 1200 : 2400);
       await host.fade(true, 220);
+      // Lower the finished hull into the tidal cut under the fade, never through a closed gate.
+      const launch = r ? POSE.moored : POSE.launch;
+      setHull('search', launch.u, launch.v, launch.y);
       host.cut(locks);
+      if (!r) move('hull', 'search', '', POSE.moored, 3.5);
       await host.fade(false, 220);
       // The lamps answer, from the lowest lock up the flight to the basin (together, with reduced motion).
       for (let i = GATES.length - 1; i >= 0; i--) {
@@ -346,6 +361,7 @@ export function createKeelhavenCircuits(
       for (const place of Object.keys(CIRCUIT_SPOTS.ring)) world?.circuit.lamp(`ring:${place}`, 'ready');
       host.audio?.sfx.oneShot('stinger_triumph', host.player, 0.7);
       await wait(r ? 1400 : 2200);
+      finishMoves();
       await host.fade(true, 260);
       host.backToTalk();
       await host.fade(false, 260);
