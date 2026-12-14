@@ -11,8 +11,13 @@ import {
   readAnswer,
 } from '../../tools/lib/decision.mjs';
 import {
+  acceleratedChoice,
+  answerKey,
+  createDetourMemory,
   createEpisodes,
   createStuckWatch,
+  promptKey,
+  questionKey,
   sideOf,
   steerKeys,
   summarize,
@@ -166,6 +171,89 @@ describe('the decision client', () => {
     expect(missing).toThrow(/AI_DECISION_ENDPOINT, AI_DECISION_MODEL/);
     expect(missing).not.toThrow(/secret-value/);
     expect(() => createDecision({ endpoint: '', key: 'k', model: 'm' })).toThrow(DecisionError);
+  });
+});
+
+describe('accelerated exploration', () => {
+  it('records the line before advancing and does not hammer a held line', () => {
+    const moves = { listen: 'Listen', next: 'Press E' };
+    expect(acceleratedChoice('talk', moves, { hasLine: false })).toBe('listen');
+    expect(acceleratedChoice('talk', moves, { hasLine: true })).toBe('next');
+    expect(acceleratedChoice('talk', moves, { hasLine: true, advanced: true })).toBe('listen');
+  });
+
+  it('follows the marker instead of talking to a neighbour, but asks for a detour', () => {
+    const moves = { go_to_marker: 'Walk', interact: 'Press E: Talk to Nell', wait: 'Wait' };
+    expect(acceleratedChoice('walk', moves)).toBe('go_to_marker');
+    expect(acceleratedChoice('walk', moves, { wanted: true })).toBe('interact');
+    expect(acceleratedChoice('walk', { ...moves, left: 'Step left', hop: 'Jump' })).toBeUndefined();
+    expect(acceleratedChoice('walk', { ...moves, interact: 'Press E: Unstuck: back' })).toBe('interact');
+  });
+
+  it('tries different detours at a wall until it moves or exhausts the alternatives', () => {
+    const memory = createDetourMemory();
+    const options = (x: number) => {
+      const moves = { left: 'Left', right: 'Right', interact: 'Use' };
+      memory.filter({ x, z: 1 }, moves);
+      return Object.keys(moves);
+    };
+    options(0);
+    memory.remember('left');
+    expect(options(0.1)).toEqual(['right', 'interact']);
+    memory.remember('right');
+    expect(options(0.1)).toContain('left');
+    memory.remember('right');
+    expect(options(2)).toContain('right');
+  });
+
+  it('defers external work and advances feedback but leaves unanswered choices to the model', () => {
+    expect(acceleratedChoice('panel', { one: 'E I did it', two: 'Esc Later' })).toBe('two');
+    const answers = { one: '1 Apple', two: '2 Pear', close: 'Close' };
+    expect(acceleratedChoice('panel', answers)).toBeUndefined();
+    expect(acceleratedChoice('panel', { ...answers, retry: 'E Try again' }, { verdict: 'wrong' })).toBe(
+      'retry',
+    );
+    expect(acceleratedChoice('panel', { ...answers, more: 'E Continue' }, { verdict: 'right' })).toBe('more');
+  });
+
+  it('remembers an interaction across distance changes but not a new instruction', () => {
+    const task = { id: 'a', detail: 'Find the stand' };
+    const seen = { prompt: 'E: Talk to Nell', compass: { label: 'Stand', distance: 3 } };
+    const first = promptKey(seen, task);
+    seen.compass.distance = 1;
+    expect(promptKey(seen, task)).toBe(first);
+    expect(promptKey(seen, { ...task, detail: 'Return to Nell' })).not.toBe(first);
+    expect(promptKey({ ...seen, compass: { label: 'Nell' } }, task)).not.toBe(first);
+    expect(promptKey({ ...seen, readout: 'New result' }, task)).not.toBe(first);
+  });
+
+  it('recognizes a missed answer after a shuffle without excluding it on another question', () => {
+    const original = questionKey('task', 'Which tool?', ['1 Terminal', '2 Chat']);
+    expect(questionKey('task', 'Which tool?', ['1 Chat', '2 Terminal'])).toBe(original);
+    expect(answerKey('2 Terminal')).toBe(answerKey('1 Terminal'));
+    expect(questionKey('task', 'Where next?', ['1 Chat', '2 Terminal'])).not.toBe(original);
+    expect(questionKey('task', 'Which tool?', ['1 Terminal', '2 Editor'])).not.toBe(original);
+  });
+
+  it('distinguishes local moves from measured decisions even without a model call', () => {
+    const text = summarize({
+      run: {
+        islandName: 'Cay',
+        mode: 'accelerated',
+        minutes: 1,
+        seconds: 2,
+        decisions: 0,
+        localMoves: 8,
+        outcome: 'stopped',
+      },
+      tasks: [],
+      episodes: [],
+      decision: { calls: 0, medianMs: null, p95Ms: null, failures: 0 },
+      answers: [{ t: 1, question: 'Continue?', picked: 'Yes', probability: null, result: 'right' }],
+    });
+    expect(text).toContain('0 model decisions, 8 local moves');
+    expect(text).toContain('Yes | local | right');
+    expect(text).not.toContain('ms median');
   });
 });
 
