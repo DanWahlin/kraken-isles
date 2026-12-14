@@ -31,7 +31,10 @@ export function TitleMenu({ bridge }: TitleMenuProps) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const id = window.setTimeout(() => initialFocusable(root)?.focus(), 60);
+    const id = window.setTimeout(() => {
+      // Don't steal focus if the player has already started editing a name or moving through the menu.
+      if (!root.contains(document.activeElement)) initialFocusable(root)?.focus();
+    }, 60);
     return () => window.clearTimeout(id);
   }, [state.screen]);
 

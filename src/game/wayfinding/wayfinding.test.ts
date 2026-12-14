@@ -68,6 +68,15 @@ describe('WalkGraph', () => {
     }
   });
 
+  it('keeps the first walk to Nell clear of the palette stand instead of cutting through it', () => {
+    const w = new WalkGraph(ISLAND_WAYS.anchorage!.walk);
+    const r = route();
+    // Last approach from the pier, where the marker used to turn into the back of the stand.
+    w.route(-102.84, 2.4, -71.49, -93.33, 2.4, -68.35, r);
+    expect(r.x).toBeGreaterThan(-98);
+    expect(r.z).toBeLessThan(-72);
+  });
+
   it('climbs the Great Stair to the crown: the route is the stair, not the straight line', () => {
     const r = route();
     const w = new WalkGraph(ISLAND_WAYS['thousand-bough']!.walk);
@@ -106,6 +115,22 @@ describe('SeaChart', () => {
     const path = chart.path(-50, 50, 150, 50);
     expect(path.at(-1)).toEqual({ x: 150, z: 50 });
     expect(path.length).toBeGreaterThan(2);
+  });
+
+  it('leads an aground ship back out on its own side rather than pointing through the island', () => {
+    const chart = new SeaChart([{ coasts: [box], lanes: [{ x: -10, z: 50 }] }]);
+    const escape = chart.path(2, 50, 150, 50);
+    expect(escape[0]).toEqual({ x: -10, z: 50 });
+    expect(chart.path(150, 50, 2, 50).at(-2)).toEqual(escape[0]);
+  });
+
+  it('routes to Guildcrest outside the narrow gap at Keelhaven’s western reef', async () => {
+    const { ISLANDS } = await import('../islands');
+    const chart = new SeaChart(Object.values(ISLAND_WAYS).map((w) => w.sea));
+    const a = ISLANDS.keelhaven.mooring;
+    const b = ISLANDS.guildcrest.mooring;
+    const path = chart.path(a.x, a.z, b.x, b.z);
+    expect(path.some((p) => p.x < 3498 && Math.abs(p.z + 1488) < 60)).toBe(true);
   });
 
   it('every berth is reachable from every other, and no berth or lane is on land', async () => {

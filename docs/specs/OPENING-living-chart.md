@@ -12,8 +12,9 @@
 1. **Title** → **New Voyage** → **captain select** → **Set sail**. The selected course's saved
    captain and names are editable defaults. **Back** keeps edits in the menu without replacing the
    saved voyage. An automatic ship name follows edits to the captain's name.
-2. **The opening** (below) replaces the loading screen. The island pack streams while it plays: it's
-   the loading screen in disguise.
+2. **The opening** (below) replaces the loading screen. The living chart passes the home island's
+   terrain to the world. If the chart used procedural terrain, the world retries the download.
+   The asset loaders fetch the harbour directly, without a second pack-wide download.
 3. **Continue** (returning player) skips the cabin: a short (3–5 s) dive into the living chart, then
    wherever the save left off.
 

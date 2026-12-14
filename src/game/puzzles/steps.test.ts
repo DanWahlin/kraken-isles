@@ -145,7 +145,12 @@ describe('a course that renames every mechanic step', () => {
       setHint: () => undefined,
     };
     const paint = (step: string) =>
-      createPaintSails(host({ [Q('palette')]: step }).h as never, stand, { setSails: () => undefined });
+      createPaintSails(
+        host({ [Q('palette')]: step }).h as never,
+        stand,
+        { setSails: () => undefined },
+        () => null,
+      );
     expect(paint('palette').engaged()).toBe(false);
     expect(paint(S('palette', 'palette')).engaged()).toBe(true);
 

@@ -75,6 +75,23 @@ function checksum(attribute: BufferAttribute | undefined): string {
 }
 
 describe('site geometry fingerprints', () => {
+  test('previewing sail colours moves the frame and recolours the sample in the same geometry', () => {
+    installCanvasStub();
+    const site = createPaletteStand({ kit: kit(), tier: TIERS.high, ground });
+    const mesh = site.group.getObjectByName('palette stand swatches and sample sail');
+    if (!(mesh instanceof Mesh)) throw new Error('Missing sample sail');
+    const original = mesh.geometry;
+    const before = fingerprint(mesh, '');
+    site.setPalette('monochrome');
+    expect(mesh.geometry).toBe(original);
+    const after = fingerprint(mesh, '');
+    expect(after.position).not.toBe(before.position);
+    expect(after.color).not.toBe(before.color);
+    site.setPalette('github');
+    expect(fingerprint(mesh, '')).toEqual(before);
+    site.dispose();
+  });
+
   test('stay stable across site cleanup refactors', () => {
     const groups = siteGroups();
     expect(

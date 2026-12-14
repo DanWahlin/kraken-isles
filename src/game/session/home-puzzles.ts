@@ -1,5 +1,6 @@
 import { Vector3 } from 'three/webgpu';
 import { puzzleOn } from '../../course/puzzles';
+import { world } from '../../engine/uniforms';
 import { defaultShipName } from '../../learn/progress';
 import type { LearnStore } from '../../learn/store';
 import type { CoveScene } from '../../world/cove-scene';
@@ -30,6 +31,7 @@ export interface HomePuzzlesHost {
   cues: Map<string, () => Promise<void>>;
   learn: LearnStore | null;
   cam: FollowCamera;
+  aspect(): number;
   /** The ship lies at Anchorage's berth with you on that island. */
   atHomeBerth(): boolean;
 }
@@ -81,8 +83,20 @@ export function createHomePuzzles(host: HomePuzzlesHost): Puzzle[] {
   const gearRack = puzzleOn('gear-rack') ? createGearRack(puzzleHost, sites.gear) : null;
   cues.set('gear-checks', async () => gearRack?.cue());
   const lyra = npcs.list.find((n) => n.spec.id === 'lyra');
+  // Cut from the picker to the real ship during Nell's line. No extra wait or flight across the quay.
+  const revealSails = () => {
+    if (!host.atHomeBerth() || world.reducedMotion.value > 0.5) return null;
+    const { x, z } = COVE.mooring;
+    const distance = Math.max(1, 1.28 / host.aspect());
+    cam.cut({ x: x + 31 * distance, y: 9, z: z - 23 * distance, tx: x, ty: 8.5, tz: z - 3 });
+    ship.showColours(true);
+    return () => {
+      ship.showColours(false);
+      cam.release();
+    };
+  };
   const puzzles: Puzzle[] = [
-    ...(puzzleOn('palette') ? [createPaintSails(puzzleHost, sites.palette, ship)] : []),
+    ...(puzzleOn('palette') ? [createPaintSails(puzzleHost, sites.palette, ship, revealSails)] : []),
     ...(puzzleOn('bard')
       ? [
           createBard(

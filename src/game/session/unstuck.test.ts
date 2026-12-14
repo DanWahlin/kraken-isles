@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { InputState } from '../../engine/input';
+import { windOnBow } from '../../world/ship/dynamics';
 import type { Interactable } from '../interaction';
 import type { SessionMode } from './types';
 import { createUnstuck, type UnstuckHost } from './unstuck';
@@ -16,7 +17,7 @@ function session() {
     talking: false,
     berth: null as object | null,
     player: { x: 0, y: 0, z: 0, heading: 0.3, mode: 'walk', swimRoom: 10, tune: { swimSoft: 2 } },
-    dyn: { pose: { x: 0, z: 0 }, forwardSpeed: 0, reset: vi.fn() },
+    dyn: { pose: { x: 0, z: 0, heading: 0 }, forwardSpeed: 0, reset: vi.fn() },
     helm: { trim: 0 },
     aim: null as { x: number; y: number; z: number } | null,
     graph: {
@@ -216,6 +217,19 @@ describe('Unstuck', () => {
     expect(unstuck.offered).toBe(false);
   });
 
+  it('lets a slow tack finish before it offers to warp the ship off', () => {
+    const { s, unstuck } = session();
+    s.mode = 'sail';
+    s.helm.trim = 1;
+    for (let i = 0; i < 200; i++) {
+      s.dyn.pose.heading += 0.007;
+      unstuck.watch(0.1, still);
+      expect(unstuck.offered).toBe(false);
+    }
+    watch(unstuck, 13, still);
+    expect(unstuck.offered).toBe(true);
+  });
+
   it('warps the ship to the nearest open water, heading along the lane to where she is bound', async () => {
     const { s, unstuck } = session();
     s.mode = 'sail';
@@ -227,5 +241,17 @@ describe('Unstuck', () => {
     expect(s.reset).toHaveBeenCalledWith(false);
     s.crewAtHelm = true;
     expect(await unstuck.run()).toBe(false);
+  });
+
+  it('leaves room to steer when the next leg is upwind and the nearer tack hits land', async () => {
+    const { s, host, unstuck } = session();
+    s.mode = 'sail';
+    host.wayfinder.sea.path = () => [{ x: 34, z: 301 }];
+    host.wayfinder.sea.clear = (_x, _z, x) => x < 100;
+    await unstuck.run();
+    const heading = s.dyn.reset.mock.calls[0]![2];
+    expect(Math.sin(heading)).toBeLessThan(0);
+    expect(windOnBow(heading, 0.8, -0.6).point).toBe('close-hauled');
+    expect(s.snapBehind).toHaveBeenCalledWith(heading);
   });
 });

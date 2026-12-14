@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { LearnStore } from '../../learn/store';
 import { SAIL_PALETTES, type SailPalette } from '../../world/ship/sail-palettes';
+import { usePadFocus } from '../hooks/pad-focus';
 
-const COLS = 3;
 const hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
 
 /**
@@ -14,6 +14,8 @@ const hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
 export function ThemePicker({ store, selected }: { store: LearnStore; selected: string }) {
   const [query, setQuery] = useState('');
   const grid = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  usePadFocus(root, store.closePalette, false);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return q ? SAIL_PALETTES.filter((p) => p.name.toLowerCase().includes(q)) : SAIL_PALETTES;
@@ -30,6 +32,12 @@ export function ThemePicker({ store, selected }: { store: LearnStore; selected: 
       if (e.key === 'Escape') {
         e.preventDefault();
         store.closePalette();
+      } else if (
+        e.key === 'Enter' &&
+        e.target instanceof HTMLButtonElement &&
+        !grid.current?.contains(e.target)
+      ) {
+        return;
       } else if (e.key === 'Enter' || (!typing && e.code === 'KeyE' && !e.repeat)) {
         e.preventDefault();
         store.finishPalette();
@@ -39,7 +47,8 @@ export function ThemePicker({ store, selected }: { store: LearnStore; selected: 
           0,
           shown.findIndex((p) => p.id === selected),
         );
-        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -COLS, ArrowDown: COLS }[e.key] ?? 0;
+        const cols = getComputedStyle(grid.current!).gridTemplateColumns.split(' ').length;
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key] ?? 0;
         const next = shown[Math.min(shown.length - 1, Math.max(0, i + step))]!;
         store.previewPalette(next.id);
         grid.current?.querySelector<HTMLButtonElement>(`[data-id="${next.id}"]`)?.focus();
@@ -51,7 +60,13 @@ export function ThemePicker({ store, selected }: { store: LearnStore; selected: 
 
   return (
     <div className="ci-learn-backdrop">
-      <div className="ci-palette" role="dialog" aria-modal="true" aria-labelledby="ci-palette-title">
+      <div
+        ref={root}
+        className="ci-palette"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ci-palette-title"
+      >
         <div className="ci-palette-side">
           <p className="ci-page-kicker">Paint your sails</p>
           <h2 id="ci-palette-title">

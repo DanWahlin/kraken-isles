@@ -42,7 +42,8 @@ export function createStarfishHunt(host: StarfishHost): (dt: number) => void {
     // The island under your feet (a chart jump or a teleport can land you on either).
     const here = islandAt(player.x, player.z);
     const name = ISLANDS[here].name;
-    learn?.setStarfishIsland(status.mode === 'walk' ? { id: here, name } : null);
+    if (learn && learn.getState().starfishIsland?.id !== (status.mode === 'walk' ? here : undefined))
+      learn.setStarfishIsland(status.mode === 'walk' ? { id: here, name } : null);
     if (status.mode !== 'walk' || !learn) return;
     const ready = here === HOME_ISLAND || !!cove.islands[here]?.world;
     for (let i = 0; i < starfish.spots.length; i += 1) {

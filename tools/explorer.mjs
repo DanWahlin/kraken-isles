@@ -59,7 +59,8 @@ const ASK = {
     'Choose the next move.',
   panel:
     `${GAME} A panel is open over the game. Read it, and use what you were told, to choose which ` +
-    'button to press. For a question, choose the answer you believe is right. Once you have read a ' +
+    'button to press. You are only playing the game. Choose Later for work in another app or terminal; ' +
+    'you have not done that work. For a question, choose the answer you believe is right. Once you have read a ' +
     'page or a result, press the button that moves on.',
   scene: `${GAME} A cut scene is playing. Choose the next move.`,
   sail: `${GAME} You are aboard your ship at the quay, but your task is ashore. Choose the next move.`,
@@ -594,10 +595,10 @@ function question(o, activeTask) {
     }
   }
   // A prompt used before, away from what the compass points at, says so (a player remembers).
-  const used = c && c.distance <= 3 ? 0 : (promptUses.get(`${activeTask?.id}|${o.prompt}`) ?? 0);
+  const used = promptUses.get(promptKey(o, activeTask)) ?? 0;
   // Twice is enough: a prompt used twice for this task with the compass pointing elsewhere isn't
   // tried a third time (it said the same thing both times).
-  if (o.prompt && used < 2) {
+  if (o.prompt && (used < 2 || !c || c.distance <= 2 || wantedPrompt(o))) {
     options.interact = `Press ${o.prompt}${used ? ` (you have done this ${used === 1 ? 'once' : `${used} times`} already for this task)` : ''}`;
     acts.interact = { tap: 'KeyE' };
   }
@@ -654,6 +655,16 @@ function question(o, activeTask) {
     options,
     acts,
   };
+}
+
+// Two neighbours can be within a few metres of the same marker. Remember the prompt, not just
+// the distance, and start fresh when the visible instruction changes within a quest.
+function promptKey(o, task) {
+  return `${task?.id}|${task?.detail}|${o.compass?.label}|${o.prompt}`;
+}
+
+function wantedPrompt(o) {
+  return (o.compass?.label ?? '').split(' ').some((w) => w.length > 3 && o.prompt.includes(w));
 }
 
 async function act(a) {
@@ -869,12 +880,11 @@ try {
       );
 
     if (answer.choice === 'interact' && q.context === 'walk') {
-      const k = `${activeTask?.id}|${o.prompt}`;
+      const k = promptKey(o, activeTask);
       const before = promptUses.get(k) ?? 0;
       promptUses.set(k, before + 1);
       // Used again, and it isn't what the compass points at: the player has gone back to something done.
-      const wanted = (o.compass?.label ?? '').split(' ').some((w) => w.length > 3 && o.prompt.includes(w));
-      if (before >= 1 && !wanted)
+      if (before >= 1 && !wantedPrompt(o))
         await flag(
           'repeat',
           `used "${o.prompt}" again (${before + 1} times now) while the compass points at ${o.compass?.label ?? 'nothing'}`,

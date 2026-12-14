@@ -302,8 +302,13 @@ export function PageReveal({
   /** The player hasn't opened the Logbook yet, so say where the page goes and how to get back to it. */
   firstTime?: boolean;
 }) {
+  const root = useRef<HTMLElement>(null);
+  const covered = !!store.getState().spyglass?.full;
+  usePadFocus(root, store.closeReveal, false);
   useKeys((e) => {
     if (e.repeat || store.getState().spyglass?.full) return;
+    if (e.key === 'Enter' && (e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement))
+      return;
     if (e.key === 'Enter' || e.key === 'Escape' || e.code === 'KeyE') {
       e.preventDefault();
       store.closeReveal();
@@ -312,19 +317,23 @@ export function PageReveal({
   return (
     <div className="ci-learn-backdrop">
       <article
+        ref={covered ? null : root}
+        inert={covered}
         className={`ci-page-card reveal from-${reveal.from}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="ci-page-title"
       >
-        <p className="ci-page-kicker">{KICKER[reveal.from]}</p>
-        <h2 id="ci-page-title">{reveal.page.title}</h2>
-        <PageBody page={reveal.page} onImage={(id) => store.inspectImage(id, reveal.page.title)} />
-        {firstTime && (
-          <p className="ci-page-tip">
-            Pages you collect are kept in your Logbook. Press <kbd>J</kbd> any time to read this one again.
-          </p>
-        )}
+        <div className="ci-page-scroll" tabIndex={0} role="region" aria-labelledby="ci-page-title">
+          <p className="ci-page-kicker">{KICKER[reveal.from]}</p>
+          <h2 id="ci-page-title">{reveal.page.title}</h2>
+          <PageBody page={reveal.page} onImage={(id) => store.inspectImage(id, reveal.page.title)} />
+          {firstTime && (
+            <p className="ci-page-tip">
+              Pages you collect are kept in your Logbook. Press <kbd>J</kbd> any time to read this one again.
+            </p>
+          )}
+        </div>
         <footer className="ci-page-foot">
           {reveal.doubloons > 0 && <span className="ci-coin big">+{reveal.doubloons} doubloons</span>}
           <button type="button" className="ci-btn primary" onClick={store.closeReveal} autoFocus>
@@ -345,6 +354,8 @@ export function Spyglass({ store, spy }: { store: LearnStore; spy: NonNullable<L
     <SpyglassCourseNote alt={shown.alt} chapter={shown.chapter} anchor={shown.anchor} />
   );
   const [view, setView] = useState({ s: 1, x: 0, y: 0 });
+  const full = useRef<HTMLElement>(null);
+  usePadFocus(full, () => store.expandImage(false), false);
   const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
   useEffect(() => setView({ s: 1, x: 0, y: 0 }), [spy.image, spy.full]);
   useKeys((e) => {
@@ -395,7 +406,7 @@ export function Spyglass({ store, spy }: { store: LearnStore; spy: NonNullable<L
       className="ci-learn-backdrop dark"
       onClick={(e) => e.target === e.currentTarget && store.expandImage(false)}
     >
-      <figure className="ci-spyglass-full">
+      <figure ref={full} className="ci-spyglass-full" role="dialog" aria-modal="true" aria-label={alt}>
         <div
           className="ci-spyglass-stage"
           onWheel={wheel}
@@ -421,6 +432,7 @@ export function Spyglass({ store, spy }: { store: LearnStore; spy: NonNullable<L
           className="ci-quiz-close"
           onClick={() => store.expandImage(false)}
           aria-label="Close (Esc)"
+          autoFocus
         >
           ×
         </button>

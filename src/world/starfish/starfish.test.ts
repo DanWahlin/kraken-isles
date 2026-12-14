@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { Matrix4, PerspectiveCamera } from 'three/webgpu';
+import { createStarfish } from './index';
 import { LearnStore } from '../../learn/store';
 import { Progress, parseProgress, type ProgressStorage } from '../../learn/progress';
 import { STARFISH, STARFISH_REWARD, STARFISH_SET_REWARD, starfishCount, starfishOn } from './spots';
@@ -17,6 +19,27 @@ class MemStorage implements ProgressStorage {
 }
 
 describe('starfish', () => {
+  it('only draws visited slots and keeps their identity across pickups and return visits', () => {
+    const stars = createStarfish();
+    const camera = new PerspectiveCamera();
+    const matrix = new Matrix4();
+    const last = STARFISH.length - 1;
+    stars.setGround(last, 5);
+    stars.setGround(0, 2);
+    stars.setGround(last, 6);
+    stars.update(0, 1, camera);
+    expect(stars.mesh.count).toBe(2);
+    stars.mesh.getMatrixAt(0, matrix);
+    expect(matrix.elements[12]).toBeCloseTo(STARFISH[last]!.x);
+    stars.setFound([STARFISH[last]!.id]);
+    stars.update(0, 2, camera);
+    stars.mesh.getMatrixAt(0, matrix);
+    expect(matrix.getMaxScaleOnAxis()).toBe(0);
+    stars.mesh.getMatrixAt(1, matrix);
+    expect(matrix.elements[12]).toBeCloseTo(STARFISH[0]!.x);
+    stars.dispose();
+  });
+
   it('hides a set on each island with unique ids', () => {
     expect(new Set(STARFISH.map((s) => s.id)).size).toBe(STARFISH.length);
     expect(starfishOn('anchorage').length).toBe(7);

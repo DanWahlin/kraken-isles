@@ -169,6 +169,13 @@ export async function sail(g: Game, island: string, opts: SailOptions): Promise<
         await steer(null);
         await g.tap('KeyE');
         await g.wait(2500);
+        // Keep the tack the crew set until we have steerage. Don't immediately turn back
+        // into the same shore because a recovery turn from before the warp is still active.
+        recoverUntil = 0;
+        slowSince = 0;
+        best = Infinity;
+        const after = await shipProbe(g, opts.to);
+        tackSide = wrap(after.heading - WIND_FROM) >= 0 ? 1 : -1;
         continue;
       }
       if (p.leg.length < best - 2) {

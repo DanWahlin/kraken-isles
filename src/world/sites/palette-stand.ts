@@ -69,7 +69,7 @@ export function createPaletteStand(o: {
   atlasMesh.receiveShadow = true;
 
   let selected = sailPalette(DEFAULT_SAIL_PALETTE);
-  let cloth = buildCloth(groundY, selected.id);
+  const cloth = buildCloth(groundY, selected);
   const clothMesh = new Mesh(cloth.geometry, o.kit.materials.cloth);
   clothMesh.name = 'palette stand swatches and sample sail';
   clothMesh.castShadow = true;
@@ -103,11 +103,10 @@ export function createPaletteStand(o: {
       paletteStand: spot,
     },
     setPalette(id) {
-      selected = sailPalette(id);
-      const next = buildCloth(groundY, selected.id);
-      clothMesh.geometry.dispose();
-      clothMesh.geometry = next.geometry;
-      cloth = next;
+      const next = sailPalette(id);
+      if (next === selected) return;
+      cloth.select(next);
+      selected = next;
     },
     setHint(on) {
       hint.visible = on;
@@ -146,12 +145,14 @@ interface Atlas {
 
 interface ClothBuild {
   geometry: BufferGeometry;
+  select(palette: SailPalette): void;
   sampleStart: number;
   sampleCount: number;
   sampleBase: Float32Array;
 }
 
-const STAND: StandPose = { x: -100.0, z: -70.75, rot: 1.1 };
+// Face the quay's walking lane. Both the pier and Nell's door approach the painted side.
+const STAND: StandPose = { x: -100, z: -69.4, rot: 2.65 };
 const STAND_FRAME = poseFrame(STAND);
 // Beside the board's left post (clear of the top plank), not tucked behind it.
 const MAST: StandPose = { ...STAND_FRAME.toWorld(-1.75, 0.05), rot: STAND.rot };
@@ -230,9 +231,10 @@ function buildWood(y: number): BufferGeometry {
   return merge(parts);
 }
 
-function buildCloth(y: number, selectedId: string): ClothBuild {
+function buildCloth(y: number, selected: SailPalette): ClothBuild {
   const builder = new MeshBuilder('xy', 0.5);
-  const positionsBeforeSample = () => builder.positions.length / 3;
+  const frames = new Map<SailPalette, MeshBuilder>();
+  let frameStart = 0;
   for (let i = 0; i < SAIL_PALETTES.length; i += 1) {
     const row = Math.floor(i / 3);
     const col = i % 3;
@@ -240,18 +242,40 @@ function buildCloth(y: number, selectedId: string): ClothBuild {
     const ly = 1.52 - row * 0.66;
     const center = boardPoint(lx, ly, 0.18, y);
     addMiniSail(builder, center, SAIL_PALETTES[i]!, 0.42, 0.36);
-    if (SAIL_PALETTES[i]!.id === selectedId)
+    const frame = new MeshBuilder('xy', 0.5);
+    addFrame(frame, center, CARD_W * 0.92, CARD_H * 0.78, linearHex(BLUE));
+    frames.set(SAIL_PALETTES[i]!, frame);
+    if (SAIL_PALETTES[i] === selected) {
+      frameStart = builder.vertexCount;
       addFrame(builder, center, CARD_W * 0.92, CARD_H * 0.78, linearHex(BLUE));
+    }
   }
-  const sampleStart = positionsBeforeSample();
-  addSampleSail(builder, y, sailPalette(selectedId));
+  const sampleStart = builder.vertexCount;
+  addSampleSail(builder, y, selected);
   const sampleCount = builder.positions.length / 3 - sampleStart;
   const geometry = builder.geometry();
   const sampleBase = (geometry.getAttribute('position') as BufferAttribute).array.slice(
     sampleStart * 3,
     (sampleStart + sampleCount) * 3,
   ) as Float32Array;
-  return { geometry, sampleStart, sampleCount, sampleBase };
+  // The frame only translates. Keep the same warmed buffers and the sail's current billow.
+  const select = (p: SailPalette) => {
+    const frame = frames.get(p)!;
+    const position = geometry.getAttribute('position');
+    const uv = geometry.getAttribute('uv');
+    position.array.set(frame.positions, frameStart * 3);
+    uv.array.set(frame.uvs, frameStart * 2);
+    position.needsUpdate = uv.needsUpdate = true;
+    const colors = geometry.getAttribute('color');
+    const cloth = linearHex(p.cloth);
+    const stripe = linearHex(p.stripe);
+    for (let i = 0; i < sampleCount; i++) {
+      const c = sampleRowIsBand(Math.floor(i / (SAMPLE_COLS + 1))) ? stripe : cloth;
+      colors.setXYZ(sampleStart + i, (c >> 16) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255);
+    }
+    colors.needsUpdate = true;
+  };
+  return { geometry, sampleStart, sampleCount, sampleBase, select };
 }
 
 function addMiniSail(builder: MeshBuilder, center: Vector3, p: SailPalette, w: number, h: number): void {
@@ -374,7 +398,7 @@ function addSampleSail(builder: MeshBuilder, y: number, p: SailPalette): void {
   }
 }
 
-// Colours are baked by buildCloth (rebuilt on setPalette); only the billow moves per frame.
+// Only the billow moves per frame.
 function updateSampleSail(build: ClothBuild, t: number): void {
   const pos = build.geometry.getAttribute('position') as BufferAttribute;
   for (let i = 0; i < build.sampleCount; i += 1) {

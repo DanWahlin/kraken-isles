@@ -1059,6 +1059,20 @@
   width: min(44rem, 100%);
   background: linear-gradient(180deg, rgba(255, 244, 214, 0.05), transparent 30%), var(--panel);
 }
+.ci-page-card.reveal {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ci-page-scroll {
+  overflow: auto;
+  padding: 4px;
+  margin: -4px;
+}
+.ci-page-card.reveal .ci-page-foot {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
 .ci-page-card h2 {
   margin: 0.2rem 0 0.9rem;
   font: 400 clamp(1.5rem, 2.6vw, 2rem) / 1.15 var(--ci-display, Georgia, serif);
@@ -1124,6 +1138,7 @@
   white-space: pre;
 }
 .ci-page-foot .ci-btn {
+  min-height: 44px;
   margin-left: auto;
 }
 .ci-page-tip {
@@ -1597,6 +1612,7 @@
 }
 .ci-palette-search input {
   flex: 1;
+  min-height: 44px;
   min-width: 0;
   border: 0;
   outline: 0;

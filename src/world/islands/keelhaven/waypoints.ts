@@ -136,7 +136,11 @@ export const KEELHAVEN_WAYS: IslandWays = {
         { x: 3610, z: -1832 },
         { x: 3566, z: -1728 },
         { x: 3574, z: -1640 },
-        { x: 3554, z: -1484 },
+        // Round the outside of the reef. The former gap between the two margins was only
+        // a few metres wide; the ship drifted aground there on the passage to Guildcrest.
+        { x: 3520, z: -1514 },
+        { x: 3498, z: -1488 },
+        { x: 3524, z: -1462 },
         { x: 3570, z: -1444 },
         { x: 3642, z: -1368 },
         { x: 3638, z: -1320 },
@@ -224,13 +228,6 @@ export const KEELHAVEN_WAYS: IslandWays = {
         { x: 3884, z: -2378 },
         { x: 3902, z: -2388 },
         { x: 3910, z: -2416 },
-      ],
-      [
-        { x: 3520, z: -1514 },
-        { x: 3498, z: -1488 },
-        { x: 3524, z: -1462 },
-        { x: 3550, z: -1492 },
-        { x: 3540, z: -1510 },
       ],
     ],
     lanes: H.lane.slice(0, 3),

@@ -37,6 +37,8 @@ async function newVoyage(g: Game, course: string): Promise<void> {
     await page.click(`[data-course="${course}"]`);
   }
   await page.waitForFunction("window.__flow.getState().screen === 'captain'", null, { timeout: 15_000 });
+  const selected = await flowState<string>(g, 'f.getState().course');
+  if (selected !== course) throw new Error(`Expected course ${course}, but the title selected ${selected}`);
   await g.shot('captain');
   g.act('click', { button: 'Set sail' });
   await page.getByRole('button', { name: 'Set sail' }).click();

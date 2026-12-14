@@ -64,6 +64,7 @@ const CH0 = ['Q0.2', 'Q0.3', 'Q0.4', 'Q0.5', 'Q0.6', 'Q0.7', 'Q0.8', 'Q0.9', 'Q0
 const CARDS = [
   ['quiz', (l) => void l.ask('H0.1'), (l) => l.closeQuiz()],
   ['page reveal', (l) => void l.grantPage('pg.install'), (l) => l.closeReveal()],
+  ['tall page', (l) => void l.grantPage('C0.4'), (l) => l.closeReveal()],
   [
     'seal banner',
     (l) => void l.showBanner('Seal of Anchorage', 'The Seal is yours.'),
@@ -73,6 +74,15 @@ const CARDS = [
   ['fork form', (l) => void l.askFork('logbook'), (l) => l.skipFork()],
   ['setup form', (l) => void l.askSetup('os', 'logbook'), (l) => l.skipSetup()],
   ['app card', (l) => void l.askAppTask('A0.1', 'logbook'), (l) => l.appTaskLater()],
+  [
+    'practice',
+    (l) => {
+      l.setAppTaskDone('A0.8', true);
+      l.startPractice('A0.8');
+      l.showEvidence();
+    },
+    (l) => l.appTaskLater(),
+  ],
   ['reflection', (l) => void l.askReflection('00-setup'), (l) => l.chooseReflection(null)],
   ['seal card', (l) => l.openBadge('seal', 'Seal of Anchorage'), (l) => l.closeBadge()],
   ['certificate', (l) => l.openBadge('course'), (l) => l.closeBadge()],
@@ -125,6 +135,13 @@ async function checkCard(page, view, name, cardSel = '[aria-modal="true"]') {
     );
   for (const h of await boxes(page, HUD))
     if (overlap(card, h) > 4) fails.push(`${view.name}: ${name}: overlaps ${h.sel}`);
+  if (name === 'tall page') {
+    const reachable = await page.locator('.ci-page-foot button').evaluate((button) => {
+      const r = button.getBoundingClientRect();
+      return r.height >= 44 && button.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 2));
+    });
+    if (!reachable) fails.push(`${view.name}: the Logbook button needs scrolling or is under 44 px`);
+  }
   if (shots)
     await page.screenshot({
       path: `${shots}/${view.name}-${name.replace(/\W+/g, '-')}.jpg`,

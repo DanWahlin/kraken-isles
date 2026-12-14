@@ -192,8 +192,8 @@ export class SeaChart {
     for (let i = 0; i < n; i++) {
       const df = Math.hypot(this.xs[i]! - fx, this.zs[i]! - fz);
       const dt = Math.hypot(this.xs[i]! - tx, this.zs[i]! - tz);
-      this.fromLen[i] = fromIn || this.clear(fx, fz, this.xs[i]!, this.zs[i]!) ? df : Infinity;
-      this.toLen[i] = toIn || this.clear(this.xs[i]!, this.zs[i]!, tx, tz) ? dt : Infinity;
+      this.fromLen[i] = !fromIn && this.clear(fx, fz, this.xs[i]!, this.zs[i]!) ? df : Infinity;
+      this.toLen[i] = !toIn && this.clear(this.xs[i]!, this.zs[i]!, tx, tz) ? dt : Infinity;
       if (df < Math.hypot(this.xs[nearFrom]! - fx, this.zs[nearFrom]! - fz)) nearFrom = i;
       if (dt < Math.hypot(this.xs[nearTo]! - tx, this.zs[nearTo]! - tz)) nearTo = i;
     }

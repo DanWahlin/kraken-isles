@@ -3,7 +3,7 @@ import type { IslesAudio } from '../audio';
 import { AMBIENT_BEDS } from '../audio/beds';
 import { MUSIC_TRACKS, type IslandMusic } from '../audio/music/tracks';
 import type { Engine } from '../engine/engine';
-import { packs, type PackProgress } from '../engine/packs';
+import { packs } from '../engine/packs';
 import type { Input } from '../engine/input';
 import { createTitleBackdrop, type TitleBackdrop } from '../title/title-scene';
 import {
@@ -148,7 +148,6 @@ export class GameFlow implements GameBridge {
   private loading = false;
   private saveTimer = 0;
   private audioReady = false;
-  private titlePrefetchStarted = false;
   /** The title's song and sea buffering (see prefetchTitleAudio); the title's other downloads wait for it. */
   private titleAudio: Promise<void> | null = null;
   /** After Apply's reload into the game: reopen Graphics settings once you've landed. */
@@ -247,17 +246,15 @@ export class GameFlow implements GameBridge {
     this.set({ screen: 'title', returnTo: 'title', hasSave: !!this.readSave() });
     this.o.onTitleReady?.();
     this.prefetchTitleAudio();
-    this.prefetchTitlePacks();
-    // The opening's cabin and chart start building now (a few ms a frame), so Set sail never waits.
-    // Its downloads wait for the title's song, like the packs (prefetchTitleAudio).
-    void this.titleAudio?.then(() =>
+    // The chart's terrain is also the island's. Let the song buffer before fetching it.
+    void this.titleAudio?.then(() => {
+      void this.prepareOpening();
       window.setTimeout(() => {
-        void this.prepareOpening();
         // The island's ocean-floor map bakes quietly too (it was a ~1 s freeze in the island build).
         // Already in this chunk (the title's ocean imports it), so a plain import: a dynamic one can't split it.
         void prewarmWaterDepthTexture();
-      }, 1500),
-    );
+      }, 1500);
+    });
     // The Chart's coastlines (~15 ms, the first time the Chart opened).
     window.setTimeout(prewarmChart, 2500);
   }
@@ -265,7 +262,6 @@ export class GameFlow implements GameBridge {
   chooseCaptain(): void {
     void this.unlockAudio();
     this.prefetchOpeningAudio();
-    this.prefetchTitlePacks();
     // While the captain's named, the cabin and chart build and compile in the background (no dark
     // gap at Set sail); the menu covers the title, so the small extra frame time doesn't show.
     void this.prepareOpening().then((o) => o.warm());
@@ -593,17 +589,19 @@ export class GameFlow implements GameBridge {
   // ---- internals ----
   /** Creates the next opening and starts building it (a little each frame); once per voyage. */
   private prepareOpening(): Promise<Opening> {
-    this.openingPrep ??= import('../opening/opening').then(({ createOpening }) => {
-      const opening = createOpening({
-        engine: this.o.engine,
-        input: this.o.input,
-        packBase: this.o.packBase,
-        audio: () => (this.audioReady ? this.o.audio : null),
-        onHold: (holding) => this.openingHold(holding),
-      });
-      void opening.prepare();
-      return opening;
-    });
+    this.openingPrep ??= Promise.all([import('../opening/opening'), packs.loadManifest()]).then(
+      ([{ createOpening }]) => {
+        const opening = createOpening({
+          engine: this.o.engine,
+          input: this.o.input,
+          packBase: this.o.packBase,
+          audio: () => (this.audioReady ? this.o.audio : null),
+          onHold: (holding) => this.openingHold(holding),
+        });
+        void opening.prepare();
+        return opening;
+      },
+    );
     return this.openingPrep;
   }
 
@@ -697,25 +695,6 @@ export class GameFlow implements GameBridge {
     });
   }
 
-  private prefetchTitlePacks(): void {
-    if (this.titlePrefetchStarted) return;
-    this.titlePrefetchStarted = true;
-    const run = () => {
-      void (this.titleAudio ?? Promise.resolve())
-        .then(() => packs.loadManifest())
-        // Nothing waits on it yet: low priority, so the title's song keeps its share of the line.
-        .then(() => packs.prefetch('testcove/critical', undefined, undefined, 'low'))
-        .catch(() => undefined);
-      // The opening builds quietly too, so Continue (and a quick Set sail) fade straight into it.
-      void (this.titleAudio ?? Promise.resolve()).then(() => this.prepareOpening());
-    };
-    const idle = (
-      globalThis as { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number }
-    ).requestIdleCallback;
-    if (idle) idle(run, { timeout: 2500 });
-    else window.setTimeout(run, 1200);
-  }
-
   /**
    * Browsers only allow sound after a click, tap, or key press, so the title's music and sea start on
    * the first one anywhere (not just New Voyage). Escape and bare modifier keys don't count as a
@@ -765,9 +744,6 @@ export class GameFlow implements GameBridge {
     let opening: Opening | null = null;
     const early: { sky: SkySystem | null } = { sky: null };
     try {
-      const progress = (start: number, end: number, message: string) => (p: PackProgress) => {
-        report(start + (end - start) * p.ratio, message);
-      };
       // The opening (docs/specs/OPENING-living-chart.md): it's been building in the background on
       // the title and captain screens. The title fades straight into warm dark while the island's
       // code loads, and the cabin fades up out of it; the island streams in behind the cabin.
@@ -841,17 +817,18 @@ export class GameFlow implements GameBridge {
       if (this.settingsOnLand || this.skipWhenReady) opening.skip();
       this.skipWhenReady = false;
       const [{ createCove }, { createSession, ISLANDS, islandAt }] = await islandCode;
-      const base = this.o.packBase ?? '/packs';
-      await packs.loadManifest();
-      report(0.06, 'Loading Test Cove essentials');
-      await packs.prefetch('testcove/critical', progress(0.06, 0.24, 'Loading Test Cove essentials'));
-      report(0.24, 'Streaming the harbor');
-      await packs.streamZone('testcove/harbor', progress(0.24, 0.42, 'Streaming the harbor'));
+      // Overlap the sky textures with the island build, but finish uploads before warm-up.
+      const skyHours = ISLAND_LIST.map((e) => e.sky.hours);
+      const skyReady = early.sky?.prefetch(skyHours);
+      // Load through the owners. A separate fetch-and-discard pass downloaded the same terrain,
+      // characters and village twice in browsers without an HTTP cache.
+      report(0.06, 'Charting the harbour');
       const [cove, characters] = await Promise.all([
         createCove(engine, {
-          packBase: base,
+          packBase: this.o.packBase,
           sky: early.sky,
-          onProgress: (p, m) => report(0.42 + p * 0.34, m),
+          homeTerrain: opening.homeTerrain,
+          onProgress: (p, m) => report(0.06 + p * 0.7, m),
           // A frame between build stages, so the cabin keeps moving while the island builds.
           breathe: buildSlice,
         }),
@@ -895,7 +872,7 @@ export class GameFlow implements GameBridge {
       // The island's theme takes over from the opening's song: it buffers while the cabin plays.
       this.o.audio.music.prefetch(ISLANDS[this.session.island].music);
       // Every island's sky (and the passages between them) goes on the GPU before the hitch guard arms.
-      await cove.sky.prefetch(ISLAND_LIST.map((e) => e.sky.hours));
+      await (skyReady ?? cove.sky.prefetch(skyHours));
       report(0.92, 'Lighting the lanterns');
       const post = await this.o.upgradePost?.(cove, { warm: false });
       cove.setLateWarm((roots) => this.warmLate(cove, roots, post ?? null));

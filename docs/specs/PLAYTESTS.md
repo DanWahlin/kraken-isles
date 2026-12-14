@@ -532,6 +532,10 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
 | L4 frequency      | To be decided before P5.                                                   |
 | First step        | P0 and P1, then a check-in.                                                |
 
+For `--journey`, the runner enables `?courses=all` when the requested pack is unlisted and checks
+the selected course before setting sail. `--journey=8` requests all eight app islands. The CLI
+preview has one playable island; use `--course=copilot-cli --journey=1`.
+
 ## First-time learner pilot
 
 Invite five beginners to play individually. Get consent before taking notes. Use a fresh browser
