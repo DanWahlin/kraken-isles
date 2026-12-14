@@ -113,8 +113,9 @@ export function AppTaskCard({ store, state }: { store: LearnStore; state: LearnS
   const ids = useId();
   const labels = LEARNING.file.labels;
   const rec = state.appTasks[task.id];
+  const practice = (phase === 'practice' || phase === 'evidence') && task.practice;
   const primary = phase === 'ask' ? store.appTaskDid : phase === 'answered' ? store.appTaskContinue : null;
-  const back = phase === 'ask' ? store.appTaskLater : store.appTaskContinue;
+  const back = phase === 'ask' || practice ? store.appTaskLater : store.appTaskContinue;
   useCardKeys(primary, back);
   usePadFocus(root, back);
   useInitialFocus(root, phase);
@@ -147,10 +148,28 @@ export function AppTaskCard({ store, state }: { store: LearnStore; state: LearnS
         data-phase={phase}
       >
         <p className="ci-page-kicker">
-          <span aria-hidden>🧭</span> Captain’s Field Guide · {labels.kicker}
+          <span aria-hidden>🧭</span> {practice ? 'Try from memory' : 'Captain’s Field Guide'} ·{' '}
+          {labels.kicker}
         </p>
         <h2 id={`${ids}-title`}>{task.title}</h2>
         <div id={`${ids}-body`}>
+          {practice && (
+            <>
+              <p className="ci-lj-question">
+                <Rich text={practice.goal} />
+              </p>
+              {phase === 'practice' ? (
+                <p className="ci-lj-note">
+                  Try this without the guide. When you’re ready, compare your result with the self-check.
+                </p>
+              ) : (
+                <div role="status" className="ci-lj-question">
+                  <span className="ci-course-kicker">Self-check</span> <Rich text={practice.evidence} />
+                </div>
+              )}
+              <p className="ci-lj-note">Only you assess this. It won’t change your Seal or certificate.</p>
+            </>
+          )}
           {phase === 'ask' && (
             <>
               <FieldGuide task={task} record={rec} store={store} />
@@ -223,6 +242,44 @@ export function AppTaskCard({ store, state }: { store: LearnStore; state: LearnS
           )}
         </div>
         <footer className="ci-lj-actions">
+          {phase === 'practice' && (
+            <button
+              type="button"
+              className="ci-btn primary ci-lj-btn"
+              data-initial-focus="true"
+              onClick={store.showEvidence}
+            >
+              Show self-check
+            </button>
+          )}
+          {phase === 'evidence' && (
+            <>
+              <button
+                type="button"
+                className="ci-btn primary ci-lj-btn"
+                onClick={() => store.recordPractice('independent')}
+              >
+                I did it without help
+              </button>
+              <button
+                type="button"
+                className="ci-btn ghost ci-lj-btn"
+                onClick={() => store.recordPractice('review')}
+              >
+                Review the steps
+              </button>
+            </>
+          )}
+          {practice && (
+            <button
+              type="button"
+              className="ci-btn ghost ci-lj-btn"
+              data-initial-focus={phase === 'evidence'}
+              onClick={back}
+            >
+              Close
+            </button>
+          )}
           {phase === 'ask' && (
             <>
               <button

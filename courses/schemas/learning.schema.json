@@ -143,6 +143,15 @@
           "items": { "$ref": "#/$defs/text" }
         },
         "challenge": { "$ref": "#/$defs/text" },
+        "practice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["goal", "evidence"],
+          "properties": {
+            "goal": { "$ref": "#/$defs/text" },
+            "evidence": { "$ref": "#/$defs/text" }
+          }
+        },
         "expected": { "$ref": "#/$defs/text" },
         "steps": {
           "type": "array",

@@ -57,6 +57,7 @@ export interface AppTaskRecord {
   verified?: boolean;
   /** Their answer to the task's "What did you see?", right or not. */
   seen?: 'right' | 'wrong';
+  practice?: 'independent' | 'review';
 }
 
 /** A quiz in Wingman's recap schedule (src/learn/recap.ts). */
@@ -278,6 +279,8 @@ function parseAppTasks(v: unknown): Record<string, AppTaskRecord> {
       rec.steps = r.steps.slice(0, 4).map((s) => (typeof s === 'string' ? s : null));
     if (r.verified === true) rec.verified = true;
     if (r.seen === 'right' || r.seen === 'wrong') rec.seen = r.seen;
+    if (r.status === 'done' && (r.practice === 'independent' || r.practice === 'review'))
+      rec.practice = r.practice;
     out[id] = rec;
   }
   return out;

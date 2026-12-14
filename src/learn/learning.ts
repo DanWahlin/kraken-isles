@@ -62,6 +62,8 @@ export interface AppTask {
   expected?: string;
   /** Offer the goal before the walkthrough on independent assignments. */
   challenge?: string;
+  /** A different task using the same skill. Show the evidence only after the attempt. */
+  practice?: { goal: string; evidence: string };
   /** Why it matters, in a sentence. */
   why: string;
   source: SourceRef;

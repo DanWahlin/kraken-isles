@@ -276,7 +276,7 @@ function taskStatus(t: AppTask, state: LearnState): { cls: string; sym: string; 
   if (r?.status === 'done')
     return r.verified
       ? { cls: 'done', sym: '✓', word: 'Done, and GitHub shows it' }
-      : { cls: 'done', sym: '✓', word: 'Done in the app' };
+      : { cls: 'done', sym: '✓', word: `Done in ${LEARNING.file.labels.tool}` };
   if (r?.status === 'later') return { cls: 'later', sym: '◷', word: 'Later' };
   return { cls: 'unreached', sym: '·', word: 'Not reached yet' };
 }
@@ -308,6 +308,7 @@ export function AppChecklistView({ store, state }: { store: LearnStore; state: L
                 const s = taskStatus(t, state);
                 const reached = s.cls !== 'unreached';
                 const steps = fieldSteps(t, state.appTasks[t.id]);
+                const practice = state.appTasks[t.id]?.practice;
                 return (
                   <li key={t.id} className={`ci-lj-task ${s.cls}`} data-task={t.id}>
                     <span className="ci-lj-task-state">
@@ -315,6 +316,11 @@ export function AppChecklistView({ store, state }: { store: LearnStore; state: L
                     </span>
                     <span className="ci-lj-task-title">
                       {t.title}
+                      {t.practice && practice && (
+                        <small className="ci-guide-next">
+                          Self-check: {practice === 'independent' ? 'done without help' : 'review and retry'}
+                        </small>
+                      )}
                       {s.cls === 'later' && steps.count > 0 && (
                         <small className="ci-guide-next">
                           {steps.next < 0
@@ -324,6 +330,16 @@ export function AppChecklistView({ store, state }: { store: LearnStore; state: L
                       )}
                     </span>
                     <span className="ci-lj-task-actions">
+                      {t.practice && s.cls === 'done' && (
+                        <button
+                          type="button"
+                          className="ci-btn ghost ci-lj-btn"
+                          aria-label={`Try from memory: ${t.title}`}
+                          onClick={() => store.startPractice(t.id)}
+                        >
+                          Try from memory
+                        </button>
+                      )}
                       {reached && (
                         <button
                           type="button"
