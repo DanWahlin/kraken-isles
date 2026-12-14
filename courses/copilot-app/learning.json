@@ -6,6 +6,34 @@
     "checklist": "App checklist",
     "tool": "the Copilot app"
   },
+  "letters": {
+    "anchorage": "The glass in our lantern broke off the point. A ship with no lights passed us in the fog. Someone aboard was whistling three notes.",
+    "meridian": "The clock struck ten. The same three notes came back across the harbour, but no ship crossed the mouth. I put my ear to the hull.",
+    "thousand-bough": "A child on the rope bridge knew the tune. She played it on a reed pipe. Far below, something enormous turned in the water.",
+    "keelhaven": "The shipwright showed me eight round marks under the keel. She said the ship would have struck the reef if something hadn’t lifted it.",
+    "guildcrest": "An old bell-maker tapped the three notes on a cracked bell. It was the call the keepers used when a ship lost its light.",
+    "sunspire": "I aimed a mirror out to sea and flashed the call. A dark sail rose from the water. Then it curled at the tip.",
+    "inkwell": "I found the ship on a chart. It had no mast, no deck and eight arms. Beside it, in faded ink: ‘Keeper of the unlit passage.’",
+    "tidewheel": "Tonight I broke the long silence with three notes. Eight arms rose in the glow. This time I whistled a fourth note, for thank you."
+  },
+  "commission": {
+    "title": "The last watch",
+    "brief": "A teammate needs to know whether a change is ready for review. Choose one open practice pull request. Make a repeatable, read-only handoff without changing the pull request.",
+    "stages": [
+      {
+        "task": "A3.5",
+        "goal": "Find the pull request in your fork. Note its number, branch and current check results."
+      },
+      {
+        "task": "A7.5",
+        "goal": "Create a manual, read-only automation that reports one next action for the reviewer. Run it once."
+      },
+      {
+        "task": "A7.3",
+        "goal": "Compare the report with the pull request. Separate facts from suggestions. Correct the prompt if it claims something you can’t confirm."
+      }
+    ]
+  },
   "appTasks": [
     {
       "id": "A0.1",
@@ -49,6 +77,7 @@
     },
     {
       "id": "A0.2",
+      "expected": "Your copy appears under your GitHub account. If the owner is still the course organization, open your fork instead.",
       "chapter": "00-setup",
       "quest": "Q0.3",
       "title": "Fork the course repository",
@@ -107,6 +136,8 @@
     },
     {
       "id": "A0.4",
+      "promptPage": "C0.6",
+      "expected": "The reply lists the top-level folders. No files should change. If the session is in a new worktree, check **Where to work** before continuing.",
       "chapter": "00-setup",
       "quest": "Q0.4",
       "title": "Start your setup session",
@@ -124,6 +155,7 @@
     },
     {
       "id": "A0.5",
+      "commands": ["git --version", "node -v", "npm -v", "gh --version", "gh auth status"],
       "chapter": "00-setup",
       "quest": "Q0.4",
       "title": "Check your tools in Terminal",
@@ -160,6 +192,7 @@
     },
     {
       "id": "A0.6",
+      "expected": "Your fork’s **Actions** tab no longer asks you to enable workflows. If it does, confirm you’re in your fork.",
       "chapter": "00-setup",
       "quest": "Q0.7",
       "title": "Enable workflows on your fork",
@@ -176,6 +209,10 @@
     },
     {
       "id": "A0.7",
+      "commands": [
+        "node .github/scripts/setup-training-scenarios.js --dry-run",
+        "node .github/scripts/setup-training-scenarios.js --yes"
+      ],
       "chapter": "00-setup",
       "quest": "Q0.7",
       "title": "Run the setup script",
@@ -216,6 +253,7 @@
     },
     {
       "id": "A0.8",
+      "promptPage": "pg.first-prompt",
       "chapter": "00-setup",
       "quest": "Q0.8",
       "title": "Ask the agent about the course",
@@ -251,6 +289,7 @@
     },
     {
       "id": "A1.1",
+      "promptPage": "pg1.chat",
       "chapter": "01-tour-the-app",
       "quest": "Q1.3",
       "title": "Ask a question in a chat",
@@ -287,6 +326,7 @@
     },
     {
       "id": "A1.2",
+      "promptPage": "pg1.project",
       "chapter": "01-tour-the-app",
       "quest": "Q1.4",
       "title": "Tour the sample in your project session",
@@ -322,6 +362,7 @@
     },
     {
       "id": "A1.3",
+      "promptPage": "pg1.try-controls",
       "chapter": "01-tour-the-app",
       "quest": "Q1.6",
       "title": "Try the model controls",
@@ -358,6 +399,7 @@
     },
     {
       "id": "A2.1",
+      "expected": "**New worktree** is on. If you can’t see the workspace control, start from the project’s **+** instead of a chat.",
       "chapter": "02-sessions-worktrees-context",
       "quest": "Q2.4",
       "title": "Turn New worktree back on",
@@ -374,6 +416,8 @@
     },
     {
       "id": "A2.2",
+      "promptPage": "pg2.plan",
+      "expected": "The plan addresses the attached issue. If the preview doesn’t change after implementation, check the session and branch you’re running.",
       "chapter": "02-sessions-worktrees-context",
       "quest": "Q2.7",
       "title": "Start a session from the practice branch",
@@ -391,6 +435,8 @@
     },
     {
       "id": "A2.3",
+      "commands": ["/chronicle standup", "/context"],
+      "expected": "You can see a summary and the context breakdown. If the summary describes other work, return to the session you used for the exercise.",
       "chapter": "02-sessions-worktrees-context",
       "quest": "Q2.8",
       "title": "Check the session with slash commands",
@@ -408,6 +454,8 @@
     },
     {
       "id": "A2.4",
+      "challenge": "Build a light and dark theme toggle in a new worktree. Leave `main` untouched. Check both themes, the tests and the build.",
+      "expected": "Both themes work in the preview, with passing tests and build. If a check fails, compare its output with the diff before continuing.",
       "chapter": "02-sessions-worktrees-context",
       "quest": "Q2.A",
       "title": "Your turn: a light and dark theme",
@@ -425,6 +473,7 @@
     },
     {
       "id": "A3.1",
+      "commands": ["cd samples/book-app-web", "npm install", "npm test -- --run", "npm run build"],
       "chapter": "03-development-workflows",
       "quest": "Q3.3",
       "title": "Check a known-good baseline",
@@ -466,6 +515,8 @@
     },
     {
       "id": "A3.2",
+      "promptPage": "pg3.fix",
+      "commands": ["npm install", "npm run dev"],
       "chapter": "03-development-workflows",
       "quest": "Q3.4",
       "title": "Fix the unread-count bug",
@@ -507,6 +558,8 @@
     },
     {
       "id": "A3.3",
+      "promptPage": "pg3.regression",
+      "commands": ["npm test -- --run", "npm run build"],
       "chapter": "03-development-workflows",
       "quest": "Q3.5",
       "title": "Add a regression test",
@@ -548,6 +601,7 @@
     },
     {
       "id": "A3.4",
+      "promptPage": "pg3.rubber-duck",
       "chapter": "03-development-workflows",
       "quest": "Q3.6",
       "title": "Ask for a second opinion",
@@ -630,6 +684,8 @@
     },
     {
       "id": "A3.6",
+      "promptPage": "pg3.issue-to-pr",
+      "commands": ["npm install"],
       "chapter": "03-development-workflows",
       "quest": "Q3.8",
       "title": "From an issue to a pull request",
@@ -716,6 +772,7 @@
     },
     {
       "id": "A3.8",
+      "commands": ["npm install"],
       "chapter": "03-development-workflows",
       "quest": "Q3.9",
       "title": "Fix a failing check",
@@ -757,6 +814,9 @@
     },
     {
       "id": "A3.9",
+      "challenge": "Take one small layout change from plan to pull request. Check both wide and narrow screens, and report only the checks you ran.",
+      "commands": ["npm test -- --run", "npm run build"],
+      "expected": "The change works at both widths and the pull request checks pass. If they don’t, inspect the failing check before you report success.",
       "chapter": "03-development-workflows",
       "quest": "Q3.A",
       "title": "Your turn: both loops on a UI task",
@@ -784,6 +844,7 @@
     },
     {
       "id": "A3.10",
+      "commands": ["npm install", "npm run build", "npm run dev"],
       "chapter": "03-development-workflows",
       "quest": "Q3.B",
       "title": "Try Pick & Polish",
@@ -825,6 +886,7 @@
     },
     {
       "id": "A4.1",
+      "promptPage": "pg4.practice",
       "chapter": "04-skills-custom-agents",
       "quest": "Q4.3",
       "title": "Create a practice session",
@@ -907,6 +969,7 @@
     },
     {
       "id": "A4.3",
+      "commands": ["/skills reload"],
       "chapter": "04-skills-custom-agents",
       "quest": "Q4.4",
       "title": "Use the updated skill",
@@ -1030,6 +1093,15 @@
     },
     {
       "id": "A4.6",
+      "challenge": "Apply one recommendation from your reviewer skill. Validate the change and record your evidence without committing or pushing.",
+      "commands": [
+        "cd samples/book-app-web",
+        "npm install",
+        "npm test -- --run",
+        "npm run build",
+        "npm run dev"
+      ],
+      "expected": "The review records the checks you ran and the results you saw. Remove any claim that you can’t support with evidence.",
       "chapter": "04-skills-custom-agents",
       "quest": "Q4.A",
       "title": "Your turn: one skill-guided change",
@@ -1215,6 +1287,7 @@
     },
     {
       "id": "A5.5",
+      "commands": ["/skills reload"],
       "chapter": "05-mcp-plugins",
       "quest": "Q5.7",
       "title": "Invoke the plugin’s skill",
@@ -1256,6 +1329,7 @@
     },
     {
       "id": "A5.6",
+      "challenge": "Compare the two tools you tried. Show what ran, where the guidance came from and what the code confirms. Leave the files unchanged.",
       "chapter": "05-mcp-plugins",
       "quest": "Q5.A",
       "title": "Summarize the evidence",
@@ -1297,6 +1371,7 @@
     },
     {
       "id": "A6.1",
+      "commands": ["cd samples/book-app-web", "npm install", "npm test -- --run", "npm run build"],
       "chapter": "06-canvases",
       "quest": "Q6.3",
       "title": "Prepare the session and note the baseline",
@@ -1502,6 +1577,7 @@
     },
     {
       "id": "A6.6",
+      "challenge": "Add **Assess** between **Propose** and **Plan** in the Feature Workbench. Use it for a new improvement and check the evidence at each stage.",
       "chapter": "06-canvases",
       "quest": "Q6.A",
       "title": "Add an Assess stage",
@@ -1583,6 +1659,7 @@
     },
     {
       "id": "A7.2",
+      "promptPage": "pg7.prompt",
       "chapter": "07-automations",
       "quest": "Q7.4",
       "title": "Create a manual review readiness report",
@@ -1706,6 +1783,7 @@
     },
     {
       "id": "A7.5",
+      "challenge": "Choose a repeated task of your own. Create a manual, read-only automation. Run it once and explain why it’s safe to run again.",
       "chapter": "07-automations",
       "quest": "Q7.A",
       "title": "Create one manual automation of your own",

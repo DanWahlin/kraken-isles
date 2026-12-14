@@ -907,26 +907,27 @@ function chartCourt(b: Buckets, out: IwOut, lite: boolean): void {
   const hp = at(here.u, 0, here.v);
   rod(b, 'metal', { x: hp.x, y: cy, z: hp.z }, { x: hp.x, y: cy + 0.7, z: hp.z }, 0.03, 6, IW_PAINT.brass);
   dome(b, 'metal', hp.x, cy + 0.7, hp.z, 0.1, IW_PAINT.brass, 1, 8);
-  // The voyage's course: brass studs from isle to isle.
-  if (!lite)
-    for (let k = 0; k + 1 < isles.length; k++) {
-      const a = isles[k]!;
-      const e = isles[k + 1]!;
-      const len = Math.hypot(e.u - a.u, e.v - a.v);
-      for (let s = a.r * 1.25 + 0.5; s < len - e.r * 1.25 - 0.3; s += 0.8) {
-        const p = at(a.u + ((e.u - a.u) * s) / len, 0, a.v + ((e.v - a.v) * s) / len);
-        rod(
-          b,
-          'metal',
-          { x: p.x, y: cy - 0.02, z: p.z },
-          { x: p.x, y: cy + 0.05, z: p.z },
-          0.07,
-          6,
-          IW_PAINT.brass,
-          0.07,
-        );
-      }
+  // The studs are the voyage's route. Light them in the same draw as the rail lamps.
+  const lights: Buckets = { ...b, glow: [] };
+  for (let k = 0; k + 1 < isles.length; k++) {
+    const a = isles[k]!;
+    const e = isles[k + 1]!;
+    const len = Math.hypot(e.u - a.u, e.v - a.v);
+    for (let s = a.r * 1.25 + 0.5; s < len - e.r * 1.25 - 0.3; s += lite ? 1.5 : 0.8) {
+      const p = at(a.u + ((e.u - a.u) * s) / len, 0, a.v + ((e.v - a.v) * s) / len);
+      rod(
+        lights,
+        'glow',
+        { x: p.x, y: cy - 0.02, z: p.z },
+        { x: p.x, y: cy + 0.05, z: p.z },
+        0.11,
+        5,
+        IW_PAINT.brass,
+        0.11,
+      );
     }
+  }
+  for (const geo of lights.glow) out.lamps.push({ key: 'chart:route', geo });
   // A compass rose in the chart's south-east corner.
   const rose = at(g.u + g.halfU - 3.4, 0, g.v - g.halfV + 3.2);
   for (let k = 0; k < 8; k++) {

@@ -1,6 +1,6 @@
 import { COURSE } from '../course/catalog';
 import { islandSign } from '../course/active';
-import { ISLAND_IDS, islandEntry, isIslandId, type IslandId } from '../islands/registry';
+import { HOME_ISLAND, ISLAND_IDS, islandEntry, isIslandId, type IslandId } from '../islands/registry';
 import { sailPalette } from '../world/ship/sail-palettes';
 import { ARCH_H, ARCH_W, archipelagoFor } from '../ui/chart/archipelago';
 import { TIDEWHEEL_ANCHORS } from '../world/islands/tidewheel/anchors';
@@ -274,7 +274,8 @@ export function createLongLight(
         for (const id of group) {
           if (skipped) break;
           chart.light(id);
-          host.audio?.sfx.oneShot('chime_solve', host.player, 0.35);
+          // The first light recalls Lyra's hammock, before the other ports answer.
+          host.audio?.sfx.oneShot(id === HOME_ISLAND ? 'lute_strum' : 'chime_solve', host.player, 0.35);
           await pause(700);
         }
         await say(`ending.light.${group[0]}`);

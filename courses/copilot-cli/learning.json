@@ -9,6 +9,12 @@
   "appTasks": [
     {
       "id": "A0.1",
+      "commands": [
+        "npm install -g @github/copilot",
+        "brew install copilot-cli",
+        "winget install GitHub.Copilot"
+      ],
+      "expected": "You can start Copilot CLI. If it isn’t installed, use just one installation method for your computer.",
       "chapter": "00-quick-start",
       "quest": "Q0.4",
       "title": "Install GitHub Copilot CLI",
@@ -25,6 +31,7 @@
     },
     {
       "id": "A0.2",
+      "commands": ["copilot", "/login"],
       "chapter": "00-quick-start",
       "quest": "Q0.7",
       "title": "Trust the folder and sign in",
@@ -61,6 +68,8 @@
     },
     {
       "id": "A0.3",
+      "promptPage": "pg.first-prompt",
+      "commands": ["/exit"],
       "chapter": "00-quick-start",
       "quest": "Q0.8",
       "title": "Check that it works",

@@ -138,6 +138,8 @@ export interface Brigantine {
   readonly pipes: ShipPipes;
   /** Recolours the canvas to a Paint Your Sails palette (uniforms only, no recompile). */
   setSails(paletteId: string | null): void;
+  /** Embroider the captain's flag in place, in voyage order. */
+  setHonours(seals: readonly string[]): void;
   /** Paints the christened ship name onto the stern and bow name boards. */
   setName(name: string | null): void;
   /** Shows one rig (raiders only; your ship is always a brigantine). */
@@ -538,18 +540,17 @@ export function createBrigantine({
   else smallParts.push(...stern);
   const canvasMaterial = register(makeCanvasMaterial(uniforms));
   const flagHaul = uniform(BRIGANTINE_FLAGS.haulDown);
-  const flagMaterial = register(
-    makeFlagMaterial(
-      {
-        yaw: uniforms.flagYaw,
-        phase: uniforms.flagPhase,
-        strength: uniforms.flagStrength,
-        lower: uniforms.flagLower,
-        haul: flagHaul,
-      },
-      raider ? 'raider' : 'jolly',
-    ),
+  const colours = makeFlagMaterial(
+    {
+      yaw: uniforms.flagYaw,
+      phase: uniforms.flagPhase,
+      strength: uniforms.flagStrength,
+      lower: uniforms.flagLower,
+      haul: flagHaul,
+    },
+    raider ? 'raider' : 'jolly',
   );
+  const flagMaterial = register(colours.material);
   const brigRig = new Group();
   brigRig.name = 'brigantine rig';
   group.add(brigRig);
@@ -722,6 +723,7 @@ export function createBrigantine({
     uniforms,
     anchors,
     pipes: pipeSystem,
+    setHonours: colours.setHonours,
     setRig(rig: ShipRig): void {
       if (!cutterRig) return;
       const cutter = rig === 'cutter';

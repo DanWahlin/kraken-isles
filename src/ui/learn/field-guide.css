@@ -1,0 +1,135 @@
+.fg-window {
+  color: #fbefd6;
+  background: #102532;
+  min-height: 100vh;
+  box-sizing: border-box;
+  margin: -8px;
+  padding: 1.25rem;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+.fg-window h1 {
+  font:
+    1.6rem/1.25 Georgia,
+    serif;
+}
+.fg-window small,
+.fg-meter {
+  color: #8fe9ff;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.fg-meter,
+.fg-tools {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.fg-meter progress {
+  accent-color: #51d7bb;
+  width: 6rem;
+  height: 0.55rem;
+}
+.fg ol {
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0;
+}
+.fg li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.65rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.fg li[aria-current] {
+  background: #56ddff14;
+  box-shadow: inset 3px 0 #83dced;
+}
+.fg li > div {
+  align-self: center;
+}
+.fg button,
+.fg-window button,
+.fg summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 1px solid #e8c88a57;
+  border-radius: 0.6rem;
+  color: #ffdf99;
+  background: #07172077;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+  font:
+    600 0.9rem/1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.fg button[role='checkbox'] {
+  text-align: center;
+  width: 44px;
+  font-size: 1.06rem;
+}
+.fg button[aria-checked='true'] {
+  color: #73efcf;
+  background: #14575066;
+}
+.fg button:disabled {
+  cursor: default;
+}
+.fg textarea {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+  box-sizing: border-box;
+  user-select: text;
+}
+.fg .fg-copy {
+  display: inline-block;
+  margin-block: 0.15rem;
+  padding: 0.3rem 0.5rem;
+  max-width: 100%;
+  color: #9beafd;
+}
+.fg .fg-copy code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #fff5de;
+  padding: 0;
+  background: none;
+}
+.fg-help,
+.fg details[open] p {
+  padding: 0.7rem;
+  border-left: 3px solid #f5cd84;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.fg-help p + p {
+  margin-top: 0.5rem;
+}
+.fg {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fg button:hover,
+.fg summary:hover {
+  border-color: #ffdf99;
+}
+.fg-window :focus-visible {
+  outline: 2px solid #8fe9ff;
+  outline-offset: 2px;
+}

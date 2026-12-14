@@ -541,6 +541,7 @@ export async function createTidewheelWorldAsync(
     lastLever: setLastLever,
     setSealLit(on) {
       sealed = on;
+      lamps.set('forge:windows', on ? 'running' : 'banked');
       paintLamp();
     },
     sealLit: () => sealed,

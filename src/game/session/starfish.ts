@@ -2,6 +2,7 @@ import { Vector3 } from 'three/webgpu';
 import type { IslesAudio } from '../../audio';
 import { HOME_ISLAND } from '../../islands/registry';
 import type { LearnStore } from '../../learn/store';
+import { LEARNING } from '../../learn/learning';
 import type { CoveScene } from '../../world/cove-scene';
 import { starfishCount } from '../../world/starfish/spots';
 import type { CollisionWorld } from '../collision';
@@ -75,11 +76,13 @@ export function createStarfishHunt(host: StarfishHost): (dt: number) => void {
       const blocker = starfishCamera[i];
       if (blocker) blocker.y0 = blocker.y1 = Number.NEGATIVE_INFINITY;
       audio?.sfx.oneShot('chime_solve', starfishAt, 0.7);
+      const letter = got.found === 1 && LEARNING.file.letters?.[sp.island];
+      const message = got.complete
+        ? `You found all ${got.total} starfish on ${name}!`
+        : `Starfish! ${got.found} of ${got.total} on ${name}.`;
       hud.toast(
-        got.complete
-          ? `You found all ${got.total} starfish on ${name}! +${got.earned} doubloons`
-          : `Starfish! ${got.found} of ${got.total} on ${name}. +${got.earned} doubloons`,
-        4,
+        `${message} +${got.earned} doubloons${letter ? '. Read a new letter in Logbook → Starfish.' : ''}`,
+        letter ? 7 : 4,
       );
     }
     // Tells you once a visit, after a little walking, how many hide here (until you've found one).

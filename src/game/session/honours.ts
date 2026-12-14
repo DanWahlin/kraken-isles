@@ -2,6 +2,7 @@ import { courseIsland } from '../../course/catalog';
 import { HOME_ISLAND, ISLAND_LIST, islandEntry, type IslandId } from '../../islands/registry';
 import type { LearnStore } from '../../learn/store';
 import type { IslandStream } from '../../world/islands/island-stream';
+import type { Brigantine } from '../../world/ship';
 import type { Npc } from '../npcs';
 
 type Board = Pick<IslandStream, 'stampBoard'>;
@@ -9,7 +10,7 @@ type Board = Pick<IslandStream, 'stampBoard'>;
 /** The save owns the Seals. Never hold on to a board or a character after its island leaves. */
 export function createHonours(
   learn: LearnStore | null,
-  cove: { sites: Board; islands: Partial<Record<IslandId, Board>> },
+  cove: { sites: Board; islands: Partial<Record<IslandId, Board>>; ship: Pick<Brigantine, 'setHonours'> },
 ) {
   const earned = (id: IslandId) => {
     const entry = courseIsland(id);
@@ -21,9 +22,13 @@ export function createHonours(
     owner?.stampBoard?.(islandEntry(id).sealPath);
   };
   let count = learn?.progress.data.seals.length;
+  const embroider = () =>
+    cove.ship.setHonours(ISLAND_LIST.filter((i) => earned(i.id)).map((i) => i.sealPath));
+  if (count) embroider();
   const release = learn?.subscribe(() => {
     if (count === learn.progress.data.seals.length) return;
     count = learn.progress.data.seals.length;
+    embroider();
     for (const entry of ISLAND_LIST) stamp(entry.id);
   });
 

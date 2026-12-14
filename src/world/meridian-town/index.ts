@@ -374,7 +374,7 @@ function* buildMeridianTown({
   addVegetation(buckets, colliders, perches, heightField, low, high);
   yield;
   // The course notice board on the quay (docs/specs/COURSE-BOARDS.md).
-  const courseBoard = yield* addMeridianCourseBoard(buckets, colliders, group);
+  const courseBoard = yield* addMeridianCourseBoard(buckets, colliders, group, anchors.clockTower!);
 
   anchor('rhea', { x: 761.4, z: -699.2, heading: -Math.PI / 2, tx: 755.2, ty: 3.8, tz: -704 });
   anchor('crateYard', { x: 594.2, z: -759.2, heading: Math.PI / 2, tx: 586, ty: 3, tz: -752 });

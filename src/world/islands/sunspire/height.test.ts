@@ -4,6 +4,7 @@ import { windOnBow } from '../../ship/dynamics';
 import { GANGWAY_FOOT } from '../../ship/brigantine';
 import { SUNSPIRE_HARBOR as H } from './harbor';
 import { sunspireHeight, sunspireMasks, sunspireWater } from './height';
+import { createSunspireWaterMesh } from './water-mesh';
 import {
   BUTTE,
   CAMP,
@@ -29,6 +30,19 @@ import {
   YARD,
   type Uvy,
 } from './layout';
+
+it('restores the bazaar fountain in the existing water mesh without dropping water strips', () => {
+  const { water, fountain } = createSunspireWaterMesh();
+  const geometry = water.mesh.geometry;
+  const dry = geometry.drawRange.count;
+  fountain(true);
+  expect(water.dropped).toBe(0);
+  expect(geometry.drawRange.count).toBeGreaterThan(dry);
+  expect(geometry.drawRange.count).toBe(water.count * 6);
+  fountain(false);
+  expect(geometry.drawRange.count).toBe(dry);
+  water.dispose();
+});
 
 const heightAt = (u: number, v: number) => {
   const p = toWorld(u, v);

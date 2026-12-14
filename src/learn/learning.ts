@@ -55,6 +55,13 @@ export interface AppTask {
   title: string;
   /** One to four short steps (`**bold**` marks UI names, `` `code` `` commands). */
   steps: readonly string[];
+  /** A Logbook page with a reusable prompt, and individual commands copied from the steps. */
+  promptPage?: string;
+  commands?: readonly string[];
+  /** A result to check when there is no follow-up question. */
+  expected?: string;
+  /** Offer the goal before the walkthrough on independent assignments. */
+  challenge?: string;
   /** Why it matters, in a sentence. */
   why: string;
   source: SourceRef;
@@ -93,6 +100,10 @@ export interface Reflection {
 }
 
 export interface LearningFile {
+  /** Optional final field exercise: each stage points to the task it draws on. */
+  commission?: { title: string; brief: string; stages: readonly { task: string; goal: string }[] };
+  /** An optional story fragment for the first starfish on each island, in voyage order. */
+  letters?: Readonly<Record<string, string>>;
   /** The card's and checklist's names for the real tool ("Do this in the Copilot app"…). */
   labels: { kicker: string; checklist: string; tool: string };
   appTasks: readonly AppTask[];
