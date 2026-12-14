@@ -324,7 +324,7 @@ export class Game {
    * The real entry, `index.html?debug`, on its title screen with a fresh profile (no save, default
    * settings): the journey plays the menus, the opening and the voyage from here (§7's L2).
    */
-  static async openTitle(opts: GameOptions, report: Report): Promise<Game> {
+  static async openTitle(opts: GameOptions, report: Report, listed = true): Promise<Game> {
     const browser = await chromium.launch({
       channel: 'chrome',
       headless: !opts.headed,
@@ -339,6 +339,7 @@ export class Game {
     collectLogs(page, { types: ['error'], logs: game.errors });
     const q = [
       'debug',
+      ...(!listed ? ['courses=all'] : []),
       ...(opts.backend === 'webgl' ? ['webgl'] : []),
       ...(opts.tier ? [`tier=${opts.tier}`] : []),
     ];

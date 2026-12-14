@@ -44,23 +44,25 @@ export interface StarfishSystem {
 /**
  * The starfish to collect (Dan: "like Mario's stars"): a chubby five-armed star that floats, bobs and
  * turns where it lies, coral with a warm gold heart that glows a little at dusk and night so it's
- * easy to spot. All twelve are one instanced mesh (one draw, one shader program). It joins the scene
+ * easy to spot. All islands share one instanced mesh (one draw, one shader program). It joins the scene
  * before the island compiles, so the first starfish you see doesn't stall the frame.
  */
 export function createStarfish(): StarfishSystem {
   const spots = STARFISH;
   const geometry = starGeometry();
   const material = createStarfishMaterial();
-  const mesh = sharedInstancedMesh(geometry, material, spots.length);
+  // Warm one invisible instance. Assign stable slots as islands are visited, so motion vectors
+  // never connect two different stars and unvisited islands cost no vertices or matrix uploads.
+  const mesh = sharedInstancedMesh(geometry, material, spots.length, { count: 1 });
   mesh.name = 'starfish';
   // Not in the harbour mirror: what it stands on isn't reflected either, and each reflected look
   // needs its own mirror shaders (PLAN §15.4).
   unreflected.add(mesh);
   mesh.castShadow = false;
   mesh.receiveShadow = false;
-  // The instances span both islands; the whole set is a few thousand triangles, so it isn't culled.
   mesh.frustumCulled = false;
   const ground = new Float32Array(spots.length).fill(Number.NaN);
+  const grounded: number[] = [];
   const hidden = new Uint8Array(spots.length);
   const m = new Matrix4();
   const q = new Quaternion();
@@ -68,12 +70,13 @@ export function createStarfish(): StarfishSystem {
   const s = new Vector3();
   const up = new Vector3(0, 1, 0);
   const zero = new Matrix4().makeScale(0, 0, 0);
-  for (let i = 0; i < spots.length; i += 1) mesh.setMatrixAt(i, zero);
+  mesh.setMatrixAt(0, zero);
 
   return {
     mesh,
     spots,
     setGround(i, y) {
+      if (Number.isNaN(ground[i]!)) grounded.push(i);
       ground[i] = y;
     },
     grounded: (i) => !Number.isNaN(ground[i]!),
@@ -85,10 +88,12 @@ export function createStarfish(): StarfishSystem {
       return out.set(sp.x, (Number.isNaN(ground[i]!) ? (sp.y ?? 0) : ground[i]!) + FLOAT, sp.z);
     },
     update(_dt, t) {
-      for (let i = 0; i < spots.length; i += 1) {
+      mesh.count = Math.max(1, grounded.length);
+      for (let slot = 0; slot < grounded.length; slot++) {
+        const i = grounded[slot]!;
         const sp = spots[i]!;
-        if (hidden[i] || Number.isNaN(ground[i]!)) {
-          mesh.setMatrixAt(i, zero);
+        if (hidden[i]) {
+          mesh.setMatrixAt(slot, zero);
           continue;
         }
         const phase = i * 1.7;
@@ -96,7 +101,7 @@ export function createStarfish(): StarfishSystem {
         p.set(sp.x, ground[i]! + FLOAT + Math.sin(t * 2.1 + phase) * BOB, sp.z);
         s.setScalar(1);
         m.compose(p, q, s);
-        mesh.setMatrixAt(i, m);
+        mesh.setMatrixAt(slot, m);
       }
       markInstancesChanged(mesh);
     },

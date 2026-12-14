@@ -53,6 +53,8 @@ export class Engine {
    * can't overlap there).
    */
   gpuBusyMs = 0;
+  /** Distinguishes a newly resolved reading from the same result carried over to another frame. */
+  gpuSample = 0;
   /** The passes' durations summed, as three reports them; far too high on Apple's WebGPU (issues.md #11). Debug only. */
   gpuRawMs = 0;
   cpuMs = 0;
@@ -80,6 +82,7 @@ export class Engine {
   /** The latest resolved readings; copied at the tick so they pair with `gpuMs`. */
   private gpuReading = 0;
   private busyReading = 0;
+  private resolvedSamples = 0;
   private resizeObs: ResizeObserver | null = null;
 
   private constructor(renderer: WebGPURenderer, o: EngineOptions) {
@@ -234,6 +237,7 @@ export class Engine {
   private readonly onTimestamps = (ms: number | undefined): void => {
     if (typeof ms !== 'number' || !(ms > 0)) return;
     this.busyReading = ms;
+    this.resolvedSamples++;
     this.gpuReading = this.busyPool ? this.busyPool.lastSum : ms;
   };
 
@@ -297,6 +301,7 @@ export class Engine {
       // limited to the wall frame time (the union keeps under it; the sum didn't, issues.md #11).
       this.gpuRawMs = this.gpuReading;
       this.gpuBusyMs = this.busyReading;
+      this.gpuSample = this.resolvedSamples;
       this.gpuMs = limitGpuMs(this.gpuBusyMs, raw * 1000);
       if (this.gpuBusyMs > 0) signal = this.gpuMs / 1000;
     } else {

@@ -500,9 +500,21 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
   `AI_DECISION_ENDPOINT`, `AI_DECISION_KEY` and `AI_DECISION_MODEL` in the environment, the project's `.env`
   (git-ignored) or `~/.env`, read in that order. The key is sent only in the
   `api-key` header and is never logged.
-- **Run:** `npm run explore -- --island=tidewheel --minutes=10 [--base=http://localhost:5301] [--watch] [--tier=high]
+- **Run:** `npm run explore -- --island=tidewheel --minutes=10 [--mode=human|accelerated] [--base=http://localhost:5301] [--watch] [--tier=high]
   [--webgl] [--out=tmp/explorer/<island>]`.
-- **Output:** `tmp/explorer/<island>/`: `summary.md`, `report.json`, `trail.jsonl` and `stills/`.
+- **Human simulation** (default): the explorer pauses to read cards and asks the model when to advance
+  dialogue and how to walk. Use this mode to study hesitation. It observes about every 300 ms.
+- **Accelerated:** `npm run explore -- --island=anchorage --mode=accelerated --minutes=2`.
+  The explorer records captions and advances them with E, follows the compass, stows pages, takes
+  **Later** for external work and skips artificial reading delays. The game can still hold a line
+  before a question. The model chooses answers, detours and ambiguous actions. The explorer remembers
+  rejected answers across hints and avoids repeating the same prompt without progress. It observes
+  about every 120 ms. `--tick=<ms>` overrides either interval. This mode does not measure learner pace.
+  If the model request fails after the client's retries, the run saves a report and exits with an error.
+- **Output:** `tmp/explorer/<island>/` (human) or `tmp/explorer/<island>-accelerated/`:
+  `summary.md`, `report.json`, `trail.jsonl` and `stills/`. Each run replaces its output directory.
+  Use distinct `--out` paths to keep multiple runs. The report separates model decisions from local
+  moves. Each trail row has a `source` (`model` or `local`); local moves have no probability.
 - **Cost and repeatability:** each run makes many model calls, and two runs can differ. Use it to find where players get
   lost, then fix the island and confirm with `npm run playtest`.
 - **Tests:** `src/dev/explorer.test.ts` covers the model client (with a mocked fetch) and the trail's steering, stuck
@@ -531,6 +543,10 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
 | PR gate time      | ≤ 12 min (proposed).                                                       |
 | L4 frequency      | To be decided before P5.                                                   |
 | First step        | P0 and P1, then a check-in.                                                |
+
+For `--journey`, the runner enables `?courses=all` when the requested pack is unlisted and checks
+the selected course before setting sail. `--journey=8` requests all eight app islands. The CLI
+preview has one playable island; use `--course=copilot-cli --journey=1`.
 
 ## First-time learner pilot
 

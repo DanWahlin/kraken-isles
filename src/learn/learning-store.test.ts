@@ -71,6 +71,37 @@ describe('"Do this in the app" (learning.json app tasks)', () => {
     restored.appTaskContinue();
   });
 
+  it('keeps a second task separate from completion and requires a self-check before recording it', async () => {
+    const storage = new MemStorage();
+    const l = new LearnStore(new Progress(storage, COURSE.id));
+    const id = 'A0.8';
+    l.noteAppTask(id);
+    l.startPractice(id);
+    expect(l.getState().appTask).toBeNull();
+    l.setAppTaskDone(id, true);
+    l.startPractice(id);
+    l.recordPractice('independent');
+    expect(l.getState().appTasks[id]?.practice).toBeUndefined();
+    l.showEvidence();
+    l.appTaskLater();
+    expect(l.getState().appTasks[id]?.practice).toBeUndefined();
+    l.startPractice(id);
+    l.showEvidence();
+    l.recordPractice('review');
+    expect(l.getState().appTask?.phase).toBe('ask');
+    l.appTaskLater();
+    l.startPractice(id);
+    l.showEvidence();
+    l.recordPractice('independent');
+    const restored = new LearnStore(new Progress(storage, COURSE.id));
+    expect(restored.getState().appTasks[id]).toMatchObject({ status: 'done', practice: 'independent' });
+    expect(restored.getState().appTasks[id]?.verified).toBeUndefined();
+    expect(restored.progress.data.seals).toEqual([]);
+    expect(await handbook(restored)).toContain('Self-check: done without help');
+    restored.setAppTaskDone(id, false);
+    expect(restored.getState().appTasks[id]?.practice).toBeUndefined();
+  });
+
   it('offers progressively stronger help on retries but never gives the Trial answer', () => {
     const l = store();
     const quiz = QUIZZES.get('K2.2')!;

@@ -29,6 +29,23 @@ function draw(ship: Brigantine, meshes: readonly Mesh[] = sailMeshes(ship.group)
 }
 
 describe('a ship never shows one sail state for a frame and then another', () => {
+  it('shows the chosen colours and furls again without changing the helm', () => {
+    const ship = createBrigantine({ tier: 'low' });
+    ship.restartMotion(0, 0, 0);
+    draw(ship);
+    for (const show of [true, false]) {
+      ship.showColours(show);
+      for (let i = 0; i < 60; i++) {
+        ship.update(1 / 60, i / 60, env);
+        draw(ship);
+      }
+      expect(ship.uniforms.trim.value).toBe(show ? 1 : 0);
+      expect(ship.dynamics.control.trim).toBe(0);
+      expect(ship.sailJumps).toBe(0);
+    }
+    ship.dispose();
+  });
+
   it('draws the sails her helm has from her first frame', () => {
     const ship = createBrigantine({ tier: 'low', raider: true });
     // At rest from the start: furled, as her helm is.

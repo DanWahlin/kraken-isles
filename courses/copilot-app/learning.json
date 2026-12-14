@@ -253,6 +253,10 @@
     },
     {
       "id": "A0.8",
+      "practice": {
+        "goal": "A teammate needs to find the web sample. Ask Copilot where it lives, in your own words. Don’t change any files.",
+        "evidence": "Open the folder Copilot named. Check that it’s `samples/book-app-web` and contains the web sample. The answer alone isn’t proof."
+      },
       "promptPage": "pg.first-prompt",
       "chapter": "00-setup",
       "quest": "Q0.8",
@@ -289,6 +293,10 @@
     },
     {
       "id": "A1.1",
+      "practice": {
+        "goal": "Find out what a worktree is without starting work in a repository. Choose where to ask and explain your choice.",
+        "evidence": "The picker shows **Chat**. Your question didn’t create a branch or a worktree. Explain when you’d need a project session instead."
+      },
       "promptPage": "pg1.chat",
       "chapter": "01-tour-the-app",
       "quest": "Q1.3",
@@ -454,6 +462,10 @@
     },
     {
       "id": "A2.4",
+      "practice": {
+        "goal": "Plan a more readable colour scheme for a second part of the sample. Keep the work separate from `main`. Stop before implementation.",
+        "evidence": "Check the worktree and starting branch. Point to the files that informed the plan and confirm there’s no implementation diff."
+      },
       "challenge": "Build a light and dark theme toggle in a new worktree. Leave `main` untouched. Check both themes, the tests and the build.",
       "expected": "Both themes work in the preview, with passing tests and build. If a check fails, compare its output with the diff before continuing.",
       "chapter": "02-sessions-worktrees-context",
@@ -814,6 +826,10 @@
     },
     {
       "id": "A3.9",
+      "practice": {
+        "goal": "Review a different practice pull request as if you had to hand it to a teammate. Don’t post or merge anything.",
+        "evidence": "Use the diff to support one review comment. Name one check that ran and one thing the checks don’t establish. If none ran, say so."
+      },
       "challenge": "Take one small layout change from plan to pull request. Check both wide and narrow screens, and report only the checks you ran.",
       "commands": ["npm test -- --run", "npm run build"],
       "expected": "The change works at both widths and the pull request checks pass. If they don’t, inspect the failing check before you report success.",
@@ -1093,6 +1109,10 @@
     },
     {
       "id": "A4.6",
+      "practice": {
+        "goal": "Use the reviewer skill on another part of the sample. Pick one suggestion to accept or reject. Leave the files alone.",
+        "evidence": "Identify the skill you used and the code that supports your decision. Distinguish the skill’s recommendation from what you verified."
+      },
       "challenge": "Apply one recommendation from your reviewer skill. Validate the change and record your evidence without committing or pushing.",
       "commands": [
         "cd samples/book-app-web",
@@ -1329,6 +1349,10 @@
     },
     {
       "id": "A5.6",
+      "practice": {
+        "goal": "Choose a different web development question. Use one of the chapter’s tools to investigate it without editing the project.",
+        "evidence": "Point to the tool call, its source and a line in the project. Explain whether that guidance applies to the code you found."
+      },
       "challenge": "Compare the two tools you tried. Show what ran, where the guidance came from and what the code confirms. Leave the files unchanged.",
       "chapter": "05-mcp-plugins",
       "quest": "Q5.A",
@@ -1577,6 +1601,10 @@
     },
     {
       "id": "A6.6",
+      "practice": {
+        "goal": "Use your Feature Workbench to assess a new idea for the book app. Stop before making changes.",
+        "evidence": "Show the assessment in the canvas. Name one piece of evidence that changed your plan or helped you reject the idea."
+      },
       "challenge": "Add **Assess** between **Propose** and **Plan** in the Feature Workbench. Use it for a new improvement and check the evidence at each stage.",
       "chapter": "06-canvases",
       "quest": "Q6.A",
@@ -1783,6 +1811,10 @@
     },
     {
       "id": "A7.5",
+      "practice": {
+        "goal": "Choose a second recurring question. Create a manual, read-only automation for it in a practice repository. Run it once.",
+        "evidence": "Show the manual trigger. Check one result against the repository and confirm the run didn’t modify files or post anything."
+      },
       "challenge": "Choose a repeated task of your own. Create a manual, read-only automation. Run it once and explain why it’s safe to run again.",
       "chapter": "07-automations",
       "quest": "Q7.A",

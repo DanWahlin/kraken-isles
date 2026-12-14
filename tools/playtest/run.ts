@@ -108,7 +108,7 @@ async function runJourney(a: Map<string, string>, ctx: Ctx): Promise<void> {
     const t0 = Date.now();
     await cell(
       ctx.report,
-      () => Game.openTitle(ctx.opts, ctx.report),
+      () => Game.openTitle(ctx.opts, ctx.report, ctx.model.listed),
       'journey',
       `${p.id} journey`,
       (g) =>

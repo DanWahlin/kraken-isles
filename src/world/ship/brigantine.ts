@@ -138,6 +138,8 @@ export interface Brigantine {
   readonly pipes: ShipPipes;
   /** Recolours the canvas to a Paint Your Sails palette (uniforms only, no recompile). */
   setSails(paletteId: string | null): void;
+  /** Show the painted canvas at the quay without putting the ship under way. */
+  showColours(on: boolean): void;
   /** Embroider the captain's flag in place, in voyage order. */
   setHonours(seals: readonly string[]): void;
   /** Paints the christened ship name onto the stern and bow name boards. */
@@ -565,6 +567,7 @@ export function createBrigantine({
   let drawnTrim = Number.NaN;
   let sailAllowance = 0;
   let sailJumps = 0;
+  let showingColours = false;
   const sailsDrawn = () => {
     const now = uniforms.trim.value;
     if (!Number.isNaN(drawnTrim) && Math.abs(now - drawnTrim) > sailAllowance + 1e-3) sailJumps++;
@@ -739,6 +742,9 @@ export function createBrigantine({
       uniforms.sailCloth.value.setHex(p.cloth);
       uniforms.sailStripe.value.setHex(p.stripe);
     },
+    showColours(on) {
+      showingColours = on;
+    },
     setName(name: string | null): void {
       paintShipName(shipLabel, name);
     },
@@ -838,7 +844,8 @@ export function createBrigantine({
       // The canvas follows the helm's trim as fast as the crew can haul it, never in one jump.
       const step = SAIL_RATE * Math.max(0, dt);
       const drawn = uniforms.trim.value;
-      uniforms.trim.value = drawn + MathUtils.clamp(dynamics.control.trim - drawn, -step, step);
+      const trim = showingColours ? 1 : dynamics.control.trim;
+      uniforms.trim.value = drawn + MathUtils.clamp(trim - drawn, -step, step);
       sailAllowance += step;
       uniforms.luff.value = dynamics.pose.luff;
       // Flags stream down the apparent wind: the true wind less the ship's own way through the water.

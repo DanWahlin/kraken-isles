@@ -29,6 +29,9 @@ storage keys when it starts.
   waves, and fill a Logbook with pages that quote the course.
 - **Use the Captain’s Field Guide** beside the real app or terminal. Tick individual steps, copy a
   prompt or command, and select **Later** to return to the same task. Only confirm work you did.
+- **Try from memory.** In the Logbook checklist, look for this option on a completed task.
+  Apply the skill to a new problem, then select **Show self-check**. You can review the steps
+  and try again. Your assessment doesn’t affect your certificate.
 - **Keep a Captain’s Handbook.** Open **Logbook → Course map → Download handbook** for a printable
   HTML file with your captain, ship, Seals, review topics and practical work. Your fork, issue,
   branch and model are not included. In the app course, the last Seal also unlocks an optional

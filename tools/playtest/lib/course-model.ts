@@ -125,6 +125,7 @@ export interface BattleModel {
 
 export interface CourseModel {
   id: string;
+  listed: boolean;
   islands: readonly IslandModel[];
   puzzles: readonly PuzzleRef[];
   /** Every station of every circuit the course plays. */
@@ -211,6 +212,7 @@ export function courseModel(pack: CoursePack): CourseModel {
 
   return {
     id: pack.id,
+    listed: pack.meta.listed !== false,
     islands,
     puzzles,
     stations: puzzles.filter((p) => p.circuit && !p.disabled).flatMap(circuitStations),

@@ -49,6 +49,7 @@ export async function handbook(store: LearnStore): Promise<string> {
             : `Next: step ${steps.next + 1}`;
       const example = fieldPrompt(t);
       return `<article><h3><span>${status}</span> ${escapeHtml(t.title)}</h3>
+        ${t.practice && record.status === 'done' ? `<p><b>Try from memory:</b> ${inlineHtml(t.practice.goal)}</p>${record.practice ? `<p>Self-check: ${record.practice === 'independent' ? 'done without help' : 'review and retry'}</p>` : ''}` : ''}
         <p>${inlineHtml(t.why)} <a href="${escapeHtml(chapterUrl(chapter, t.source.anchor))}">Course steps</a></p>
         ${example ? `<pre>${escapeHtml(example.text)}</pre>` : ''}</article>`;
     });

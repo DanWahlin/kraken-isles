@@ -589,6 +589,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     cues,
     learn,
     cam,
+    aspect: () => camera.aspect,
     atHomeBerth: () => island === 'anchorage' && shipDocked(),
   });
   const hintPresses = new Map<string, { key: string; n: number }>();
@@ -1150,14 +1151,16 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         if (dialogue.active) cooldown = 0.45;
         else cooldown = Math.max(0, cooldown - dt);
         // The E that closed a quiz or page mustn't also skip the next line or re-open a chat.
-        if (s.interact && !arriving && performance.now() - resumedAt > 250) {
+        const inputReady = !arriving && performance.now() - resumedAt > 250;
+        const canInteract = inputReady && cooldown <= 0 && !dialogue.active;
+        if (s.interact && inputReady) {
           if (dialogue.active) dialogue.next();
-          else if (cooldown <= 0 && mode === 'sail' && !battles.ownsKeys) {
+          else if (canInteract && mode === 'sail' && !battles.ownsKeys) {
             const act = sailAction();
             if (act) act.fire();
             else if (unstuck.offered && !berthInRange()) void unstuck.run();
             else dock();
-          } else if (cooldown <= 0 && mode === 'walk' && !overlayModal) interactions.fire(s.run);
+          } else if (canInteract && mode === 'walk' && !overlayModal) interactions.fire(s.run);
         }
 
         welcome.update(dt, s.stirring, arriving);
@@ -1213,7 +1216,9 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
 
           const focus = interactions.update(player.x, player.y, player.z, player.heading);
           hud.setPrompt(
-            dialogue.active || talk.anyTalking() || overlayModal ? null : (focus?.label() ?? null),
+            !canInteract || dialogue.active || talk.anyTalking() || overlayModal
+              ? null
+              : (focus?.label() ?? null),
           );
           lighthouse.update();
           updateStarfish(dt);
@@ -1240,9 +1245,11 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           const near = mode === 'sail' && !crewAtHelm ? berthInRange() : null;
           const act = mode === 'sail' && !dialogue.active ? sailAction() : null;
           hud.setPrompt(
-            act?.label ??
-              near?.dockLabel ??
-              (unstuck.offered && mode === 'sail' ? 'Unstuck: warp her off' : null),
+            !canInteract || battles.ownsKeys
+              ? null
+              : (act?.label ??
+                  near?.dockLabel ??
+                  (unstuck.offered && mode === 'sail' ? 'Unstuck: warp her off' : null)),
           );
           windAt(pose.x, pose.z, t, windHere);
           const bow = windOnBow(pose.heading, windHere[0], windHere[1]);

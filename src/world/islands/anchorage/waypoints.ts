@@ -17,7 +17,9 @@ export const ANCHORAGE_WAYS: IslandWays = {
       { id: 'pier.foot', x: -108, y: 1.8, z: -78 },
       { id: 'quay.pier', x: -108, y: 2.4, z: -70 },
       // Along the basin's edge, clear of the palette stand, the stalls and the bollards.
-      { id: 'quay.palette', x: -100, y: 2.4, z: -72.8 },
+      // Keep the marker along the water until the walker has cleared the stand on the way to Nell.
+      { id: 'quay.palette', x: -102.5, y: 2.4, z: -73.6 },
+      { id: 'quay.door', x: -96.5, y: 2.4, z: -73.6 },
       { id: 'quay.stalls', x: -92.3, y: 2.4, z: -73.3 },
       { id: 'quay.market', x: -80.3, y: 2.4, z: -73 },
       { id: 'quay.e', x: -78, y: 2.4, z: -71.5 },
@@ -27,8 +29,12 @@ export const ANCHORAGE_WAYS: IslandWays = {
       // Down off the quay's west end onto the strand (the first message bottle).
       { id: 'strand.w', x: -155, y: 0.6, z: -50 },
       { id: 'lighthouse', x: -163, y: 4.5, z: -88.5 },
-      { id: 'plaza', x: -112.5, y: 2.7, z: -51 },
+      { id: 'plaza', x: -113, y: 2.7, z: -51 },
+      { id: 'plaza.e', x: -110.5, y: 3.3, z: -41 },
       { id: 'street.s', x: -117, y: 3.3, z: -24 },
+      // The beach west of the ridge is reached around the chartmaker's house, not through it.
+      { id: 'street.bend', x: -129, y: 3.2, z: -24 },
+      { id: 'street.out', x: -129, y: 2, z: 8 },
       { id: 'lagoon', x: -25, y: 1.7, z: 82 },
     ],
     legs: [
@@ -38,7 +44,8 @@ export const ANCHORAGE_WAYS: IslandWays = {
       ['pier.mid', 'pier.foot'],
       ['pier.foot', 'quay.pier'],
       ['quay.pier', 'quay.palette'],
-      ['quay.palette', 'quay.stalls'],
+      ['quay.palette', 'quay.door'],
+      ['quay.door', 'quay.stalls'],
       ['quay.stalls', 'quay.market'],
       ['quay.market', 'quay.e'],
       ['quay.e', 'mill.gate'],
@@ -47,7 +54,10 @@ export const ANCHORAGE_WAYS: IslandWays = {
       ['quay.w', 'lighthouse'],
       ['quay.w', 'strand.w'],
       ['quay.pier', 'plaza'],
-      ['plaza', 'street.s'],
+      ['plaza', 'plaza.e'],
+      ['plaza.e', 'street.s'],
+      ['street.s', 'street.bend'],
+      ['street.bend', 'street.out'],
       ['street.s', 'lagoon'],
     ],
   },

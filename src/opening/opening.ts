@@ -51,7 +51,8 @@ import {
   sampleIslandGrid,
   type IslandGrid,
 } from './island-grid';
-import { loadTerrainPack } from '../world/terrain/bake';
+import { HOME_ISLAND } from '../islands/registry';
+import { loadTerrainPack, type TerrainBakeData } from '../world/terrain/bake';
 import { createTerrainMaterial } from '../world/terrain/terrain-material';
 import {
   easeInOutCubic,
@@ -127,6 +128,8 @@ export interface Opening {
    * the background on the title and captain screens. Nothing touches the GPU until `play`.
    */
   prepare(): Promise<void>;
+  /** The same bake the world needs. Null when the miniature used its procedural fallback. */
+  readonly homeTerrain: TerrainBakeData | null;
   /** Compiles the cabin's pipelines a piece per frame (captain screen); `play` waits for it. */
   warm(): Promise<void>;
   /** Sets the voyage's details and poses the first shot (after `prepare`). */
@@ -694,11 +697,12 @@ export function createOpening(o: OpeningOptions): Opening {
   };
 
   /** Builds everything (see `prepare`); `disposed` checks stop it if the voyage is abandoned. */
+  let homeTerrain: TerrainBakeData | null = null;
   async function build(): Promise<void> {
     const grids: IslandGrid[] = [];
     // A few milliseconds a frame, so the title and captain screens keep their frame rate.
     const cellScale = CHART_CELL_SCALE[engine.tier.tier];
-    // Each island's own baked terrain (Anchorage's is already coming in for the title); if a pack
+    // Each island's own baked terrain; if a pack
     // can't be had, the island's functions are sampled instead (coarser, and slower).
     const base = o.packBase ?? '/packs';
     // Each island's terrain functions (its own small chunk) load alongside.
@@ -711,6 +715,7 @@ export function createOpening(o: OpeningOptions): Opening {
     ]);
     for (const [i, src] of sources.entries()) {
       const data = baked[i];
+      if (src.id === HOME_ISLAND && !disposed) homeTerrain = data ?? null;
       grids.push(
         await runSliced(
           data ? resampleIslandGrid(src, data, cellScale) : sampleIslandGrid(src, FALLBACK_CELL_SCALE),
@@ -913,6 +918,9 @@ export function createOpening(o: OpeningOptions): Opening {
       preparing ??= build();
       return preparing;
     },
+    get homeTerrain() {
+      return homeTerrain;
+    },
     warm() {
       warming ??= warmUp();
       return warming;
@@ -1089,6 +1097,7 @@ export function createOpening(o: OpeningOptions): Opening {
       disposed = true;
       playing = false;
       // Out on the open sea again.
+      homeTerrain = null;
       const beds = o.audio()?.sfx;
       if (beds) {
         beds.setBed('opening_cabin', 0);

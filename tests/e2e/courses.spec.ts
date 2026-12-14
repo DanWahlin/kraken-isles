@@ -26,6 +26,7 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(all ? `${query}&courses=all` : query);
   await page.evaluate(() => localStorage.clear());
+  await page.addInitScript(() => performance.setResourceTimingBufferSize(1000));
   await page.reload();
   await page.waitForFunction(() => Boolean((window as unknown as { __flow?: Flow }).__flow), null, {
     timeout: CI ? 120_000 : 45_000,
@@ -55,6 +56,8 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
     await name.fill('Rowan');
     await expect(ship).toHaveValue('Rowan’s Brigantine');
     await ship.fill('Sea Sprite');
+    await expect(ship).toHaveValue('Sea Sprite');
+    await expect(ship).toBeFocused();
   }
 
   await page.getByRole('button', { name: 'Set sail' }).click();
@@ -79,6 +82,14 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
     if (Date.now() > deadline) throw new Error(`The voyage never reached Anchorage: ${JSON.stringify(at)}`);
     await page.waitForTimeout(2000);
   }
+  // A cached second fetch still costs a full download when the HTTP cache isn't available.
+  const terrainRequests = await page.evaluate(
+    () =>
+      performance
+        .getEntriesByType('resource')
+        .filter((r) => new URL(r.name).pathname.endsWith('/testcove/terrain.bin')).length,
+  );
+  expect(terrainRequests).toBe(1);
   // Anchorage's tasks are this course's chapter, and the voyage is saved under this course's keys.
   await page.waitForFunction(
     (ch) => (window as unknown as { __flow: Flow }).__flow.learn.getState().tracker?.chapter.includes(ch),

@@ -1,5 +1,5 @@
 import type { LearnState } from '../../learn/store';
-import { DEFAULT_SAIL_PALETTE } from '../../world/ship/sail-palettes';
+import { DEFAULT_SAIL_PALETTE, sailPalette } from '../../world/ship/sail-palettes';
 import type { PuzzleFile } from '../../course/pack';
 import { puzzleContent, puzzleQuest, puzzleSteps, textOf } from '../../course/puzzles';
 import type { ScriptStep } from '../script';
@@ -40,6 +40,7 @@ export function createPaintSails(
   host: PuzzleHost,
   stand: PaintSailsStand,
   ship: { setSails(id: string | null): void },
+  reveal: () => (() => void) | null,
 ): Puzzle {
   let running = false;
   let hinted = false;
@@ -81,23 +82,30 @@ export function createPaintSails(
     if (!learn || running) return;
     running = true;
     const first = active();
-    host.audio?.sfx.oneShot('step_wood', stand.spot, 0.6);
-    const picked = await learn.openPalette(learn.getState().sails ?? DEFAULT_SAIL_PALETTE);
-    if (picked) {
+    let release: (() => void) | null = null;
+    try {
+      host.audio?.sfx.oneShot('step_wood', stand.spot, 0.6);
+      const picked = await learn.openPalette(learn.getState().sails ?? DEFAULT_SAIL_PALETTE);
+      if (!picked) return;
+      if (!first) {
+        host.audio?.sfx.oneShot('chime_solve', undefined, 0.6);
+        host.hud.toast(T('repainted'), 2.2);
+        return;
+      }
+      setHint(false);
+      const page = content().latePage;
+      if (page && !learn.getState().pages.includes(page)) {
+        if (!(await host.beat(content().scripts.newViewLate, 'Nell'))) return;
+      }
+      release = reveal();
+      if (release) host.audio?.sfx.oneShot('opening_sail', undefined, 0.65);
+      if (!(await host.beat(content().scripts.finished, 'Nell'))) return;
       host.audio?.sfx.oneShot('chime_solve', undefined, 0.6);
-      if (first) {
-        setHint(false);
-        const page = content().latePage;
-        const late = !!page && !learn.getState().pages.includes(page);
-        await host.beat(
-          late
-            ? [...content().scripts.newViewLate, ...content().scripts.finished]
-            : content().scripts.finished,
-          'Nell',
-        );
-      } else host.hud.toast(T('repainted'), 2.2);
+      host.hud.toast(`${learn.progress.shipName} · ${sailPalette(picked).name} sails`, 4);
+    } finally {
+      release?.();
+      running = false;
     }
-    running = false;
   }
 
   const near = (r = 7) => Math.hypot(host.player.x - stand.spot.x, host.player.z - stand.spot.z) < r;
@@ -125,6 +133,7 @@ export function createPaintSails(
       if (on !== wasActive) {
         wasActive = on;
         setHint(on);
+        if (on) void host.audio?.sfx.preload(['step_wood', 'opening_sail', 'chime_solve']);
       }
     },
     debug: {

@@ -29,6 +29,68 @@ export function steerKeys(deg, { run = false, edge = false } = {}) {
 export const isMoving = (keys) =>
   keys.some((k) => k === 'KeyW' || k === 'KeyA' || k === 'KeyS' || k === 'KeyD');
 
+/** Routine moves in accelerated play. Leave answers, ambiguous prompts and detours to the model. */
+export function acceleratedChoice(context, options, { hasLine, advanced, wanted, verdict, transition } = {}) {
+  const ids = Object.keys(options);
+  if (context === 'talk') return hasLine && !advanced ? 'next' : 'listen';
+  if (context === 'scene') return options.skip ? 'skip' : 'watch';
+  if (context === 'panel') {
+    return ids.find((id) => {
+      const label = options[id];
+      if (/^(Esc Later|Skip for now Esc|E Stow it in the Logbook)$/.test(label)) return true;
+      return verdict && /^E (Continue|Try again)$/.test(label);
+    });
+  }
+  if (context === 'walk') {
+    if (transition && options.wait) return 'wait';
+    if (options.interact && (wanted || /^Press E: Unstuck:/.test(options.interact))) return 'interact';
+    if (options.hop || options.ask_wingman) return;
+    if (options.interact && !options.go_to_marker) return 'interact';
+    if (options.run_to_marker) return 'run_to_marker';
+    if (options.go_to_marker && (!options.interact || /^Press E: Talk to /.test(options.interact)))
+      return 'go_to_marker';
+  }
+}
+
+/** Don't ask for the same blocked move again until we've moved, or tried the alternatives. */
+export function createDetourMemory() {
+  let origin;
+  const tried = new Set();
+  return {
+    filter(o, options) {
+      if (
+        !origin ||
+        origin.target !== o.compass?.label ||
+        Math.hypot(o.x - origin.x, o.z - origin.z) >= 0.5
+      ) {
+        origin = { x: o.x, z: o.z, target: o.compass?.label };
+        tried.clear();
+      }
+      const moves = Object.keys(options).filter((id) => id !== 'interact');
+      if (moves.every((id) => tried.has(id))) tried.clear();
+      for (const id of tried) delete options[id];
+    },
+    remember(id) {
+      if (id !== 'interact') tried.add(id);
+    },
+  };
+}
+
+/** Hints change the panel text after a miss. A single-answer question is still the same
+ * question, even if the buttons are shuffled or a hint is added. */
+export function answerKey(label) {
+  return label.replace(/^\d+\s+/, '');
+}
+
+export function questionKey(task, title, labels) {
+  return JSON.stringify([task, title, labels.map(answerKey).sort()]);
+}
+
+/** A new instruction or marker gives a familiar prompt a new meaning. */
+export function promptKey(o, task) {
+  return `${task?.id}|${task?.detail}|${o.compass?.label}|${o.prompt}|${o.readout ?? ''}`;
+}
+
 /**
  * Watches the samples of a run for the signs of a player who is lost. `step(sample)` returns the
  * conditions that hold now, each `{ kind, why }`:
@@ -181,13 +243,19 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStar
 export function summarize(report) {
   const lines = [];
   const { run, tasks, episodes, decision } = report;
-  lines.push(`# First-time player run: ${run.islandName}`, '');
+  const fast = run.mode === 'accelerated';
+  lines.push(`# ${fast ? 'Accelerated' : 'First-time player'} run: ${run.islandName}`, '');
   lines.push(
-    `An unscripted run of ${clock(run.seconds)} (of ${run.minutes} min allowed). ` +
-      `A decision model chose each move from what was on screen: ${run.decisions} decisions, ` +
-      `${decision.medianMs ?? '?'} ms median for an answer (${decision.p95Ms ?? '?'} ms at the 95th percentile), ` +
+    `Mode: ${run.mode ?? 'human'}. An unscripted run of ${clock(run.seconds)} (of ${run.minutes} min allowed). ` +
+      `${run.decisions} model decisions, ${run.localMoves ?? 0} local moves. ` +
+      (decision.medianMs === null
+        ? ''
+        : `${decision.medianMs} ms median for an answer (${decision.p95Ms} ms at the 95th percentile), `) +
       `${decision.failures} failed calls.`,
     '',
+    ...(fast
+      ? ['Routine moves and dialogue advance automatically. These times do not measure learner pace.', '']
+      : []),
     `Outcome: ${run.outcome}. Tasks done: ${tasks.filter((t) => t.done).length} of ${tasks.length}.`,
     '',
   );
@@ -239,7 +307,7 @@ export function summarize(report) {
     );
     for (const a of report.answers)
       lines.push(
-        `| ${clock(a.t)} | ${cell(a.question)} | ${cell(a.picked)} | ${a.probability.toFixed(2)} | ${a.result} |`,
+        `| ${clock(a.t)} | ${cell(a.question)} | ${cell(a.picked)} | ${a.probability?.toFixed(2) ?? 'local'} | ${a.result} |`,
       );
     lines.push('');
   }
@@ -258,12 +326,16 @@ export function summarize(report) {
 /** The model's use over the run: calls, the tokens the service counted, and the rates they come to. */
 function tokenLine(run, d) {
   const total = d.inputTokens + d.outputTokens;
+  const answered = d.calls - d.failures;
   const n = (v) => Math.round(v).toLocaleString('en-US');
   const perMinute = run.seconds > 0 ? (total / run.seconds) * 60 : 0;
   return (
     `Model use: ${n(d.calls)} calls, ${n(d.inputTokens)} input tokens and ${n(d.outputTokens)} output tokens ` +
-    `(${n(total)} in all): about ${n(d.inputTokens / d.calls)} input and ${n(d.outputTokens / d.calls)} output ` +
-    `tokens a call, and ${n(perMinute)} tokens a minute of play.`
+    `(${n(total)} in all): ` +
+    (answered > 0
+      ? `about ${n(d.inputTokens / answered)} input and ${n(d.outputTokens / answered)} output tokens a call, and `
+      : '') +
+    `${n(perMinute)} tokens a minute of play.`
   );
 }
 

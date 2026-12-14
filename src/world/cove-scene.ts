@@ -15,7 +15,7 @@ import { createCoastFoam } from './terrain/coast-foam';
 import { seaStackShipObstacle } from './terrain/sea-stack-shape';
 import { HEADLAND_CLIFF_AREA, headlandCaveShipObstacle } from './terrain/headland-cliff-shape';
 import { createDistantRangesAsync } from './terrain/distant-ranges';
-import { loadTerrainPack } from './terrain/bake';
+import { loadTerrainPack, type TerrainBakeData } from './terrain/bake';
 import { loadRockAssets } from './terrain/rock-assets';
 import { createTerrainAsync, type CreatedTerrain } from './terrain/terrain-mesh';
 import { releaseTerrainTextures } from './terrain/terrain-material';
@@ -132,6 +132,7 @@ const NEIGHBOUR_RANGE = { anchorage: 700 };
 export interface CoveOptions {
   /** Base URL for packs (dev: '/packs', built: './packs'). */
   packBase?: string;
+  homeTerrain?: TerrainBakeData | null;
   vegetation?: boolean;
   birds?: boolean;
   onProgress?: (p: number, msg: string) => void;
@@ -173,8 +174,9 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
 
   report(0.3, 'Charting the cove');
   // The rock meshes come in with the home island's terrain: every island's rocks are built from them.
-  const [data] = await Promise.all([
-    loadTerrainPack(`${o.packBase ?? '/packs'}/testcove/terrain`),
+  const [data, villageKit] = await Promise.all([
+    o.homeTerrain ?? loadTerrainPack(`${o.packBase ?? '/packs'}/testcove/terrain`),
+    typeof window === 'undefined' ? undefined : loadVillageKit(),
     loadRockAssets(),
   ]);
   await breathe();
@@ -228,7 +230,6 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
     return stream;
   });
   report(0.5, 'Building the harbor');
-  const villageKit = typeof window === 'undefined' ? undefined : await loadVillageKit();
   const village = await createVillage({ tier, heightField, kit: villageKit });
   await breathe();
   if (skipIslandShadows) skipSunShadows(village.group);

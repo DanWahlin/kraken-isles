@@ -68,6 +68,10 @@
     },
     {
       "id": "A0.3",
+      "practice": {
+        "goal": "In the trusted practice folder, start a new Copilot CLI session. Ask a different question about what it can do. Don’t run tools. End the session.",
+        "evidence": "Identify Copilot’s reply and the ordinary terminal prompt after you exit. Explain how you know which one will receive your next command."
+      },
       "promptPage": "pg.first-prompt",
       "commands": ["/exit"],
       "chapter": "00-quick-start",

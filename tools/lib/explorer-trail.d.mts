@@ -2,6 +2,30 @@
 export function sideOf(deg: number, edge?: boolean): string;
 export function steerKeys(deg: number, options?: { run?: boolean; edge?: boolean }): string[];
 export function isMoving(keys: readonly string[]): boolean;
+export function acceleratedChoice(
+  context: string,
+  options: Record<string, string>,
+  state?: {
+    hasLine?: boolean;
+    advanced?: boolean;
+    wanted?: boolean;
+    verdict?: string | null;
+    transition?: boolean;
+  },
+): string | undefined;
+export function answerKey(label: string): string;
+export function createDetourMemory(): {
+  filter(
+    o: { x: number; z: number; compass?: { label: string } | null },
+    options: Record<string, string>,
+  ): void;
+  remember(id: string): void;
+};
+export function questionKey(task: string | undefined, title: string, labels: string[]): string;
+export function promptKey(
+  o: { compass?: { label: string } | null; prompt: string | null; readout?: string },
+  task?: { id: string; detail: string },
+): string;
 
 export interface Sample {
   t: number;
@@ -45,7 +69,15 @@ export function createEpisodes(options?: { gap?: number }): {
 };
 
 export function summarize(report: {
-  run: { islandName: string; seconds: number; minutes: number; decisions: number; outcome: string };
+  run: {
+    islandName: string;
+    seconds: number;
+    minutes: number;
+    decisions: number;
+    outcome: string;
+    mode?: 'human' | 'accelerated';
+    localMoves?: number;
+  };
   tasks: { id: string; title: string; task: string; seconds: number; done: boolean }[];
   episodes: Episode[];
   decision: {
@@ -56,5 +88,5 @@ export function summarize(report: {
     inputTokens?: number;
     outputTokens?: number;
   };
-  answers?: { t: number; question: string; picked: string; probability: number; result: string }[];
+  answers?: { t: number; question: string; picked: string; probability: number | null; result: string }[];
 }): string;

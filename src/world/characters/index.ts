@@ -505,10 +505,11 @@ export async function loadCharacterLibrary(base = '/packs/testcove/characters'):
   loader.setMeshoptDecoder(MeshoptDecoder);
   const root = base.endsWith('/') ? base : `${base}/`;
   const simplifier = loadLodSimplifier();
-  const locomotion = await loadLocomotionPacks(root);
+  // The GLBs and motion packs are independent. Juno needs both before the cabin opens.
+  const motion = loadLocomotionPacks(root);
   const loaded = await Promise.all(
     SOURCES.map(async ({ key, file }) => {
-      const gltf = await loader.loadAsync(packs.url(`${root}${file}`));
+      const [gltf, locomotion] = await Promise.all([loader.loadAsync(packs.url(`${root}${file}`)), motion]);
       const scene = gltf.scene;
       scene.name = `source_${key}`;
       prepareSourceScene(scene);

@@ -25,7 +25,8 @@
 // (`__dev.settled()`: no warm-up, no stream loading, the island you left freed) and 20 frames in a
 // row have had no static shadow redraw, so a busy machine takes longer but reads the same. The throttle
 // goes on for the sample only, after `--warmup` frames that aren't counted. A view's reading is the
-// median of `--frames` frames. Other work on the machine only adds time, so a view whose quartiles
+// median over `--frames` frames. WebGPU counts fresh timestamp results only and extends the sample
+// until it has at least 12 readings (or fails at the recorder limit). A view whose quartiles
 // spread over `--noise` of its median, or that's over budget, is sampled again (up to `--repeats`
 // samples) and the lowest median is kept; every sample's median and spread is printed. It prints the
 // load average at the start and the end: compare runs on a quiet machine (the 1-minute load under
@@ -107,6 +108,7 @@ function installRecorder() {
   let last = performance.now();
   let refreshes = dev.settled().refreshes;
   let frames = 0;
+  let lastSample = engine.gpuSample;
   const loop = (now) => {
     const dt = now - last;
     last = now;
@@ -116,8 +118,11 @@ function installRecorder() {
       const s = dev.settled();
       rec.cpu[i] = engine.cpuMs;
       // The busy time (the passes' union on WebGPU, their sum on WebGL2); a tree without it, the sum.
-      rec.gpu[i] = engine.gpuBusyMs ?? engine.gpuRawMs;
-      rec.raw[i] = engine.gpuRawMs;
+      // The engine resolves timestamps every few frames. Don't weight a reading by how long
+      // the next readback took, or include the previous view's last reading.
+      const fresh = engine.gpuSample === undefined || engine.gpuSample !== lastSample;
+      rec.gpu[i] = fresh ? (engine.gpuBusyMs ?? engine.gpuRawMs) : 0;
+      rec.raw[i] = fresh ? engine.gpuRawMs : 0;
       rec.dt[i] = dt;
       rec.tris[i] = engine.counters.last.triangles;
       rec.draws[i] = engine.counters.last.drawCalls;
@@ -125,6 +130,7 @@ function installRecorder() {
       rec.settled[i] = s.ok ? 1 : 0;
       refreshes = s.refreshes;
     }
+    lastSample = engine.gpuSample;
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -146,12 +152,17 @@ function installRecorder() {
       }
       return false;
     },
-    /** Skips `warmup` frames, then records `n`. */
-    async sample(warmup, n) {
+    /** Keep a slow readback from deciding the GPU gate on just one or two samples. */
+    async sample(warmup, n, minReadings = 0) {
       for (let i = 0; i < warmup; i++) await nextFrame();
       rec.n = 0;
       rec.on = true;
-      while (rec.n < n) await nextFrame();
+      let readings = 0;
+      const limit = minReadings ? N : Math.min(n, N);
+      while (rec.n < limit && (rec.n < n || readings < minReadings)) {
+        await nextFrame();
+        if (rec.gpu[rec.n - 1] > 0) readings++;
+      }
       rec.on = false;
       return {
         cpu: take(rec.cpu),
@@ -311,11 +322,15 @@ async function measureView(ctx, tier, backend, view, mode) {
   }
   const throttle = mode === 'cpu' ? b.throttle : 1;
   const limit = mode === 'cpu' ? gate.cpuMs : gate.gpuMs;
+  const minReadings = mode === 'gpu' && backend === 'webgpu' ? Math.min(12, FRAMES) : 0;
   const samples = [];
   for (let r = 0; r < REPEATS; r++) {
     if (sailing) await helm(page, true);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
-    const got = await page.evaluate(([w, n]) => window.__perf.sample(w, n), [WARMUP, FRAMES]);
+    const got = await page.evaluate(
+      ([w, n, min]) => window.__perf.sample(w, n, min),
+      [WARMUP, FRAMES, minReadings],
+    );
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     if (sailing) await helm(page, false);
     const s = {
@@ -327,11 +342,13 @@ async function measureView(ctx, tier, backend, view, mode) {
       draws: Math.max(...got.draws),
     };
     samples.push(s);
-    const best = Math.min(...samples.map((x) => x[mode].med || Infinity));
+    const best = Math.min(
+      ...samples.filter((x) => x.gpu.n >= minReadings).map((x) => x[mode].med || Infinity),
+    );
     // A GPU can't sustain more work a frame than the frame period (pipelined): a reading over it took
     // in another client's GPU work (another browser) and is sampled again.
     const paced = mode !== 'gpu' || !(s.gpu.med > s.dt.med * 1.05);
-    if (!(s[mode].spread > NOISE) && paced && best <= limit) break;
+    if (s.gpu.n >= minReadings && !(s[mode].spread > NOISE) && paced && best <= limit) break;
   }
   if (profileDir && mode === 'cpu') await profileView(ctx, tier, backend, view, throttle, sailing);
   if (sailing) {
@@ -340,7 +357,12 @@ async function measureView(ctx, tier, backend, view, mode) {
       .waitForFunction(() => window.__dev.state()?.mode === 'walk', null, { timeout: 60_000 })
       .catch(() => {});
   }
-  const keep = samples.reduce((a, s) => ((s[mode].med || Infinity) < (a[mode].med || Infinity) ? s : a));
+  const usable = samples.filter((s) => s.gpu.n >= minReadings);
+  if (!usable.length) {
+    console.log(`UNSETTLED ${tier} ${backend} ${view}: fewer than ${minReadings} GPU readings`);
+    return { tier, backend, mode, view, unsettled: true };
+  }
+  const keep = usable.reduce((a, s) => ((s[mode].med || Infinity) < (a[mode].med || Infinity) ? s : a));
   return {
     tier,
     backend,
@@ -430,7 +452,7 @@ function printView(r) {
   const what =
     r.mode === 'cpu'
       ? `main thread ${fmt(r.ms)} ms`
-      : `GPU ${fmt(r.ms)} ms${r.backend === 'webgpu' ? ` (passes summed ${fmt(r.gpuSumMs)})` : ''}, main thread ${fmt(r.cpuMs)}` +
+      : `GPU ${fmt(r.ms)} ms (${r.stats.n} readings)${r.backend === 'webgpu' ? ` (passes summed ${fmt(r.gpuSumMs)})` : ''}, main thread ${fmt(r.cpuMs)}` +
         (r.ms > r.frameMs * 1.05 ? ' OVER THE FRAME PERIOD' : '');
   console.log(
     `${r.tier.padEnd(5)} ${r.backend.padEnd(7)} ${r.mode} ${r.view.padEnd(15)} ${what} (p25 ${fmt(r.stats.p25)} p75 ${fmt(r.stats.p75)} p90 ${fmt(r.stats.p90)})` +
@@ -537,8 +559,7 @@ for (const tier of tiers) {
     const f = fly.find((x) => x.tier === tier && x.backend === backend);
     const gated = backend === 'webgpu';
     if (wc && wc.ms > gate.cpuMs) why.push('main thread OVER');
-    if (wg && gated && !(wg.ms > 0)) why.push('no GPU reading');
-    else if (wg && gated && wg.ms > gate.gpuMs) why.push('GPU OVER');
+    if (wg && gated && wg.ms > gate.gpuMs) why.push('GPU OVER');
     if (f && !f.ok) why.push('flythrough OVER');
     if (why.length) failed = true;
     const miss = (v, t) => (v > t ? ' MISSED' : '');

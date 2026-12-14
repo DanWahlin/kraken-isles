@@ -1,5 +1,7 @@
 import type { Input, InputState } from '../../engine/input';
 import type { Brigantine } from '../../world/ship';
+import { windOnBow } from '../../world/ship/dynamics';
+import { windAt } from '../../world/wind';
 import type { Dialogue } from '../dialogue';
 import type { FollowCamera } from '../follow-camera';
 import type { Helm } from '../helm';
@@ -51,6 +53,7 @@ export function createUnstuck(host: UnstuckHost) {
   const { status, hud, input, interactions, player, dialogue, wayfinder, dyn, helm, cam, compass } = host;
   let pushFor = 0;
   const pushFrom = { x: 0, z: 0 };
+  let slowHeading = 0;
   let stuckOffer = false;
   const stuckSpot = { x: 0, y: 0, z: 0 };
   const unstuckRoute: WalkRoute = { x: 0, y: 0, z: 0, length: 0, node: -1 };
@@ -106,9 +109,13 @@ export function createUnstuck(host: UnstuckHost) {
     } else if (status.mode === 'sail' && !status.crewAtHelm && !host.battling()) {
       const trying = helm.trim > 0.3 || Math.abs(s.moveX) > 0.5 || Math.abs(s.moveY) > 0.5;
       const speed = Math.abs(dyn.forwardSpeed);
-      if (speed > 1.5 || !trying || host.berthInRange()) {
+      // A tack through the wind can take longer than the stuck timer. While the bow is
+      // still turning, let the player finish the turn instead of offering to undo it.
+      if (!pushFor) slowHeading = dyn.pose.heading;
+      const turning = Math.cos(dyn.pose.heading - slowHeading) < Math.cos(Math.PI / 6);
+      if (speed > 1.5 || !trying || host.berthInRange() || turning) {
         pushFor = 0;
-        if (speed > 1.5) stuckOffer = false;
+        if (speed > 1.5 || turning) stuckOffer = false;
       } else if (speed < 0.6 && (pushFor += dt) > SHIP_STUCK_AFTER && !stuckOffer) offerUnstuck(true);
     } else {
       pushFor = 0;
@@ -154,7 +161,27 @@ export function createUnstuck(host: UnstuckHost) {
       const p = chart.point(i);
       const goal = host.sailTarget();
       const next = chart.path(p.x, p.z, goal.mooring.x, goal.mooring.z)[0]!;
-      const heading = Math.atan2(next.x - p.x, next.z - p.z);
+      let heading = Math.atan2(next.x - p.x, next.z - p.z);
+      // A stationary ship pointed into the wind can't make steerage. Start on a tack
+      // with room to turn instead of sending the player back to the same spot.
+      const wind = windAt(p.x, p.z, 0, [0, 0]);
+      const bow = windOnBow(heading, wind[0]!, wind[1]!);
+      if (bow.point === 'in-irons') {
+        const from = Math.atan2(-wind[0]!, -wind[1]!);
+        const tack = Math.sign(bow.angle || 1) * (Math.PI / 3);
+        const clear = (h: number, d: number) =>
+          chart.clear(p.x, p.z, p.x + Math.sin(h) * d, p.z + Math.cos(h) * d);
+        for (const d of [100, 40]) {
+          if (clear(from + tack, d)) {
+            heading = from + tack;
+            break;
+          }
+          if (clear(from - tack, d)) {
+            heading = from - tack;
+            break;
+          }
+        }
+      }
       dyn.reset(p.x, p.z, heading);
       cam.snapBehind(heading);
       stuckOffer = false;
@@ -163,7 +190,12 @@ export function createUnstuck(host: UnstuckHost) {
       host.setMode('sail');
       input.enabled = !status.paused;
       await hud.fade(false, 300);
-      hud.toast('The crew warped her off into open water. Follow the compass from here.', 4);
+      hud.toast(
+        bow.point === 'in-irons'
+          ? 'The mark’s upwind. Let the sails fill, then zigzag towards the compass mark.'
+          : 'The crew warped her off into open water. Follow the compass from here.',
+        4,
+      );
       return true;
     }
     return false;

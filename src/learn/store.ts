@@ -149,7 +149,7 @@ export interface LearnState {
   appTask: {
     task: AppTask;
     from: 'script' | 'logbook';
-    phase: 'ask' | 'seen' | 'answered';
+    phase: 'ask' | 'seen' | 'answered' | 'practice' | 'evidence';
     answer: string | null;
   } | null;
   /** What the player said about each real-app task (the checklist's ticks). */
@@ -738,6 +738,25 @@ export class LearnStore {
     if (!APP_TASKS.has(id) || this.progress.data.appTasks[id]) return;
     this.progress.setAppTask(id, { status: 'later' });
     this.set({ appTasks: { ...this.progress.data.appTasks } });
+  };
+
+  startPractice = (id: string): void => {
+    const task = APP_TASKS.get(id);
+    if (!task?.practice || this.state.appTask || this.state.appTasks[id]?.status !== 'done') return;
+    this.set({ appTask: { task, from: 'logbook', phase: 'practice', answer: null } });
+  };
+
+  showEvidence = (): void => {
+    const a = this.state.appTask;
+    if (a?.phase === 'practice') this.set({ appTask: { ...a, phase: 'evidence' } });
+  };
+
+  recordPractice = (practice: 'independent' | 'review'): void => {
+    const a = this.state.appTask;
+    if (a?.phase !== 'evidence' || this.state.appTasks[a.task.id]?.status !== 'done') return;
+    this.progress.setAppTask(a.task.id, { practice });
+    this.finishAppTask('closed');
+    if (practice === 'review') void this.askAppTask(a.task.id, 'logbook');
   };
 
   /** A tick is a bookmark, not a claim that the player finished the task. */

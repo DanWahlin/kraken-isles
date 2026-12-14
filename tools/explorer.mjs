@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // An unscripted "first-time player" run of an island: a few times a second it reads what a player can
 // see (the tracker's task, the compass, the prompt, an open talk, question or card with its buttons,
-// and what is near), asks a decision model (tools/lib/decision.mjs) one choice question for the next
-// move, and makes that move with real keys and clicks. The scripted play-throughs
+// and what is near), asks a decision model (tools/lib/decision.mjs) to choose a move, and makes
+// that move with real keys and clicks. Accelerated runs handle routine moves locally. The scripted play-throughs
 // (tools/lib/island-play.mjs) prove an island can be finished; this one shows where a player with no
 // script hesitates. It keeps a trail of every decision, flags the stuck moments (walking into
 // something, standing about, walking without getting nearer, a move the model was unsure of, a wrong
@@ -15,7 +15,7 @@
 //
 //   node tools/explorer.mjs --island=tidewheel --minutes=10 --watch
 //     [--base=http://localhost:5301] [--out=tmp/explorer/<island>] [--watch[=port]] [--tick=300]
-//     [--idle=20] [--verbose] [--webgl] [--tier=high]
+//     [--mode=human|accelerated] [--idle=20] [--verbose] [--webgl] [--tier=high]
 // It needs a dev server (HMR off: `npx vite --config tools/vite.nohmr.config.mjs`) and the model's
 // settings (AI_DECISION_ENDPOINT, AI_DECISION_KEY, AI_DECISION_MODEL) in the environment, the project's
 // `.env` or `~/.env`.
@@ -23,9 +23,14 @@ import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { collectLogs, launchChrome, parseFlags, watchPage } from './lib/browser.mjs';
 import { DecisionError, createDecision, decisionSettings } from './lib/decision.mjs';
 import {
+  acceleratedChoice,
+  answerKey,
+  createDetourMemory,
   createEpisodes,
   createStuckWatch,
   isMoving,
+  promptKey,
+  questionKey,
   sideOf,
   steerKeys,
   summarize,
@@ -33,11 +38,14 @@ import {
 import { ISLAND_IDS, island as islandOf } from './lib/islands.mjs';
 
 const opt = parseFlags();
+const mode = opt.mode ?? 'human';
+if (mode !== 'human' && mode !== 'accelerated') throw new Error('Use --mode=human or --mode=accelerated');
+const fast = mode === 'accelerated';
 const isle = islandOf(typeof opt.island === 'string' ? opt.island : 'tidewheel');
 const minutes = Number(opt.minutes) > 0 ? Number(opt.minutes) : 10;
 const base = opt.base || 'http://localhost:5301';
-const out = opt.out || `tmp/explorer/${isle.id}`;
-const tickMs = Number(opt.tick) > 0 ? Number(opt.tick) : 300;
+const out = opt.out || `tmp/explorer/${isle.id}${fast ? '-accelerated' : ''}`;
+const tickMs = Number(opt.tick) > 0 ? Number(opt.tick) : fast ? 120 : 300;
 const watchPort = opt.watch ? (opt.watch === true ? 5390 : Number(opt.watch)) : 0;
 const say = (m) => console.log(`${new Date().toISOString().slice(11, 19)} ${m}`);
 
@@ -59,7 +67,8 @@ const ASK = {
     'Choose the next move.',
   panel:
     `${GAME} A panel is open over the game. Read it, and use what you were told, to choose which ` +
-    'button to press. For a question, choose the answer you believe is right. Once you have read a ' +
+    'button to press. You are only playing the game. Choose Later for work in another app or terminal; ' +
+    'you have not done that work. For a question, choose the answer you believe is right. Once you have read a ' +
     'page or a result, press the button that moves on.',
   scene: `${GAME} A cut scene is playing. Choose the next move.`,
   sail: `${GAME} You are aboard your ship at the quay, but your task is ashore. Choose the next move.`,
@@ -189,6 +198,7 @@ function observe(PANELS) {
               : clean(dialog.className.split(' ')[0]),
       // A question, not a card with one way on (a demo that plays when its only button is pressed).
       asks: quiz || (card && buttons.filter((b) => !/^\d+ (Leave|Skip)\b/.test(b.label)).length > 1),
+      single: quiz && dialog.matches('.ci-quiz-mc, .ci-quiz-scenario, .ci-quiz-hotspot'),
       picture: !!dialog.querySelector('.ci-hotspot-frame'),
       // An answer in several presses, marked when Check is pressed (choose all, put in order, match).
       checked: ['multi', 'ordering', 'matching'].some((k) => dialog.classList.contains(`ci-quiz-${k}`)),
@@ -251,6 +261,7 @@ function observe(PANELS) {
         }
       : null,
     prompt: promptEl ? words(promptEl).replace(/^(\S+) /, '$1: ') : null,
+    readout: words(one('.hud-term.show')),
     toast: clean(one('.hud-toast.show')?.textContent) || null,
     compass,
     tracker: learn.tracker
@@ -321,7 +332,7 @@ if (!isle.home) {
 // run can't go on from there.
 let reloaded = false;
 page.on('load', () => (reloaded = true));
-say(`play begins on ${isle.name}: ${minutes} min, a decision every ${tickMs} ms or so`);
+say(`${mode} play begins on ${isle.name}: ${minutes} min, observe every ${tickMs} ms or so`);
 
 // ── The player's hands: keys held between decisions, taps, and clicks. ─────────────────────────────
 const held = new Set();
@@ -360,8 +371,9 @@ let pending = null;
 let stills = 0;
 let lastStill = -10;
 let decisions = 0;
+let localMoves = 0;
 let failures = 0;
-let line = { text: '', since: 0 };
+let line = { text: '', since: 0, advanced: false };
 let lastPage = '';
 let scene = { since: null };
 let panelKey = '';
@@ -377,11 +389,23 @@ let panelNewWords = 0;
 /** What was pressed in the open panel: by the panel's look (so a press isn't repeated), and in order. */
 const panelTried = new Map();
 let panelPressed = [];
+const panelKeyOf = (p) => `${p.kind}|${p.title}`;
 const panelLook = (p) => `${p.text}|${p.buttons.map((b) => `${b.label}:${b.marks}`).join('|')}`;
 /** The pairings a matching question marked wrong, by the question (a player remembers them). */
 const matchWrong = new Map();
+const wrongAnswers = new Map();
+const isAnswer = (b) => !b.group && !/^(E |Q |Esc |Close \()/.test(b.label);
+const singleKey = (panel, task) =>
+  questionKey(
+    task?.id,
+    panel.title,
+    panel.buttons.filter(isAnswer).map((b) => b.label),
+  );
 /** How many times each prompt was used, by task. */
 const promptUses = new Map();
+const detours = createDetourMemory();
+let lastInteraction = null;
+const observed = new Set();
 /** The compass target, the nearest it has been, and when the player last got nearer. */
 let nearest = { label: null, metres: Infinity };
 let nearerAt = 0;
@@ -389,6 +413,7 @@ let lastObs = null;
 let progressAt = 0;
 let progressKey = '';
 let blockedSince = null;
+let pushStart = null;
 let outcome = 'time ran out';
 let finishedAt = null;
 let lastT = 0;
@@ -456,6 +481,17 @@ function question(o, activeTask) {
       tried.clear();
       fresh = o.panel.buttons;
     }
+    if (fast) {
+      if (o.panel.single && !o.panel.verdict) {
+        const wrong = wrongAnswers.get(singleKey(o.panel, activeTask));
+        const choices = fresh.filter((b) => isAnswer(b) && !wrong?.has(answerKey(b.label)));
+        // Closing an unanswered quiz just restarts the same conversation.
+        if (choices.length) fresh = choices;
+      }
+      // Never claim real work or open a companion window, even when this card comes back.
+      const later = o.panel.buttons.find((b) => b.label === 'Esc Later');
+      if (later) fresh = [later];
+    }
     const says = new Map();
     const pairs = o.panel.matching;
     if (pairs && !o.panel.verdict) {
@@ -497,7 +533,7 @@ function question(o, activeTask) {
     // The panel's new words are read first (0.12 s a word, 8 s at most): no move until then. After
     // that the panel's buttons are the only moves (waiting is for a panel with nothing to press),
     // and one with nothing to press for a while leaves Esc to try.
-    const reading = now() - panelWordsAt < Math.min(8, panelNewWords * 0.12);
+    const reading = !fast && now() - panelWordsAt < Math.min(8, panelNewWords * 0.12);
     if (reading || !Object.keys(options).length) {
       for (const id of Object.keys(options)) delete options[id];
       options.wait = reading ? 'Read the panel' : 'Wait for the panel to be ready';
@@ -580,33 +616,35 @@ function question(o, activeTask) {
   const options = {};
   const acts = {};
   // At the marker with a prompt on offer there is no "nearer" to walk to: the prompt is the move.
-  const there = !!c && c.distance <= 2 && !!o.prompt;
-  if (c && !there) {
+  const used = promptUses.get(promptKey(o, activeTask)) ?? 0;
+  const repeated = fast && used >= 2 && !/^E: Unstuck:/.test(o.prompt);
+  const neighbour = fast && /^E: Talk to /.test(o.prompt) && !wantedPrompt(o);
+  const there = !!c && c.distance <= 2 && !!o.prompt && !repeated && !neighbour;
+  const astray = !c || blocked >= 1 || now() - nearerAt > 8 || (repeated && c.distance <= 2);
+  if (c && !there && !(fast && astray)) {
     // The distance readout says when the player is there (the marker then swings as they turn).
     options.go_to_marker =
       c.distance <= 2
         ? `Step closer to the compass marker (${c.label} is ${c.distanceText} away: you are at it)`
         : `Walk toward the compass marker (${c.label}, ${sideOf(c.deg, c.edge)})`;
     acts.go_to_marker = { keys: steerKeys(c.deg, { edge: c.edge }) };
-    if (c.distance > 25) {
+    if (c.distance > (fast ? 5 : 25)) {
       options.run_to_marker = 'Run toward the compass marker (hold Shift): quicker when it is far off';
       acts.run_to_marker = { keys: steerKeys(c.deg, { edge: c.edge, run: true }) };
     }
   }
-  // A prompt used before, away from what the compass points at, says so (a player remembers).
-  const used = c && c.distance <= 3 ? 0 : (promptUses.get(`${activeTask?.id}|${o.prompt}`) ?? 0);
-  // Twice is enough: a prompt used twice for this task with the compass pointing elsewhere isn't
-  // tried a third time (it said the same thing both times).
-  if (o.prompt && used < 2) {
+  // In accelerated play, also retire a prompt at the marker if it produced nothing new twice.
+  if (o.prompt && !repeated && (fast || used < 2 || !c || c.distance <= 2 || wantedPrompt(o))) {
     options.interact = `Press ${o.prompt}${used ? ` (you have done this ${used === 1 ? 'once' : `${used} times`} already for this task)` : ''}`;
     acts.interact = { tap: 'KeyE' };
   }
   // With a marker to follow and nothing in the way, the moves are few. The others are for a player
   // who has no marker, is pushing against something, or has stopped getting nearer.
-  const astray = !c || blocked >= 1 || now() - nearerAt > 8;
   if (astray) {
-    options.forward = 'Walk straight ahead';
-    acts.forward = { keys: ['KeyW'] };
+    if (!fast || blocked < 1) {
+      options.forward = 'Walk straight ahead';
+      acts.forward = { keys: ['KeyW'] };
+    }
     options.left = 'Walk off to the left (the view turns with you)';
     acts.left = { keys: ['KeyW', 'KeyA'] };
     options.right = 'Walk off to the right (the view turns with you)';
@@ -622,8 +660,11 @@ function question(o, activeTask) {
   }
   options.wait = 'Stand still and look';
   acts.wait = { keys: [] };
+  const transition = !c && !o.prompt && now() - progressAt < 1;
+  if (fast && astray && !transition) detours.filter(o, options);
   return {
     context: 'walk',
+    transition,
     state: {
       task,
       compass: c
@@ -654,6 +695,10 @@ function question(o, activeTask) {
     options,
     acts,
   };
+}
+
+function wantedPrompt(o) {
+  return !!o.prompt && (o.compass?.label ?? '').split(' ').some((w) => w.length > 3 && o.prompt.includes(w));
 }
 
 async function act(a) {
@@ -733,11 +778,21 @@ try {
       }
 
     // What a player would remember: each new line, and each page's words.
-    if (o.subtitle?.text && o.subtitle.text !== line.text) {
-      line = { text: o.subtitle.text, since: t };
-      heard.push(`${o.subtitle.speaker}: ${o.subtitle.text}`.slice(0, 260));
+    const spoken = o.subtitle?.text ? `${o.subtitle.speaker}: ${o.subtitle.text}` : '';
+    // Opening a new question or hearing a new line is progress even if the tracker has not
+    // changed yet. A repeated greeting from the wrong neighbour is not.
+    if (fast && lastInteraction) {
+      const result = o.panel ? panelKeyOf(o.panel) : spoken;
+      if (result && !observed.has(result)) {
+        observed.add(result);
+        promptUses.delete(lastInteraction);
+      }
+    }
+    if (spoken && spoken !== line.text) {
+      line = { text: spoken, since: t, advanced: false };
+      heard.push(spoken.slice(0, 260));
       if (heard.length > 40) heard.shift();
-    } else if (!o.subtitle) line = { text: '', since: t };
+    } else if (!spoken) line = { text: '', since: t, advanced: false };
     // A page that opens (a Logbook page, a result) is read too: its words are remembered once.
     if (o.panel && !o.panel.asks && o.panel.text && o.panel.title !== lastPage) {
       lastPage = o.panel.title;
@@ -752,7 +807,7 @@ try {
       progressKey = key;
       progressAt = t;
     }
-    const pk = o.panel ? `${o.panel.kind}|${o.panel.title}` : '';
+    const pk = o.panel ? panelKeyOf(o.panel) : '';
     if (pk !== panelKey) {
       panelKey = pk;
       panelSince = t;
@@ -775,7 +830,7 @@ try {
     // An answer given a moment ago: its verdict is the panel's new word on it (a card that stays open
     // keeps its last message until the next one), or none if the panel went or said nothing new.
     if (pending) {
-      const same = !!o.panel && `${o.panel.kind}|${o.panel.title}` === pending.panel;
+      const same = !!o.panel && panelKeyOf(o.panel) === pending.panel;
       const result =
         same && o.panel.verdict && o.panel.feedback !== pending.feedback ? o.panel.verdict : null;
       if (result || t - pending.t > 1.2) {
@@ -796,14 +851,27 @@ try {
           });
         // A right answer is one to give again if the question comes back (a Trial taken twice).
         if (result === 'right') panelTried.get(pending.look)?.delete(pending.label);
-        if (result === 'wrong')
+        if (result === 'wrong') {
+          if (pending.single) {
+            if (!wrongAnswers.has(pending.single)) wrongAnswers.set(pending.single, new Set());
+            wrongAnswers.get(pending.single).add(answerKey(pending.label));
+          }
           await flag('wrong-answer', `picked "${pending.picked}" for "${pending.question}"`, o, activeTask);
+        }
         pending = null;
       }
     }
 
     const free = o.mode === 'walk' && !o.panel && !o.cinematic && !o.dialogue;
-    if (free && isMoving([...held]) && o.speed < 0.3) blockedSince ??= t;
+    if (!free || !isMoving([...held])) {
+      pushStart = null;
+      blockedSince = null;
+    } else if (fast) {
+      // A captain pushing into a wall can still show walking speed. Measure displacement.
+      if (!pushStart || Math.hypot(o.x - pushStart.x, o.z - pushStart.z) >= 0.5)
+        pushStart = { x: o.x, z: o.z, t };
+      blockedSince = pushStart.t;
+    } else if (o.speed < 0.3) blockedSince ??= t;
     else blockedSince = null;
     // A new target, or (after a talk or a card) maybe the same name somewhere else: start over.
     if (o.compass?.label !== nearest.label || !free)
@@ -832,16 +900,28 @@ try {
     let answer;
     try {
       // One way on is no decision: it is taken without asking.
-      const only = Object.keys(q.options);
-      answer =
-        only.length < 2
-          ? { choice: only[0], probability: 1, probabilities: { [only[0]]: 1 }, ms: 0, alone: true }
-          : await decision.choose(q.state, ASK[q.context], q.options);
+      const ids = Object.keys(q.options);
+      const local =
+        ids.length === 1
+          ? ids[0]
+          : fast &&
+            acceleratedChoice(q.context, q.options, {
+              hasLine: !!spoken,
+              advanced: line.advanced,
+              wanted: wantedPrompt(o),
+              verdict: o.panel?.verdict,
+              transition: q.transition,
+            });
+      if (fast && !local) await hold([]);
+      answer = local
+        ? { choice: local, ms: 0, alone: true }
+        : await decision.choose(q.state, ASK[q.context], q.options);
       failures = 0;
     } catch (e) {
       const why = e instanceof DecisionError ? e.message : 'the decision call failed';
       await flag('error', `decision model: ${why}`, null, activeTask);
-      if (++failures >= 8) {
+      // The client already retries transient errors. Don't burn the accelerated run on the same request.
+      if (fast || ++failures >= 8) {
         outcome = 'the decision model stopped answering';
         break;
       }
@@ -849,10 +929,13 @@ try {
       await page.waitForTimeout(600);
       continue;
     }
-    if (!answer.alone) decisions++;
+    if (answer.alone) localMoves++;
+    else decisions++;
     const move = q.acts[answer.choice];
-    const sure = moveProbability(answer, q.acts);
+    const sure = answer.alone ? null : moveProbability(answer, q.acts);
     const did = await act(move);
+    if (fast && q.context === 'walk' && q.acts.hop && !q.transition) detours.remember(answer.choice);
+    if (q.context === 'talk' && answer.choice === 'next') line.advanced = true;
     if (did.covered)
       await flag(
         'error',
@@ -869,12 +952,12 @@ try {
       );
 
     if (answer.choice === 'interact' && q.context === 'walk') {
-      const k = `${activeTask?.id}|${o.prompt}`;
+      const k = promptKey(o, activeTask);
+      lastInteraction = k;
       const before = promptUses.get(k) ?? 0;
       promptUses.set(k, before + 1);
       // Used again, and it isn't what the compass points at: the player has gone back to something done.
-      const wanted = (o.compass?.label ?? '').split(' ').some((w) => w.length > 3 && o.prompt.includes(w));
-      if (before >= 1 && !wanted)
+      if (before >= 1 && !wantedPrompt(o))
         await flag(
           'repeat',
           `used "${o.prompt}" again (${before + 1} times now) while the compass points at ${o.compass?.label ?? 'nothing'}`,
@@ -905,7 +988,8 @@ try {
           feedback: o.panel.feedback,
           look,
           label: move.click.label,
-          panel: `${o.panel.kind}|${o.panel.title}`,
+          panel: panelKeyOf(o.panel),
+          single: fast && o.panel.single ? singleKey(o.panel, activeTask) : null,
           question: (o.panel.title || o.panel.text).slice(0, 160),
           picked: (check
             ? o.panel.matching
@@ -940,7 +1024,7 @@ try {
       moving: free && isMoving([...held]),
       target: o.compass?.label ?? null,
       distance: o.compass?.distance ?? null,
-      probability: answer.alone ? null : sure,
+      probability: sure,
       choice: answer.choice,
     });
     for (const c of conditions) {
@@ -969,8 +1053,9 @@ try {
       z: o.z,
       speed: o.speed,
       choice: answer.choice,
+      source: answer.alone ? 'local' : 'model',
       does: q.options[answer.choice].slice(0, 80),
-      p: +sure.toFixed(3),
+      p: sure === null ? null : +sure.toFixed(3),
       ms: Math.round(answer.ms),
       keys: [...held],
       stuck: conditions.map((c) => c.kind),
@@ -979,11 +1064,15 @@ try {
     if (opt.verbose)
       say(
         `${q.context} ${row.task ?? '-'} ${row.target ?? '-'} ${row.metres ?? ''}m ${row.deg ?? ''}° → ${row.choice} ` +
-          `${row.p} (${row.ms} ms)${row.stuck.length ? ` [${row.stuck}]` : ''}`,
+          `${row.p ?? 'local'} (${row.ms} ms)${row.stuck.length ? ` [${row.stuck}]` : ''}`,
       );
 
     // A press or a click needs a moment to show; held keys just carry on.
-    const rest = move.click || move.tap ? 450 : tickMs - (Date.now() - tick);
+    // The game ignores E for 250 ms after a card closes. Don't lose the next dialogue advance.
+    const settle = fast ? (move.click ? 300 : 180) : 450;
+    // Give a detour time to move the captain before asking for another direction.
+    const interval = fast && !answer.alone && q.context === 'walk' ? Math.max(500, tickMs) : tickMs;
+    const rest = move.click || move.tap ? settle : interval - (Date.now() - tick);
     if (rest > 0) await page.waitForTimeout(rest);
   }
 } catch (e) {
@@ -1001,6 +1090,8 @@ if (!page.isClosed()) await page.screenshot({ path: `${out}/stills/end.png` }).c
 const seconds = now();
 const report = {
   run: {
+    mode,
+    localMoves,
     island: isle.id,
     islandName: isle.name,
     seconds: Math.round(seconds),
@@ -1032,4 +1123,4 @@ say(
 );
 stopWatch?.();
 await browser.close().catch(() => {});
-process.exit(0);
+process.exit(fast && (report.decision.failures || outcome.startsWith('the run failed:')) ? 1 : 0);

@@ -276,6 +276,10 @@ so VS Code and other editors check your edit as you type and show each field's d
   command. `expected` supplies a result when there is no `seen.explain`. `challenge` gives the
   goal first and puts the walkthrough behind “Show the steps”. All use the task's source.
   A saved step matches its original instruction and position. A step tick never confirms a task.
+- **`practice`** (optional): a second problem on a completed task. Give it a different `goal`
+  and observable `evidence` from the same source section. The checklist shows the goal without
+  the guide. It reveals the evidence on request. The recorded result is a self-assessment,
+  not a GitHub check, a quiz result or a condition for a Seal.
 - **`commission`** (optional): a final assignment in the Course map after all Seals. Each stage has
   a `goal` and cites an existing `task` for its reference. Use each task id once. Its completion
   does not change the checklist or certificate. **`letters`** (optional): a story fragment keyed by
