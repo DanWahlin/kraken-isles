@@ -62,6 +62,7 @@ describe('Meridian quest line', () => {
     talk('lyra_meridian');
     talk('anders');
     expect(q['Q1.4']).toBe('crates');
+    expect(meridianTarget(q)?.ids).toEqual(['crates:push']);
     q['Q1.4'] = 'solved'; // the crate yard
     talk('anders');
     talk('rhea');

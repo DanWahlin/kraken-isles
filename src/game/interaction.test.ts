@@ -51,6 +51,21 @@ describe('Interactions focus', () => {
 });
 
 describe('Interactions.nearest', () => {
+  it('points to the next usable control without taking away the other lever', () => {
+    const set = new Interactions();
+    let idle = true;
+    const confirm = set.add({ ...item('crane:yes', 0, 1), enabled: () => idle });
+    let ready = true;
+    const preview = set.add({ ...item('crane:dry', 0, 4), preferred: true, enabled: () => ready });
+    expect(set.nearest(['crane:*'], 0, 0)).toBe(preview);
+    expect(set.update(0, 0, 0, 0)).toBe(confirm);
+    ready = false;
+    expect(set.nearest(['crane:*'], 0, 0)).toBe(confirm);
+    idle = false;
+    expect(set.nearest(['crane:*'], 0, 0)).toBe(preview);
+    expect(set.update(0, 0, 0, 0)).toBeNull();
+  });
+
   it('matches exact ids and prefixes, and prefers the nearest usable one', () => {
     const set = new Interactions();
     set.add(item('gear:compass', 10, 0));

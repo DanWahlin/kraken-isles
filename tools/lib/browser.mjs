@@ -22,6 +22,24 @@ export function parseSize(s, fallback = { width: 1600, height: 900 }) {
   return { width: width || fallback.width, height: height || fallback.height };
 }
 
+/** Radians per mouse pixel at Input.mouseSensitivity's default setting. */
+export const MOUSE_SENSITIVITY = 0.0032;
+
+/** Turn in place with the right mouse button. Keep each drag inside the game viewport. */
+export async function dragCamera(page, dx, dy) {
+  const vp = page.viewportSize() ?? { width: 1600, height: 900 };
+  const x = vp.width / 2;
+  const y = vp.height * 0.62;
+  const parts = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 500));
+  const steps = Math.max(2, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / parts / 60));
+  for (let p = 0; p < parts; p++) {
+    await page.mouse.move(x, y);
+    await page.mouse.down({ button: 'right' });
+    await page.mouse.move(x + dx / parts, y + dy / parts, { steps });
+    await page.mouse.up({ button: 'right' });
+  }
+}
+
 /** Chrome flags for the real GPU: ANGLE on Metal, no blocklist, and WebGPU on. */
 export const GPU_ARGS = ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu'];
 export const UNCAPPED_GPU_ARGS = ['--disable-frame-rate-limit', '--disable-gpu-vsync'];

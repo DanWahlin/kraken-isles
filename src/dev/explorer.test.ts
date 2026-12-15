@@ -1,7 +1,12 @@
 // The first-time player test's parts that run without a browser or the network (tools/explorer.mjs):
 // the decision model's client against a mocked fetch, and the trail's steering, stuck watch, episodes
 // and summary.
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { writeExplorerReport } from '../../tools/lib/explorer-report.mjs';
+import { createProgressWatch, createQuizMemory, nextTile } from '../../tools/lib/explorer-completion.mjs';
 import {
   DecisionError,
   choiceQuestion,
@@ -16,6 +21,7 @@ import {
   createDetourMemory,
   createEpisodes,
   createStuckWatch,
+  otherControl,
   promptKey,
   questionKey,
   sideOf,
@@ -206,6 +212,21 @@ describe('accelerated exploration', () => {
     expect(options(2)).toContain('right');
   });
 
+  it('keeps steering locally when a hint is available on a long approach', () => {
+    const walk = { wait: 'Wait', go_to_marker: 'Walk', ask_wingman: 'Ask for a hint' };
+    expect(acceleratedChoice('walk', walk)).toBe('go_to_marker');
+    expect(acceleratedChoice('walk', { ...walk, run_to_marker: 'Run' })).toBe('run_to_marker');
+    expect(acceleratedChoice('walk', { left: 'Step aside', ask_wingman: 'Ask' })).toBeUndefined();
+  });
+
+  it('walks past a different lever even when the controls share a verb', () => {
+    expect(otherControl('Pull Dry-Run', 'E: Pull --yes')).toBe(true);
+    expect(otherControl('Pull Dry-Run', 'E: Pull Dry-Run')).toBe(false);
+    const moves = { go_to_marker: 'Walk', interact: 'Press E: Pull --yes' };
+    expect(acceleratedChoice('walk', moves)).toBe('go_to_marker');
+    expect(acceleratedChoice('walk', moves, { wanted: true })).toBe('interact');
+  });
+
   it('defers external work and advances feedback but leaves unanswered choices to the model', () => {
     expect(acceleratedChoice('panel', { one: 'E I did it', two: 'Esc Later' })).toBe('two');
     const answers = { one: '1 Apple', two: '2 Pear', close: 'Close' };
@@ -254,6 +275,130 @@ describe('accelerated exploration', () => {
     expect(text).toContain('0 model decisions, 8 local moves');
     expect(text).toContain('Yes | local | right');
     expect(text).not.toContain('ms median');
+  });
+});
+
+describe('completion runs', () => {
+  it('extends a productive walk but stops a loop through familiar prompts and markers', () => {
+    const stalled = createProgressWatch(90);
+    const walk = (t: number, distance: number, milestone = 'walk', step = 'a') =>
+      stalled({ t, distance, step, target: 'yard', milestone });
+    expect(walk(0, 100)).toBe(false);
+    expect(walk(72, 50)).toBe(false);
+    expect(walk(130, 3)).toBe(false);
+    expect(walk(140, 3, 'talk')).toBe(false);
+    expect(walk(200, 6)).toBe(false);
+    expect(walk(231, 3, 'talk')).toBe(true);
+    expect(walk(232, 3, 'talk', 'b')).toBe(false);
+  });
+
+  it('remembers wrong and missing checks after a shuffle without changing a different question', () => {
+    const decide = createQuizMemory();
+    const q = { key: 'one', type: 'multi' as const };
+    const a = { label: 'A', selected: true };
+    const b = { label: 'B', selected: false };
+    const c = { label: 'C', selected: true };
+    expect(decide({ ...q, rows: [a, b, c] })).toBeUndefined();
+    decide({ ...q, rows: [{ ...a, mark: 'wrong' }, { ...b, mark: 'wrong' }, c], verdict: 'wrong' });
+    expect(decide({ ...q, rows: [c, b, a] })).toBe(1);
+    const rows = [c, { ...b, selected: true }, { ...a, selected: false }];
+    expect(decide({ ...q, rows })).toBe('check');
+    expect(decide({ ...q, key: 'two', rows })).toBeUndefined();
+  });
+
+  it('moves items one place at a time and never resubmits an order with a rejected position', () => {
+    const memory = createQuizMemory();
+    const order = ['A', 'B', 'C', 'D', 'E'];
+    const goal = ['E', 'B', 'A', 'D', 'C'];
+    const attempts = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const rows = order.map((label) => ({ label }));
+      const q = { key: 'order', type: 'ordering' as const, rows };
+      const move = memory(q);
+      if (typeof move === 'number') {
+        expect(move).toBeGreaterThan(0);
+        order.splice(move - 1, 0, ...order.splice(move, 1));
+      } else {
+        if (order.join() === goal.join()) break;
+        expect(attempts.has(order.join())).toBe(false);
+        attempts.add(order.join());
+        memory({
+          ...q,
+          rows: rows.map(({ label }, j) => ({ label, mark: goal[j] === label ? 'right' : 'wrong' })),
+          verdict: 'wrong',
+        });
+      }
+    }
+    expect(order).toEqual(goal);
+  });
+
+  it('finds a turn beyond the twelfth control and opens only after the visible channel connects', () => {
+    const straight = { index: 2, label: 'straight, north to south' };
+    const last = { index: 17, label: 'straight, east to west' };
+    const board = { gates: ['crew'], wheels: ['crew'], cells: [[straight], [last]] };
+    expect(nextTile(board)).toBe(17);
+    last.label = straight.label;
+    expect(nextTile(board)).toBe('open');
+    last.label = 'rock';
+    expect(nextTile(board)).toBeUndefined();
+  });
+});
+
+describe('explorer webpage', () => {
+  function run(dir: string, finished: boolean) {
+    mkdirSync(dir, { recursive: true });
+    const report = {
+      run: {
+        island: 'anchorage',
+        islandName: 'Cay',
+        mode: 'accelerated',
+        minutes: 6,
+        seconds: 2,
+        outcome: 'time ran out',
+      },
+      decision: { calls: 1, inputTokens: 500000, failures: 0 },
+      tasks: [
+        { id: 'a', title: '<Start>', done: finished, seconds: 0 },
+        { id: 'b', title: 'Next', done: false, seconds: 0 },
+        { id: 'c', title: 'Extra', done: true, optional: true },
+      ],
+      episodes: [],
+      pageErrors: [],
+    };
+    writeFileSync(join(dir, 'report.json'), JSON.stringify(report));
+    const row = { task: 'a', choice: 'go_to_marker', source: finished ? 'local' : 'model' };
+    writeFileSync(join(dir, 'trail.jsonl'), JSON.stringify(row));
+  }
+
+  it('distinguishes attempts from tasks and includes short attempts even when time rounds to zero', async ({
+    onTestFinished,
+  }) => {
+    const dir = mkdtempSync(join(tmpdir(), 'isles-report-'));
+    onTestFinished(() => rmSync(dir, { recursive: true }));
+    run(join(dir, 'one'), true);
+    run(join(dir, 'two'), false);
+    const html = readFileSync(await writeExplorerReport(dir), 'utf8');
+    expect(html).toContain('1 of 2 distinct tasks');
+    expect(html).toContain('1 started but unfinished');
+    expect(html).toContain('2 not reached');
+    expect(html).toContain('&lt;Start&gt;');
+    expect(html).not.toContain('Extra');
+    expect(html).toContain('4.20¢');
+  });
+
+  it('compares model moves only for matched studies and rejects missing attempts', async ({
+    onTestFinished,
+  }) => {
+    const dir = mkdtempSync(join(tmpdir(), 'isles-report-'));
+    onTestFinished(() => rmSync(dir, { recursive: true }));
+    const before = join(dir, 'before');
+    const after = join(dir, 'after');
+    run(before, false);
+    run(join(after, 'one'), true);
+    const html = readFileSync(await writeExplorerReport(after, before), 'utf8');
+    expect(html).toContain('Calls to follow a marker</dt><dd>1 <i>→</i> 0');
+    run(join(after, 'two'), true);
+    await expect(writeExplorerReport(after, before)).rejects.toThrow(/run counts/);
   });
 });
 

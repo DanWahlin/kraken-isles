@@ -34,7 +34,7 @@ import { Interactions } from './interaction';
 import { COVE_NPCS, NpcCrowd } from './npcs';
 import { PlayerController } from './player-controller';
 import { SWIM_BAND, SwimBounds, placeShipKeepOut, type SwimKeepOut } from './swim-bounds';
-import { COVE_CHESTS, currentQuest } from './cove-quests';
+import { COVE_CHESTS } from './cove-quests';
 import { compassGoals } from './compass-goals';
 import { Wayfinder } from './wayfinding/compass-route';
 import { puzzleOn } from '../course/puzzles';
@@ -473,17 +473,9 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       return plank.foot.z;
     },
     radius: 2.4,
-    enabled: () => mode === 'walk' && shipDocked(),
+    enabled: () => gangwayDown,
     onInteract: () => {
-      if (canBoard()) return void board();
-      // Everything before the christening happens ashore, so say what's next instead.
-      const next = currentQuest(quests());
-      hud.toast(
-        next
-          ? `The gangway’s up until Anchorage is done. Next: ${next.task}.`
-          : 'The gangway’s up until your ship has her name.',
-        4.5,
-      );
+      if (gangwayDown) void board();
     },
   });
 
@@ -848,6 +840,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     if (dep && Math.hypot(dyn.pose.x - berth.mooring.x, dyn.pose.z - berth.mooring.z) < 25)
       dyn.reset(dep.x, dep.z, dep.heading);
     const a = ship.anchors.helm;
+    hero.group.visible = true;
     ship.group.add(hero.group);
     hero.group.position.set(a.x, a.y, a.z);
     hero.group.rotation.set(0, a.heading, 0);
@@ -1223,6 +1216,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           lighthouse.update();
           updateStarfish(dt);
           cam.update(dt, camera, s, player, player.heading, sp > 0.3, world, t);
+          hero.group.visible = cam.showWalker(hero.group.visible);
           // Up the plank to the rail, and she's yours: over the side to the helm.
           if (gangwayDown && !dialogue.active && !talk.scripting) {
             const along = plankProgress(plank, player.x, player.z);

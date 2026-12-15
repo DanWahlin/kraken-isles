@@ -25,6 +25,14 @@ const TYPE_LABEL = {
 export function QuizPanel({ store, active }: { store: LearnStore; active: ActiveQuiz }) {
   const { quiz, last, trial, recap } = active;
   const root = useRef<HTMLElement>(null);
+  const reading = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const body = reading.current;
+    if (!body) return;
+    // Only scroll the reading area. Leave keyboard and controller focus on the selected control.
+    if (last || active.hint) body.scrollTop = body.scrollHeight;
+    else body.scrollTop = 0;
+  }, [last, active.hint]);
   // The gamepad: the d-pad moves between the answers and buttons, A picks, B closes (as Esc). The
   // arrows stay the ordering and hotspot cards' own.
   usePadFocus(root, store.closeQuiz, false);
@@ -88,98 +96,105 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
         aria-modal="true"
         aria-labelledby="ci-quiz-prompt"
       >
-        <header className="ci-quiz-head">
-          <span className="ci-quiz-kicker">
-            {trial
-              ? `${trial.title} · ${trial.index + 1} of ${trial.total}`
-              : recap
-                ? `🦜 Wingman remembers · ${recap.index + 1} of ${recap.total}`
-                : TYPE_LABEL[quiz.type]}
-          </span>
-          {trial && (
-            <span className="ci-quiz-dots" aria-hidden>
-              {Array.from({ length: trial.total }, (_, i) => (
-                <i key={i} className={i < trial.index ? 'done' : i === trial.index ? 'now' : ''} />
-              ))}
+        <div
+          ref={reading}
+          className="ci-quiz-scroll"
+          role="region"
+          aria-label="Question and answers"
+          tabIndex={0}
+        >
+          <header className="ci-quiz-head">
+            <span className="ci-quiz-kicker">
+              {trial
+                ? `${trial.title} · ${trial.index + 1} of ${trial.total}`
+                : recap
+                  ? `🦜 Wingman remembers · ${recap.index + 1} of ${recap.total}`
+                  : TYPE_LABEL[quiz.type]}
             </span>
-          )}
-          <button
-            type="button"
-            className="ci-quiz-close"
-            onClick={store.closeQuiz}
-            aria-label={recap ? 'Skip the recap (Esc)' : 'Close (Esc)'}
-          >
-            ×
-          </button>
-        </header>
-        {recap && recap.index === 0 && (
-          <p className="ci-quiz-situation ci-quiz-recap-intro">
-            A quick look back at{' '}
-            {COURSE.islands.find((i) => i.chapter === quiz.source.chapter)?.label ?? 'an earlier chapter'}. No
-            score to lose: answer, or skip with <kbd>Esc</kbd>.
-          </p>
-        )}
-
-        {quiz.type === 'scenario' && quiz.situation && (
-          <p className="ci-quiz-situation">
-            <Rich text={quiz.situation} />
-          </p>
-        )}
-        <h2 id="ci-quiz-prompt" className="ci-quiz-prompt">
-          <Rich text={quiz.prompt} />
-        </h2>
-
-        <div className="ci-quiz-body">
-          {(quiz.type === 'mc' || quiz.type === 'scenario') && (
-            <ChoiceBody quiz={quiz} options={shown} active={active} onAnswer={answer} />
-          )}
-          {quiz.type === 'multi' && (
-            <MultiBody quiz={quiz} options={shown} active={active} onChange={setPending} />
-          )}
-          {quiz.type === 'hotspot' && <Hotspot quiz={quiz} last={last} onAnswer={answer} />}
-          {quiz.type === 'ordering' && <OrderingBody quiz={quiz} active={active} onChange={setPending} />}
-          {quiz.type === 'matching' && <MatchingBody quiz={quiz} active={active} onChange={setPending} />}
-        </div>
-
-        {(active.hint || term) && !last?.correct && (
-          <p className="ci-quiz-hint" role="status">
-            <span className="ci-quiz-parrot" aria-hidden>
-              🦜
-            </span>
-            {active.hint ? (
-              <Rich text={active.hint} />
-            ) : (
-              term && (
-                <>
-                  <strong>{term.term}:</strong> <Rich text={term.definition} />
-                </>
-              )
+            {trial && (
+              <span className="ci-quiz-dots" aria-hidden>
+                {Array.from({ length: trial.total }, (_, i) => (
+                  <i key={i} className={i < trial.index ? 'done' : i === trial.index ? 'now' : ''} />
+                ))}
+              </span>
             )}
-          </p>
-        )}
-
-        {last && (
-          <div
-            className={`ci-quiz-feedback ${last.correct ? 'good' : 'bad'}`}
-            role="status"
-            aria-live="polite"
-          >
-            <span className="ci-quiz-verdict">
-              <b aria-hidden>{last.correct ? '✓' : '✕'}</b>
-              {last.correct ? (active.attempts === 1 ? 'First try!' : 'You worked it out!') : 'Not quite'}
-              {last.correct && active.earned > 0 && <em className="ci-coin">+{active.earned}</em>}
-            </span>
-            <p>
-              <Rich text={last.feedback} />
+            <button
+              type="button"
+              className="ci-quiz-close"
+              onClick={store.closeQuiz}
+              aria-label={recap ? 'Skip the recap (Esc)' : 'Close (Esc)'}
+            >
+              ×
+            </button>
+          </header>
+          {recap && recap.index === 0 && (
+            <p className="ci-quiz-situation ci-quiz-recap-intro">
+              A quick look back at{' '}
+              {COURSE.islands.find((i) => i.chapter === quiz.source.chapter)?.label ?? 'an earlier chapter'}.
+              No score to lose: answer, or skip with <kbd>Esc</kbd>.
             </p>
-            {priorTask && (
-              <p>
-                Wingman remembers your work: <Rich text={priorTask.title} />.
-              </p>
-            )}
-          </div>
-        )}
+          )}
 
+          {quiz.type === 'scenario' && quiz.situation && (
+            <p className="ci-quiz-situation">
+              <Rich text={quiz.situation} />
+            </p>
+          )}
+          <h2 id="ci-quiz-prompt" className="ci-quiz-prompt">
+            <Rich text={quiz.prompt} />
+          </h2>
+
+          <div className="ci-quiz-body">
+            {(quiz.type === 'mc' || quiz.type === 'scenario') && (
+              <ChoiceBody quiz={quiz} options={shown} active={active} onAnswer={answer} />
+            )}
+            {quiz.type === 'multi' && (
+              <MultiBody quiz={quiz} options={shown} active={active} onChange={setPending} />
+            )}
+            {quiz.type === 'hotspot' && <Hotspot quiz={quiz} last={last} onAnswer={answer} />}
+            {quiz.type === 'ordering' && <OrderingBody quiz={quiz} active={active} onChange={setPending} />}
+            {quiz.type === 'matching' && <MatchingBody quiz={quiz} active={active} onChange={setPending} />}
+          </div>
+
+          {(active.hint || term) && !last?.correct && (
+            <p className="ci-quiz-hint" role="status">
+              <span className="ci-quiz-parrot" aria-hidden>
+                🦜
+              </span>
+              {active.hint ? (
+                <Rich text={active.hint} />
+              ) : (
+                term && (
+                  <>
+                    <strong>{term.term}:</strong> <Rich text={term.definition} />
+                  </>
+                )
+              )}
+            </p>
+          )}
+
+          {last && (
+            <div
+              className={`ci-quiz-feedback ${last.correct ? 'good' : 'bad'}`}
+              role="status"
+              aria-live="polite"
+            >
+              <span className="ci-quiz-verdict">
+                <b aria-hidden>{last.correct ? '✓' : '✕'}</b>
+                {last.correct ? (active.attempts === 1 ? 'First try!' : 'You worked it out!') : 'Not quite'}
+                {last.correct && active.earned > 0 && <em className="ci-coin">+{active.earned}</em>}
+              </span>
+              <p>
+                <Rich text={last.feedback} />
+              </p>
+              {priorTask && (
+                <p>
+                  Wingman remembers your work: <Rich text={priorTask.title} />.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
         <footer className="ci-quiz-foot">
           <CourseLink source={quiz.source} fallback={courseUrl(quiz.source)} />
           <span className="ci-quiz-actions">

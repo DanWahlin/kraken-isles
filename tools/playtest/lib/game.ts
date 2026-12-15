@@ -5,7 +5,7 @@
  */
 import { createHash } from 'node:crypto';
 import { chromium, type Browser, type Page } from '@playwright/test';
-import { GPU_ARGS, collectLogs, waitForTitle } from '../../lib/browser.mjs';
+import { GPU_ARGS, MOUSE_SENSITIVITY, collectLogs, dragCamera, waitForTitle } from '../../lib/browser.mjs';
 import type { Report } from './report';
 
 export interface GameOptions {
@@ -298,9 +298,6 @@ const TITLE_PROBES = `(() => {
   Object.defineProperty(window, '__dev', { configurable: true, get: () => dev, set: (v) => { theirs = v ?? {}; } });
 })()`;
 
-/** Radians of camera turn for each pixel the mouse moves (`Input.mouseSensitivity` at the default setting). */
-const MOUSE_SENSITIVITY = 0.0032;
-
 export class Game {
   /** Console errors and page errors not yet taken (`takeErrors`). */
   private readonly errors: string[] = [];
@@ -566,19 +563,7 @@ export class Game {
 
   /** A right-button drag of (dx, dy) pixels from the middle of the game, in steps a frame can read. */
   async drag(dx: number, dy: number): Promise<void> {
-    const vp = this.page.viewportSize() ?? { width: 1600, height: 900 };
-    const x0 = vp.width / 2;
-    const y0 = vp.height * 0.62;
-    const m = this.page.mouse;
-    // At most a few hundred pixels a drag, so the pointer stays in the window.
-    const parts = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 500));
-    for (let p = 0; p < parts; p++) {
-      await m.move(x0, y0);
-      await m.down({ button: 'right' });
-      const steps = Math.max(2, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / parts / 60));
-      await m.move(x0 + dx / parts, y0 + dy / parts, { steps });
-      await m.up({ button: 'right' });
-    }
+    await dragCamera(this.page, dx, dy);
     await this.wait(40);
   }
 

@@ -23,9 +23,10 @@ export const MERIDIAN_WAYS: IslandWays = {
       { id: 'mole.start', x: 578, y: 2.5, z: -708 },
       { id: 'mole.end', x: 688, y: 2.5, z: -622 },
       { id: 'plaza', x: 667, y: 7, z: -790 },
-      { id: 'plaza.w', x: 643, y: 7, z: -782 },
-      { id: 'tavern.steps', x: 631, y: 7, z: -780.5 },
-      { id: 'tavern', x: 624, y: 7, z: -784 },
+      // Follow the harbour lane past both arcade piers before turning in towards the stage.
+      { id: 'plaza.w', x: 643, y: 7, z: -778.8 },
+      { id: 'tavern.steps', x: 626, y: 7, z: -778.8 },
+      { id: 'tavern', x: 623, y: 7, z: -783.5 },
       // Up the plaza's east rim stair to the terrace lane, along it, and up the town's stair street.
       { id: 'rim.e.foot', x: 676, y: 7, z: -821 },
       { id: 'rim.e.top', x: 676, y: 10.8, z: -836 },

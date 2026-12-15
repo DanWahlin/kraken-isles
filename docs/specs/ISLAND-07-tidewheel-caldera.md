@@ -174,7 +174,7 @@ Stations are in the chapter's step order. Every wrong choice has a reason and it
 |---|---|---|---|---|
 | 1 | `desk` | choose | **Automations** → the automation → **Edit** | — |
 | 2 | `gear` | choose | **Trigger** from **Manual** to **Daily** | The day gear meshes with the clock train |
-| 3 | `ring` | dial | Turn the ring to **08:00** (a time before the workday starts) | The Lighthouse's clock ring turns as you turn it; a wrong hour gets its reason |
+| 3 | `ring` | dial | Set the report for **08:00**, before the **09:00** watch | The clock turns with the ring. The controls show the next hour in each direction and the hour to confirm. A wrong hour's explanation stays until you turn the ring. |
 | 4 | `pegs` | choose | Clear the other hours, the default **09:00** too; **Minute** at **:00** | The nine peg comes out of the ring |
 | 5 | `bell` | choose, then watch | **Save automation**; the card shows **Daily**; **Automation details** shows the **Schedule** and **Next run** | The striking figures ring once |
 | 6 | `tide` | choose | The run needs the computer awake and the app running | The gauge's float rises |

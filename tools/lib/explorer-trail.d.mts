@@ -1,7 +1,10 @@
 // Types for explorer-trail.mjs (the tests under src/ import it).
+export const KIND_TITLE: Readonly<Record<string, string>>;
+export function clock(seconds: number): string;
 export function sideOf(deg: number, edge?: boolean): string;
 export function steerKeys(deg: number, options?: { run?: boolean; edge?: boolean }): string[];
 export function isMoving(keys: readonly string[]): boolean;
+export function otherControl(label: string | undefined, prompt: string | null): boolean;
 export function acceleratedChoice(
   context: string,
   options: Record<string, string>,
@@ -75,10 +78,12 @@ export function summarize(report: {
     minutes: number;
     decisions: number;
     outcome: string;
-    mode?: 'human' | 'accelerated';
+    mode?: 'human' | 'accelerated' | 'completion';
+    helpCount?: number;
+    stallSeconds?: number;
     localMoves?: number;
   };
-  tasks: { id: string; title: string; task: string; seconds: number; done: boolean }[];
+  tasks: { id: string; title: string; task: string; seconds: number; done: boolean; optional?: boolean }[];
   episodes: Episode[];
   decision: {
     medianMs: number | null;

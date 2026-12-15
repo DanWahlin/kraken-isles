@@ -15,13 +15,21 @@
 //
 //   node tools/explorer.mjs --island=tidewheel --minutes=10 --watch
 //     [--base=http://localhost:5301] [--out=tmp/explorer/<island>] [--watch[=port]] [--tick=300]
-//     [--mode=human|accelerated] [--idle=20] [--verbose] [--webgl] [--tier=high]
+//     [--mode=human|accelerated|completion] [--max-decisions=180] [--idle=20] [--verbose] [--webgl] [--tier=high]
 // It needs a dev server (HMR off: `npx vite --config tools/vite.nohmr.config.mjs`) and the model's
 // settings (AI_DECISION_ENDPOINT, AI_DECISION_KEY, AI_DECISION_MODEL) in the environment, the project's
 // `.env` or `~/.env`.
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { collectLogs, launchChrome, parseFlags, watchPage } from './lib/browser.mjs';
+import {
+  MOUSE_SENSITIVITY,
+  collectLogs,
+  dragCamera,
+  launchChrome,
+  parseFlags,
+  watchPage,
+} from './lib/browser.mjs';
 import { DecisionError, createDecision, decisionSettings } from './lib/decision.mjs';
+import { createProgressWatch, createQuizMemory, nextTile } from './lib/explorer-completion.mjs';
 import {
   acceleratedChoice,
   answerKey,
@@ -29,6 +37,7 @@ import {
   createEpisodes,
   createStuckWatch,
   isMoving,
+  otherControl,
   promptKey,
   questionKey,
   sideOf,
@@ -39,12 +48,23 @@ import { ISLAND_IDS, island as islandOf } from './lib/islands.mjs';
 
 const opt = parseFlags();
 const mode = opt.mode ?? 'human';
-if (mode !== 'human' && mode !== 'accelerated') throw new Error('Use --mode=human or --mode=accelerated');
-const fast = mode === 'accelerated';
+const completion = mode === 'completion';
+const finished = 'every task on the island was done';
+if (!completion && mode !== 'human' && mode !== 'accelerated')
+  throw new Error('Use --mode=human, --mode=accelerated or --mode=completion');
+const fast = mode !== 'human';
 const isle = islandOf(typeof opt.island === 'string' ? opt.island : 'tidewheel');
-const minutes = Number(opt.minutes) > 0 ? Number(opt.minutes) : 10;
+const minutes = Number(opt.minutes) > 0 ? Number(opt.minutes) : completion ? 30 : 10;
+const maxDecisions =
+  opt['max-decisions'] === undefined ? (completion ? 900 : null) : Number(opt['max-decisions']);
+const stallSeconds = 90;
+if (
+  maxDecisions !== null &&
+  (!Number.isSafeInteger(maxDecisions) || maxDecisions < 1 || opt['max-decisions'] === true)
+)
+  throw new Error('Use a positive integer for --max-decisions');
 const base = opt.base || 'http://localhost:5301';
-const out = opt.out || `tmp/explorer/${isle.id}${fast ? '-accelerated' : ''}`;
+const out = opt.out || `tmp/explorer/${isle.id}${fast ? `-${mode}` : ''}`;
 const tickMs = Number(opt.tick) > 0 ? Number(opt.tick) : fast ? 120 : 300;
 const watchPort = opt.watch ? (opt.watch === true ? 5390 : Number(opt.watch)) : 0;
 const say = (m) => console.log(`${new Date().toISOString().slice(11, 19)} ${m}`);
@@ -177,7 +197,13 @@ function observe(PANELS) {
           : b.classList.contains('ci-quiz-close')
             ? 'close'
             : null;
-      buttons.push({ index, label: label.slice(0, 220), marks: marks(b), group });
+      buttons.push({
+        index,
+        label: label.slice(0, 220),
+        marks: marks(b),
+        group,
+        tried: b.classList.contains('is-tried'),
+      });
     });
     const tone = (sel) => dialog.querySelector(sel);
     const title = clean(
@@ -186,6 +212,11 @@ function observe(PANELS) {
     );
     const quiz = dialog.classList.contains('ci-quiz');
     const card = dialog.classList.contains('ci-sc');
+    const checkboxes = [...dialog.querySelectorAll('.ci-option[role="checkbox"]')];
+    const order = [...dialog.querySelectorAll('.ci-order-item')];
+    const rows = checkboxes.length ? checkboxes : order;
+    const tiles = dialog.querySelector('.ci-cr-grid');
+    const crew = (el) => clean(el.querySelector('span')?.textContent);
     panel = {
       kind: quiz
         ? clean(dialog.querySelector('.ci-quiz-kicker')?.textContent) || 'Question'
@@ -216,13 +247,57 @@ function observe(PANELS) {
         0,
         900,
       ),
-      buttons: buttons.slice(0, 12),
+      buttons,
+      quizRows: rows.map((row) => ({
+        label: words(checkboxes.length ? row : row.querySelector('.ci-order-text'), '.ci-box, .ci-mark'),
+        selected: row.getAttribute('aria-checked') === 'true',
+        mark: row.classList.contains('bad') ? 'wrong' : row.classList.contains('good') ? 'right' : null,
+        index: all.indexOf(checkboxes.length ? row : row.querySelector('.ci-order-btns button')),
+      })),
+      multi: !!checkboxes.length,
+      board: tiles
+        ? {
+            gates: [...dialog.querySelectorAll('.ci-cr-gates > span')].map((el) =>
+              el.classList.contains('is-shut') ? '' : crew(el),
+            ),
+            wheels: [...dialog.querySelectorAll('.ci-cr-wheels > span')].map(crew),
+            cells: [...tiles.querySelectorAll('[role="row"]')].map((row) =>
+              [...row.querySelectorAll('[role="gridcell"]')].map((tile) => ({
+                label: tile.getAttribute('aria-label'),
+                index: all.indexOf(tile),
+              })),
+            ),
+          }
+        : null,
+      crews: [...dialog.querySelectorAll('.ci-cr-crew')].map((row) => ({
+        order: words(row.querySelector('.ci-cr-crew-order')),
+        wrong: !!row.querySelector('.ci-cr-verdict.is-bad'),
+        choices: [...row.querySelectorAll('button')].map((b) => all.indexOf(b)),
+      })),
+      choice: card,
+      letters: dialog.classList.contains('ci-ll'),
+      market: dialog.classList.contains('ci-mm')
+        ? {
+            jobs: [...dialog.querySelectorAll('[data-job]')].map((b) => ({
+              index: all.indexOf(b),
+              size: words(b.querySelector('.ci-mm-job-size')),
+            })),
+            remaining: words(dialog.querySelector('.ci-mm-practice li:not(.is-done)')),
+            live: [...dialog.querySelectorAll('[data-live] button')].map((b) => all.indexOf(b)),
+            retry: all.indexOf(dialog.querySelector('[data-retry]')),
+            primary: all.indexOf(dialog.querySelector('[data-primary]')),
+            close: all.indexOf(dialog.querySelector('.ci-mm-close')),
+          }
+        : null,
+      dial: !!dialog.querySelector('[data-choice="·turn-on"]'),
+      stage: words(dialog.querySelector('.ci-cr-eyebrow, .ci-ll-text, .ci-mm-ticket-title, .ci-sc-prompt')),
+      ready: !dialog.querySelector('.ci-cr-go:disabled'),
       links,
       // The panel's word on the last answer (a question's feedback, a card's message), and its tone.
-      feedback: words(dialog.querySelector('.ci-quiz-feedback, .ci-sc-message')),
-      verdict: tone('.ci-quiz-feedback.good, .ci-sc-message.is-good')
+      feedback: words(dialog.querySelector('.ci-quiz-feedback, .ci-sc-message, .ci-cr-message')),
+      verdict: tone('.ci-quiz-feedback.good, .ci-sc-message.is-good, .ci-cr-message.is-good')
         ? 'right'
-        : tone('.ci-quiz-feedback.bad, .ci-sc-message.is-bad')
+        : tone('.ci-quiz-feedback.bad, .ci-sc-message.is-bad, .ci-cr-message.is-bad')
           ? 'wrong'
           : null,
     };
@@ -393,6 +468,15 @@ const panelKeyOf = (p) => `${p.kind}|${p.title}`;
 const panelLook = (p) => `${p.text}|${p.buttons.map((b) => `${b.label}:${b.marks}`).join('|')}`;
 /** The pairings a matching question marked wrong, by the question (a player remembers them). */
 const matchWrong = new Map();
+const quizMemory = createQuizMemory();
+const stalled = createProgressWatch(stallSeconds);
+let lastPick = null;
+const rejected = new Map();
+let lastHelp = -Infinity;
+let helpCount = 0;
+let yardHelp = false;
+let yardJammed = false;
+const crewMistakes = new Map();
 const wrongAnswers = new Map();
 const isAnswer = (b) => !b.group && !/^(E |Q |Esc |Close \()/.test(b.label);
 const singleKey = (panel, task) =>
@@ -419,7 +503,7 @@ let finishedAt = null;
 let lastT = 0;
 
 async function still(name) {
-  if (now() - lastStill < 2) return null;
+  if ((!completion || name.startsWith('done-')) && now() - lastStill < 2) return null;
   lastStill = now();
   const file = `stills/${String(stills++).padStart(2, '0')}-${name.replace(/[^\w.-]+/g, '_')}.png`;
   await page.screenshot({ path: `${out}/${file}` }).catch(() => {});
@@ -466,6 +550,93 @@ const taskLine = (o, activeTask) =>
     : o.tracker
       ? { island: o.tracker.island, goal: o.tracker.goal, now: o.tracker.next || 'nothing listed' }
       : 'no task shown';
+
+// Keep the original button index when narrowing a decision: clicks are checked against the live DOM.
+function puzzleButtons(panel, task, fresh, says) {
+  const { buttons, quizRows, verdict, multi, board, crews, market } = panel;
+  const key = puzzleKey(task, panel);
+  if (quizRows.length) {
+    const action = quizMemory({ key, type: multi ? 'multi' : 'ordering', rows: quizRows, verdict });
+    const check = buttons.find((b) => /^E Check/.test(b.label));
+    if (action !== undefined) {
+      const button = action === 'check' ? check : buttons.find((b) => b.index === quizRows[action].index);
+      return button ? [button] : [];
+    }
+    if (!verdict) {
+      const values = fresh.filter((b) => !b.group && !/^Q /.test(b.label));
+      if (multi) return values.filter((b) => !b.marks.includes('selected'));
+      if (panelPressed.length >= quizRows.length && check) return [check];
+      return values;
+    }
+  }
+  if (verdict && !panel.choice) {
+    const next = buttons.find((b) => /^E (Continue|Try again)$/.test(b.label));
+    if (next) return [next];
+  }
+  if (completion && (board || crews.length)) {
+    if (!panel.ready) return [];
+    const open = buttons.filter((b) => /^Open the gates/.test(b.label));
+    if (board) {
+      const tile = nextTile(board);
+      if (tile === 'open') return open;
+      if (tile !== undefined) return buttons.filter((b) => b.index === tile);
+    } else {
+      for (const crew of crews) {
+        if (!crew.wrong) continue;
+        const picked = buttons.find((b) => crew.choices.includes(b.index) && b.marks.includes('selected'));
+        if (picked) {
+          if (!crewMistakes.has(crew.order)) crewMistakes.set(crew.order, new Set());
+          crewMistakes.get(crew.order).add(picked.index);
+        }
+      }
+      for (const crew of crews) {
+        const options = buttons.filter((b) => crew.choices.includes(b.index));
+        const choices = options.filter((b) => !crewMistakes.get(crew.order)?.has(b.index));
+        if (choices.some((b) => b.marks.includes('selected'))) continue;
+        for (const b of choices) says.set(b, `${crew.order} → ${b.label}`);
+        return choices;
+      }
+      return open;
+    }
+  }
+  if (completion && market) {
+    // Follow the practice checklist, using the proposed hire first and the live picker on Retry.
+    if (market.jobs.length) {
+      if (!market.remaining) return buttons.filter((b) => b.index === market.close);
+      const jobs = market.jobs.filter((j) => market.remaining.toLowerCase().includes(j.size.toLowerCase()));
+      if (jobs.length) return buttons.filter((b) => jobs.some((j) => j.index === b.index));
+    }
+    if (market.live.length) return buttons.filter((b) => market.live.includes(b.index));
+    const primary = buttons.filter((b) => b.index === market.primary);
+    if (market.retry >= 0 && /retry/i.test(task?.detail) && (!primary.length || /hard job/i.test(panel.text)))
+      return buttons.filter((b) => b.index === market.retry);
+    if (market.retry >= 0 && !/retry/i.test(task?.detail))
+      return buttons.filter((b) => b.index === market.close);
+    if (primary.length) return primary;
+  }
+  if (completion && panel.letters) {
+    const options = buttons.filter(
+      (b) => !/Esc|Close|Leave/.test(b.label) && !rejected.get(key)?.has(b.label),
+    );
+    if (options.length) return options;
+  }
+  if (panel.choice) {
+    // A circuit can leave the old buttons on screen during a spoken result. Such clicks do nothing.
+    if (lastPick?.key === key && !panel.dial && now() - lastPick.t < 1.7 && verdict) return [];
+    const choices = buttons.filter((b) => !/^Leave\b/.test(b.label) && !b.tried);
+    if (panel.dial) {
+      const confirm = choices.find((b) => b.label === lastPick?.label);
+      if (verdict === 'wrong' && confirm) return choices.filter((b) => b !== confirm).slice(0, 1);
+      if (lastPick?.key === key && lastPick.tryNext && choices[2]) return [choices[2]];
+    }
+    const untried = choices.filter((b) => !rejected.get(key)?.has(b.label));
+    if (untried.length) return untried;
+    if (choices.length) return choices;
+  }
+  return fresh;
+}
+
+const puzzleKey = (task, panel) => JSON.stringify([task?.id, panel.title, panel.stage]);
 
 /** The question for this moment: the state the model sees, its options, and what each option does. */
 function question(o, activeTask) {
@@ -514,8 +685,12 @@ function question(o, activeTask) {
       } else if (rest.length) {
         fresh = o.panel.buttons.filter((b) => b.group === 'left' && rest.some((p) => p.left === b.label));
         for (const b of fresh) says.set(b, `Match "${b.label}" next`);
-      } else fresh = fresh.filter((b) => !b.group);
+      } else
+        fresh = fast
+          ? o.panel.buttons.filter((b) => /^E Check/.test(b.label))
+          : fresh.filter((b) => !b.group);
     }
+    if (fast) fresh = puzzleButtons(o.panel, activeTask, fresh, says);
     fresh.forEach((b) => {
       const id = `press_${o.panel.buttons.indexOf(b) + 1}`;
       const leaves =
@@ -538,7 +713,13 @@ function question(o, activeTask) {
       for (const id of Object.keys(options)) delete options[id];
       options.wait = reading ? 'Read the panel' : 'Wait for the panel to be ready';
       acts.wait = { keys: [] };
-      if (!reading && !o.panel.buttons.length && open > 8) {
+      if (
+        !reading &&
+        !completion &&
+        !o.panel.buttons.length &&
+        open > 8 &&
+        (!fast || now() - panelWordsAt > 8)
+      ) {
         options.close = 'Close the panel with Esc';
         acts.close = { tap: 'Escape' };
       }
@@ -547,6 +728,7 @@ function question(o, activeTask) {
       context: 'panel',
       state: {
         panel: { kind: o.panel.kind, title: o.panel.title, text: o.panel.text },
+        board: o.panel.board ?? undefined,
         note: o.panel.picture
           ? 'The panel shows a picture you click on; the buttons name its parts.'
           : undefined,
@@ -603,7 +785,22 @@ function question(o, activeTask) {
   if (o.mode !== 'walk') {
     const options = { wait: 'Wait and look around' };
     const acts = { wait: { keys: [] } };
-    if (o.prompt) {
+    if (completion && o.mode === 'sail' && o.compass && /buoy/i.test(activeTask?.detail)) {
+      if (o.prompt && !/dock/i.test(o.prompt)) {
+        return {
+          context: 'sail',
+          options: { interact: `Press ${o.prompt}` },
+          acts: { interact: { tap: 'KeyE' } },
+        };
+      }
+      if (/^Order /i.test(o.compass.label) && now() - lastHelp > 2 && now() - nearerAt > 2) {
+        return {
+          context: 'sail',
+          options: { ask_wingman: 'Ask Wingman for a sailing hint' },
+          acts: { ask_wingman: { tap: 'KeyQ' } },
+        };
+      }
+    } else if (o.prompt) {
       options.interact = `Press ${o.prompt}`;
       acts.interact = { tap: 'KeyE' };
     }
@@ -612,15 +809,59 @@ function question(o, activeTask) {
 
   const c = o.compass;
   const blocked = blockedSince !== null ? +(now() - blockedSince).toFixed(1) : 0;
-  const idle = Math.round(now() - progressAt);
+  const idle = Math.round(now() - (fast && c ? Math.max(progressAt, nearerAt) : progressAt));
   const options = {};
   const acts = {};
   // At the marker with a prompt on offer there is no "nearer" to walk to: the prompt is the move.
   const used = promptUses.get(promptKey(o, activeTask)) ?? 0;
   const repeated = fast && used >= 2 && !/^E: Unstuck:/.test(o.prompt);
-  const neighbour = fast && /^E: Talk to /.test(o.prompt) && !wantedPrompt(o);
+  // The stencils are painted in 3D and aren't in the text observation. If pushing doesn't
+  // make progress, ask for the game's step-by-step help rather than resetting the yard.
+  const yard = completion && c && /crate/i.test(c.label) && o.nearby.some((n) => n.id === 'crates:push');
+  if (!yard) yardHelp = false;
+  else if (c.distance <= 5 && (repeated || now() - nearerAt > 4)) yardHelp = true;
+  if (yardHelp && !/^E: Unstuck:/.test(o.prompt)) {
+    if (yardJammed) {
+      yardJammed = false;
+      return { context: 'walk', options: { undo: 'Undo the last push' }, acts: { undo: { tap: 'KeyZ' } } };
+    }
+    if (now() - lastHelp < 1)
+      return {
+        context: 'walk',
+        options: { wait: 'Wait for the crate to settle' },
+        acts: { wait: { keys: [] } },
+      };
+    return {
+      context: 'walk',
+      options: { ask_wingman: 'Ask Wingman for help with this crate' },
+      acts: { ask_wingman: { tap: 'KeyQ' } },
+    };
+  }
+  const neighbour =
+    fast && (otherControl(c?.label, o.prompt) || (/^E: Talk to /.test(o.prompt) && !wantedPrompt(o)));
   const there = !!c && c.distance <= 2 && !!o.prompt && !repeated && !neighbour;
-  const astray = !c || blocked >= 1 || now() - nearerAt > 8 || (repeated && c.distance <= 2);
+  if (completion && c && c.distance > 8 && !wantedPrompt(o) && !/^E: Unstuck:/.test(o.prompt)) {
+    // A/D also move the captain sideways. Turn in place instead of stepping off a quay.
+    // Stop correcting the camera if the same corner keeps pushing it back.
+    const since = now() - nearerAt;
+    if (since < 2 && Math.abs(c.deg) > 35) {
+      return {
+        context: 'walk',
+        options: { turn: `Turn the camera ${c.deg}° toward ${c.label}` },
+        acts: { turn: { turn: c.deg } },
+      };
+    }
+    if (since >= 2 && since < 8) {
+      return {
+        context: 'walk',
+        options: { forward: 'Keep moving forward until clear or offered Unstuck' },
+        acts: { forward: { keys: ['KeyW'] } },
+      };
+    }
+  }
+  // A sustained push lets the game offer Unstuck. Pausing for a model request resets that timer.
+  const astray =
+    !c || blocked >= (completion ? 5 : 1) || now() - nearerAt > 8 || (repeated && c.distance <= 2);
   if (c && !there && !(fast && astray)) {
     // The distance readout says when the player is there (the marker then swings as they turn).
     options.go_to_marker =
@@ -628,13 +869,18 @@ function question(o, activeTask) {
         ? `Step closer to the compass marker (${c.label} is ${c.distanceText} away: you are at it)`
         : `Walk toward the compass marker (${c.label}, ${sideOf(c.deg, c.edge)})`;
     acts.go_to_marker = { keys: steerKeys(c.deg, { edge: c.edge }) };
-    if (c.distance > (fast ? 5 : 25)) {
+    if (c.distance > (fast ? 5 : 25) && !(completion && o.wet)) {
       options.run_to_marker = 'Run toward the compass marker (hold Shift): quicker when it is far off';
       acts.run_to_marker = { keys: steerKeys(c.deg, { edge: c.edge, run: true }) };
     }
   }
   // In accelerated play, also retire a prompt at the marker if it produced nothing new twice.
-  if (o.prompt && !repeated && (fast || used < 2 || !c || c.distance <= 2 || wantedPrompt(o))) {
+  if (
+    o.prompt &&
+    !repeated &&
+    !(fast && /Reset the yard/.test(o.prompt)) &&
+    (fast || used < 2 || !c || c.distance <= 2 || wantedPrompt(o))
+  ) {
     options.interact = `Press ${o.prompt}${used ? ` (you have done this ${used === 1 ? 'once' : `${used} times`} already for this task)` : ''}`;
     acts.interact = { tap: 'KeyE' };
   }
@@ -698,10 +944,16 @@ function question(o, activeTask) {
 }
 
 function wantedPrompt(o) {
+  if (fast && otherControl(o.compass?.label, o.prompt)) return false;
   return !!o.prompt && (o.compass?.label ?? '').split(' ').some((w) => w.length > 3 && o.prompt.includes(w));
 }
 
 async function act(a) {
+  if (a.turn) {
+    await hold([]);
+    await dragCamera(page, (a.turn * Math.PI) / 180 / MOUSE_SENSITIVITY, 0);
+    return {};
+  }
   if (a.click) {
     await hold([]);
     const spot = await page.evaluate(buttonSpot, [a.click.index, a.click.label, PANELS]);
@@ -790,6 +1042,7 @@ try {
     }
     if (spoken && spoken !== line.text) {
       line = { text: spoken, since: t, advanced: false };
+      if (yardHelp && /yard.*jammed/i.test(spoken)) yardJammed = true;
       heard.push(spoken.slice(0, 260));
       if (heard.length > 40) heard.shift();
     } else if (!spoken) line = { text: '', since: t, advanced: false };
@@ -874,28 +1127,67 @@ try {
     } else if (o.speed < 0.3) blockedSince ??= t;
     else blockedSince = null;
     // A new target, or (after a talk or a card) maybe the same name somewhere else: start over.
-    if (o.compass?.label !== nearest.label || !free)
+    const navigating = free || (completion && o.mode === 'sail' && !o.panel && !o.dialogue);
+    if (o.compass?.label !== nearest.label || !navigating)
       nearest = { label: o.compass?.label ?? null, metres: Infinity };
-    if (!free || !o.compass) nearerAt = t;
+    if (!navigating || !o.compass) nearerAt = t;
     else if (o.compass.distance < nearest.metres - 1) {
       nearest.metres = o.compass.distance;
       nearerAt = t;
     }
     if (o.toast && /Stuck/.test(o.toast))
       await flag('game-unstuck', `the game said: "${o.toast}"`, o, activeTask);
-    if (o.mode === 'sail')
+    if (
+      o.mode === 'sail' &&
+      !(completion && (activeTask?.optional || !activeTask || /sail|buoy/i.test(activeTask.detail)))
+    )
       await flag('left-the-island', 'boarded the ship while the task was ashore', o, activeTask);
 
     // The required tasks all done: the run ends once what follows (the Seal, a scene) has played.
     const required = tasks.filter((x) => !x.optional);
     if (required.length && required.every((x) => x.status === 'done')) {
       finishedAt ??= t;
-      if (free || t - finishedAt > 120) {
-        outcome = 'every task on the island was done';
+      const underway = completion && o.mode === 'sail' && !o.panel && !o.dialogue && !o.cinematic;
+      if (free || underway || t - finishedAt > 120) {
+        outcome = finished;
         break;
       }
     }
 
+    if (maxDecisions !== null && decisions >= maxDecisions) {
+      outcome = 'study model-call limit';
+      break;
+    }
+    if (
+      completion &&
+      !finishedAt &&
+      stalled({
+        t,
+        step: JSON.stringify([
+          required.filter((x) => x.status === 'done').length,
+          activeTask?.id,
+          activeTask?.detail,
+        ]),
+        milestone: JSON.stringify([o.panel?.title, o.panel?.stage, o.panel?.verdict, spoken, o.cinematic]),
+        target: o.compass?.label,
+        distance: o.compass?.distance,
+      })
+    ) {
+      outcome = `no new progress for ${stallSeconds} seconds`;
+      await flag('stalled', outcome, o, activeTask);
+      break;
+    }
+    if (
+      lastPick &&
+      (o.panel?.choice || o.panel?.letters) &&
+      o.panel.verdict === 'wrong' &&
+      !o.panel.dial &&
+      lastPick.key === puzzleKey(activeTask, o.panel) &&
+      lastPick.feedback !== o.panel.feedback
+    ) {
+      if (!rejected.has(lastPick.key)) rejected.set(lastPick.key, new Set());
+      rejected.get(lastPick.key).add(lastPick.label);
+    }
     const q = question(o, activeTask);
     let answer;
     try {
@@ -934,6 +1226,8 @@ try {
     const move = q.acts[answer.choice];
     const sure = answer.alone ? null : moveProbability(answer, q.acts);
     const did = await act(move);
+    if (answer.choice === 'ask_wingman') lastHelp = t;
+    if (move.tap === 'KeyQ' || (move.click && !did.gone && /Ask Wingman/.test(move.click.label))) helpCount++;
     if (fast && q.context === 'walk' && q.acts.hop && !q.transition) detours.remember(answer.choice);
     if (q.context === 'talk' && answer.choice === 'next') line.advanced = true;
     if (did.covered)
@@ -966,6 +1260,13 @@ try {
         );
     }
     if (move.click && !did.gone) {
+      lastPick = {
+        key: puzzleKey(activeTask, o.panel),
+        label: move.click.label,
+        feedback: o.panel.feedback,
+        t: now(),
+        tryNext: o.panel.dial && o.panel.verdict === 'wrong' && move.click === o.panel.buttons[0],
+      };
       const look = panelLook(o.panel);
       if (!panelTried.has(look)) panelTried.set(look, new Set());
       panelTried.get(look).add(move.click.label);
@@ -994,10 +1295,12 @@ try {
           picked: (check
             ? o.panel.matching
               ? o.panel.matching.map((p) => `${p.left} → ${p.right}`).join('; ')
-              : o.panel.buttons
-                  .filter((b) => b.marks.includes('selected'))
-                  .map((b) => b.label)
-                  .join('; ') || 'the order shown'
+              : o.panel.quizRows.length && !o.panel.multi
+                ? o.panel.quizRows.map((r) => r.label).join(' → ')
+                : o.panel.buttons
+                    .filter((b) => b.marks.includes('selected'))
+                    .map((b) => b.label)
+                    .join('; ') || 'the order shown'
             : move.click.label
           ).slice(0, 200),
           probability: sure,
@@ -1096,6 +1399,8 @@ const report = {
     islandName: isle.name,
     seconds: Math.round(seconds),
     minutes,
+    maxDecisions,
+    ...(completion ? { stallSeconds, helpCount } : {}),
     decisions,
     perSecond: +(decisions / seconds).toFixed(2),
     outcome,
@@ -1113,14 +1418,23 @@ const report = {
   episodes: episodes.list().map((e) => ({ ...e, from: +e.from.toFixed(1), until: +e.until.toFixed(1) })),
   answers: answers.map((a) => ({ ...a, t: +a.t.toFixed(1) })),
   pageErrors: logs,
-  files: { trail: 'trail.jsonl', summary: 'summary.md', stills: 'stills/' },
+  files: { trail: 'trail.jsonl', summary: 'summary.md', stills: 'stills/', html: 'report.html' },
 };
 writeFileSync(`${out}/report.json`, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(`${out}/summary.md`, summarize(report));
-say(
-  `done: ${outcome}. ${decisions} decisions, ${report.episodes.length} stuck episodes, ` +
-    `${report.tasks.filter((x) => x.done).length} of ${report.tasks.length} tasks. Report: ${out}/summary.md`,
-);
 stopWatch?.();
 await browser.close().catch(() => {});
-process.exit(fast && (report.decision.failures || outcome.startsWith('the run failed:')) ? 1 : 0);
+const { writeExplorerReport } = await import('./lib/explorer-report.mjs');
+const html = await writeExplorerReport(out);
+const required = report.tasks.filter((x) => !x.optional);
+say(
+  `done: ${outcome}. ${decisions} decisions, ${report.episodes.length} flagged episodes, ` +
+    `${required.filter((x) => x.done).length} of ${required.length} required tasks. Report: ${html}`,
+);
+process.exit(
+  (completion &&
+    (outcome !== finished || !required.length || required.some((x) => !x.done) || logs.length)) ||
+    (fast && (report.decision.failures || outcome.startsWith('the run failed:')))
+    ? 1
+    : 0,
+);

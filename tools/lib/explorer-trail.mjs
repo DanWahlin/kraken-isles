@@ -29,6 +29,14 @@ export function steerKeys(deg, { run = false, edge = false } = {}) {
 export const isMoving = (keys) =>
   keys.some((k) => k === 'KeyW' || k === 'KeyA' || k === 'KeyS' || k === 'KeyD');
 
+/** A shared action word alone doesn't identify the control (for example, two levers). */
+export function otherControl(label, prompt) {
+  if (!prompt || !label) return false;
+  const action = prompt.replace(/^E: /, '');
+  const first = label.split(' ')[0];
+  return action.startsWith(`${first} `) && !action.includes(label);
+}
+
 /** Routine moves in accelerated play. Leave answers, ambiguous prompts and detours to the model. */
 export function acceleratedChoice(context, options, { hasLine, advanced, wanted, verdict, transition } = {}) {
   const ids = Object.keys(options);
@@ -44,11 +52,12 @@ export function acceleratedChoice(context, options, { hasLine, advanced, wanted,
   if (context === 'walk') {
     if (transition && options.wait) return 'wait';
     if (options.interact && (wanted || /^Press E: Unstuck:/.test(options.interact))) return 'interact';
-    if (options.hop || options.ask_wingman) return;
+    // A hint can be available on a long walk. Only a real detour needs a choice.
+    if (options.hop || options.left || options.right || options.back || options.forward) return;
+    if (options.ask_wingman && !options.go_to_marker) return;
     if (options.interact && !options.go_to_marker) return 'interact';
     if (options.run_to_marker) return 'run_to_marker';
-    if (options.go_to_marker && (!options.interact || /^Press E: Talk to /.test(options.interact)))
-      return 'go_to_marker';
+    if (options.go_to_marker) return 'go_to_marker';
   }
 }
 
@@ -223,7 +232,7 @@ export function createEpisodes({ gap = 6 } = {}) {
   };
 }
 
-const KIND_TITLE = {
+export const KIND_TITLE = {
   wall: 'Walked into something',
   stalled: 'Stood in one place',
   'off-course': 'Walked without getting nearer',
@@ -237,16 +246,20 @@ const KIND_TITLE = {
   error: 'Tool or page error',
 };
 
-const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** The run's summary as Markdown, from its report (see tools/explorer.mjs for the report's shape). */
 export function summarize(report) {
   const lines = [];
   const { run, tasks, episodes, decision } = report;
-  const fast = run.mode === 'accelerated';
-  lines.push(`# ${fast ? 'Accelerated' : 'First-time player'} run: ${run.islandName}`, '');
+  const required = tasks.filter((task) => !task.optional);
+  const fast = run.mode === 'accelerated' || run.mode === 'completion';
   lines.push(
-    `Mode: ${run.mode ?? 'human'}. An unscripted run of ${clock(run.seconds)} (of ${run.minutes} min allowed). ` +
+    `# ${run.mode === 'completion' ? 'Completion' : fast ? 'Accelerated' : 'First-time player'} run: ${run.islandName}`,
+    '',
+  );
+  lines.push(
+    `Mode: ${run.mode ?? 'human'}. A run of ${clock(run.seconds)} (of ${run.minutes} min allowed). ` +
       `${run.decisions} model decisions, ${run.localMoves ?? 0} local moves. ` +
       (decision.medianMs === null
         ? ''
@@ -256,7 +269,13 @@ export function summarize(report) {
     ...(fast
       ? ['Routine moves and dialogue advance automatically. These times do not measure learner pace.', '']
       : []),
-    `Outcome: ${run.outcome}. Tasks done: ${tasks.filter((t) => t.done).length} of ${tasks.length}.`,
+    ...(run.mode === 'completion'
+      ? [
+          `Assisted play: ${run.helpCount} Wingman requests. The explorer uses visible feedback and local puzzle planning. It stops after ${run.stallSeconds} seconds without progress.`,
+          '',
+        ]
+      : []),
+    `Outcome: ${run.outcome}. Required tasks done: ${required.filter((t) => t.done).length} of ${required.length}.`,
     '',
   );
   if (decision.calls && decision.inputTokens != null) lines.push(tokenLine(run, decision), '');

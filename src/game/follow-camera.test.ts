@@ -134,6 +134,16 @@ describe('FollowCamera clearance', () => {
     expect(p.z).toBeGreaterThan(-0.5);
   });
 
+  it('clears the captain from a compressed view and restores the captain as the camera pulls back', () => {
+    const cam = new FollowCamera();
+    const three = new PerspectiveCamera();
+    const wall = world({ boxes: [{ x: 0, z: -0.8, hx: 5, hz: 0.3, rot: 0, height: 9 }] });
+    cam.update(1 / 60, three, still, target, 0, false, wall, 0);
+    expect(cam.showWalker(true)).toBe(false);
+    run(cam, three, 1);
+    expect(cam.showWalker(false)).toBe(true);
+  });
+
   it('keeps out of small round colliders (posts, barrels)', () => {
     const p = settle(world({ circles: [{ x: 0, z: -2, r: 0.4, height: 3 }] }));
     const clear = Math.hypot(p.x, p.z + 2) > 0.4 + 0.15 || p.y > 3.15;

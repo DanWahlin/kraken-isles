@@ -369,6 +369,12 @@ if (only.includes('sitting')) {
   const mark = async (l) => note(`${l}: hitches ${await S(() => window.__isles?.hitches?.().length ?? 0)}`);
   // Anchorage, its quests done: the compass is on the ship; board with the keys.
   await ashore('anchorage');
+  const earlyBoard = await S(() => {
+    const d = window.__dev.session().debug;
+    const { foot } = d.gangway();
+    return d.near(foot.x, foot.z, 3).some((n) => n.id === 'ship:board' && n.on);
+  });
+  if (earlyBoard) fail('Anchorage: boarding offered before the christening');
   const anc = await pack('anchorage');
   await quests(anc.filter((q) => !q.optional).map((q) => [q.id, 'done']));
   await page.waitForTimeout(400);

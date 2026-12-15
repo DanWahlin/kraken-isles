@@ -7,6 +7,8 @@ export function parseSize(
   fallback?: { width: number; height: number },
 ): { width: number; height: number };
 export const GPU_ARGS: string[];
+export const MOUSE_SENSITIVITY: number;
+export function dragCamera(page: Page, dx: number, dy: number): Promise<void>;
 export const UNCAPPED_GPU_ARGS: string[];
 export function launchChrome(options?: {
   gpu?: boolean;

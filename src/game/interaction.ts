@@ -12,6 +12,8 @@ export interface Interactable {
    * doesn't take the E from the islander you're facing.
    */
   bias?: number;
+  /** The next control in a multi-part task. Guides the compass without disabling other choices. */
+  readonly preferred?: boolean;
   enabled?: () => boolean;
   /** `back`: E pressed with Shift held (or the pad's run button), e.g. to turn a tile anticlockwise. */
   onInteract(back?: boolean): void;
@@ -67,14 +69,18 @@ export class Interactions {
    */
   nearest(ids: readonly string[], x: number, z: number): Interactable | null {
     let best: Interactable | null = null;
-    let bestScore = Infinity;
+    let bestPriority = -1;
+    let bestDistance = Infinity;
     for (const it of this.items) {
       if (!idMatches(ids, it.id)) continue;
-      // Anything usable beats anything that isn't, so the marker moves on as a puzzle's parts do.
-      const score = Math.hypot(it.x - x, it.z - z) + (it.enabled && !it.enabled() ? 1e6 : 0);
-      if (score < bestScore) {
-        bestScore = score;
+      // Usable first, then the next control (even while the whole mechanism is moving), then distance.
+      const enabled = !it.enabled || it.enabled();
+      const priority = (enabled ? 2 : 0) + (it.preferred ? 1 : 0);
+      const distance = Math.hypot(it.x - x, it.z - z);
+      if (priority > bestPriority || (priority === bestPriority && distance < bestDistance)) {
         best = it;
+        bestPriority = priority;
+        bestDistance = distance;
       }
     }
     return best;

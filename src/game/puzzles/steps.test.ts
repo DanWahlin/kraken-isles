@@ -15,6 +15,9 @@ import { createPaintSails } from './paint-sails';
 import { createFirstWords } from './first-words';
 import { createSluice } from './sluice';
 import { createCrane } from './crane';
+import { createCircuit } from './circuit/puzzle';
+import type { CircuitFile } from './circuit/logic';
+import type { ChoiceAsk } from '../choice-card';
 import { createGearRack } from './gear-rack';
 import { createCrateYard } from './crate-yard';
 import { createThreeHelms } from './three-helms';
@@ -191,6 +194,62 @@ describe('a course that renames every mechanic step', () => {
     expect(written(stocked.set)).toEqual([[Q('crane'), S('crane', 'solved')]]);
   });
 
+  it('keeps the crane on the next control while the arm swings and the preview lands', async () => {
+    const site = { busy: false, drop: async () => undefined };
+    const { h, interactions } = host({ [Q('crane')]: S('crane', 'crane') });
+    createCrane(h as never, stub(site) as never);
+    const controls = [...interactions.values()];
+    const next = () => controls.filter((c) => c.preferred).map((c) => c.id);
+    expect(next()).toEqual(['crane:capstan']);
+    interactions.get('crane:capstan')!.onInteract();
+    site.busy = true;
+    expect(controls.some((c) => c.enabled())).toBe(false);
+    expect(next()).toEqual(['crane:capstan']);
+    site.busy = false;
+    interactions.get('crane:capstan')!.onInteract();
+    expect(next()).toEqual(['crane:dry']);
+    interactions.get('crane:dry')!.onInteract();
+    await Promise.resolve();
+    expect(next()).toEqual(['crane:yes']);
+    interactions.get('crane:capstan')!.onInteract();
+    expect(next()).toEqual(['crane:capstan']);
+  });
+
+  it('shows the selected hour and both destinations after a miss and across the clock wrap', async () => {
+    const name = 'gears-and-bells';
+    const lap = puzzleContentOf<CircuitFile>(name).laps[0]!;
+    const station = lap.stations.findIndex((s) => s.kind === 'dial');
+    const picks = ['·set', '·turn-back', '·turn-back', '·turn-on', '·leave'];
+    const cards: ChoiceAsk[] = [];
+    const message = vi.fn();
+    const { h, interactions } = host(
+      { [lap.quest]: lap.step },
+      { [name]: { state: [0, station] } },
+      {
+        stage: stub({ spot: () => ({ x: 0, y: 0, z: 0, lamp: 'clock:ring' }) }),
+        card: stub({ message }),
+        ask: async (card: ChoiceAsk) => {
+          if (!card.options.length) return '';
+          cards.push(card);
+          return picks.shift() ?? '·leave';
+        },
+      },
+    );
+    createCircuit(h as never, name);
+    interactions.get('clock:ring')!.onInteract();
+    await vi.waitFor(() => expect(cards).toHaveLength(5));
+    expect(cards[1]!.detail).toEqual(['✗ 09:00']);
+    expect(cards[2]!.options.slice(0, 3).map((o) => o.label)).toEqual([
+      '◀ Turn back to 12:00',
+      'Turn forward to 09:00 ▶',
+      'Confirm 08:00',
+    ]);
+    expect(cards[3]!.detail).toEqual(['12:00']);
+    expect(cards[4]!.detail).toEqual(['08:00']);
+    expect(message).toHaveBeenCalledWith(expect.stringContaining('09:00'), 'bad');
+    expect(message).toHaveBeenLastCalledWith('', 'info');
+  });
+
   it('the gear rack waits on its renamed checks, then runs one check per press', async () => {
     const site = stub({ spots: () => ({ rack: { x: 0, y: 1, z: 0 } }), anchors: {} });
     expect(createGearRack(host({ [Q('gear-rack')]: 'checks' }).h as never, site as never).engaged()).toBe(
@@ -216,6 +275,32 @@ describe('a course that renames every mechanic step', () => {
     expect(beats).toEqual([scripts.intro, scripts.lts, scripts.checked]);
     expect((rack.debug.state as () => Any)()).toMatchObject({ next: 4, signedIn: true });
     expect(rack.terminal!()!.lines.map((l) => l.text)).toContain('$ gh auth status');
+  });
+
+  it('keeps the yard marker on a crate when no push is in focus, including after a push and undo', () => {
+    const { h, interactions } = host({ [Q('crate-yard')]: S('crate-yard', 'crates') });
+    const site = stub({
+      cellAt: () => null,
+      cellCenter: (x: number, z: number) => ({ x, z }),
+      sliding: false,
+      top: 0,
+    });
+    const yard = createCrateYard(h as never, site as never);
+    const marker = interactions.get('crates:push')!;
+    const reset = interactions.get('crates:reset')!;
+    expect(marker.enabled()).toBe(false);
+    expect([marker.x, marker.z]).toEqual([2, 3]);
+    expect(reset.enabled()).toBe(false);
+    (yard.debug.push as (x: number, z: number, dir: string) => void)(2, 4, 'n');
+    expect(reset.enabled()).toBe(true);
+    expect([marker.x, marker.z]).not.toEqual([2, 3]);
+    const pushed = (yard.debug.state as () => { at: number[][] })().at.flat();
+    const resume = host({ [Q('crate-yard')]: S('crate-yard', 'crates') }, { 'P1.1': { state: pushed } });
+    createCrateYard(resume.h as never, site as never);
+    expect(resume.interactions.get('crates:reset')!.enabled()).toBe(true);
+    expect(resume.interactions.get('crates:push')).toMatchObject({ x: marker.x, z: marker.z });
+    (yard.debug.undo as () => void)();
+    expect([marker.x, marker.z]).toEqual([2, 3]);
   });
 
   it('the crate yard, the helms, the letters and the market read and write their renamed steps', () => {

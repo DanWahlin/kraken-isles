@@ -65,8 +65,8 @@
     "darkLamp": "{name} is still dark.",
     "sticks": "It sticks.",
     "noStick": "It won’t stick.",
-    "turnBack": "◀ Turn it back",
-    "turnOn": "Turn it on ▶",
+    "turnBack": "◀ Turn back to {position}",
+    "turnOn": "Turn forward to {position} ▶",
     "set": "Set it here",
     "title": "Gears & Bells",
     "intro": "Open the automation, seat the day gear, set the ring, clear the pegs, save it, read the tide, and check the morning log."
@@ -180,8 +180,8 @@
           "kind": "dial",
           "title": "Set the ring",
           "line": "tw.greta.ring",
-          "prompt": "Turn the crank, and watch the ring on the Lighthouse’s clock. Which hour does the report run at?",
-          "action": "Hold it here",
+          "prompt": "The day watch starts at **09:00**. Set the report to run **before 09:00**, then confirm the hour.",
+          "action": "Confirm {position}",
           "start": 1,
           "positions": [
             {
@@ -193,25 +193,25 @@
             {
               "id": "nine",
               "text": "09:00",
-              "reason": "That’s the default hour, and the day watch has started by then. Select a time before your workday starts.",
+              "reason": "09:00 is the default. That’s when the watch starts. Turn the clock to an earlier hour.",
               "cite": "ex2"
             },
             {
               "id": "ten",
               "text": "10:00",
-              "reason": "The workday has started. The summary should be waiting when you start your day.",
+              "reason": "10:00 is an hour after the watch starts. Choose a time before 09:00.",
               "cite": "ex2"
             },
             {
               "id": "eleven",
               "text": "11:00",
-              "reason": "The workday has started. Select a time before your workday starts.",
+              "reason": "11:00 is two hours after the watch starts. Choose a time before 09:00.",
               "cite": "ex2"
             },
             {
               "id": "noon",
               "text": "12:00",
-              "reason": "Half the day is gone. Select a time before your workday starts, for example **08:00**.",
+              "reason": "12:00 is noon. The crew needs the report before 09:00. The ring wraps around after noon.",
               "cite": "ex2"
             }
           ],

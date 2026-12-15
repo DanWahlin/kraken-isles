@@ -63,6 +63,7 @@ const CH0 = ['Q0.2', 'Q0.3', 'Q0.4', 'Q0.5', 'Q0.6', 'Q0.7', 'Q0.8', 'Q0.9', 'Q0
 /** Each card: how to open it and close it (the learn store, `window.__flow.learn`). */
 const CARDS = [
   ['quiz', (l) => void l.ask('H0.1'), (l) => l.closeQuiz()],
+  ['matching', (l) => void l.ask('M1.1'), (l) => l.closeQuiz()],
   ['page reveal', (l) => void l.grantPage('pg.install'), (l) => l.closeReveal()],
   ['tall page', (l) => void l.grantPage('C0.4'), (l) => l.closeReveal()],
   [
@@ -135,6 +136,26 @@ async function checkCard(page, view, name, cardSel = '[aria-modal="true"]') {
     );
   for (const h of await boxes(page, HUD))
     if (overlap(card, h) > 4) fails.push(`${view.name}: ${name}: overlaps ${h.sel}`);
+  if (name === 'quiz' || name.startsWith('matching')) {
+    const reachable = await page.locator('.ci-quiz').evaluate((quiz) => {
+      const body = quiz.querySelector('.ci-quiz-scroll');
+      const actions = [...quiz.querySelectorAll('.ci-quiz-foot button')];
+      return (
+        body.scrollWidth <= body.clientWidth + 1 &&
+        actions.length > 0 &&
+        actions.every((button) => {
+          const r = button.getBoundingClientRect();
+          const x = r.x + r.width / 2;
+          return (
+            r.height >= 44 &&
+            button.contains(document.elementFromPoint(x, r.top + 2)) &&
+            button.contains(document.elementFromPoint(x, r.bottom - 2))
+          );
+        })
+      );
+    });
+    if (!reachable) fails.push(`${view.name}: ${name}: horizontal overflow or unreachable quiz actions`);
+  }
   if (name === 'tall page') {
     const reachable = await page.locator('.ci-page-foot button').evaluate((button) => {
       const r = button.getBoundingClientRect();
@@ -209,6 +230,18 @@ for (const view of VIEWS) {
   for (const [name, open, close] of CARDS) {
     await page.evaluate(`(${open.toString()})(window.__flow.learn)`);
     await checkCard(page, view, name);
+    if (name === 'matching') {
+      const left = page.locator('.ci-match-left');
+      await left.first().waitFor();
+      for (let i = 0; i < (await left.count()); i++) {
+        await left.nth(i).click();
+        await page.locator('.ci-match-right').nth(i).click();
+      }
+      await checkCard(page, view, 'matching pairs');
+      await page.keyboard.press('KeyE');
+      await page.locator('.ci-quiz-feedback').waitFor();
+      await checkCard(page, view, 'matching feedback');
+    }
     await page.evaluate(`(${close.toString()})(window.__flow.learn)`);
     await page.waitForTimeout(400);
   }
