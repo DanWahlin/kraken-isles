@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { writeExplorerReport } from '../../tools/lib/explorer-report.mjs';
+import { createProgressWatch, createQuizMemory, nextTile } from '../../tools/lib/explorer-completion.mjs';
 import {
   DecisionError,
   choiceQuestion,
@@ -274,6 +275,72 @@ describe('accelerated exploration', () => {
     expect(text).toContain('0 model decisions, 8 local moves');
     expect(text).toContain('Yes | local | right');
     expect(text).not.toContain('ms median');
+  });
+});
+
+describe('completion runs', () => {
+  it('extends a productive walk but stops a loop through familiar prompts and markers', () => {
+    const stalled = createProgressWatch(90);
+    const walk = (t: number, distance: number, milestone = 'walk', step = 'a') =>
+      stalled({ t, distance, step, target: 'yard', milestone });
+    expect(walk(0, 100)).toBe(false);
+    expect(walk(72, 50)).toBe(false);
+    expect(walk(130, 3)).toBe(false);
+    expect(walk(140, 3, 'talk')).toBe(false);
+    expect(walk(200, 6)).toBe(false);
+    expect(walk(231, 3, 'talk')).toBe(true);
+    expect(walk(232, 3, 'talk', 'b')).toBe(false);
+  });
+
+  it('remembers wrong and missing checks after a shuffle without changing a different question', () => {
+    const decide = createQuizMemory();
+    const q = { key: 'one', type: 'multi' as const };
+    const a = { label: 'A', selected: true };
+    const b = { label: 'B', selected: false };
+    const c = { label: 'C', selected: true };
+    expect(decide({ ...q, rows: [a, b, c] })).toBeUndefined();
+    decide({ ...q, rows: [{ ...a, mark: 'wrong' }, { ...b, mark: 'wrong' }, c], verdict: 'wrong' });
+    expect(decide({ ...q, rows: [c, b, a] })).toBe(1);
+    const rows = [c, { ...b, selected: true }, { ...a, selected: false }];
+    expect(decide({ ...q, rows })).toBe('check');
+    expect(decide({ ...q, key: 'two', rows })).toBeUndefined();
+  });
+
+  it('moves items one place at a time and never resubmits an order with a rejected position', () => {
+    const memory = createQuizMemory();
+    const order = ['A', 'B', 'C', 'D', 'E'];
+    const goal = ['E', 'B', 'A', 'D', 'C'];
+    const attempts = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const rows = order.map((label) => ({ label }));
+      const q = { key: 'order', type: 'ordering' as const, rows };
+      const move = memory(q);
+      if (typeof move === 'number') {
+        expect(move).toBeGreaterThan(0);
+        order.splice(move - 1, 0, ...order.splice(move, 1));
+      } else {
+        if (order.join() === goal.join()) break;
+        expect(attempts.has(order.join())).toBe(false);
+        attempts.add(order.join());
+        memory({
+          ...q,
+          rows: rows.map(({ label }, j) => ({ label, mark: goal[j] === label ? 'right' : 'wrong' })),
+          verdict: 'wrong',
+        });
+      }
+    }
+    expect(order).toEqual(goal);
+  });
+
+  it('finds a turn beyond the twelfth control and opens only after the visible channel connects', () => {
+    const straight = { index: 2, label: 'straight, north to south' };
+    const last = { index: 17, label: 'straight, east to west' };
+    const board = { gates: ['crew'], wheels: ['crew'], cells: [[straight], [last]] };
+    expect(nextTile(board)).toBe(17);
+    last.label = straight.label;
+    expect(nextTile(board)).toBe('open');
+    last.label = 'rock';
+    expect(nextTile(board)).toBeUndefined();
   });
 });
 

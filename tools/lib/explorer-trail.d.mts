@@ -78,10 +78,12 @@ export function summarize(report: {
     minutes: number;
     decisions: number;
     outcome: string;
-    mode?: 'human' | 'accelerated';
+    mode?: 'human' | 'accelerated' | 'completion';
+    helpCount?: number;
+    stallSeconds?: number;
     localMoves?: number;
   };
-  tasks: { id: string; title: string; task: string; seconds: number; done: boolean }[];
+  tasks: { id: string; title: string; task: string; seconds: number; done: boolean; optional?: boolean }[];
   episodes: Episode[];
   decision: {
     medianMs: number | null;

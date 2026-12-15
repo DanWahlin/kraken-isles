@@ -1,9 +1,11 @@
 import type { CrateYardSite } from '../../world/sites/crate-yard';
 import {
   MERIDIAN_YARD,
+  DIRS as DIR,
   crateAt,
   inYard,
   initialState,
+  movableCrate,
   push,
   solve,
   walkCells,
@@ -21,7 +23,6 @@ import { puzzleContent, puzzleQuest, puzzleSteps, textOf } from '../../course/pu
 const T = (key: string) => textOf(puzzleContent('crate-yard'), key);
 
 const YARD_ID = 'P1.1';
-const DIR = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] } as const;
 
 /** The gamepad button that undoes a push (LB). */
 const PAD_UNDO = 4;
@@ -47,7 +48,7 @@ export function createCrateYard(
     );
     // Only restore a save that's still a valid arrangement (inside the yard, no two crates stacked).
     if (
-      at.every(([x, z]) => x >= 0 && z >= 0 && x < layout.cols && z < layout.rows) &&
+      at.every(([x, z]) => Number.isInteger(x) && Number.isInteger(z) && inYard(layout, x, z)) &&
       new Set(at.map(String)).size === at.length
     )
       state = { at };
@@ -55,6 +56,7 @@ export function createCrateYard(
   let solved = saved?.solved ?? false;
   let hintCrate = -1;
   let moves = 0;
+  let restored = state.at.some(([x, z], i) => x !== layout.crates[i]!.at[0] || z !== layout.crates[i]!.at[1]);
   const history: PushRecord[] = [];
   let undoTold = false;
   let padHeld = true;
@@ -63,8 +65,16 @@ export function createCrateYard(
     const q = host.quests()[quest];
     return q === S.crates || q === S.solved || q === 'done';
   };
-  const save = () =>
+  const standing = () => site.cellAt(host.player.x, host.player.z) ?? layout.entry;
+  // The compass reads both coordinates each frame. Only search again when a crate moves.
+  const centres = Array.from({ length: layout.rows }, (_, z) =>
+    Array.from({ length: layout.cols }, (_, x) => site.cellCenter(x, z)),
+  );
+  let guide = movableCrate(layout, state, layout.entry);
+  const save = () => {
+    if (!solved) guide = movableCrate(layout, state, standing());
     host.learn?.progress.setPuzzle(YARD_ID, { solved, state: state.at.flatMap(([x, z]) => [x, z]) });
+  };
   const home = () => state.at.map(([x, z], i) => plateHome(x, z, i));
   const plateHome = (x: number, z: number, i: number) =>
     (layout.crates[i]!.kind === 'tavern' ? layout.tavernPlates : layout.slipwayPlates).some(
@@ -86,23 +96,27 @@ export function createCrateYard(
       return null;
     }
     const dir = site.facing(p.heading);
-    const d = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[dir];
-    const crate = crateAt(state, from[0] + d[0]!, from[1] + d[1]!);
+    const d = DIR[dir];
+    const crate = crateAt(state, from[0] + d[0], from[1] + d[1]);
     return crate >= 0 ? { from, dir, crate } : null;
   };
   let focus: ReturnType<typeof ahead> = null;
+  const target = () => {
+    const cell = state.at[focus?.crate ?? guide] ?? layout.entry;
+    return centres[cell[1]]![cell[0]]!;
+  };
 
   host.interactions.add({
     id: 'crates:push',
     label: () => T('push'),
     get x() {
-      return focus ? site.cellCenter(state.at[focus.crate]![0], state.at[focus.crate]![1]).x : 1e6;
+      return target().x;
     },
     get y() {
       return site.top;
     },
     get z() {
-      return focus ? site.cellCenter(state.at[focus.crate]![0], state.at[focus.crate]![1]).z : 1e6;
+      return target().z;
     },
     radius: 2.4,
     enabled: () => host.canAct() && started() && !solved && !!focus && !site.sliding,
@@ -118,7 +132,7 @@ export function createCrateYard(
     y: lever.y,
     z: lever.z,
     radius: 2,
-    enabled: () => host.canAct() && started() && !solved && moves > 0,
+    enabled: () => host.canAct() && started() && !solved && (moves > 0 || restored),
     onInteract: () => reset(),
   });
 
@@ -183,6 +197,7 @@ export function createCrateYard(
     host.audio?.sfx.oneShot('lever', { x: lever.x, y: lever.y + 1, z: lever.z }, 0.9);
     setHint(-1);
     moves = 0;
+    restored = false;
     save();
   }
 
@@ -202,14 +217,8 @@ export function createCrateYard(
     if (!ok) host.hud.toast(T('finishWithAnders'), 3.5);
   }
 
-  const near = () => {
-    const c = site.cellCenter((layout.cols - 1) / 2, (layout.rows - 1) / 2);
-    return Math.hypot(host.player.x - c.x, host.player.z - c.z) < 14;
-  };
-  const standing = () => {
-    const p = host.player;
-    return site.cellAt(p.x, p.z) ?? layout.entry;
-  };
+  const centre = site.cellCenter((layout.cols - 1) / 2, (layout.rows - 1) / 2);
+  const near = () => Math.hypot(host.player.x - centre.x, host.player.z - centre.z) < 14;
   /** A cell's centre and the world heading in the middle of `dir`'s quarter (debug only). */
   const standFor = (from: readonly [number, number], dir: keyof typeof DIR) => {
     const c = site.cellCenter(from[0], from[1]);

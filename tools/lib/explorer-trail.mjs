@@ -252,10 +252,14 @@ export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).
 export function summarize(report) {
   const lines = [];
   const { run, tasks, episodes, decision } = report;
-  const fast = run.mode === 'accelerated';
-  lines.push(`# ${fast ? 'Accelerated' : 'First-time player'} run: ${run.islandName}`, '');
+  const required = tasks.filter((task) => !task.optional);
+  const fast = run.mode === 'accelerated' || run.mode === 'completion';
   lines.push(
-    `Mode: ${run.mode ?? 'human'}. An unscripted run of ${clock(run.seconds)} (of ${run.minutes} min allowed). ` +
+    `# ${run.mode === 'completion' ? 'Completion' : fast ? 'Accelerated' : 'First-time player'} run: ${run.islandName}`,
+    '',
+  );
+  lines.push(
+    `Mode: ${run.mode ?? 'human'}. A run of ${clock(run.seconds)} (of ${run.minutes} min allowed). ` +
       `${run.decisions} model decisions, ${run.localMoves ?? 0} local moves. ` +
       (decision.medianMs === null
         ? ''
@@ -265,7 +269,13 @@ export function summarize(report) {
     ...(fast
       ? ['Routine moves and dialogue advance automatically. These times do not measure learner pace.', '']
       : []),
-    `Outcome: ${run.outcome}. Tasks done: ${tasks.filter((t) => t.done).length} of ${tasks.length}.`,
+    ...(run.mode === 'completion'
+      ? [
+          `Assisted play: ${run.helpCount} Wingman requests. The explorer uses visible feedback and local puzzle planning. It stops after ${run.stallSeconds} seconds without progress.`,
+          '',
+        ]
+      : []),
+    `Outcome: ${run.outcome}. Required tasks done: ${required.filter((t) => t.done).length} of ${required.length}.`,
     '',
   );
   if (decision.calls && decision.inputTokens != null) lines.push(tokenLine(run, decision), '');

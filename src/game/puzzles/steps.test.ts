@@ -277,6 +277,32 @@ describe('a course that renames every mechanic step', () => {
     expect(rack.terminal!()!.lines.map((l) => l.text)).toContain('$ gh auth status');
   });
 
+  it('keeps the yard marker on a crate when no push is in focus, including after a push and undo', () => {
+    const { h, interactions } = host({ [Q('crate-yard')]: S('crate-yard', 'crates') });
+    const site = stub({
+      cellAt: () => null,
+      cellCenter: (x: number, z: number) => ({ x, z }),
+      sliding: false,
+      top: 0,
+    });
+    const yard = createCrateYard(h as never, site as never);
+    const marker = interactions.get('crates:push')!;
+    const reset = interactions.get('crates:reset')!;
+    expect(marker.enabled()).toBe(false);
+    expect([marker.x, marker.z]).toEqual([2, 3]);
+    expect(reset.enabled()).toBe(false);
+    (yard.debug.push as (x: number, z: number, dir: string) => void)(2, 4, 'n');
+    expect(reset.enabled()).toBe(true);
+    expect([marker.x, marker.z]).not.toEqual([2, 3]);
+    const pushed = (yard.debug.state as () => { at: number[][] })().at.flat();
+    const resume = host({ [Q('crate-yard')]: S('crate-yard', 'crates') }, { 'P1.1': { state: pushed } });
+    createCrateYard(resume.h as never, site as never);
+    expect(resume.interactions.get('crates:reset')!.enabled()).toBe(true);
+    expect(resume.interactions.get('crates:push')).toMatchObject({ x: marker.x, z: marker.z });
+    (yard.debug.undo as () => void)();
+    expect([marker.x, marker.z]).toEqual([2, 3]);
+  });
+
   it('the crate yard, the helms, the letters and the market read and write their renamed steps', () => {
     const yard = host({ [Q('crate-yard')]: S('crate-yard', 'crates') }, { 'P1.1': { solved: true } });
     createCrateYard(yard.h as never, stub() as never);

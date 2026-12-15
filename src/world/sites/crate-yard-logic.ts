@@ -220,6 +220,22 @@ export function reachable(
   return seen;
 }
 
+/** A reachable, unplaced crate with room for a push. Don't reveal which plate it belongs on. */
+export function movableCrate(layout: YardLayout, state: YardState, from: readonly [number, number]): number {
+  const trial = { at: state.at.slice() };
+  const directions = Object.keys(DIRS) as Dir[];
+  for (const cell of reachable(layout, state, from)) {
+    const [x, z] = cell.split(',').map(Number) as [number, number];
+    for (const dir of directions) {
+      const [dx, dz] = DIRS[dir];
+      if (plateAt(layout, x + dx, z + dz)) continue;
+      const result = push(layout, trial, [x, z], dir);
+      if (result.ok) return result.crate;
+    }
+  }
+  return -1;
+}
+
 /**
  * The cells to walk from `from` to `to` round the crates (both ends included), or null when the
  * crates wall it off: a breadth-first path, so the fewest cells.

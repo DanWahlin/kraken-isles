@@ -117,8 +117,8 @@
       "label": "Anders"
     },
     "Q1.4:crates": {
-      "ids": ["crates:*"],
-      "label": "The crate yard"
+      "ids": ["crates:push"],
+      "label": "Face a crate to push it"
     },
     "Q1.4:solved": {
       "ids": ["npc:anders"],

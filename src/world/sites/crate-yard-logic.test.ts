@@ -6,6 +6,7 @@ import {
   deadCrate,
   crateAt,
   initialState,
+  movableCrate,
   plateAt,
   push,
   reachable,
@@ -139,6 +140,22 @@ describe('crate yard', () => {
       ].some(([a, b]) => reach.has(`${a},${b}`));
       expect(beside, `${x},${z}`).toBe(true);
     }
+  });
+
+  it('guides the captain to a reachable unplaced crate without moving it', () => {
+    const state = initialState(L);
+    const before = structuredClone(state);
+    const first = movableCrate(L, state, L.entry);
+    expect(state).toEqual(before);
+    expect(push(L, state, L.entry, 'n')).toMatchObject({ ok: true, crate: first });
+    const placed = {
+      at: [
+        [0, 1],
+        [2, 0],
+      ] as [number, number][],
+    };
+    expect(movableCrate(L, placed, [0, 2])).toBe(1);
+    expect(movableCrate(L, { at: [[0, 1]] }, L.entry)).toBe(-1);
   });
 
   it('walks round the crates to a stand, never through one', () => {

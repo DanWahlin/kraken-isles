@@ -29,17 +29,35 @@ function loadRun(dir) {
   const required = tasks.filter((t) => !t.optional);
   const seen = new Set();
   let marker = 0;
+  let hints = 0;
+  let recoveries = 0;
   let last;
   for (const line of read(join(dir, 'trail.jsonl')).split('\n')) {
     if (!line.trim()) continue;
     last = JSON.parse(line);
     if (last.task) seen.add(last.task);
+    if (last.choice === 'ask_wingman' || (last.choice.startsWith('press_') && /Ask Wingman/.test(last.does)))
+      hints++;
+    if (last.choice === 'interact' && /Unstuck:/.test(last.prompt)) recoveries++;
     if (last.source === 'model' && ['go_to_marker', 'run_to_marker'].includes(last.choice)) marker++;
   }
   const done = required.filter((t) => t.done).length;
   const started = required.filter((t) => !t.done && (seen.has(t.id) || t.seconds > 0));
   const screen = last?.panel || last?.target || last?.line || last?.context;
-  return { dir, run, decision, required, episodes, errors: pageErrors.length, marker, done, started, screen };
+  return {
+    dir,
+    run,
+    decision,
+    required,
+    episodes,
+    errors: pageErrors.length,
+    marker,
+    hints,
+    recoveries,
+    done,
+    started,
+    screen,
+  };
 }
 
 function study(root) {
@@ -77,6 +95,8 @@ function study(root) {
     unreached: tasks.length - started - done.length,
     calls: sum(runs, (r) => r.decision.calls),
     marker: sum(runs, (r) => r.marker),
+    hints: sum(runs, (r) => r.hints),
+    recoveries: sum(runs, (r) => r.recoveries),
     hidden: events.filter((e) => e.kind === 'button-off-screen').length,
     seconds: sum(runs, (r) => r.run.seconds),
     flags: events.length,
@@ -120,6 +140,7 @@ async function attempt(r, label) {
   return `<article>
     <h3>${label} · ${score(r)}</h3>
     <p>${esc(r.run.outcome)} · ${clock(r.run.seconds)} · ${number(r.decision.calls)} calls · ${cost(r.decision.inputTokens ?? null)}</p>
+    ${r.run.mode === 'completion' ? `<p>Wingman requests: ${r.hints} · Unstuck: ${r.recoveries}</p>` : ''}
     ${existsSync(end) ? await picture(end, `Final view: ${r.screen ?? stop(r)}`) : '<p>No final screenshot recorded.</p>'}
     <ol class="tasks">${r.required
       .map(
@@ -158,7 +179,14 @@ export async function writeExplorerReport(root, baseline, notes) {
   const signature = (s) =>
     s.runs
       .map(({ run, required }) =>
-        JSON.stringify([run.island, run.mode, run.minutes, run.maxDecisions, required.map((t) => t.id)]),
+        JSON.stringify([
+          run.island,
+          run.mode,
+          run.minutes,
+          run.maxDecisions,
+          run.stallSeconds,
+          required.map((t) => t.id),
+        ]),
       )
       .sort()
       .join('\n');
@@ -171,7 +199,7 @@ export async function writeExplorerReport(root, baseline, notes) {
     ...new Set(
       runs.map(
         ({ run }) =>
-          `${run.mode} · ${run.minutes} min${run.maxDecisions ? ` or ${run.maxDecisions} decisions` : ''}`,
+          `${run.mode} · ${run.minutes} min${run.maxDecisions ? ` or ${run.maxDecisions} decisions` : ''}${run.stallSeconds ? ` or ${run.stallSeconds} s without progress` : ''}`,
       ),
     ),
   ];
@@ -196,6 +224,7 @@ export async function writeExplorerReport(root, baseline, notes) {
     <div class="bar" aria-hidden="true">${[done, started, unreached].map((n) => `<span style="flex:${n}"></span>`).join('')}</div>
     <div class="legend"><span>${done} completed</span><span>${started} started but unfinished</span><span>${unreached} not reached</span></div>
     <p>Run outcomes: ${outcomes.join(' · ')}.</p></section>
+    ${runs.some((r) => r.run.mode === 'completion') ? `<p><b>Assisted completion.</b> Wingman requests: ${compare((s) => s.hints)} · Unstuck: ${compare((s) => s.recoveries)}. Wingman can move a crate or sail to a buoy. The explorer uses visible feedback and plans tile rotations locally. This is not the six-minute benchmark.</p>` : ''}
     ${await islands(current, before)}
     ${await highlights(notes)}
     <section><h2>How to read the results</h2>
