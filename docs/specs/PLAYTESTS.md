@@ -500,8 +500,10 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
   `AI_DECISION_ENDPOINT`, `AI_DECISION_KEY` and `AI_DECISION_MODEL` in the environment, the project's `.env`
   (git-ignored) or `~/.env`, read in that order. The key is sent only in the
   `api-key` header and is never logged.
-- **Run:** `npm run explore -- --island=tidewheel --minutes=10 [--mode=human|accelerated] [--base=http://localhost:5301] [--watch] [--tier=high]
+- **Run:** `npm run explore -- --island=tidewheel --minutes=10 [--max-decisions=180] [--mode=human|accelerated] [--base=http://localhost:5301] [--watch] [--tier=high]
   [--webgl] [--out=tmp/explorer/<island>]`.
+  The optional decision limit counts successful model choices, not local actions or retries. The first
+  limit reached ends the run. Without `--max-decisions`, only the time limit applies.
 - **Human simulation** (default): the explorer pauses to read cards and asks the model when to advance
   dialogue and how to walk. Use this mode to study hesitation. It observes about every 300 ms.
 - **Accelerated:** `npm run explore -- --island=anchorage --mode=accelerated --minutes=2`.
@@ -513,13 +515,49 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
   about every 120 ms. `--tick=<ms>` overrides either interval. This mode does not measure learner pace.
   If the model request fails after the client's retries, the run saves a report and exits with an error.
 - **Output:** `tmp/explorer/<island>/` (human) or `tmp/explorer/<island>-accelerated/`:
-  `summary.md`, `report.json`, `trail.jsonl` and `stills/`. Each run replaces its output directory.
+  `report.html`, `summary.md`, `report.json`, `trail.jsonl` and `stills/`. Each run replaces its output directory.
   Use distinct `--out` paths to keep multiple runs. The report separates model decisions from local
   moves. Each trail row has a `source` (`model` or `local`); local moves have no probability.
 - **Cost and repeatability:** each run makes many model calls, and two runs can differ. Use it to find where players get
   lost, then fix the island and confirm with `npm run playtest`.
 - **Tests:** `src/dev/explorer.test.ts` covers the model client (with a mocked fetch) and the trail's steering, stuck
   watch, episodes and summary.
+
+### 16.2 Explorer webpage
+
+Open `report.html` directly in a browser. Each run creates this standalone page. To rebuild it or
+compare studies, run these commands from the repository root. Rendering saved results makes no model calls.
+
+```bash
+npm run explore:report -- --runs=tmp/explorer/anchorage-accelerated
+npm run explore:report -- --runs=tmp/study/after --before=tmp/study/before
+```
+
+Each input is a single run or a folder with one subfolder per run. Keep pilots outside the study folders.
+For example, save two runs per island with `--out=tmp/study/after/anchorage-1`, then `--out=tmp/study/after/anchorage-2`,
+and repeat for the other islands. Use the same naming order in both studies. The command writes
+`report.html` in `--runs`. It compares matching islands, run counts, modes, recorded limits and required
+task IDs. Each run needs `report.json` and `trail.jsonl`. The page embeds the final `stills/end.png` if present.
+
+The first box counts required task attempts across runs. A task that was active but incomplete is
+different from a task the explorer never reached. The page also counts distinct tasks completed at
+least once. The cost estimate uses recorded input tokens and the linked Microsoft Decision Global
+Standard list price, not the number of calls or your Azure bill.
+
+To include selected screenshots and commentary, add `--highlights=review.json`. Image paths are
+relative to that JSON file. Use only local screenshots that are safe to share.
+
+```json
+{
+  "notes": "Both studies used the same time limit.",
+  "pairs": [{
+    "title": "The harbour route",
+    "caption": "The captain reached the stage on the second route.",
+    "before": { "file": "before/meridian-1/stills/end.png", "label": "Before" },
+    "after": { "file": "after/meridian-1/stills/end.png", "label": "After" }
+  }]
+}
+```
 
 ## 17. Risks
 

@@ -1,7 +1,11 @@
 // The first-time player test's parts that run without a browser or the network (tools/explorer.mjs):
 // the decision model's client against a mocked fetch, and the trail's steering, stuck watch, episodes
 // and summary.
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { writeExplorerReport } from '../../tools/lib/explorer-report.mjs';
 import {
   DecisionError,
   choiceQuestion,
@@ -270,6 +274,64 @@ describe('accelerated exploration', () => {
     expect(text).toContain('0 model decisions, 8 local moves');
     expect(text).toContain('Yes | local | right');
     expect(text).not.toContain('ms median');
+  });
+});
+
+describe('explorer webpage', () => {
+  function run(dir: string, finished: boolean) {
+    mkdirSync(dir, { recursive: true });
+    const report = {
+      run: {
+        island: 'anchorage',
+        islandName: 'Cay',
+        mode: 'accelerated',
+        minutes: 6,
+        seconds: 2,
+        outcome: 'time ran out',
+      },
+      decision: { calls: 1, inputTokens: 500000, failures: 0 },
+      tasks: [
+        { id: 'a', title: '<Start>', done: finished, seconds: 0 },
+        { id: 'b', title: 'Next', done: false, seconds: 0 },
+        { id: 'c', title: 'Extra', done: true, optional: true },
+      ],
+      episodes: [],
+      pageErrors: [],
+    };
+    writeFileSync(join(dir, 'report.json'), JSON.stringify(report));
+    const row = { task: 'a', choice: 'go_to_marker', source: finished ? 'local' : 'model' };
+    writeFileSync(join(dir, 'trail.jsonl'), JSON.stringify(row));
+  }
+
+  it('distinguishes attempts from tasks and includes short attempts even when time rounds to zero', async ({
+    onTestFinished,
+  }) => {
+    const dir = mkdtempSync(join(tmpdir(), 'isles-report-'));
+    onTestFinished(() => rmSync(dir, { recursive: true }));
+    run(join(dir, 'one'), true);
+    run(join(dir, 'two'), false);
+    const html = readFileSync(await writeExplorerReport(dir), 'utf8');
+    expect(html).toContain('1 of 2 distinct tasks');
+    expect(html).toContain('1 started but unfinished');
+    expect(html).toContain('2 not reached');
+    expect(html).toContain('&lt;Start&gt;');
+    expect(html).not.toContain('Extra');
+    expect(html).toContain('4.20¢');
+  });
+
+  it('compares model moves only for matched studies and rejects missing attempts', async ({
+    onTestFinished,
+  }) => {
+    const dir = mkdtempSync(join(tmpdir(), 'isles-report-'));
+    onTestFinished(() => rmSync(dir, { recursive: true }));
+    const before = join(dir, 'before');
+    const after = join(dir, 'after');
+    run(before, false);
+    run(join(after, 'one'), true);
+    const html = readFileSync(await writeExplorerReport(after, before), 'utf8');
+    expect(html).toContain('Calls to follow a marker</dt><dd>1 <i>→</i> 0');
+    run(join(after, 'two'), true);
+    await expect(writeExplorerReport(after, before)).rejects.toThrow(/run counts/);
   });
 });
 

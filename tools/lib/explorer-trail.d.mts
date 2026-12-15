@@ -1,4 +1,6 @@
 // Types for explorer-trail.mjs (the tests under src/ import it).
+export const KIND_TITLE: Readonly<Record<string, string>>;
+export function clock(seconds: number): string;
 export function sideOf(deg: number, edge?: boolean): string;
 export function steerKeys(deg: number, options?: { run?: boolean; edge?: boolean }): string[];
 export function isMoving(keys: readonly string[]): boolean;

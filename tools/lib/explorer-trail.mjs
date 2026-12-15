@@ -232,7 +232,7 @@ export function createEpisodes({ gap = 6 } = {}) {
   };
 }
 
-const KIND_TITLE = {
+export const KIND_TITLE = {
   wall: 'Walked into something',
   stalled: 'Stood in one place',
   'off-course': 'Walked without getting nearer',
@@ -246,7 +246,7 @@ const KIND_TITLE = {
   error: 'Tool or page error',
 };
 
-const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** The run's summary as Markdown, from its report (see tools/explorer.mjs for the report's shape). */
 export function summarize(report) {

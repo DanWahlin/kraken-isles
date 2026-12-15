@@ -15,7 +15,7 @@
 //
 //   node tools/explorer.mjs --island=tidewheel --minutes=10 --watch
 //     [--base=http://localhost:5301] [--out=tmp/explorer/<island>] [--watch[=port]] [--tick=300]
-//     [--mode=human|accelerated] [--idle=20] [--verbose] [--webgl] [--tier=high]
+//     [--mode=human|accelerated] [--max-decisions=180] [--idle=20] [--verbose] [--webgl] [--tier=high]
 // It needs a dev server (HMR off: `npx vite --config tools/vite.nohmr.config.mjs`) and the model's
 // settings (AI_DECISION_ENDPOINT, AI_DECISION_KEY, AI_DECISION_MODEL) in the environment, the project's
 // `.env` or `~/.env`.
@@ -44,6 +44,12 @@ if (mode !== 'human' && mode !== 'accelerated') throw new Error('Use --mode=huma
 const fast = mode === 'accelerated';
 const isle = islandOf(typeof opt.island === 'string' ? opt.island : 'tidewheel');
 const minutes = Number(opt.minutes) > 0 ? Number(opt.minutes) : 10;
+const maxDecisions = opt['max-decisions'] === undefined ? null : Number(opt['max-decisions']);
+if (
+  maxDecisions !== null &&
+  (!Number.isSafeInteger(maxDecisions) || maxDecisions < 1 || opt['max-decisions'] === true)
+)
+  throw new Error('Use a positive integer for --max-decisions');
 const base = opt.base || 'http://localhost:5301';
 const out = opt.out || `tmp/explorer/${isle.id}${fast ? '-accelerated' : ''}`;
 const tickMs = Number(opt.tick) > 0 ? Number(opt.tick) : fast ? 120 : 300;
@@ -899,6 +905,10 @@ try {
       }
     }
 
+    if (maxDecisions !== null && decisions >= maxDecisions) {
+      outcome = 'study model-call limit';
+      break;
+    }
     const q = question(o, activeTask);
     let answer;
     try {
@@ -1099,6 +1109,7 @@ const report = {
     islandName: isle.name,
     seconds: Math.round(seconds),
     minutes,
+    maxDecisions,
     decisions,
     perSecond: +(decisions / seconds).toFixed(2),
     outcome,
@@ -1116,14 +1127,16 @@ const report = {
   episodes: episodes.list().map((e) => ({ ...e, from: +e.from.toFixed(1), until: +e.until.toFixed(1) })),
   answers: answers.map((a) => ({ ...a, t: +a.t.toFixed(1) })),
   pageErrors: logs,
-  files: { trail: 'trail.jsonl', summary: 'summary.md', stills: 'stills/' },
+  files: { trail: 'trail.jsonl', summary: 'summary.md', stills: 'stills/', html: 'report.html' },
 };
 writeFileSync(`${out}/report.json`, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(`${out}/summary.md`, summarize(report));
-say(
-  `done: ${outcome}. ${decisions} decisions, ${report.episodes.length} stuck episodes, ` +
-    `${report.tasks.filter((x) => x.done).length} of ${report.tasks.length} tasks. Report: ${out}/summary.md`,
-);
 stopWatch?.();
 await browser.close().catch(() => {});
+const { writeExplorerReport } = await import('./lib/explorer-report.mjs');
+const html = await writeExplorerReport(out);
+say(
+  `done: ${outcome}. ${decisions} decisions, ${report.episodes.length} stuck episodes, ` +
+    `${report.tasks.filter((x) => x.done).length} of ${report.tasks.length} tasks. Report: ${html}`,
+);
 process.exit(fast && (report.decision.failures || outcome.startsWith('the run failed:')) ? 1 : 0);

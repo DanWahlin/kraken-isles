@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "playtest": "tsx tools/playtest/run.ts",
     "explore": "node tools/explorer.mjs",
+    "explore:report": "node tools/explorer-report.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
