@@ -2,8 +2,8 @@
   "source": {
     "repo": "github/docs",
     "path": "data/tables/copilot",
-    "commit": "aa63ff5b39f345f56e80e018bbae6b6e668db174",
-    "fetchedAt": "2026-12-08T02:54:06.837Z"
+    "commit": "2304d40f5228d27e67254131817638a885e00c96",
+    "fetchedAt": "2026-12-15T10:43:50.647Z"
   },
   "models": [
     {
@@ -211,6 +211,15 @@
       "category": "Powerful",
       "taskArea": "Complex coding tasks",
       "excelsAt": "Advanced, efficient reasoning for complex coding tasks",
+      "ga": true
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "family": "GPT",
+      "category": "Powerful",
+      "taskArea": "Agentic coding, long-running tasks, and terminal work",
+      "excelsAt": "Terminal tasks at the same level as or better than GPT-6.2 Astra",
       "ga": true
     }
   ]
