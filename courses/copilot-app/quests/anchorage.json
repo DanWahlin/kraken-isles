@@ -140,7 +140,12 @@
     },
     "Q0.7:crane": {
       "ids": ["crane:*"],
-      "label": "The crane"
+      "label": "The crane",
+      "labels": {
+        "crane:capstan": "Turn the capstan",
+        "crane:dry": "Pull Dry-Run",
+        "crane:yes": "Pull --yes"
+      }
     },
     "Q0.7:solved": {
       "ids": ["npc:pol"],

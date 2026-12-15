@@ -2,6 +2,7 @@
 export function sideOf(deg: number, edge?: boolean): string;
 export function steerKeys(deg: number, options?: { run?: boolean; edge?: boolean }): string[];
 export function isMoving(keys: readonly string[]): boolean;
+export function otherControl(label: string | undefined, prompt: string | null): boolean;
 export function acceleratedChoice(
   context: string,
   options: Record<string, string>,

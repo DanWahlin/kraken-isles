@@ -71,7 +71,7 @@ export function currentQuest(q: QuestState): { id: string; task: string; step: s
 }
 
 /** What the compass should point at ashore right now, or null once every task's done. */
-export function questTarget(q: QuestState): { ids: readonly string[]; label: string } | null {
+export function questTarget(q: QuestState): QuestTarget | null {
   const c = currentQuest(q);
   if (!c) return null;
   return QUEST_TARGETS[`${c.id}:${c.step ?? 'start'}`] ?? null;

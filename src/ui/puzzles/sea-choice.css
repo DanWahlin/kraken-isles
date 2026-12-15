@@ -240,8 +240,8 @@
     margin: 2px 0 6px;
     font-size: 0.9rem;
   }
-  /* The plan says it all: its lead-in line goes. */
-  .ci-sc-prompt:has(+ .ci-sc-detail) {
+  /* A multi-step plan can lose its lead-in. A dial reading still needs its objective. */
+  .ci-sc-prompt:has(+ .ci-sc-detail > li:nth-child(2)) {
     display: none;
   }
   .ci-sc-detail {

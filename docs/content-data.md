@@ -206,7 +206,9 @@ so VS Code and other editors check your edit as you type and show each field's d
   `redLamp`, `barge`, `gate2`, `seaGate`; src/game/puzzles/circuit/places.ts), each once. `laps` (one
   or two) each run while their `quest` is at `step`; the lap's end sets `solved` and plays the
   island's `close` script. A station has a `kind` (`choose`, `watch`, `sound`, `seal`, `tiles`,
-  `gate`), the place it's `at`, and the section it teaches (`cite`, a key of `cites`). Each place's
+  `gate`, `dial`), the place it's `at`, and the section it teaches (`cite`, a key of `cites`). A
+  `dial` can use `{position}` in `text.turnBack` and `text.turnOn` for the next position in each
+  direction, and in the station's `action` for the current position. Each place's
   `means` (where it is in the app, `**bold**` for the app's names, with its `cite`) shows under each
   station card's title. A `choose` station can list evidence under its prompt (`detail`: a run log,
   say) for the player to read before picking. A `watch` station can have an `action` (one button, shown with its `prompt`):

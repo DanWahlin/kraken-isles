@@ -16,6 +16,7 @@ import {
   createDetourMemory,
   createEpisodes,
   createStuckWatch,
+  otherControl,
   promptKey,
   questionKey,
   sideOf,
@@ -204,6 +205,21 @@ describe('accelerated exploration', () => {
     expect(options(0.1)).toContain('left');
     memory.remember('right');
     expect(options(2)).toContain('right');
+  });
+
+  it('keeps steering locally when a hint is available on a long approach', () => {
+    const walk = { wait: 'Wait', go_to_marker: 'Walk', ask_wingman: 'Ask for a hint' };
+    expect(acceleratedChoice('walk', walk)).toBe('go_to_marker');
+    expect(acceleratedChoice('walk', { ...walk, run_to_marker: 'Run' })).toBe('run_to_marker');
+    expect(acceleratedChoice('walk', { left: 'Step aside', ask_wingman: 'Ask' })).toBeUndefined();
+  });
+
+  it('walks past a different lever even when the controls share a verb', () => {
+    expect(otherControl('Pull Dry-Run', 'E: Pull --yes')).toBe(true);
+    expect(otherControl('Pull Dry-Run', 'E: Pull Dry-Run')).toBe(false);
+    const moves = { go_to_marker: 'Walk', interact: 'Press E: Pull --yes' };
+    expect(acceleratedChoice('walk', moves)).toBe('go_to_marker');
+    expect(acceleratedChoice('walk', moves, { wanted: true })).toBe('interact');
   });
 
   it('defers external work and advances feedback but leaves unanswered choices to the model', () => {

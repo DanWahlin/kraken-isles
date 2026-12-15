@@ -1529,8 +1529,6 @@ function addPierDressing(
     addPierPostLantern(buckets, colliders, pier.x + pier.width * 0.5 + 0.55, pier.deck, -107.5, 1);
     addLifeBuoyPost(buckets, colliders, pier.x + pier.width * 0.5 - 0.22, pier.deck, -88.1);
     addRopeCoil(buckets, pier.x + 1.15, pier.deck + 0.05, -110.4, -0.65, 0.62);
-    addCargoStack(buckets, pier.x + 1.15, pier.deck, -114.6, 0.18, 0x9b6f4d, false);
-    colliders.boxes.push({ x: pier.x + 1.15, z: -114.6, hx: 0.92, hz: 0.74, rot: 0.18, height: 1.35 });
   }
 }
 

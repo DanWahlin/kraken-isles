@@ -1,4 +1,4 @@
-import { byActs, puzzleContent, textOf } from '../../../course/puzzles';
+import { byActs, fill, puzzleContent, textOf } from '../../../course/puzzles';
 import type { ChoiceAsk } from '../../choice-card';
 import type { CameraShot } from '../../follow-camera';
 import type { Interactable } from '../../interaction';
@@ -500,21 +500,25 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
     const tried = new Set<number>();
     host.stage.dial?.(where(s), index, count);
     for (;;) {
+      const position = positions[index]!.text;
+      const back = dialTurn(index, -1, count);
+      const forward = dialTurn(index, 1, count);
       const pick = await host.ask({
         ...head(s),
         prompt: s.prompt ?? s.text ?? '',
-        detail: [`${tried.has(index) ? '✗ ' : ''}${positions[index]?.text ?? ''}`],
+        detail: [`${tried.has(index) ? '✗ ' : ''}${position}`],
         options: [
-          { id: TURN_BACK, label: T('turnBack') },
-          { id: TURN_ON, label: T('turnOn') },
-          { id: SET, label: s.action ?? T('set') },
+          { id: TURN_BACK, label: T('turnBack', { position: positions[back]!.text }) },
+          { id: TURN_ON, label: T('turnOn', { position: positions[forward]!.text }) },
+          { id: SET, label: fill(s.action ?? T('set'), { position }) },
           leave(),
         ],
         ordered: true,
       });
       if (!pick || pick === LEAVE) return leaveStation(s);
       if (pick === TURN_BACK || pick === TURN_ON) {
-        index = dialTurn(index, pick === TURN_ON ? 1 : -1, count);
+        if (tried.has(index)) host.card.message('', 'info');
+        index = pick === TURN_ON ? forward : back;
         host.sfx('tap', host.player);
         host.stage.dial?.(where(s), index, count);
         continue;
@@ -525,12 +529,10 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
       if (!o) continue;
       if (res.right) {
         host.sfx('lamp', host.player);
+        host.card.busy(true);
         host.card.message(o.result ?? T('lampReady'), 'good');
-        if (o.line) {
-          host.card.busy(true);
-          await host.say([o.line]);
-          host.card.busy(false);
-        } else await wait(1300);
+        if (o.line) await host.say([o.line]);
+        else await wait(1300);
         lampOf(s, 'ready');
         host.stage.station(where(s), 'pass');
         host.image(null);
@@ -546,7 +548,7 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
         host.card.busy(true);
         await host.say([o.line]);
         host.card.busy(false);
-      } else await wait(1600);
+      }
     }
   }
 

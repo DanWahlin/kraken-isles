@@ -215,6 +215,11 @@ export class FollowCamera {
     return this.shotMix > 0;
   }
 
+  /** A wall can push the eye inside the captain's hat. Leave a small gap before showing it again. */
+  showWalker(visible: boolean): boolean {
+    return this.framing || this.curDist >= (visible ? 1.1 : 1.35);
+  }
+
   /** Turns the yaw (eased) until the camera's side of `target` is clear of the column. */
   private clearColumn(target: { x: number; z: number }, dt: number): void {
     const c = this.column!;

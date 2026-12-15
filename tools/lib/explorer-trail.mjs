@@ -29,6 +29,14 @@ export function steerKeys(deg, { run = false, edge = false } = {}) {
 export const isMoving = (keys) =>
   keys.some((k) => k === 'KeyW' || k === 'KeyA' || k === 'KeyS' || k === 'KeyD');
 
+/** A shared action word alone doesn't identify the control (for example, two levers). */
+export function otherControl(label, prompt) {
+  if (!prompt || !label) return false;
+  const action = prompt.replace(/^E: /, '');
+  const first = label.split(' ')[0];
+  return action.startsWith(`${first} `) && !action.includes(label);
+}
+
 /** Routine moves in accelerated play. Leave answers, ambiguous prompts and detours to the model. */
 export function acceleratedChoice(context, options, { hasLine, advanced, wanted, verdict, transition } = {}) {
   const ids = Object.keys(options);
@@ -44,11 +52,12 @@ export function acceleratedChoice(context, options, { hasLine, advanced, wanted,
   if (context === 'walk') {
     if (transition && options.wait) return 'wait';
     if (options.interact && (wanted || /^Press E: Unstuck:/.test(options.interact))) return 'interact';
-    if (options.hop || options.ask_wingman) return;
+    // A hint can be available on a long walk. Only a real detour needs a choice.
+    if (options.hop || options.left || options.right || options.back || options.forward) return;
+    if (options.ask_wingman && !options.go_to_marker) return;
     if (options.interact && !options.go_to_marker) return 'interact';
     if (options.run_to_marker) return 'run_to_marker';
-    if (options.go_to_marker && (!options.interact || /^Press E: Talk to /.test(options.interact)))
-      return 'go_to_marker';
+    if (options.go_to_marker) return 'go_to_marker';
   }
 }
 

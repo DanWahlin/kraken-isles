@@ -507,7 +507,8 @@ The playtest suite knows each puzzle's answers, so it proves an island can be fi
 - **Accelerated:** `npm run explore -- --island=anchorage --mode=accelerated --minutes=2`.
   The explorer records captions and advances them with E, follows the compass, stows pages, takes
   **Later** for external work and skips artificial reading delays. The game can still hold a line
-  before a question. The model chooses answers, detours and ambiguous actions. The explorer remembers
+  before a question. Progress towards the marker resets the hint timer. The explorer keeps walking
+  locally when a hint is available. The model chooses answers, detours and ambiguous actions. The explorer remembers
   rejected answers across hints and avoids repeating the same prompt without progress. It observes
   about every 120 ms. `--tick=<ms>` overrides either interval. This mode does not measure learner pace.
   If the model request fails after the client's retries, the run saves a report and exits with an error.

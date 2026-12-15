@@ -29,6 +29,7 @@ import {
   createEpisodes,
   createStuckWatch,
   isMoving,
+  otherControl,
   promptKey,
   questionKey,
   sideOf,
@@ -538,7 +539,7 @@ function question(o, activeTask) {
       for (const id of Object.keys(options)) delete options[id];
       options.wait = reading ? 'Read the panel' : 'Wait for the panel to be ready';
       acts.wait = { keys: [] };
-      if (!reading && !o.panel.buttons.length && open > 8) {
+      if (!reading && !o.panel.buttons.length && open > 8 && (!fast || now() - panelWordsAt > 8)) {
         options.close = 'Close the panel with Esc';
         acts.close = { tap: 'Escape' };
       }
@@ -612,13 +613,14 @@ function question(o, activeTask) {
 
   const c = o.compass;
   const blocked = blockedSince !== null ? +(now() - blockedSince).toFixed(1) : 0;
-  const idle = Math.round(now() - progressAt);
+  const idle = Math.round(now() - (fast && c ? Math.max(progressAt, nearerAt) : progressAt));
   const options = {};
   const acts = {};
   // At the marker with a prompt on offer there is no "nearer" to walk to: the prompt is the move.
   const used = promptUses.get(promptKey(o, activeTask)) ?? 0;
   const repeated = fast && used >= 2 && !/^E: Unstuck:/.test(o.prompt);
-  const neighbour = fast && /^E: Talk to /.test(o.prompt) && !wantedPrompt(o);
+  const neighbour =
+    fast && (otherControl(c?.label, o.prompt) || (/^E: Talk to /.test(o.prompt) && !wantedPrompt(o)));
   const there = !!c && c.distance <= 2 && !!o.prompt && !repeated && !neighbour;
   const astray = !c || blocked >= 1 || now() - nearerAt > 8 || (repeated && c.distance <= 2);
   if (c && !there && !(fast && astray)) {
@@ -698,6 +700,7 @@ function question(o, activeTask) {
 }
 
 function wantedPrompt(o) {
+  if (fast && otherControl(o.compass?.label, o.prompt)) return false;
   return !!o.prompt && (o.compass?.label ?? '').split(' ').some((w) => w.length > 3 && o.prompt.includes(w));
 }
 

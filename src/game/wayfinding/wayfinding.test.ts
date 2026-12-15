@@ -77,6 +77,14 @@ describe('WalkGraph', () => {
     expect(r.z).toBeLessThan(-72);
   });
 
+  it('keeps the marker on the harbour lane until the captain is past the tavern pier', () => {
+    const w = new WalkGraph(ISLAND_WAYS.meridian!.walk);
+    const r = route();
+    w.route(633, 7, -780, 618.5, 7.6, -787.1, r);
+    expect(r.z).toBeGreaterThan(-781);
+    expect(r.x).toBeLessThan(629);
+  });
+
   it('climbs the Great Stair to the crown: the route is the stair, not the straight line', () => {
     const r = route();
     const w = new WalkGraph(ISLAND_WAYS['thousand-bough']!.walk);

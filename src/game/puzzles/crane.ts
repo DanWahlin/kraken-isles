@@ -82,7 +82,7 @@ export function createCrane(host: PuzzleHost, site: CraneSite): Puzzle {
 
   const spots = site.spots();
   const say = (speaker: string, line: string, s = 4.5) => host.hud.showText(speaker, line, s);
-  const canUse = () => host.canAct() && started() && !state.complete && !running;
+  const canUse = () => host.canAct() && started() && !state.complete && !running && !site.busy;
 
   // Before the crane job starts, the capstan explains what the crane is for and who opens it.
   host.interactions.add({
@@ -98,32 +98,41 @@ export function createCrane(host: PuzzleHost, site: CraneSite): Puzzle {
   });
   host.interactions.add({
     id: 'crane:capstan',
+    get preferred() {
+      return state.facing !== YOUR_FACING;
+    },
     label: () => T('capstan'),
     x: spots.capstan.x,
     y: spots.capstan.y,
     z: spots.capstan.z,
     radius: 2.5,
-    enabled: () => canUse() && !site.busy,
+    enabled: canUse,
     onInteract: () => turn(),
   });
   host.interactions.add({
     id: 'crane:dry',
+    get preferred() {
+      return state.facing === YOUR_FACING && state.preview === null;
+    },
     label: () => T('pullDry'),
     x: spots.dry.x,
     y: spots.dry.y,
     z: spots.dry.z,
     radius: 1.5,
-    enabled: () => canUse(),
+    enabled: canUse,
     onInteract: () => void preview(),
   });
   host.interactions.add({
     id: 'crane:yes',
+    get preferred() {
+      return state.preview === YOUR_FACING;
+    },
     label: () => T('pullYes'),
     x: spots.yes.x,
     y: spots.yes.y,
     z: spots.yes.z,
     radius: 1.5,
-    enabled: () => canUse(),
+    enabled: canUse,
     onInteract: () => void confirm(),
   });
 

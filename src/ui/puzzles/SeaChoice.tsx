@@ -135,7 +135,7 @@ function SeaChoice({ store }: { store: SeaChoiceStore }) {
           </p>
         ) : null}
         {v.detail.length ? (
-          <ol className="ci-sc-detail">
+          <ol className="ci-sc-detail" aria-live="polite">
             {v.detail.map((line) => (
               <li key={line}>
                 <Rich text={line} />
