@@ -7,9 +7,9 @@ import {
   type ReactNode,
   type WheelEvent,
 } from 'react';
-import { STARFISH } from '../../world/starfish/spots';
 import { COURSE } from '../../course/catalog';
-import { StarfishLog } from './Starfish';
+import { courseStarfish, StarfishLog } from './Starfish';
+import { SightTriangle } from './SightTriangle';
 import {
   CHAPTERS,
   GLOSSARY,
@@ -86,6 +86,7 @@ function PageBody({ page, onImage }: { page: Page; onImage?: (id: string) => voi
       <p className="ci-page-caption">
         <Rich text={page.caption} />
       </p>
+      {page.figure && <SightTriangle key={page.id} figure={page.figure} practice />}
       {page.code && (
         <pre className="ci-page-code">
           <code>{page.code}</code>
@@ -102,7 +103,7 @@ function PageBody({ page, onImage }: { page: Page; onImage?: (id: string) => voi
 /** Links into the player's fork for the places this page's course section sends them (once given). */
 function ForkLinks({ places }: { places?: readonly ForkPlace[] }) {
   const fork = useContext(ForkContext);
-  if (!fork || !places?.length) return null;
+  if (COURSE.source.kind === 'bundled' || !fork || !places?.length) return null;
   const name = forkName(fork);
   return (
     <p className="ci-fork-links">
@@ -126,6 +127,7 @@ function ForkLinks({ places }: { places?: readonly ForkPlace[] }) {
 /** The player's own values a page notes under its caption (only the ones they've given). */
 function SetupNotes({ kinds }: { kinds?: readonly SetupKind[] }) {
   const { setup, detected } = useContext(SetupContext);
+  if (!COURSE.setup) return null;
   const notes = (kinds ?? []).flatMap((k): { k: SetupKind; label: string; value: ReactNode }[] => {
     if (k === 'os')
       return [{ k, label: COURSE.setup?.os.label ?? '', value: OS_NAMES[setup.os ?? detected] }];
@@ -500,6 +502,7 @@ function PageLoading({ id }: { id: string }) {
 
 export function Logbook({ store, state }: { store: LearnStore; state: LearnState }) {
   const { tab, page } = state.logbook;
+  const starfish = courseStarfish();
   const root = useRef<HTMLElement>(null);
   const covered = !!(
     state.spyglass?.full ||
@@ -575,7 +578,7 @@ export function Logbook({ store, state }: { store: LearnStore; state: LearnState
               )}
               {t.id === 'starfish' && (
                 <small>
-                  {STARFISH.filter((f) => state.starfish.includes(f.id)).length}/{STARFISH.length}
+                  {starfish.filter((f) => state.starfish.includes(f.id)).length}/{starfish.length}
                 </small>
               )}
               {t.id === 'app' && (

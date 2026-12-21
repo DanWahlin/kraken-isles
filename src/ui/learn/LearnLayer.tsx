@@ -90,6 +90,9 @@ function LearnLayer({
   return (
     <ForkContext.Provider value={s.fork}>
       <SetupContext.Provider value={setup}>
+        {visible && s.cinematic && sound !== NO_SOUND && (
+          <SoundButton muted={muted} onToggle={sound.toggle} className="ci-corner-sound" />
+        )}
         {visible && !s.cinematic && (
           <div className="ci-purse">
             {sound !== NO_SOUND && <SoundButton muted={muted} onToggle={sound.toggle} className="in-purse" />}

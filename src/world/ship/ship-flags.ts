@@ -15,6 +15,7 @@ import {
 import {
   Fn,
   attribute,
+  frontFacing,
   clamp,
   cos,
   float,
@@ -22,12 +23,14 @@ import {
   normalLocal,
   normalize,
   positionLocal,
+  select,
   sign,
   sin,
   smoothstep,
   texture,
   uv,
   varying,
+  vec2,
   vec3,
 } from 'three/tsl';
 import type { UniformNode } from 'three/webgpu';
@@ -138,6 +141,7 @@ function addSheet(
   painted: boolean,
   at: (u: number, v: number) => [number, number],
   texU: (x: number) => number,
+  texV: (y: number, v: number) => number = (_y, v) => v,
 ): void {
   const base = b.positions.length / 3;
   const [r, g, bl] = hexRgb(colorHex);
@@ -145,7 +149,7 @@ function addSheet(
     for (let col = 0; col <= cols; col++) {
       const [x, y] = at(col / cols, row / rows);
       b.positions.push(x, y, pivot);
-      b.uvs.push(texU(x), row / rows);
+      b.uvs.push(texU(x), texV(y, row / rows));
       b.colors.push(r, g, bl);
       b.painted.push(painted ? 1 : 0);
       b.pivots.push(pivot);
@@ -477,12 +481,29 @@ export function makeFlagMaterial(u: FlagUniforms, design: 'jolly' | 'raider' = '
   const material = new MeshStandardNodeMaterial({ side: DoubleSide, roughness: 0.74, metalness: 0 });
   const jolly = makeColoursTexture(design);
   material.addEventListener('dispose', () => jolly.dispose());
+  const fold = flagCloth(material, u);
+  const painted = attribute('flagPainted', 'float') as AnyNode;
+  const cloth = attribute('color', 'vec3') as AnyNode;
+  material.colorNode = mix(cloth, (texture(jolly, uv()) as AnyNode).rgb, painted).mul(fold);
+  return {
+    material: plainShadowColor(material),
+    setHonours(seals: readonly string[]) {
+      if (design !== 'jolly' || !(jolly instanceof CanvasTexture)) return;
+      paintJollyRoger(jolly.image, seals);
+      jolly.needsUpdate = true;
+    },
+  };
+}
+
+/** Sets the flags' ripple, droop and swing on `material` and returns the fold shading to multiply its colour by. */
+function flagCloth(material: MeshStandardNodeMaterial, u: FlagUniforms, calm = 1): AnyNode {
   const pivot = attribute('flagPivot', 'float') as AnyNode;
   const phase = u.phase as AnyNode;
   const strength = u.strength as AnyNode;
   const amp = float(0.09)
     .add(strength.mul(0.12))
-    .mul(float(1).sub(world.reducedMotion.mul(0.85))) as AnyNode;
+    .mul(float(1).sub(world.reducedMotion.mul(0.85)))
+    .mul(calm) as AnyNode;
   const reach = (x: AnyNode) => {
     const e = clamp(x.sub(0.12).div(2.0), 0, 1) as AnyNode;
     return e.mul(e.mul(0.6).add(0.4));
@@ -524,17 +545,7 @@ export function makeFlagMaterial(u: FlagUniforms, design: 'jolly' | 'raider' = '
     const gz = dz.mul(gather);
     return (vec3 as AnyNode)(gx.mul(c).add(gz.mul(s)), dy.sub(down), pivot.add(gz.mul(c)).sub(gx.mul(s)));
   })();
-  const painted = attribute('flagPainted', 'float') as AnyNode;
-  const cloth = attribute('color', 'vec3') as AnyNode;
-  material.colorNode = mix(cloth, (texture(jolly, uv()) as AnyNode).rgb, painted).mul(fold);
-  return {
-    material: plainShadowColor(material),
-    setHonours(seals: readonly string[]) {
-      if (design !== 'jolly' || !(jolly instanceof CanvasTexture)) return;
-      paintJollyRoger(jolly.image, seals);
-      jolly.needsUpdate = true;
-    },
-  };
+  return fold;
 }
 
 /**
@@ -547,4 +558,157 @@ export function flagYaw(heading: number, downX: number, downZ: number): number {
   const localX = downX * c - downZ * s;
   const localZ = downX * s + downZ * c;
   return Math.atan2(-localZ, localX);
+}
+
+/**
+ * The title's course streamer: a long swallowtail from the main mast, under the jolly roger, with the
+ * course's name on it. Ship-local, like the flags (it shares their cloth), and only the title flies it.
+ */
+export const COURSE_STREAMER = {
+  z: JOLLY.z,
+  y: 20.22,
+  x0: 0.12,
+  length: 8.6,
+  /** At the hoist; the fly is `taper` of it. */
+  height: 0.86,
+  taper: 0.62,
+  /** How far the swallowtail's notch cuts in, as a share of the length. */
+  notch: 0.075,
+} as const;
+
+/** The streamer's half height at `u` (0 hoist … 1 fly). */
+function streamerHalf(u: number): number {
+  const c = COURSE_STREAMER;
+  return (c.height / 2) * (1 - (1 - c.taper) * u);
+}
+
+export function createStreamerGeometry(): BufferGeometry {
+  const c = COURSE_STREAMER;
+  const b: FlagBuilder = { positions: [], uvs: [], colors: [], painted: [], pivots: [], indices: [] };
+  const x1 = c.x0 + c.length;
+  addSheet(
+    b,
+    72,
+    8,
+    c.z,
+    0xffffff,
+    false,
+    (u, v) => {
+      // The notch: the fly's middle is cut back, its corners run out to the full length.
+      const cut = c.notch * c.length * (1 - Math.abs(v * 2 - 1));
+      const x = c.x0 + (c.length - cut) * u;
+      return [x, c.y + (v * 2 - 1) * streamerHalf((x - c.x0) / c.length)];
+    },
+    (x) => (x - c.x0) / (x1 - c.x0),
+    // By height, not by row, so the lettering keeps one size down the taper.
+    (y) => 0.5 + (y - c.y) / c.height,
+  );
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(b.positions), 3));
+  geometry.setAttribute('uv', new BufferAttribute(new Float32Array(b.uvs), 2));
+  geometry.setAttribute('color', new BufferAttribute(new Float32Array(b.colors), 3));
+  geometry.setAttribute('flagPainted', new BufferAttribute(new Float32Array(b.painted), 1));
+  geometry.setAttribute('flagPivot', new BufferAttribute(new Float32Array(b.pivots), 1));
+  geometry.setIndex(b.indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+const STREAMER_W = 2048;
+const STREAMER_H = 208;
+
+/** Paints the streamer's cloth (crimson, a gold edge) and `title` in cream capitals, fitted to its length. */
+export function paintStreamer(canvas: HTMLCanvasElement, title: string): void {
+  const c = COURSE_STREAMER;
+  canvas.width = STREAMER_W;
+  canvas.height = STREAMER_H;
+  const g = canvas.getContext('2d');
+  if (!g) return;
+  const W = STREAMER_W;
+  const H = STREAMER_H;
+  // Canvas y runs down from v = 1; the cloth's edge at u is `half(u) / height` either side of the middle.
+  const edge = (u: number) => H * (0.5 - streamerHalf(u) / c.height);
+  const notchX = W * (1 - c.notch);
+  g.fillStyle = '#d6a648';
+  g.fillRect(0, 0, W, H);
+  const b = H * 0.075;
+  g.fillStyle = '#8d1813';
+  g.beginPath();
+  g.moveTo(b * 0.6, edge(0) + b);
+  g.lineTo(W - b * 1.4, edge(1) + b);
+  g.lineTo(notchX - b * 1.2, H / 2);
+  g.lineTo(W - b * 1.4, H - edge(1) - b);
+  g.lineTo(b * 0.6, H - edge(0) - b);
+  g.closePath();
+  g.fill();
+  // A darker hem along the inside of the gold, so the edge reads at a distance.
+  g.strokeStyle = 'rgba(60, 8, 6, 0.55)';
+  g.lineWidth = b * 0.35;
+  g.stroke();
+
+  const text = title.toLocaleUpperCase();
+  const left = W * 0.045;
+  const right = notchX - W * 0.035;
+  // The fly's cloth is `taper` of the hoist's height: keep the letters inside it.
+  const maxSize = H * c.taper * 0.62;
+  let size = maxSize;
+  const font = (px: number) => `700 ${px}px Fraunces, Georgia, 'Times New Roman', serif`;
+  const spaced = g as CanvasRenderingContext2D & { letterSpacing?: string };
+  const fit = () => {
+    g.font = font(size);
+    spaced.letterSpacing = `${(size * 0.16).toFixed(1)}px`;
+    return g.measureText(text).width;
+  };
+  let width = fit();
+  while (width > right - left && size > H * 0.2) {
+    size *= 0.95;
+    width = fit();
+  }
+  // A long title packs its letters closer rather than shrinking past the smallest size.
+  const squeeze = Math.min(1, (right - left) / width);
+  g.save();
+  g.translate((left + right) / 2, H / 2 + size * 0.36);
+  g.scale(squeeze, 1);
+  g.textAlign = 'center';
+  g.fillStyle = 'rgba(40, 6, 4, 0.5)';
+  g.fillText(text, 0, size * 0.04);
+  g.fillStyle = '#f7ead0';
+  g.fillText(text, 0, 0);
+  g.restore();
+}
+
+/**
+ * The streamer's cloth: the flags' ripple, calmer so the lettering reads, and its painted name. The back
+ * face reads its texture mirrored, so the name reads forwards from either side (from the fly there).
+ */
+export function makeStreamerMaterial(u: FlagUniforms, title: string) {
+  const material = new MeshStandardNodeMaterial({ side: DoubleSide, roughness: 0.78, metalness: 0 });
+  let paint: Texture;
+  if (typeof document === 'undefined') {
+    paint = new DataTexture(new Uint8Array([141, 24, 19, 255]), 1, 1, RGBAFormat, UnsignedByteType);
+  } else {
+    const canvas = document.createElement('canvas');
+    paintStreamer(canvas, title);
+    paint = new CanvasTexture(canvas);
+    paint.generateMipmaps = true;
+    paint.minFilter = LinearMipmapLinearFilter;
+    paint.magFilter = LinearFilter;
+    paint.anisotropy = 8;
+  }
+  paint.colorSpace = SRGBColorSpace;
+  paint.needsUpdate = true;
+  material.addEventListener('dispose', () => paint.dispose());
+  const fold = flagCloth(material, u, 0.5);
+  const at = uv() as AnyNode;
+  const face = select(frontFacing, at.x, float(1).sub(at.x)) as AnyNode;
+  material.colorNode = (texture(paint, (vec2 as AnyNode)(face, at.y)) as AnyNode).rgb.mul(fold);
+  return {
+    material: plainShadowColor(material),
+    setTitle(next: string) {
+      if (!(paint instanceof CanvasTexture)) return;
+      paintStreamer(paint.image as HTMLCanvasElement, next);
+      paint.needsUpdate = true;
+    },
+  };
 }

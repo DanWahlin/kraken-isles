@@ -12,7 +12,10 @@ export const ROOT = join(import.meta.dirname, '..', '..');
 export const DEFAULT_COURSE = DEFAULT_COURSE_ID;
 
 /** Every file and folder of a pack that tools read or write (absolute paths). */
-export function coursePaths(id: string = DEFAULT_COURSE, root: string = ROOT) {
+export function coursePaths(
+  id: string = DEFAULT_COURSE,
+  root: string = process.env.KRAKEN_PACK_ROOT || ROOT,
+) {
   const dir = join(root, 'courses', id);
   return {
     dir,

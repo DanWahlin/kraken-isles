@@ -68,13 +68,15 @@ import { boardTopics, type CourseBoardTopic } from '../../src/learn/course-board
 import { appendixName, appendixPath, lockDoc, type CourseLock } from '../../src/learn/course/lock';
 import { normalizeForCompare, parseSections } from '../../src/learn/course/sections';
 import type { ChapterContent, SourceRef } from '../../src/learn/types';
+import { numericCorrect } from '../../src/learn/numeric';
+import { checkStations } from '../../src/course/challenges';
 import type { LearningFile } from '../../src/learn/learning';
 import { ARCHIPELAGO } from '../../src/ui/chart/archipelago';
 import { COURSE_BOARDS, type CourseBoardPlacement } from '../../src/world/islands/course-boards';
 import { loadChartIslands } from '../../src/opening/chart-map';
 import { starfishOn } from '../../src/world/starfish/spots';
 import { DEFAULT_COURSE } from '../course-pack/read';
-import { at, validate, type JsonSchema } from './json-schema';
+import { at, validate, type JsonSchema } from '../../src/util/json-schema';
 
 export interface ContentIssue {
   /** The pack's file, like `courses/copilot-app/market.json`. */
@@ -116,6 +118,14 @@ export const PACK_SCHEMAS: readonly string[] = PACK_FILES.flatMap((f) =>
 
 /** A board needs at least this many topics to read as a board (docs/specs/COURSE-BOARDS.md). */
 const MIN_BOARD_TOPICS = 5;
+
+const PUZZLE_CLOSINGS: Readonly<Record<string, readonly string[]>> = {
+  sluice: ['suri.solved'],
+  crane: ['pol.solved'],
+  'crate-yard': ['anders.solved'],
+  'lost-letters': ['pell.letters.debrief', 'pell.solved'],
+  'channel-routing': ['fen.solved'],
+};
 
 /**
  * The fewest starfish that clear every job right-sized at the market, each at its fair hire (`pay`,
@@ -446,6 +456,8 @@ export function checkContent(
     });
     c.quizzes.forEach((q, i) => {
       src(`quizzes[${i}].source`, q.source);
+      if (q.type === 'numeric' && !numericCorrect(q, q.answer.toFixed(q.decimals)))
+        issue(rel, `quizzes[${i}].answer`, 'no accepted answer at this precision');
       if (q.type === 'hotspot' && !ids.image.has(q.image))
         issue(rel, `quizzes[${i}].image`, `"${q.image}" isn't a course image of this pack`);
     });
@@ -578,6 +590,20 @@ export function checkContent(
     const ahead = aheadIsland(q.island);
     if (rel !== `quests/${q.island}.json`) issue(rel, 'island', `should be the file's name (${rel})`);
     const isl = meta.islands.find((i) => i.island === q.island);
+    if (q.quests.some((d) => d.challenge)) {
+      const chapter = chapters.find(([, c]) => c.chapter === isl?.chapter)?.[1];
+      try {
+        checkStations(q, chapter?.quizzes ?? []);
+      } catch (error) {
+        issue(rel, 'quests', String(error));
+      }
+      for (const d of q.quests) {
+        if (!d.challenge) continue;
+        const native = get<PuzzleFile>(`puzzles/${d.challenge.site}.json`);
+        if (native && !native.disabled)
+          issue(rel, 'quests', `${d.challenge.site} is already in use by a native puzzle`);
+      }
+    }
     if (!isl) issue(rel, 'island', `"${q.island}" isn't one of the course's islands (course.json)`);
     else if (!lock.chapters[isl.chapter])
       issue(rel, 'island', `its chapter ${isl.chapter} isn't in the course snapshot (sync it first)`);
@@ -701,6 +727,14 @@ export function checkContent(
     walk(p, '', '');
     // The quest it plays in has the steps its mechanic sets and waits on (once every quests file is ok).
     const name = rel.slice('puzzles/'.length, -'.json'.length);
+    if (!p.disabled && questsOk) {
+      const file = `quests/${PUZZLE_ISLANDS[name]}.json`;
+      const home = get<IslandQuestsFile>(file);
+      for (const script of PUZZLE_CLOSINGS[name] ?? []) {
+        if (home && !Object.hasOwn(home.scripts, script))
+          issue(file, 'scripts', `the enabled ${name} puzzle needs "${script}"`);
+      }
+    }
     const want = p.disabled ? undefined : PUZZLE_STEPS[name];
     const def = p.quest ? questDefs.get(p.quest) : undefined;
     if (questsOk) {
@@ -990,6 +1024,16 @@ export function checkContent(
           'course.json',
           `hooks.${at('battles', b)}.waves[${i}].quiz`,
           `"${w.quiz}" isn't a quiz in this course`,
+        );
+      else if (
+        !chapters.some(([, c]) =>
+          c.quizzes.some((q) => q.id === w.quiz && (q.type === 'mc' || q.type === 'scenario')),
+        )
+      )
+        issue(
+          'course.json',
+          `hooks.${at('battles', b)}.waves[${i}].quiz`,
+          'a battle needs a single-choice question',
         );
     });
   }

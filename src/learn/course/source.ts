@@ -1,11 +1,10 @@
 import {
   COURSE_CHAPTERS,
   COURSE_RAW,
-  COURSE_REPO,
   chapterUrl,
   courseDoc,
   repoPath,
-  snapshotPath,
+  snapshotUrl,
   type ChapterId,
 } from './chapters';
 import { COURSE, courseAssetBase } from '../../course/catalog';
@@ -13,13 +12,16 @@ import { parseCatalog } from './lock';
 import { linkRefs } from './markdown';
 import { imageRefs, parseSections, type CourseSection } from './sections';
 
+export { snapshotUrl };
+
 /**
  * CourseSource (PLAN §8.2): the course's text and pictures, fetched live from raw.githubusercontent.com
  * (never the GitHub REST API) with the course pack's bundled snapshot (`courses/<id>/public/course/**`) as a quiet fallback when
  * the fetch fails, the player is offline, or the parse breaks. `?course=<sha>` pins a commit and
  * `?course=snapshot` skips the network. Each document is fetched once per session and kept, so text
  * never changes mid-conversation; the Service Worker (public/sw.js) caches the responses
- * stale-while-revalidate, so a new course version shows up the next time the game starts.
+ * stale-while-revalidate, so a new course version shows up the next time the game starts. A bundled
+ * source has no live ref, even when a commit was requested.
  */
 
 export type Origin = 'live' | 'snapshot';
@@ -53,36 +55,27 @@ const SHA = /^[0-9a-f]{7,40}$/i;
 
 /** The course commit to read: `main`, a `?course=<sha>` pin, or null for `?course=snapshot`. */
 export function courseRef(search = typeof location === 'undefined' ? '' : location.search): string | null {
+  if (COURSE.source.kind === 'bundled') return null;
   const q = new URLSearchParams(search).get('course');
   if (q === 'snapshot' || q === 'offline') return null;
-  return q && SHA.test(q) ? q.toLowerCase() : 'main';
+  return q && SHA.test(q) ? q.toLowerCase() : COURSE.source.ref;
 }
-
-const base = () => courseAssetBase();
 
 /** Live URL for a course repo path at the current ref. */
 export function liveUrl(path: string, ref = courseRef()): string {
+  if (COURSE.source.kind === 'bundled') return snapshotUrl(path) ?? '';
   return `${COURSE_RAW}/${ref ?? 'main'}/${path.split('/').map(encodeURIComponent).join('/')}`;
-}
-
-/** Bundled snapshot URL for a course repo path (null when we don't bundle that file). */
-export function snapshotUrl(path: string): string | null {
-  if (path === 'GLOSSARY.md' || path === 'README.md') return `${base()}course/${path}`;
-  if (/^appendices\/[a-z0-9-]+\.md$/.test(path)) return `${base()}course/${path}`;
-  const readme = /^([0-9]{2}-[a-z0-9-]+)\/README\.md$/.exec(path);
-  if (readme) {
-    const ch = COURSE_CHAPTERS.find((c) => c.id === readme[1]);
-    return ch ? `${base()}course/${ch.short}/README.md` : null;
-  }
-  const snap = snapshotPath(path);
-  return snap ? `${base()}${snap}` : null;
 }
 
 async function fetchText(url: string): Promise<string> {
   const ctrl = typeof AbortController === 'undefined' ? null : new AbortController();
   const timer = ctrl ? setTimeout(() => ctrl.abort(), TIMEOUT_MS) : 0;
   try {
-    const res = await fetch(url, { signal: ctrl?.signal, credentials: 'omit' });
+    const res = await fetch(url, {
+      signal: ctrl?.signal,
+      credentials: 'omit',
+      ...(COURSE.source.kind === 'bundled' && { redirect: 'error', referrerPolicy: 'no-referrer' }),
+    });
     if (!res.ok) throw new Error(`${res.status}`);
     return await res.text();
   } finally {
@@ -110,7 +103,7 @@ const docs = new Map<string, Promise<unknown>>();
 
 function once<T>(name: string, load: () => Promise<T>): Promise<T> {
   // Per course: two courses can both have a GLOSSARY.md (or a chapter 00).
-  const key = `${COURSE_REPO}:${name}`;
+  const key = `${COURSE.id}:${name}`;
   let p = docs.get(key) as Promise<T> | undefined;
   if (!p) {
     p = load();
@@ -132,9 +125,10 @@ export function snapshotChapter(chapter: ChapterId): Promise<ChapterDoc> {
 /** A chapter, live when possible and the snapshot otherwise. */
 export function loadChapter(chapter: ChapterId): Promise<ChapterDoc> {
   const ref = courseRef();
+  const key = `${COURSE.id}:${chapter}`;
   return once(`ch:${ref}:${chapter}`, async () => {
     const doc = await readChapter(chapter, ref);
-    ready.set(`${COURSE_REPO}:${chapter}`, doc);
+    ready.set(key, doc);
     return doc;
   });
 }
@@ -154,7 +148,7 @@ const ready = new Map<string, ChapterDoc>();
 
 /** Synchronous view of an already-loaded chapter (for first render without a loading flash). */
 export function peekChapter(chapter: ChapterId): ChapterDoc | undefined {
-  return ready.get(`${COURSE_REPO}:${chapter}`);
+  return ready.get(`${COURSE.id}:${chapter}`);
 }
 
 export function prefetchChapter(chapter: ChapterId): Promise<ChapterDoc | null> {
@@ -179,8 +173,12 @@ export function loadGlossary(): Promise<GlossaryDoc> {
   });
 }
 
-/** The chapters the course lists in its README (live only: the snapshot can't know about new ones). */
+/** A bundled pack lists every chapter itself; a live repository may have added new ones. */
 export function loadCatalog(): Promise<{ id: string; num: string; title: string; url: string }[]> {
+  if (COURSE.source.kind === 'bundled')
+    return Promise.resolve(
+      COURSE_CHAPTERS.map(({ id, title }) => ({ id, title, num: id.slice(0, 2), url: chapterUrl(id) })),
+    );
   const ref = courseRef();
   if (!ref) return Promise.resolve([]);
   return once(`catalog:${ref}`, async () => {
@@ -253,7 +251,7 @@ export async function resolveImage(bundled: string, chapters: readonly ChapterId
 
 /** `resolveImage` without waiting, when every chapter it needs is loaded already. */
 export function peekImage(bundled: string, chapters: readonly ChapterId[]): ResolvedImage | undefined {
-  const docs = imageChapters(bundled, chapters).map((ch) => ready.get(`${COURSE_REPO}:${ch}`));
+  const docs = imageChapters(bundled, chapters).map(peekChapter);
   return docs.every(Boolean) ? pickImage(bundled, docs) : undefined;
 }
 
@@ -267,7 +265,7 @@ function imageChapters(bundled: string, chapters: readonly ChapterId[]): Chapter
 export function pickImage(bundled: string, docs: readonly (ChapterDoc | null | undefined)[]): ResolvedImage {
   const path = repoPathForSnapshot(bundled);
   const fallback: ResolvedImage = {
-    src: `${base()}${bundled}`,
+    src: `${courseAssetBase()}${bundled}`,
     alt: null,
     origin: 'snapshot',
     chapter: null,
@@ -297,20 +295,23 @@ export function repoPathForSnapshot(bundled: string): string | null {
  * folder the file sits in ('' for the repo root, e.g. GLOSSARY.md) and `file` its name.
  */
 export function chapterResolvers(dir: ChapterId | '', origin: Origin, file = 'README.md') {
-  const blob = `https://github.com/${COURSE_REPO}/blob/${COURSE.source.ref}`;
+  const { source } = COURSE;
   return {
     link: (href: string): string | null => {
-      if (href.startsWith('#')) return `${blob}/${dir ? `${dir}/` : ''}${file}${href}`;
       if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return href;
       const [path, hash] = href.split('#');
-      const full = repoPath(dir, path);
+      const full = repoPath(dir, path || file);
       if (full === null) return null;
+      const suffix = hash ? `#${hash}` : '';
+      if (source.kind === 'bundled') {
+        const url = snapshotUrl(full);
+        return url ? `${url}${suffix}` : null;
+      }
       const kind = /\.[a-z0-9]+$/i.test(full) ? 'blob' : 'tree';
-      const ref = COURSE.source.ref;
-      return `https://github.com/${COURSE_REPO}/${kind}/${ref}/${full}${hash ? `#${hash}` : ''}`;
+      return `https://github.com/${source.repo}/${kind}/${source.ref}/${full}${suffix}`;
     },
     image: (src: string): string | null => {
-      if (/^https:\/\//i.test(src)) return src;
+      if (/^https:\/\//i.test(src)) return source.kind === 'github' ? src : null;
       const path = repoPath(dir, src);
       if (!path) return null;
       return origin === 'live' ? liveUrl(path) : snapshotUrl(path);

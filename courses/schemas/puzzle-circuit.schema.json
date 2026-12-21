@@ -4,7 +4,11 @@
   "description": "A loop the player walks station by station (Keelhaven's Two Circuits: the Drydock Ring and the Lock Flight, docs/specs/ISLAND-03-keelhaven.md §5). The game owns the places, the lamps, the order and the controls; this file owns every word: the places' names, each lap's stations, their options, the reasons a wrong pick goes back, and the sections they cite. `places` binds the course's place ids to the game's (`acts`: src/game/puzzles/circuit/places.ts). docs/specs/COURSE-PACKS.md §4.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "mechanic", "chapter", "quest", "circuit", "places", "laps", "text", "cites"],
+  "required": ["id", "mechanic"],
+  "anyOf": [
+    { "required": ["chapter", "quest", "circuit", "places", "laps", "text", "cites"] },
+    { "required": ["disabled"], "properties": { "disabled": { "const": true } } }
+  ],
   "properties": {
     "$schema": {
       "type": "string"

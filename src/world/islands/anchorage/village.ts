@@ -161,7 +161,15 @@ const tmpObject = new Object3D();
 export const VILLAGE_BUILDING_COUNT = 10;
 /** The boathouse beside the pier; `hx`/`hz` are its deck's half-size (2.7 × 4.8 m). */
 const BOATHOUSE = { x: COVE.pier.x + 2.9, z: -96.5, hx: 1.35, hz: 2.4 } as const;
-const QUAY_STEPS = { x: -128, zTop: COVE.quay.z - 2.1, width: 5.5, count: 6, tread: 0.72 } as const;
+/** The landing stairs down the quay's sea face (at `zFace`), each step `rise` lower and `tread` farther out. */
+const QUAY_STEPS = {
+  x: -128,
+  zFace: COVE.quay.z - 2.85,
+  width: 5.5,
+  count: 7,
+  tread: 0.6,
+  rise: 0.3,
+} as const;
 const PIER_RAMP = {
   x: COVE.pier.x,
   z0: COVE.quay.z - 4.4,
@@ -397,17 +405,8 @@ export function walkable(x: number, z: number, y?: number): number | null {
   }
   const q = COVE.quay;
   if (x >= q.x0 - 1.2 && x <= q.x1 + 1.2 && z >= q.z - 1.6 && z <= q.z + 8.5) return q.height;
-  if (
-    Math.abs(x - QUAY_STEPS.x) <= QUAY_STEPS.width * 0.5 + 0.15 &&
-    z <= QUAY_STEPS.zTop + 0.55 &&
-    z >= QUAY_STEPS.zTop - QUAY_STEPS.tread * (QUAY_STEPS.count - 1) - 0.55
-  ) {
-    const step = Math.max(
-      0,
-      Math.min(QUAY_STEPS.count - 1, Math.round((QUAY_STEPS.zTop - z) / QUAY_STEPS.tread)),
-    );
-    return 0.45 + step * 0.33 + 0.3;
-  }
+  const steps = quayStepsHeight(x, z);
+  if (steps !== null) return steps;
   const p = COVE.pier;
   const minZ = Math.min(p.z0, p.z1);
   const maxZ = Math.max(p.z0, p.z1);
@@ -417,6 +416,18 @@ export function walkable(x: number, z: number, y?: number): number | null {
   const street = streetWalkable(x, z);
   if (street !== null) return street;
   return lighthousePathWalkable(x, z);
+}
+
+/** The quay's top out to its sea face over the landing stairs, then each step's top down to the sea. */
+function quayStepsHeight(x: number, z: number): number | null {
+  const s = QUAY_STEPS;
+  // Inland of the quay's own box, the quay, streets and paths answer.
+  if (Math.abs(x - s.x) > s.width * 0.5 + 0.15 || z > COVE.quay.z - 1.6) return null;
+  const out = s.zFace - z;
+  if (out > s.tread * s.count + 0.1) return null;
+  if (out <= 0) return COVE.quay.height;
+  const step = Math.min(s.count - 1, Math.floor(out / s.tread));
+  return COVE.quay.height - (step + 1) * s.rise;
 }
 
 /** The point lighthouse's ridge path: its slabs, from the door step to the quay's west end. */
@@ -1011,7 +1022,7 @@ function addQuay(
   for (const x of [-142, -116, -88]) {
     addTorus(buckets.metal, x, 1.16, q.z - 2.88, 0.33, 0.04, 12, 0x33302b, 0, 0, 0);
   }
-  addSteps(buckets, -128, q.z - 2.1, q.height);
+  addQuaySteps(buckets, colliders, shipObstacles);
   addLadder(buckets, -91.5, q.z - 2.9, 0.1, q.height + 0.45);
   addLadder(buckets, -144.5, q.z - 2.9, 0.1, q.height + 0.45);
   shipObstacles.push({ x: q.x0, z: q.z - 1.5, r: 3.2 }, { x: q.x1, z: q.z - 1.5, r: 3.2 });
@@ -1165,12 +1176,27 @@ function addQuayBollard(
   addTorus(buckets.metal, x, y + 0.72, z, 0.39, 0.045, 16, 0xa89d90, Math.PI / 2, 0, 0);
 }
 
-function addSteps(buckets: Record<MaterialKey, BufferGeometry[]>, x: number, z: number, top: number): void {
-  for (let i = 0; i < 6; i += 1) {
-    const y = 0.45 + i * 0.33;
-    addBox(buckets.stone, x, y, z - i * 0.72, 5.5, 0.3, 0.78, 0, 0x9b927f);
+/** The landing stairs: solid steps out from the quay's sea face, down to just above the sea. */
+function addQuaySteps(
+  buckets: Record<MaterialKey, BufferGeometry[]>,
+  colliders: { circles: CircleObstacle[] },
+  shipObstacles: CircleObstacle[],
+): void {
+  const s = QUAY_STEPS;
+  const foot = -1.2;
+  for (let i = 0; i < s.count; i += 1) {
+    const top = COVE.quay.height - (i + 1) * s.rise;
+    const z = s.zFace - (i + 0.5) * s.tread;
+    addBox(buckets.stone, s.x, foot, z, s.width, top - foot, s.tread, 0, 0x9b927f);
+    cameraBlockers.push({ x: s.x, z, hx: s.width * 0.5, hz: s.tread * 0.5, rot: 0, y0: foot, y1: top });
   }
-  addBox(buckets.metal, x - 3.05, 1.25, z - 1.95, 0.12, top - 0.15, 0.12, 0, 0x2c2a26);
+  // An iron mooring post on the bottom step, for a boat to tie up to.
+  const postX = s.x - s.width * 0.5 + 0.3;
+  const postZ = s.zFace - (s.count - 0.5) * s.tread;
+  const bottom = COVE.quay.height - s.count * s.rise;
+  addBox(buckets.metal, postX, bottom, postZ, 0.12, 1.0, 0.12, 0, 0x2c2a26);
+  colliders.circles.push({ x: postX, z: postZ, r: 0.15 });
+  addShipObstacle(shipObstacles, { x: s.x, z: s.zFace - 2.4, r: 3.4 });
 }
 
 function addLadder(

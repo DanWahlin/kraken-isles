@@ -135,6 +135,7 @@ export class FollowCamera {
   private panWantY = 0;
   private panX = 0;
   private panY = 0;
+  private pivotPan = false;
 
   /**
    * Holds a framed shot (the christening's look at the bow) until cleared with null, easing in and
@@ -170,7 +171,8 @@ export class FollowCamera {
    * change. Room for a course picture (the spyglass): docked on the left, or across the top of a
    * tall screen. Eases in and out; follow views ignore it.
    */
-  setScreenPan(nx: number, ny = 0): void {
+  setScreenPan(nx: number, ny = 0, pivot = false): void {
+    if (nx || ny) this.pivotPan = pivot;
     this.panWantX = nx;
     this.panWantY = ny;
   }
@@ -409,18 +411,21 @@ export class FollowCamera {
       const halfHeight = dist * Math.tan((cam.fov * Math.PI) / 360);
       let side = -this.panX * halfHeight * cam.aspect * held;
       let lift = this.panY * halfHeight * held;
-      // Less if a wall's in the way.
-      for (
-        let i = 0;
-        i < 3 && world && world.sightBlockedAt(x + rx * side, y + lift, z + rz * side, 0.25);
-        i++
-      ) {
-        side *= 0.5;
-        lift *= 0.5;
+      // For distant instruments, pivot from the known clear eye. A translation can put the
+      // camera underground or behind a building, especially above a bottom sheet.
+      if (!this.pivotPan) {
+        for (
+          let i = 0;
+          i < 3 && world && world.sightBlockedAt(x + rx * side, y + lift, z + rz * side, 0.25);
+          i++
+        ) {
+          side *= 0.5;
+          lift *= 0.5;
+        }
+        x += rx * side;
+        z += rz * side;
+        y += lift;
       }
-      x += rx * side;
-      z += rz * side;
-      y += lift;
       lx += rx * side;
       lz += rz * side;
       ly += lift;

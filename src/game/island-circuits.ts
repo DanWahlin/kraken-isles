@@ -8,6 +8,7 @@ import type { IslandContentHost } from './island-code';
 import { createCircuit, type CircuitHost, type CircuitStage, type StationAt } from './puzzles/circuit/puzzle';
 import type { Lamp } from './puzzles/circuit/logic';
 import type { Puzzle } from './puzzles/types';
+import { circuitStation } from './puzzles/station';
 import { storyHolds, type StoryCondition, type StoryIsland } from './story';
 
 /**
@@ -78,6 +79,7 @@ export interface CircuitSet<
   station(m: StationMoment<W, K>, tools: CircuitTools): void;
   /** A `dial` station's control reads position `index`: the world turns what it turns. */
   dial?(world: W, kind: K, at: StationAt, index: number, tools: CircuitTools): void;
+  resetDial?(world: W, kind: K): void;
   /** What the save shows: each story condition with the piece the world shows once it holds. */
   shows: readonly (readonly [StoryCondition<I>, S])[];
   /** The condition that the island is sealed, and the Seal's dress. */
@@ -226,6 +228,9 @@ export function createIslandCircuits<
       dial(at, index) {
         if (world) set.dial?.(world, kind, at, index, tools);
       },
+      resetDial() {
+        if (world) set.resetDial?.(world, kind);
+      },
       settle,
     };
   }
@@ -236,7 +241,10 @@ export function createIslandCircuits<
       spotCache.clear();
       const out: Puzzle[] = [];
       for (const [name, kind] of set.puzzles) {
-        if (!puzzleOn(name)) continue;
+        if (!puzzleOn(name)) {
+          out.push(...circuitStation(host, set.island, name, stage(kind)));
+          continue;
+        }
         const ch: CircuitHost = {
           ...host.puzzleHost,
           ask: o.ask,

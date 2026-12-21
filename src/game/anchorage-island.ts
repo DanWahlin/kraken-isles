@@ -1,4 +1,4 @@
-import { islandOpen } from '../islands/open';
+import { nextPortOpen } from '../islands/open';
 import {
   COVE_CHESTS,
   COVE_ISLAND,
@@ -23,10 +23,10 @@ export const ANCHORAGE_CODE: IslandCode = {
   ways: ANCHORAGE_WAYS,
   quests: {
     log: questLog,
-    // The task list points on to Port Meridian once it's open.
+    // The task list points on to the next port once it's open.
     tracker: (q) => {
       const t = questTracker(q);
-      return COVE_ISLAND.nextSail && islandOpen('meridian') ? { ...t, next: COVE_ISLAND.nextSail } : t;
+      return COVE_ISLAND.nextSail && nextPortOpen('anchorage') ? { ...t, next: COVE_ISLAND.nextSail } : t;
     },
     target: questTarget,
     current: currentQuest,

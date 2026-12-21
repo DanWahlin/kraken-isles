@@ -18,6 +18,7 @@ import { keelhavenScript } from './keelhaven-quests';
 import { createCircuit, type CircuitHost, type CircuitStage } from './puzzles/circuit/puzzle';
 import type { Lamp } from './puzzles/circuit/logic';
 import type { Puzzle } from './puzzles/types';
+import { circuitStation } from './puzzles/station';
 import { storyHolds } from './story';
 
 /**
@@ -226,6 +227,9 @@ export function createKeelhavenCircuits(
     let lock1 = LEVEL.lock1!;
     if (storyHolds('keelhaven', 'sealed', quests)) {
       pose = POSE.moored;
+    } else if (!flightDebug && world.circuit.look('flight:gate1') === 'ready') {
+      pose = POSE.lockHigh;
+      lock1 = LEVEL.basin!;
     } else if (down) {
       pose = POSE.wait;
     } else if (part1 && st) {
@@ -265,7 +269,10 @@ export function createKeelhavenCircuits(
         ['drydock-ring', 'ring'],
         ['lock-flight', 'flight'],
       ] as const) {
-        if (!puzzleOn(name)) continue;
+        if (!puzzleOn(name)) {
+          out.push(...circuitStation(host, 'keelhaven', name, stage(kind)));
+          continue;
+        }
         const ch: CircuitHost = {
           ...host.puzzleHost,
           ask: o.ask,

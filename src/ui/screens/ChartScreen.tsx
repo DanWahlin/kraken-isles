@@ -57,6 +57,7 @@ const FALLBACK_CHART: ChartData = {
 export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBridge }) {
   const chart = state.chart ?? FALLBACK_CHART;
   const islands = chart.islands.length ? chart.islands : ARCHIPELAGO;
+  const hasDetail = islands.some((i) => i.id === chart.island.id && i.status !== 'locked');
   const [mode, setMode] = useState<ChartMode>('archipelago');
   const uncharted = useUnchartedChapters();
   const [selectedPoint, setSelectedPoint] = useState<ChartPoint | null>(null);
@@ -87,14 +88,16 @@ export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBri
           >
             Archipelago
           </button>
-          <button
-            role="tab"
-            aria-selected={mode === 'island'}
-            className={mode === 'island' ? 'active' : ''}
-            onClick={() => setMode('island')}
-          >
-            {chart.island.name} detail
-          </button>
+          {hasDetail && (
+            <button
+              role="tab"
+              aria-selected={mode === 'island'}
+              className={mode === 'island' ? 'active' : ''}
+              onClick={() => setMode('island')}
+            >
+              {chart.island.name} detail
+            </button>
+          )}
         </div>
         <div className="ci-chart-map">
           {/* The paper on a layer of its own, under the map: drawn once, so an island's hover

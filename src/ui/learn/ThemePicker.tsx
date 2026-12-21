@@ -21,6 +21,7 @@ export function ThemePicker({ store, selected }: { store: LearnStore; selected: 
     return q ? SAIL_PALETTES.filter((p) => p.name.toLowerCase().includes(q)) : SAIL_PALETTES;
   }, [query]);
   const current = SAIL_PALETTES.find((p) => p.id === selected) ?? SAIL_PALETTES[0]!;
+  const themed = SAIL_PALETTES.some((p) => p.card);
 
   useEffect(() => {
     grid.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
@@ -76,12 +77,19 @@ export function ThemePicker({ store, selected }: { store: LearnStore; selected: 
             </span>{' '}
             <strong>colours</strong> for your sails.
           </h2>
-          <p className="ci-palette-note">
-            In the app, select the gear at the bottom of the sidebar, then <strong>Themes</strong>. The course
-            shows the <strong>GitHub</strong> theme there.
-          </p>
+          {themed && (
+            <p className="ci-palette-note">
+              In the app, select the gear at the bottom of the sidebar, then <strong>Themes</strong>. The
+              course shows the <strong>GitHub</strong> theme there.
+            </p>
+          )}
           <p className="ci-palette-aside">
-            Here, <strong>GitHub</strong> matches that theme, and the other colours are just for your ship.
+            {themed && (
+              <>
+                Here, <strong>GitHub</strong> matches that theme, and the other colours are just for your
+                ship.{' '}
+              </>
+            )}
             You can repaint any time, here or from the game’s <strong>Settings</strong>.
           </p>
           <div className="ci-palette-actions">

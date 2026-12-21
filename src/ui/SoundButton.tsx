@@ -1,4 +1,9 @@
-/** Mute / unmute, as a round speaker button (title screen and the in-game purse). */
+import { createContext } from 'react';
+
+/** The menus' mute state: a panel with a Back button shows its speaker button beside Back. */
+export const PanelSound = createContext<{ muted: boolean; onToggle: () => void } | null>(null);
+
+/** Mute / unmute, as a round speaker button (beside a menu's Back, a screen corner on menus without one, and the in-game purse). */
 export function SoundButton({
   muted,
   onToggle,

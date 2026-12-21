@@ -40,7 +40,7 @@ function courseSigns(): CourseSigns {
   const c = hasActiveCourse()
     ? puzzleMaybe<PuzzleFile & { crews: Record<string, { acts: Crew; sign: string }> }>('channel-routing')
     : null;
-  const crews = c ? byActs(c.crews) : null;
+  const crews = c?.crews ? byActs(c.crews) : null;
   const text = (key: string) => c?.text?.[key] ?? '';
   return {
     crew: (k) => crews?.[k]?.sign ?? '',

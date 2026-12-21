@@ -29,4 +29,16 @@ describe('inline markup', () => {
   it('gives a plain copy for screen readers', () => {
     expect(inlinePlain('Pick **Agent** for *Rory*, then `read`.')).toBe('Pick Agent for Rory, then read.');
   });
+
+  it('keeps notation and its spoken equivalent separate and escapes both in the handbook', () => {
+    const text = 'Try [[math:h = d * tan(θ)|height equals distance times the tangent of theta]].';
+    expect(inlinePlain(text)).toBe('Try height equals distance times the tangent of theta.');
+    expect(inlineHtml(text)).toContain(
+      'role="math" aria-label="height equals distance times the tangent of theta">h = d * tan(θ)</span>',
+    );
+    expect(inlineHtml('[[math:<img>|a "quote" & more]]')).toContain(
+      'aria-label="a &quot;quote&quot; &amp; more">&lt;img&gt;',
+    );
+    expect(inlineHtml('[[math:x| ]]')).toBe('[[math:x| ]]');
+  });
 });

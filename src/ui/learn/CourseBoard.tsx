@@ -10,7 +10,6 @@ import { COURSE } from '../../course/catalog';
 import { IslandSeal } from '../components/IslandSeal';
 import './course-board.css';
 
-const NEW_TAB = 'opens the course on GitHub in a new tab';
 const BLOCKED = 'Your browser kept the new tab closed. Press Enter or tap the topic instead.';
 
 /** Opens a course link from a gamepad press (not a click, so the browser may block it). */
@@ -23,7 +22,7 @@ function openInNewTab(url: string): boolean {
 
 /**
  * An island's course notice board, read up close (docs/specs/COURSE-BOARDS.md): the chapter's topics
- * as links into the course on GitHub, each opening in a new tab, with ✓ on the ones the player has met
+ * as links into the course, each opening in a new tab, with ✓ on the ones the player has met
  * in the game, and pins to the chapter's README and the course's home. Real links, so a click, a tap
  * or Enter opens them as the browser always does; the arrows (or the d-pad) move between them, A
  * opens one, and Esc (or B) goes back to the island.
@@ -99,6 +98,8 @@ export function CourseBoardPanel({
   }, [store]);
 
   if (!board) return null;
+  const destination = COURSE.source.kind === 'github' ? 'the course on GitHub' : 'the bundled lesson';
+  const newTab = `opens ${destination} in a new tab`;
   const port = COURSE.islands.find((entry) => entry.chapter === chapter);
   const done = new Set(covered);
   const ticked = board.topics.filter((t) => done.has(t.anchor)).length;
@@ -124,8 +125,8 @@ export function CourseBoardPanel({
           </p>
           <h2 id="ci-cb-title">{board.title}</h2>
           <p id="ci-cb-intro" className="ci-cb-intro">
-            Pick a topic to read it in the course. Each one opens the course on GitHub in a new tab, so your
-            voyage stays right here.{' '}
+            Pick a topic to read it in the course. Each one opens {destination} in a new tab, so your voyage
+            stays right here.{' '}
             <span className="ci-cb-legend">
               <span className="ci-cb-tick" aria-hidden>
                 ✓
@@ -147,7 +148,7 @@ export function CourseBoardPanel({
                       href={t.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${t.title}${met ? ', met in the game' : ''} (${NEW_TAB})`}
+                      aria-label={`${t.title}${met ? ', met in the game' : ''} (${newTab})`}
                     >
                       <span className="ci-cb-tick" aria-hidden>
                         {met ? '✓' : ''}
@@ -168,7 +169,7 @@ export function CourseBoardPanel({
                     href={p.link === 'chapter' ? board.chapterUrl : board.homeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${p.label}: ${boardText(p.aria, board)} (${NEW_TAB})`}
+                    aria-label={`${p.label}: ${boardText(p.aria, board)} (${newTab})`}
                   >
                     <span className="ci-cb-text">
                       <small>{p.label}</small>

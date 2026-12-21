@@ -10,7 +10,7 @@ import {
   courseBoardIslands,
   type ContentIssue,
 } from '../../tools/content/check';
-import { validate } from '../../tools/content/json-schema';
+import { validate } from '../util/json-schema';
 import { coursePack } from '../course/active';
 import { assemblePack, withoutMeta } from '../course/pack';
 import { trimLock, withoutIslandsAhead } from '../course/split';
@@ -59,7 +59,7 @@ describe('course pack files (docs/content-data.md, COURSE-PACKS.md §3)', () => 
     const sw = readFileSync(join(ROOT, 'public/sw.js'), 'utf8');
     const listed = /\/\* course-repos \*\/ \[([^\]]*)\]/.exec(sw)![1]!;
     expect([...listed.matchAll(/'([^']+)'/g)].map((m) => m[1])).toEqual(
-      COURSES.map((c) => c.source.repo).sort(),
+      COURSES.flatMap((c) => (c.source.kind === 'github' ? [c.source.repo] : [])).sort(),
     );
   });
 
@@ -285,6 +285,19 @@ describe('the content checks report broken edits by entry', () => {
     ]);
     delete q.story;
     expect(paths(issuesWith('quests/anchorage.json', q))).toEqual(['story']);
+  });
+
+  it('requires the crate yard closing script only when the puzzle runs', () => {
+    const file = 'quests/meridian.json';
+    const q = json<{ scripts: Record<string, unknown>; beats: { script?: string }[] }>(`${PACK}/${file}`);
+    q.beats = q.beats.filter((beat) => beat.script !== 'anders.solved');
+    delete q.scripts['anders.solved'];
+    expect(issuesWith(file, q).some((i) => i.message.includes('enabled crate-yard'))).toBe(true);
+    const issues = checkContent(ROOT, {
+      [`${PACK}/${file}`]: q,
+      [`${PACK}/puzzles/crate-yard.json`]: { id: 'yard', mechanic: 'classify', disabled: true },
+    });
+    expect(issues).toEqual([]);
   });
 
   it('a puzzle without its quest, or whose quest lacks a step its mechanic sets', () => {

@@ -129,7 +129,7 @@ export function createInkwellCircuits(
             host.audio?.sfx.oneShot('chime_solve', where, 0.7);
           }
         }
-        if (event === 'done') world.show('borrowed', true, !reduced());
+        if (event === 'done') world.show('borrowed', true, !at.restoring && !reduced());
       } else if (kind === 'slate') {
         // Your mark, then the mate's note beside it.
         if (at.place === 'slate' && event === 'pass') world.ticks(1, false);
@@ -138,7 +138,7 @@ export function createInkwellCircuits(
           host.audio?.sfx.oneShot('lever', where, 0.6);
         }
         if (at.place === 'chest' && event === 'pass') host.audio?.sfx.oneShot('hatch_clank', where, 0.6);
-        if (event === 'done') world.show('shared', true, !reduced());
+        if (event === 'done') world.show('shared', true, !at.restoring && !reduced());
       } else {
         if (event === 'pass') {
           paintChart(world, at.place, reduced());
@@ -150,7 +150,7 @@ export function createInkwellCircuits(
         }
         // A mark with no slate behind it: the ink washes off the chart.
         if (at.place === 'rail' && event === 'fail') world.wash();
-        if (event === 'done') world.show('inked', true, !reduced());
+        if (event === 'done') world.show('inked', true, !at.restoring && !reduced());
       }
     },
     dial(world, kind, at, index, { reduced }) {

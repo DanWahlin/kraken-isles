@@ -27,13 +27,17 @@ export const quiet = (s: LearnState) =>
 
 const fail = (g: Game, island: string, msg: string) => g.report.fail(island, msg);
 
+/** A talk has begun: a conversation, a quiz or a form, or the NPC's bark in the subtitle. */
+const began_ = (name: string) =>
+  `window.__dev.state().dialogue || !!window.__dev.learn.getState().quiz || !!window.__dev.learn.getState().forkForm || document.querySelector('.hud-subtitle.show .hud-speaker')?.textContent === ${JSON.stringify(name)}`;
+
 /**
  * Walks up to an NPC and presses E: from their front first, then round them, at talking reach. Fails
  * (and starts the talk through the hook, so the run goes on) when no side gives its prompt.
  */
 export async function talk(g: Game, island: string, id: string): Promise<boolean> {
   const busy =
-    'window.__dev.state().dialogue || window.__dev.state().welcome || window.__dev.state().scripting';
+    'window.__dev.state().dialogue || window.__dev.state().welcome || window.__dev.state().scripting || window.__dev.state().talking';
   if (!(await g.waitFor(`!(${busy})`, 30_000))) fail(g, island, `still talking before ${id}`);
   const n = (await g.cast()).find((c) => c.id === id);
   if (!n) {
@@ -54,10 +58,7 @@ export async function talk(g: Game, island: string, id: string): Promise<boolean
     g.act('talk', { id, ok });
     if (ok) await g.tap('KeyE');
     else fail(g, island, `walked to ${id} but got no talk prompt`);
-    const began = await g.waitFor(
-      'window.__dev.state().dialogue || !!window.__dev.learn.getState().quiz || !!window.__dev.learn.getState().forkForm',
-      4000,
-    );
+    const began = await g.waitFor(began_(n.name), 4000);
     if (ok && !began) fail(g, island, `E at ${id} didn't start a conversation`);
     return ok && began;
   }
@@ -73,6 +74,10 @@ export async function talk(g: Game, island: string, id: string): Promise<boolean
         prompt.includes('Talk to') &&
         (prompt.includes(first) || prompt.includes(short))
       ) {
+        // A spot off a raised floor (beyond the lighthouse gallery's rail) has the prompt only while
+        // you fall past it: stay there only if you're still standing at their height.
+        await g.wait(400);
+        if (Math.abs((await g.state()).y - n.y) >= 1) continue;
         ok = true;
         break;
       }
@@ -87,12 +92,14 @@ export async function talk(g: Game, island: string, id: string): Promise<boolean
     fail(g, island, `can't get a talk prompt at ${id} from any side`);
     await g.D(`d.talk(${JSON.stringify(id)})`);
   }
-  const started = await g.waitFor(
-    'window.__dev.state().dialogue || !!window.__dev.learn.getState().quiz || !!window.__dev.learn.getState().forkForm',
-    4000,
-  );
+  const started = await g.waitFor(began_(n.name), 4000);
   if (!started) {
-    fail(g, island, `E at ${id} didn't start a conversation`);
+    const s = await g.state();
+    fail(
+      g,
+      island,
+      `E at ${id} didn't start a conversation (you at y ${s.y.toFixed(1)}, ${id} at ${n.y.toFixed(1)}; focus ${s.focus ?? 'none'})`,
+    );
     await g.D(`d.talk(${JSON.stringify(id)})`);
   }
   return ok && started;
@@ -232,6 +239,9 @@ export async function arrive(
   if (prior.length) {
     if (g.real) g.report.trace('fixture', { done: prior.length, to: isle.id });
     else g.shortcut('quests before the island');
+    // Their seals too: a route voyage opens an island with the seal of the one before.
+    const seals = before.flatMap((i) => (i.seal ? [i.seal] : []));
+    await g.js(`(${JSON.stringify(seals)}).forEach((s) => window.__dev.learn?.progress.add('seals', s))`);
     await g.D(`(${JSON.stringify(prior)}).forEach((id) => d.quest(id, 'done'))`);
   }
   await g.wait(800);
@@ -440,6 +450,12 @@ export async function ashore(g: Game, island: string, d?: Driver): Promise<boole
 export async function board(g: Game, island: string): Promise<boolean> {
   if ((await g.js<string>('window.__dev.session().mode')) === 'sail') return true;
   type Plank = { down: boolean; foot: { x: number; z: number }; top: { x: number; z: number } };
+  // A Seal's cues (the celebration, the lighting) play out before the script sets the quest that
+  // lowers the gangway.
+  await g.waitFor(
+    '!window.__dev.state().dialogue && !window.__dev.state().scripting && window.__dev.session().debug.gangway().down',
+    20_000,
+  );
   const p = await g.D<Plank>('d.gangway()');
   if (!p.down) {
     fail(g, island, 'the gangway is still up');

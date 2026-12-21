@@ -48,7 +48,7 @@ export interface IslandCode<W = unknown> {
    * Every NPC that can appear on the island (its cast and every extra, on stand-in `anchors`): the
    * ids a course pack can give barks and beats to (tools/content/check.ts).
    */
-  cast(anchors: Readonly<Record<string, { x: number; z: number }>>): readonly { id: string }[];
+  cast(anchors: Readonly<Record<string, { x: number; z: number }>>): readonly { id: string; name: string }[];
 }
 
 /** An island's quest line as the session reads it (its `quests/<island>.json`, through the course pack). */
@@ -172,7 +172,7 @@ export interface IslandContentHost<W = unknown> extends IslandSessionHost {
   /** Puts the walker somewhere without moving the camera. */
   placePlayer(x: number, z: number, heading: number): void;
   /** A treasure chest beside an NPC (metres to their right, `back` behind). */
-  placeChestBy(c: { id: string; side: number; back: number }, n: Npc, detail: FarCull): Object3D;
+  placeChestBy(c: { id: string; side: number; back: number }, n: Npc, detail: FarCull): Object3D | null;
   /** A ride (a lift) takes the walker: no walking, no prompt. `endRide` gives the walk back. */
   beginRide(): void;
   endRide(): void;

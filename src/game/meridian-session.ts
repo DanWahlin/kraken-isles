@@ -1,4 +1,4 @@
-import type { Group } from 'three/webgpu';
+import type { Group, Object3D } from 'three/webgpu';
 import { buildSlice } from '../engine/build-slice';
 import type { Character } from '../world/characters';
 import type { CircleObstacle } from '../world/contracts';
@@ -24,6 +24,7 @@ import { ALCOVES, LETTERS, lettersContent } from './puzzles/hall-letters';
 import { createLostLetters, LETTERS_ID, type LettersHost } from './puzzles/lost-letters';
 import { createThreeHelms, type HelmsHost } from './puzzles/three-helms';
 import type { Puzzle } from './puzzles/types';
+import { stationPuzzles } from './puzzles/station';
 import { storyHolds } from './story';
 
 /** Within this distance (m) of the berth (from the camera) the cast lives: their idle life runs only then. */
@@ -373,15 +374,31 @@ export function createMeridianContent(host: IslandContentHost<MeridianWorld>): I
       sc.interactions.push(`npc:${n.spec.id}`);
     }
     await buildSlice();
-    const chestRoots: Group[] = [];
+    const chestRoots: Object3D[] = [];
     for (const c of MERIDIAN_CHESTS) {
       const n = crowd.list.find((v) => v.spec.id === c.npc);
       if (!n) continue;
-      const g = host.placeChestBy(c, n, stream.detail) as Group;
+      const g = host.placeChestBy(c, n, stream.detail);
+      if (!g) continue;
       g.visible = false;
       chestRoots.push(g);
       sc.chests.push(c.id);
     }
+    for (const p of stationPuzzles(host.puzzleHost, host, 'meridian', 'mole-light', () => ({
+      spot: tn.anchors.admiral!,
+      shot: () => lighthouseShot(tn.anchors.admiral!, tn.anchors.lighthouse!),
+      // The lamp catches, then gutters out.
+      fail(reduced) {
+        if (reduced) return;
+        tn.setLighthouseLit(true);
+        return () => tn.setLighthouseLit(lighthouseLit);
+      },
+      solve() {
+        tn.setLighthouseLit(true);
+        lighthouseLit = true;
+      },
+    })))
+      addPuzzle(p);
     if (storyHolds('meridian', 'sealed', quests())) {
       tn.setLighthouseLit(true);
       lighthouseLit = true;
@@ -415,7 +432,7 @@ export function createMeridianContent(host: IslandContentHost<MeridianWorld>): I
     if (host.disposed() || town() !== tn) return null;
     const sitesBefore = sites.length;
     const yardAt = tn.anchors.crateYard;
-    if (yardAt) {
+    if (yardAt && puzzleOn('crate-yard')) {
       const site = createCrateYardSite({ tier: host.tier, kit, origin: yardAt, layout: MERIDIAN_YARD });
       site.group.visible = false;
       host.scene.add(site.group);
@@ -427,13 +444,13 @@ export function createMeridianContent(host: IslandContentHost<MeridianWorld>): I
       }
       sc.colliders.push(...site.colliders.circles, ...site.colliders.boxes, ...site.crateCircles);
       sites.push(site);
-      if (puzzleOn('crate-yard')) addPuzzle(createCrateYard(host.puzzleHost, site));
+      addPuzzle(createCrateYard(host.puzzleHost, site));
     }
     await buildSlice();
     if (host.disposed() || town() !== tn) return null;
     // P1.3 The Lost Letters: record cabinets between the Hall of Records' columns, and Pell's desk.
     const recordsAt = tn.anchors.recordsAlcoves;
-    if (recordsAt) {
+    if (recordsAt && puzzleOn('lost-letters')) {
       const site = createRecordsAlcoves({
         kit,
         origin: recordsAt,
@@ -446,16 +463,18 @@ export function createMeridianContent(host: IslandContentHost<MeridianWorld>): I
       for (const b of site.colliders.boxes) world.addBox(b);
       sc.colliders.push(...site.colliders.boxes);
       sites.push(site);
-      if (puzzleOn('lost-letters')) addPuzzle(createLostLetters(lettersHost, site));
+      addPuzzle(createLostLetters(lettersHost, site));
     }
     await buildSlice();
     if (host.disposed() || town() !== tn) return null;
-    const buoys = createHelmBuoys({ kit, waves: host.cove.ocean.field });
-    buoys.group.visible = false;
-    host.scene.add(buoys.group);
-    sites.push(buoys);
-    if (puzzleOn('three-helms')) addPuzzle(createThreeHelms(helmsHost, buoys, host.cove.quietSea));
-    const roots: Group[] = [
+    if (puzzleOn('three-helms')) {
+      const buoys = createHelmBuoys({ kit, waves: host.cove.ocean.field });
+      buoys.group.visible = false;
+      host.scene.add(buoys.group);
+      sites.push(buoys);
+      addPuzzle(createThreeHelms(helmsHost, buoys, host.cove.quietSea));
+    }
+    const roots: Object3D[] = [
       ...crowd.list.map((n) => n.character.group),
       ...chestRoots,
       ...sites.slice(sitesBefore).map((s) => s.group),
@@ -524,7 +543,11 @@ export function createMeridianContent(host: IslandContentHost<MeridianWorld>): I
       if (liftRide) updateLift(dt, look, t);
     },
     onBoard() {
-      if (quests()[puzzleQuest('three-helms')] === puzzleSteps('three-helms').helms) setRheaAboard(true);
+      if (
+        puzzleOn('three-helms') &&
+        quests()[puzzleQuest('three-helms')] === puzzleSteps('three-helms').helms
+      )
+        setRheaAboard(true);
     },
     onLand: () => setRheaAboard(false),
     moored(on) {

@@ -63,10 +63,6 @@ export async function padMenus(g: Game): Promise<boolean> {
   }
   await g.padPress(PAD.A);
   await g.wait(600);
-  if ((await screen(g)) === 'course') {
-    await g.padPress(PAD.A);
-    await g.wait(600);
-  }
   if (!(await expectScreen(g, 'captain', 'A on New Voyage'))) return false;
   if (!(await focusOn(g, /Set sail/, 20))) {
     fail('the captain screen: the d-pad never reached Set sail');

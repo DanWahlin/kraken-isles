@@ -22,6 +22,27 @@ const L = (key: string) => lineOf(puzzleContent('sluice'), key);
 /** Its save key and id: the gate lever's flag (`gate`) is read when old saves are brought in line. */
 export const SLUICE_ID = 'P0.1';
 
+function paintWater(site: MillSite, layout: SluiceLayout, rots: readonly number[], gate: boolean) {
+  const f = flow(layout, rots, gate, 2.4);
+  const cells: MillCellWater[] = f.cells.map((c, i) => ({
+    wet: c.wet,
+    entry: c.entry,
+    mask: openings(layout.tiles[i]!.kind, rots[i]!),
+    through: c.through,
+    pooled: c.pooled,
+    distance: c.distance,
+  }));
+  site.setWater(cells, gate, f.wheel, f.check);
+  return f.solved;
+}
+
+export function openMillGate(site: MillSite, snap: boolean) {
+  const rotations = ANCHORAGE_SLUICE.tiles.map((t) => t.solution);
+  rotations.forEach((r, i) => site.setRotation(i, r, snap));
+  site.setLever(true, snap);
+  paintWater(site, ANCHORAGE_SLUICE, rotations, true);
+}
+
 /**
  * P0.1 Sluice & Waterwheel (POC §4.5), in two parts:
  * - **The gate lever** (required): pull the lever under the gate's sign (the course's words,
@@ -69,19 +90,7 @@ export function createSluice(
   const save = () =>
     host.learn?.progress.setPuzzle(SLUICE_ID, { solved, state: rots.slice(), flags: gate ? ['gate'] : [] });
 
-  const refresh = () => {
-    const f = flow(layout, rots, gate, 2.4);
-    const cells: MillCellWater[] = f.cells.map((c, i) => ({
-      wet: c.wet,
-      entry: c.entry,
-      mask: openings(layout.tiles[i]!.kind, rots[i]!),
-      through: c.through,
-      pooled: c.pooled,
-      distance: c.distance,
-    }));
-    site.setWater(cells, gate, f.wheel, f.check);
-    return f.solved;
-  };
+  const refresh = () => paintWater(site, layout, rots, gate);
 
   /**
    * Keeps the gate and the crane job in step: a finished crane means the gate is up (older saves

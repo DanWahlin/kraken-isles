@@ -41,7 +41,8 @@ export let END_LINE: Readonly<Record<Exclude<FlowEnd, 'wheel'>, string>> = {} as
 export let TWIST_CHOICES: readonly TwistAnswer[] = [];
 
 onCourse(() => {
-  const c = puzzleMaybe<ChannelRoutingFile>('channel-routing');
+  const file = puzzleMaybe<ChannelRoutingFile>('channel-routing');
+  const c = file?.disabled ? null : file;
   const end = (k: string) => (c ? lineOf(c, `end.${k}`) : '');
   END_LINE = {
     mixed: end('mixed'),

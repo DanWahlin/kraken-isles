@@ -2,7 +2,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { watchModals } from './modal-watch';
 import { TitleMenu } from './TitleMenu';
 import { DEFAULT_SETTINGS, type GameBridge, type GraphicsInfo, type UiState } from './bridge';
-import { DEFAULT_COURSE_ID, PLAYABLE_COURSES } from '../course/catalog';
+import { DEFAULT_COURSE_ID } from '../course/catalog';
 import './ui.css';
 
 const PREVIEW_GRAPHICS: GraphicsInfo = {
@@ -44,11 +44,9 @@ function fallbackBridge(): GameBridge {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    chooseCourse: () =>
-      PLAYABLE_COURSES.length > 1
-        ? open('course')
-        : setState({ course: DEFAULT_COURSE_ID, screen: 'captain' }),
-    pickCourse: (course) => setState({ course, screen: 'captain' }),
+    chooseCourse: () => open('course'),
+    pickCourse: (course) => setState({ course, screen: 'title', returnTo: 'title', courseGate: false }),
+    continueCourse: (course) => setState({ course, screen: 'playing', returnTo: 'playing' }),
     chooseCaptain: () => open('captain'),
     newVoyage: (captain) =>
       setState({
@@ -63,6 +61,7 @@ function fallbackBridge(): GameBridge {
     openSettings: () => open('settings'),
     openControls: () => open('controls'),
     openCredits: () => open('credits'),
+    openAbout: () => open('about'),
     openLogbook: () => setState({ screen: 'playing', returnTo: 'playing' }),
     back: () => setState({ screen: state.returnTo }),
     travelTo: () => setState({ screen: state.returnTo }),

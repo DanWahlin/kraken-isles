@@ -1,5 +1,7 @@
 import type { Object3D } from 'three/webgpu';
+import { routeVoyage } from '../course/catalog';
 import { buildSlice } from '../engine/build-slice';
+import { CHESTS } from '../learn/content';
 import type { CircleObstacle } from '../world/contracts';
 import { createBottles, type BottleSite, type BottleSpot } from '../world/sites/bottles';
 import { loadVillageKit, type VillageAnchor } from '../world/village/kit';
@@ -146,6 +148,10 @@ export function createIslandSite(host: IslandSessionHost): IslandSite {
       roots.push(g);
     },
     async bottles({ spots, ground, alive, roots }) {
+      if (routeVoyage()) {
+        spots = spots.filter((spot) => CHESTS.has(spot.id));
+        if (!spots.length) return alive();
+      }
       const kit = await loadVillageKit();
       if (!alive()) return false;
       const made = createBottles({ kit, ground, spots });

@@ -56,10 +56,84 @@
           {
             "type": "object",
             "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "prompt",
+              "explain",
+              "source",
+              "answer",
+              "tolerance",
+              "decimals",
+              "unit"
+            ],
+            "properties": {
+              "type": {
+                "const": "numeric"
+              },
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "prompt": {
+                "$ref": "#/$defs/text"
+              },
+              "figure": {
+                "$ref": "#/$defs/figure"
+              },
+              "explain": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["correct", "wrong"],
+                "properties": {
+                  "correct": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "wrong": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              },
+              "source": {
+                "$ref": "#/$defs/sourceRef"
+              },
+              "hints": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "answer": {
+                "type": "number"
+              },
+              "tolerance": {
+                "description": "Inclusive absolute error in the displayed unit.",
+                "type": "number",
+                "minimum": 0
+              },
+              "decimals": {
+                "description": "Exact number of decimal places required.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              },
+              "unit": {
+                "type": "string",
+                "pattern": "^\\S(?:.*\\S)?$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
             "required": ["id", "type", "prompt", "explain", "source", "options", "answer"],
             "properties": {
               "type": {
                 "enum": ["mc", "scenario"]
+              },
+              "figure": {
+                "$ref": "#/$defs/figure"
               },
               "id": {
                 "$ref": "#/$defs/id"
@@ -119,6 +193,9 @@
               "type": {
                 "const": "multi"
               },
+              "figure": {
+                "$ref": "#/$defs/figure"
+              },
               "id": {
                 "$ref": "#/$defs/id"
               },
@@ -177,6 +254,9 @@
             "properties": {
               "type": {
                 "const": "hotspot"
+              },
+              "figure": {
+                "$ref": "#/$defs/figure"
               },
               "id": {
                 "$ref": "#/$defs/id"
@@ -254,6 +334,9 @@
               "type": {
                 "const": "ordering"
               },
+              "figure": {
+                "$ref": "#/$defs/figure"
+              },
               "id": {
                 "$ref": "#/$defs/id"
               },
@@ -301,6 +384,9 @@
             "properties": {
               "type": {
                 "const": "matching"
+              },
+              "figure": {
+                "$ref": "#/$defs/figure"
               },
               "id": {
                 "$ref": "#/$defs/id"
@@ -374,6 +460,9 @@
           "caption": {
             "description": "1-3 plain sentences. **bold** marks UI labels.",
             "$ref": "#/$defs/text"
+          },
+          "figure": {
+            "$ref": "#/$defs/figure"
           },
           "code": {
             "$ref": "#/$defs/text"
@@ -502,6 +591,38 @@
     }
   },
   "$defs": {
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alt", "distance", "angle"],
+      "properties": {
+        "alt": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "distance": {
+          "description": "Station A's horizontal distance to the beacon in metres.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "angle": {
+          "description": "Station A's angle of elevation in degrees.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 90
+        },
+        "station": {
+          "description": "Station B's horizontal distance to the same beacon in metres.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reference": {
+          "description": "Eye height above ground in metres.",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
     "text": {
       "type": "string",
       "minLength": 1

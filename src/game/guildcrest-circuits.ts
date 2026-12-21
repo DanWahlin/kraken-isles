@@ -49,14 +49,14 @@ export function createGuildcrestCircuits(
         if (at.place === 'bell' && event === 'pass') host.audio?.sfx.oneShot('gondola_bell', where, 0.8);
         if (at.place === 'desk' && event === 'open') host.audio?.sfx.oneShot('quill', where, 0.7);
         if (event === 'done') {
-          host.audio?.sfx.oneShot('book_close', where, 0.9);
+          if (!at.restoring) host.audio?.sfx.oneShot('book_close', where, 0.9);
           // The copied book's new page lies open on its case.
           world.show('page', true);
         }
         return;
       }
       // The lap's close hires Rory: his banner unrolls on the roll board.
-      if (event === 'done') world.show('rory', true, !reduced());
+      if (event === 'done') world.show('rory', true, !at.restoring && !reduced());
       // Rory's answer once he's read the code at the bench (the station's demo plays his question).
       if (at.place === 'bench' && event === 'pass') {
         const line = puzzleMaybe('toolbelt')?.lines?.benchAnswer;

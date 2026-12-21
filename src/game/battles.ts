@@ -1,3 +1,4 @@
+import { routeVoyage } from '../course/catalog';
 import type { IslandBerth } from './islands';
 import { storyHolds, type StoryIsland } from './story';
 
@@ -71,6 +72,7 @@ export function pendingBattle(
   islands: Islands,
   open: (id: string) => boolean = () => true,
 ): PassageBattle | null {
+  if (routeVoyage()) return null;
   for (const b of PASSAGE_BATTLES) {
     if (b.from !== from || done.has(b.id) || !storyHolds(b.from, 'sealed', quests)) continue;
     const to = battleDestination(b, islands);

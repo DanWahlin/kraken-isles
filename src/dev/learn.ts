@@ -7,11 +7,15 @@ import { mountLearn } from '../ui/learn/LearnLayer';
 import '../ui/ui.css';
 import { activateCourse } from '../course/load';
 import { islandQuests } from '../course/active';
+import { COURSE } from '../course/catalog';
 
 // The course pack the page's content comes from (a voyage loads it the same way).
-await activateCourse();
-
 const q = new URLSearchParams(location.search);
+if (q.has('package')) {
+  const { openPackage } = await import('../course/published');
+  await openPackage(q.get('package')!);
+}
+await activateCourse();
 const memory = new Map<string, string>();
 const progress = new Progress({
   getItem: (k) => memory.get(k) ?? null,
@@ -45,7 +49,7 @@ button('Hide spyglass', () => store.hideImage());
 button('Logbook', () => {
   for (const id of [...GLOSSARY.keys()].slice(0, 3)) store.learnTerm(id);
   store.setQuests(
-    islandQuests('anchorage')
+    islandQuests(COURSE.islands[0].island)
       .quests.slice(0, 2)
       .map((d, i) => ({ id: d.id, title: d.title, detail: d.steps.start ?? '', done: i === 0 })),
   );

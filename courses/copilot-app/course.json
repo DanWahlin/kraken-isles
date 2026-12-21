@@ -3,8 +3,20 @@
   "id": "copilot-app",
   "version": 1,
   "title": "GitHub Copilot app for Beginners",
-  "tagline": "Learn the GitHub Copilot app, one island at a time",
+  "tagline": "From your first setup to your own automations",
   "description": "Learn the GitHub Copilot app: set it up, tour it, run sessions in worktrees, and on through workflows, skills, MCP, canvases and automations.",
+  "about": {
+    "why": "The GitHub Copilot app is one place to direct, watch and check the work of coding agents. You give an agent a goal and the right context, and you stay in control of the work.",
+    "learn": [
+      "Install, sign in and set up the GitHub Copilot app",
+      "Explain Interactive, Plan and Autopilot modes",
+      "Use worktree-backed sessions without colliding with your main branch",
+      "Review diffs, run tests, preview a web app and validate changes",
+      "Use the Issues and Pull requests views for review comments and failing checks",
+      "See where instructions, skills, custom agents, MCP servers, plugins, canvases and automations fit"
+    ],
+    "audience": "Developers who want to guide and review agent-driven coding work. You don't need agent experience, but basic GitHub, Git and software development skills help."
+  },
   "language": "en",
   "source": {
     "kind": "github",

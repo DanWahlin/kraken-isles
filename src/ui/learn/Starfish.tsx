@@ -1,6 +1,6 @@
 import { ISLAND_IDS, islandEntry, isIslandId } from '../../islands/registry';
 import { STARFISH, starfishOn, type StarfishIsland } from '../../world/starfish/spots';
-import { COURSE } from '../../course/catalog';
+import { COURSE, courseIsland, routeVoyage } from '../../course/catalog';
 import { LEARNING } from '../../learn/learning';
 
 /** A small coral starfish, drawn (no image to load). */
@@ -47,6 +47,7 @@ export function StarfishCount({
  * starfish in it, and the number. The island's "found" count beside it doesn't change when you spend.
  */
 export function StarfishPurse({ count }: { count: number }) {
+  if (routeVoyage()) return null;
   return (
     <span
       className="ci-starfish-purse"
@@ -67,10 +68,18 @@ export function StarfishPurse({ count }: { count: number }) {
   );
 }
 
+/** A dedicated package only visits the islands on its route. */
+export function courseStarfish() {
+  return routeVoyage() ? STARFISH.filter((s) => courseIsland(s.island)) : STARFISH;
+}
+
 /** The Logbook's Starfish tab: each island's starfish, found ones named, the rest as hints. */
 export function StarfishLog({ found, here }: { found: readonly string[]; here: StarfishIsland | null }) {
-  const islands = [...ISLAND_IDS].sort((a, b) => (a === here ? -1 : b === here ? 1 : 0));
-  const total = STARFISH.filter((s) => found.includes(s.id)).length;
+  const market = COURSE.source.kind === 'github';
+  const islands = market ? [...ISLAND_IDS] : COURSE.islands.map((i) => i.island).filter(isIslandId);
+  islands.sort((a, b) => (a === here ? -1 : b === here ? 1 : 0));
+  const all = courseStarfish();
+  const total = all.filter((s) => found.includes(s.id)).length;
   const letters = COURSE.islands.flatMap(({ island }) => {
     const text = LEARNING.file.letters?.[island];
     if (!text || !isIslandId(island)) return [];
@@ -86,8 +95,8 @@ export function StarfishLog({ found, here }: { found: readonly string[]; here: S
             The unlit passage · {recovered} of {letters.length} letters
           </summary>
           <p>
-            Find a starfish on each island to piece together a lost sailor’s story. You keep the letters even
-            if you spend the starfish.
+            Find a starfish on each island to piece together a lost sailor’s story.
+            {market && ' You keep the letters even if you spend the starfish.'}
           </p>
           {letters.map(
             ({ island, text, read }, i) =>
@@ -104,8 +113,9 @@ export function StarfishLog({ found, here }: { found: readonly string[]; here: S
       )}
       <p className="ci-starfish-intro">
         Starfish hide all over the islands. Walk into one to pick it up: each is worth 5 doubloons, and
-        finding every one on an island earns 20 more. Each is also one to spend at the Model Market: there’s a
-        stall on every island. You've found {total} of {STARFISH.length}.
+        finding every one on an island earns 20 more.
+        {market && ' Each is also one to spend at the Model Market: there’s a stall on every island.'} You’ve
+        found {total} of {all.length}.
       </p>
       {islands.map((id) => {
         const all = starfishOn(id);

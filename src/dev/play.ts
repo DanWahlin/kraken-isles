@@ -9,7 +9,7 @@ import { loadCharacterLibrary, type PlayerBody } from '../world/characters';
 import { createCove } from '../world/cove-scene';
 import { skipSunShadowsWhereOff, type CachedSunShadowNode } from '../world/sky/cached-sun-shadow';
 import { QUIZZES } from '../learn/content/index';
-import type { Answer } from '../learn/grade';
+import { exampleAnswer } from '../learn/grade';
 import { Progress } from '../learn/progress';
 import { LearnStore } from '../learn/store';
 import { mountLearn } from '../ui/learn/LearnLayer';
@@ -26,6 +26,10 @@ const COURSE_ID = () => COURSE.id;
 // Anchorage's chapter part only, and the other parts load as their islands stream in; `?allparts`
 // loads every part first.
 const PAGE_Q = new URLSearchParams(location.search);
+if (PAGE_Q.has('package')) {
+  const { openPackage } = await import('../course/published');
+  await openPackage(PAGE_Q.get('package')!);
+}
 const PACK = PAGE_Q.get('pack') ?? undefined;
 await activateCourse(PACK, PAGE_Q.has('allparts') ? {} : { islands: [HOME_ISLAND] });
 
@@ -205,26 +209,7 @@ const key = (code: string, down: boolean) => {
     const quiz = learn?.getState().quiz?.quiz;
     if (!learn || !quiz) return false;
     if (!QUIZZES.has(quiz.id)) return false;
-    let a: Answer;
-    switch (quiz.type) {
-      case 'mc':
-      case 'scenario':
-        a = { type: quiz.type, option: quiz.answer };
-        break;
-      case 'multi':
-        a = { type: 'multi', options: quiz.answers };
-        break;
-      case 'hotspot':
-        a = { type: 'hotspot-target', target: quiz.targets.find((t) => t.correct)!.id };
-        break;
-      case 'ordering':
-        a = { type: 'ordering', order: quiz.items.map((i) => i.id) };
-        break;
-      case 'matching':
-        a = { type: 'matching', pairs: Object.fromEntries(quiz.pairs.map((p) => [p.left.id, p.right.id])) };
-        break;
-    }
-    return !!learn.submit(a)?.correct;
+    return !!learn.submit(exampleAnswer(quiz))?.correct;
   },
   state: () => session?.debug.state() ?? null,
   bench: {

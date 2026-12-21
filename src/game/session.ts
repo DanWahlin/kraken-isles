@@ -1,7 +1,7 @@
 import { onPierDeck } from '../world/islands/anchorage/village';
 import { spyglassSpeakerPan } from '../learn/spyglass-layout';
 import { chartLabel, firstShowing } from '../learn/content/labels';
-import { courseVoiceBase } from '../course/catalog';
+import { courseVoiceBase, routeVoyage } from '../course/catalog';
 import { Vector3 } from 'three/webgpu';
 import { buildSlice } from '../engine/build-slice';
 import { debugEnabled } from '../engine/debug';
@@ -24,7 +24,7 @@ import { PassageBattles } from './passage-battles';
 
 export { ISLANDS, islandAt } from './islands';
 import { HOME_ISLAND, ISLAND_LIST, STREAMED_ISLANDS, isIslandId } from '../islands/registry';
-import { noteIslandStory } from '../islands/open';
+import { islandOpen, noteIslandStory, routeDestination, VOYAGE } from '../islands/open';
 import type { IslandContent, IslandContentHost, IslandCode, IslandWalk } from './island-code';
 import { terrainRockCameraBlockersSliced } from '../world/terrain/terrain-rocks';
 import { world as worldUniforms } from '../engine/uniforms';
@@ -45,7 +45,7 @@ import { islandChapter } from '../learn/course-board';
 import { COURSE_BOARDS } from '../world/islands/course-boards';
 import { courseBoardSpot } from '../world/sites/course-board';
 import { SLUICE_ID } from './puzzles/sluice';
-import { migrateQuests, storyEvent, storyHolds } from './story';
+import { migrateQuests, storyEvent, storyHolds, storyOf } from './story';
 import type { HintTier, Puzzle, PuzzleHost, PuzzleTerminal, SailAction } from './puzzles/types';
 import { createArrival } from './session/arrival';
 import { createEventLog } from './session/event-log';
@@ -116,9 +116,13 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   const sites = cove.sites;
   const sitesSurface: WalkSurface = { heightAt: sites.heightAt, kind: 'stone' };
   // Which island you start on (a save can be on any), and so where the ship lies.
-  const start = o.start ?? COVE.spawn;
+  const start = o.start ?? VOYAGE[0]!.quay;
   let island: IslandId = islandAt(start.x, start.z);
   let berth: IslandBerth = ISLANDS[island];
+  // The game flow normally preloads this world. A direct session (play.html) starts it here.
+  if (routeVoyage() && island !== HOME_ISLAND && !cove.islands[island]?.ready) {
+    if (!(await cove.residents[island].load())) throw new Error(`Could not load ${berth.name}`);
+  }
   // The gangplank: its foot rests on the quay where the calm-moored ship's plank would land, and its
   // top rides the rail each frame. Walkable only while it's down.
   const footLocal = ship.anchors.gangway;
@@ -199,7 +203,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   const shipCams = new ShipCameraBlockers(world);
 
   const hud = new Hud(o.hudParent);
-  await hud.loadSubtitles(o.voiceManifest ?? `${courseVoiceBase()}manifest.json`);
+  await hud.loadSubtitles(o.voiceManifest ?? `${courseVoiceBase()}manifest.json`, routeVoyage());
   hud.setHelp(WALK_HELP);
 
   // Player: stepUp 0.66, over the 0.55 default. It was first for the quay-to-pier lip, which the pier
@@ -356,6 +360,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     berth = ISLANDS[id];
     placePlank();
     seatPlank();
+    if (routeVoyage() && id === HOME_ISLAND) storyEvent('anchorage', 'landed', quests(), setQuest);
     publishQuests();
     applySky(berth.sky);
   };
@@ -373,8 +378,11 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   // The light of a passage, and the night that passes at sea.
   const sky = createPassageSky({ clock: engine.clock, hud, battle: () => battles.current });
 
-  /** Anchorage's gangway stays up until the christening; elsewhere you can always board. */
-  const canBoard = () => (island === 'anchorage' ? storyHolds('anchorage', 'gangwayDown', quests()) : true);
+  /** Only a lesson with a gangway condition keeps the ship closed at home. */
+  const canBoard = () =>
+    island !== HOME_ISLAND ||
+    (routeVoyage() && !storyOf(HOME_ISLAND)?.conditions.gangwayDown) ||
+    storyHolds('anchorage', 'gangwayDown', quests());
   const plankTop = new Vector3();
   const tmp = new Vector3();
 
@@ -391,18 +399,19 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     publishQuests();
   };
   /** Tells the islands' gates which of the story conditions that open islands hold now (src/islands/open.ts). */
-  const noteOpenings = () => noteIslandStory((id, condition) => storyHolds(id, condition, quests()));
+  const noteOpenings = () =>
+    noteIslandStory((id, condition) => storyHolds(id, condition, quests()), learn?.progress.data.seals);
   const publishQuests = () => {
     compass.stale();
     learn?.setQuests(
-      ISLAND_LIST.flatMap((e) => gameOf(e.id).quests.log(quests())),
+      VOYAGE.flatMap((e) => gameOf(e.id).quests.log(quests())),
       trackerHere(),
     );
   };
   /** The task list for the island you're on (Anchorage's points on to Meridian once it's open). */
   const trackerHere = () => gameOf(island).quests.tracker(quests());
   noteOpenings();
-  storyEvent('anchorage', 'landed', quests(), setQuest);
+  if (!routeVoyage() || island === HOME_ISLAND) storyEvent('anchorage', 'landed', quests(), setQuest);
   // Suri's gate lever (the mill race) is the crane job's Actions step; without a save there's nothing
   // to check, so an old save's rules that ask for it don't fire.
   migrateQuests(quests(), setQuest, {
@@ -583,6 +592,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     cam,
     aspect: () => camera.aspect,
     atHomeBerth: () => island === 'anchorage' && shipDocked(),
+    lightBeacon: (lit) => village.setLighthouseLit(lit),
   });
   const hintPresses = new Map<string, { key: string; n: number }>();
   // The Model Market's stalls: Anchorage's on the quay, and each streamed island's with its world.
@@ -742,7 +752,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
 
   // ---- Islands that stream in and out (PLAN §13.3) ----
   const streams = cove.residents;
-  const reachable = (id: IslandId) => openIslands().some((b) => b.id === id);
+  const reachable = islandOpen;
   const aboard = () => mode === 'sail' || mode === 'docking';
   const setups = createIslandSetups({
     status,
@@ -775,6 +785,12 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     target: () => (aboard() ? sailTarget().id : null),
     reachable,
   });
+  // The raised decks and quays belong to the streamed content, not the underlying terrain.
+  if (routeVoyage() && island !== HOME_ISLAND) {
+    await setups.next(island);
+    placePlayer(start.x, start.z, start.heading);
+    seatPlank();
+  }
 
   /** What E does at sea right now, from whichever puzzle has something (taking a helm, the next leg). */
   function sailAction(): SailAction | null {
@@ -886,6 +902,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
    * Thousand-Bough once Meridian's Seal is won), else home.
    */
   function sailTarget(): IslandBerth {
+    if (routeVoyage()) return ISLANDS[routeDestination()];
     for (let i = STREAMED_ISLANDS.length - 1; i >= 0; i--) {
       const e = STREAMED_ISLANDS[i]!;
       if (!reachable(e.id)) continue;
@@ -1105,6 +1122,9 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         if (spy && !spy.full) {
           const pan = spyglassSpeakerPan(innerWidth, innerHeight);
           cam.setScreenPan(pan.x, pan.y);
+        } else if (learn?.getState().quiz?.station) {
+          if (innerWidth <= 880) cam.setScreenPan(0, -0.5, true);
+          else cam.setScreenPan(-0.4, 0, true);
         } else cam.setScreenPan(0, 0);
         if (paused) {
           hud.setPrompt(null);
@@ -1119,6 +1139,8 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         if (learn?.busy) {
           hud.setPrompt(null);
           hud.setCompass(null);
+          if (learn.getState().quiz?.station && worldUniforms.reducedMotion.value <= 0.5)
+            cam.update(dt, camera, s, player, player.heading, false, world, t);
           if (mode === 'walk')
             player.step(dt, { ...s, moveX: 0, moveY: 0, jump: false, run: false }, cam.yaw, world, t);
           hero.setSpeed(0);
@@ -1335,11 +1357,12 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   /** Fast travel: to another island, your ship comes too (moored at its berth). */
   async function travel(x: number, z: number, heading: number): Promise<void> {
     if (mode === 'transition') return;
+    const to = ISLANDS[islandAt(x, z)];
+    if (routeVoyage() && !islandOpen(to.id)) return;
     sky.end();
     if (arrival.active) await arrival.end('cut');
     dialogue.cancel();
     wingman?.landNow();
-    const to = ISLANDS[islandAt(x, z)];
     // Its theme buffers while the island streams in, so it starts at once on arrival.
     audio?.music.prefetch(to.music);
     // Fast travel to a battle's destination skips it (and it counts as done).
@@ -1493,6 +1516,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           clip: n.spec.clip,
           keepY: !!n.spec.keepY,
           ground: world.groundAt(n.x, n.z),
+          talks: !!interactions.nearest([`npc:${n.spec.id}`], n.x, n.z),
         })),
       quest: (id: string, step: string) => setQuest(id, step),
       /** Holds the camera on a shot (tests' stills), or hands it back to the follow camera (null). */
@@ -1556,6 +1580,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         dialogue: dialogue.active,
         welcome: welcome.running,
         scripting: talk.scripting,
+        talking: talk.anyTalking(),
         ship: {
           x: +dyn.pose.x.toFixed(2),
           z: +dyn.pose.z.toFixed(2),

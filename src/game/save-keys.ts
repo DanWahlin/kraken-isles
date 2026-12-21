@@ -1,4 +1,4 @@
-import { DEFAULT_COURSE_ID, LEGACY_COURSE } from '../course/catalog';
+import { DEFAULT_COURSE_ID, isDedicatedCourse, LEGACY_COURSE } from '../course/catalog';
 import {
   LEGACY_KEYS,
   STORAGE_PREFIX,
@@ -91,15 +91,25 @@ export function lastCourse(
   known: readonly string[],
   fallback = DEFAULT_COURSE_ID,
 ): string {
+  return rememberedCourse(storage, known) ?? fallback;
+}
+
+/**
+ * The course this browser picked or played last, if it's still on the list; null when none is
+ * remembered. With two or more courses and none remembered, the title asks for a course first.
+ */
+export function rememberedCourse(storage: SaveStorage | null, known: readonly string[]): string | null {
   try {
     const id = storage?.getItem(LAST_COURSE_KEY) ?? null;
-    return id && known.includes(id) ? id : fallback;
+    return id && known.includes(id) ? id : null;
   } catch {
-    return fallback;
+    return null;
   }
 }
 
 export function setLastCourse(storage: SaveStorage | null, course: string): void {
+  // A dedicated URL (`?package=`) has one course. Preserve the normal picker's Continue choice.
+  if (isDedicatedCourse(course)) return;
   try {
     storage?.setItem(LAST_COURSE_KEY, course);
   } catch {

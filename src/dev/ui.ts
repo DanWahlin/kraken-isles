@@ -101,7 +101,9 @@ class MockBridge implements GameBridge {
   newVoyage = (captain: CaptainBody) => this.set({ captain, screen: 'voyage-loading', returnTo: 'title' });
   continueVoyage = () => this.set({ screen: 'playing', returnTo: 'playing' });
   chooseCourse = () => this.open('course');
-  pickCourse = (course: string) => this.set({ course, screen: 'captain' });
+  pickCourse = (course: string) =>
+    this.set({ course, screen: 'title', returnTo: 'title', courseGate: false });
+  continueCourse = (course: string) => this.set({ course, screen: 'playing', returnTo: 'playing' });
   chooseCaptain = () => this.open('captain');
   resume = () => this.set({ screen: 'playing', returnTo: 'playing' });
   pause = () => this.set({ screen: 'paused', returnTo: 'playing' });
@@ -109,6 +111,7 @@ class MockBridge implements GameBridge {
   openSettings = () => this.open('settings');
   openControls = () => this.open('controls');
   openCredits = () => this.open('credits');
+  openAbout = () => this.open('about');
   openLogbook = () => this.set({ screen: 'playing', returnTo: 'playing' });
   back = () => this.set({ screen: this.state.returnTo });
   travelTo = () => this.set({ screen: this.state.returnTo });

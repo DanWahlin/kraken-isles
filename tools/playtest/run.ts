@@ -5,6 +5,8 @@
  *   npm run playtest -- --course=<id> [--island=<id>|all] [--persona=<id>[,<id>…]|all] [--seed=7]
  *     [--backend=webgpu|webgl] [--tier=<tier>] [--headed] [--reduced] [--allparts] [--base=<url>]
  *     [--layer=1|2] [--input=keys|pad]
+ *   npm run playtest -- --package=<folder> [--package-url=/__lesson/] [the same options]
+ *     a built topic package, served by `npm run topic -- preview <folder>` (not --journey or --gamepad)
  *   modes (L2, real input only; §15 P2):
  *     --journey[=<islands>] [--battle=win|breakoff|skip] [--chart]   the title to the islands, no shortcuts
  *     --reach                                                        the compass to every quest step's target
@@ -17,7 +19,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setupPlan } from '../lib/setup-forms.mjs';
 import type { BattlePlan, BattleResult } from './lib/battle';
-import { readCourse, type CourseModel } from './lib/course-model';
+import { readCourse, readPackage, type CourseModel } from './lib/course-model';
 import { coverage, coverageGaps, coverageLine } from './lib/coverage';
 import { Driver } from './lib/drive';
 import { Game, type GameOptions } from './lib/game';
@@ -40,8 +42,9 @@ function args(): Map<string, string> {
   return out;
 }
 
-function courseConfig(course: string): CourseConfig {
+function courseConfig(course: string, fallback = false): CourseConfig {
   const file = join(import.meta.dirname, 'courses', `${course}.json`);
+  if (!existsSync(file) && fallback) return { cardLater: [], wrongOnce: [], fork: ['skip'], forkRead: null };
   if (!existsSync(file)) throw new Error(`no playtest config for "${course}" (${file})`);
   return JSON.parse(readFileSync(file, 'utf8')) as CourseConfig;
 }
@@ -258,13 +261,19 @@ interface Ctx {
 
 async function main(): Promise<number> {
   const a = args();
-  const course = a.get('course');
+  const pkg = a.get('package');
+  const built = pkg ? readPackage(pkg) : null;
+  const course = built?.meta.id ?? a.get('course');
   if (!course) {
-    console.error('--course=<id> is required (a folder in courses/)');
+    console.error('--course=<id> (a folder in courses/) or --package=<built package folder> is required');
     return 2;
   }
-  const model = readCourse(course);
-  const cfg = courseConfig(course);
+  if (built && ['journey', 'gamepad'].some((m) => a.has(m))) {
+    console.error('--journey and --gamepad start from the title, which lists courses/ only');
+    return 2;
+  }
+  const model = built?.model ?? readCourse(course);
+  const cfg = courseConfig(course, !!built);
   const islandArg = a.get('island') ?? 'all';
   const islands = islandArg === 'all' ? model.islands : islandArg.split(',').map((id) => model.island(id));
   const personaArg = a.get('persona') ?? 'first-timer';
@@ -281,6 +290,7 @@ async function main(): Promise<number> {
     allparts: a.has('allparts'),
     layer: a.get('layer') === '2' || l2 || a.get('input') === 'pad' ? 2 : 1,
     input: a.get('input') === 'pad' ? 'pad' : 'keys',
+    ...(built ? { package: a.get('package-url') ?? '/__lesson/' } : {}),
   };
   const report = new Report(join(ROOT, 'playtest-results'));
   const ctx: Ctx = { model, cfg, opts, report, islands, personas };

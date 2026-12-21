@@ -31,6 +31,31 @@
     "description": {
       "$ref": "#/$defs/text"
     },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["learn"],
+      "description": "The course's introduction: on its card in the course list and on the title's About this course screen. Left out, the card shows only the description.",
+      "properties": {
+        "why": {
+          "$ref": "#/$defs/text",
+          "description": "Why the subject is worth learning: one or two sentences."
+        },
+        "learn": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "What the player will be able to do by the end: short outcomes, one line each."
+        },
+        "audience": {
+          "$ref": "#/$defs/text",
+          "description": "Who the course is for and what they need first."
+        }
+      }
+    },
     "language": {
       "type": "string",
       "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
@@ -42,10 +67,30 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "repo", "ref", "license", "copyright", "chapters"],
+      "required": ["kind", "license", "copyright", "chapters"],
+      "anyOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "github"
+            }
+          },
+          "required": ["repo", "ref"]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "bundled"
+            },
+            "repo": false,
+            "ref": false
+          }
+        }
+      ],
       "properties": {
         "kind": {
-          "const": "github"
+          "description": "Read a live GitHub repository with a snapshot fallback, or only this pack’s bundled documents.",
+          "enum": ["github", "bundled"]
         },
         "repo": {
           "description": "owner/name on GitHub.",
@@ -617,6 +662,10 @@
     "listed": {
       "type": "boolean",
       "description": "Whether players can choose the course (default true). An unlisted course is in the build for its authors, but the course list and Continue leave it out (Credits still names it, since its snapshot ships); `?courses=all` lists it (src/course/catalog.ts)."
+    },
+    "voyage": {
+      "description": "How the islands open. `route`: the course's islands in order, each opened by the previous island's Seal, with the ship sailing on to the next; no Model Market, passage battles or message bottles. Every package has it (src/course/published.ts). Left out, each island's own gate opens it (src/islands/open.ts).",
+      "enum": ["route"]
     },
     "legacySaves": {
       "type": "boolean",

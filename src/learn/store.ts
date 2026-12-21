@@ -31,7 +31,7 @@ import {
 import type { Page, Quiz } from './types';
 import type { SourceAnchor } from '../course/pack';
 import { coveredTopics } from './course-board';
-import type { ChapterId } from './course/chapters';
+import { courseHome, type ChapterId } from './course/chapters';
 import { COURSE } from '../course/catalog';
 import { APP_TASKS, LEARNING, questLogLine, REFLECTIONS, type AppTask, type Reflection } from './learning';
 import type { AppTaskRecord } from './progress';
@@ -79,6 +79,7 @@ export type SetupFrom = 'script' | 'logbook';
 
 export interface ActiveQuiz {
   quiz: Quiz;
+  station?: StationControl;
   /** Set while running a Trial: item position and whether hint tier 3 is locked. */
   trial: { id: string; title: string; index: number; total: number } | null;
   attempts: number;
@@ -90,6 +91,14 @@ export interface ActiveQuiz {
   earned: number;
   /** Set while Wingman's recap runs: its question number, and how many it asks. */
   recap: { index: number; total: number } | null;
+}
+
+/** A station owns the world response; the learning layer owns retries, grading and rewards. */
+export interface StationControl {
+  label: string;
+  guided: boolean;
+  verdict(correct: boolean): void;
+  dial?: { start: number; turn(index: number): void };
 }
 
 export interface LearnState {
@@ -315,14 +324,28 @@ export class LearnStore {
   ): Promise<QuizOutcome> {
     const quiz = QUIZZES.get(quizId);
     if (!quiz) return Promise.reject(new Error(`unknown quiz ${quizId}`));
+    return this.openQuestion(quiz, trial, recap);
+  }
+
+  askStation(quiz: Quiz, station: StationControl): Promise<QuizOutcome> {
+    return this.openQuestion(quiz, null, null, station);
+  }
+
+  private openQuestion(
+    quiz: Quiz,
+    trial: ActiveQuiz['trial'],
+    recap: ActiveQuiz['recap'],
+    station?: StationControl,
+  ): Promise<QuizOutcome> {
     this.quizDone?.({ correct: false, attempts: 0, completed: false });
     this.set({
       quiz: {
         quiz,
+        station,
         trial,
         attempts: 0,
-        hintTier: 0,
-        hint: null,
+        hintTier: station?.guided ? 1 : 0,
+        hint: station?.guided ? (quiz.hints?.[0] ?? null) : null,
         last: null,
         seed: this.seed++,
         earned: 0,
@@ -345,6 +368,7 @@ export class LearnStore {
         if (earned) this.progress.addDoubloons(earned);
       }
     } else earned = this.progress.recordQuiz(a.quiz.id, g.correct);
+    a.station?.verdict(g.correct);
     this.set({
       quiz: { ...a, attempts: a.attempts + 1, last: g, earned: a.earned + earned },
       doubloons: this.progress.data.doubloons,
@@ -603,6 +627,7 @@ export class LearnStore {
    * keeps using the placeholder fork, and whatever was saved before stays).
    */
   askFork = (from: ForkFrom): Promise<ForkRef | null> => {
+    if (COURSE.source.kind === 'bundled') return Promise.resolve(null);
     this.forkDone?.(null);
     this.set({ forkForm: { from } });
     return new Promise((resolve) => (this.forkDone = resolve));
@@ -645,6 +670,7 @@ export class LearnStore {
    * the game keeps showing the course's own example).
    */
   askSetup = (kind: SetupKind, from: SetupFrom): Promise<boolean> => {
+    if (!COURSE.setup) return Promise.resolve(false);
     this.setupDone?.(false);
     this.set({ setupForm: { kind, from } });
     return new Promise((resolve) => (this.setupDone = resolve));
@@ -837,7 +863,8 @@ export class LearnStore {
 
   /** Settings → GitHub checks. */
   setGithubChecks = (on: boolean): void => {
-    if (this.state.githubChecks !== on) this.set({ githubChecks: on });
+    const enabled = on && COURSE.source.kind === 'github';
+    if (this.state.githubChecks !== enabled) this.set({ githubChecks: enabled });
   };
 
   /** Whether a task can be checked on GitHub now: the checks are on, it has one, and the fork's given. */
@@ -853,7 +880,8 @@ export class LearnStore {
   checkAppTask = async (id: string): Promise<CheckState> => {
     const t = APP_TASKS.get(id);
     const fork = this.state.fork;
-    if (!t?.check || !fork || !this.state.githubChecks) return { status: 'unsupported' };
+    if (COURSE.source.kind !== 'github' || !t?.check || !fork || !this.state.githubChecks)
+      return { status: 'unsupported' };
     if (this.state.checks[id]?.status === 'running') return this.state.checks[id]!;
     this.set({ checks: { ...this.state.checks, [id]: { status: 'running' } } });
     const result = await runCheck(
@@ -965,7 +993,7 @@ export class LearnStore {
         captain: d.captainName,
         ship: this.progress.shipName,
         courseTitle: COURSE.title,
-        courseUrl: `https://github.com/${COURSE.source.repo}`,
+        courseUrl: courseHome(),
         islands: badgeIslands(),
         earned: d.seals,
         date: new Date(this.now()),

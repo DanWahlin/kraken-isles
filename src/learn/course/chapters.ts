@@ -1,4 +1,4 @@
-import { onCourseSelected, type CourseMeta } from '../../course/catalog';
+import { COURSE, courseAssetBase, onCourseSelected, type CourseMeta } from '../../course/catalog';
 
 /**
  * The course's chapters and where their files live (PLAN §8.2), from the course pack's `course.json`
@@ -17,10 +17,17 @@ export let COURSE_BLOB = '';
 // The current course's (live bindings: they follow the course picker).
 onCourseSelected((c) => {
   COURSE_CHAPTERS = c.source.chapters;
-  COURSE_REPO = c.source.repo;
-  COURSE_RAW = `https://raw.githubusercontent.com/${COURSE_REPO}`;
-  COURSE_BLOB = `https://github.com/${COURSE_REPO}/blob/${c.source.ref}`;
+  COURSE_REPO = c.source.kind === 'github' ? c.source.repo : '';
+  COURSE_RAW = COURSE_REPO ? `https://raw.githubusercontent.com/${COURSE_REPO}` : '';
+  COURSE_BLOB =
+    c.source.kind === 'github' ? `${courseHome(c)}/blob/${c.source.ref}` : `${courseAssetBase(c.id)}course`;
 });
+
+export function courseHome(c: CourseMeta = COURSE): string {
+  return c.source.kind === 'github'
+    ? `https://github.com/${c.source.repo}`
+    : `${courseAssetBase(c.id)}course/README.md`;
+}
 
 export function chapterShort(id: ChapterId): string {
   return COURSE_CHAPTERS.find((c) => c.id === id)?.short ?? id.slice(0, 2);
@@ -41,7 +48,23 @@ export function courseDoc(id: string): { dir: string; file: string; path: string
 
 /** "Open in the course ↗" for a chapter (or an appendix): its file, at `anchor` when given. */
 export function chapterUrl(id: string, anchor?: string): string {
-  return `${COURSE_BLOB}/${courseDoc(id).path}${anchor ? `#${anchor}` : ''}`;
+  const { path } = courseDoc(id);
+  const url = COURSE.source.kind === 'github' ? `${COURSE_BLOB}/${path}` : snapshotUrl(path);
+  return url ? `${url}${anchor ? `#${anchor}` : ''}` : courseHome();
+}
+
+/** A document or image under the pack's own asset root, never a repository URL. */
+export function snapshotUrl(path: string): string | null {
+  const base = courseAssetBase();
+  if (path === 'GLOSSARY.md' || path === 'README.md' || /^appendices\/[a-z0-9-]+\.md$/.test(path))
+    return `${base}course/${path}`;
+  const readme = /^([0-9]{2}-[a-z0-9-]+|ch\d{2})\/README\.md$/.exec(path);
+  if (readme) {
+    const ch = COURSE_CHAPTERS.find((c) => c.id === readme[1] || c.short === readme[1]);
+    return ch ? `${base}course/${ch.short}/README.md` : null;
+  }
+  const snap = snapshotPath(path);
+  return snap ? `${base}${snap}` : null;
 }
 
 /**

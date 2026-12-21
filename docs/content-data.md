@@ -417,7 +417,7 @@ npx vitest run src/content
 change. The checks (tools/content/check.ts):
 
 - every file of the pack (less `public/`) is valid against its schema, and nothing else is in the pack
-  (a small dev-only checker, `tools/content/json-schema.ts`; nothing is added to the game's bundle);
+  (`src/util/json-schema.ts`, also loaded when a player opens a published package URL);
 - every cited anchor and hash is in the pack's `lock.json` (chapters' quizzes, pages, `voiced` and
   `cited`; chart labels; market quotes and Gilda's sources), every market quote is word for word in its
   cited section of the pack's snapshot, and every image matches the file it was written against;

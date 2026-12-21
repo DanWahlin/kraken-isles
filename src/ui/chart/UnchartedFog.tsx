@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { COURSE } from '../../course/catalog';
 import { ARCHIPELAGO, chapterParts } from './archipelago';
 
 export interface UnchartedChapter {
@@ -12,9 +13,9 @@ export interface UnchartedChapter {
  * on the Chart as an uncharted island in the fog, with a link to read the chapter in the course.
  */
 export function useUnchartedChapters(): UnchartedChapter[] {
-  const [list, setList] = useState<UnchartedChapter[]>(() => known ?? []);
+  const [list, setList] = useState<UnchartedChapter[]>(() => known.get(COURSE.id) ?? []);
   useEffect(() => {
-    if (known) return;
+    if (known.has(COURSE.id)) return;
     let live = true;
     void prefetchUnchartedChapters().then((l) => live && setList(l));
     return () => {
@@ -25,14 +26,20 @@ export function useUnchartedChapters(): UnchartedChapter[] {
 }
 
 /** The chapters once loaded, so a later Chart opens with its fog already drawn (no second paint). */
-let known: UnchartedChapter[] | null = null;
+const known = new Map<string, UnchartedChapter[]>();
 
 /** Loads the course's chapter list ahead (the title does, while idle). */
 export function prefetchUnchartedChapters(): Promise<UnchartedChapter[]> {
+  const course = COURSE;
   const charted = new Set(ARCHIPELAGO.map((i) => chapterParts(i.chapter).num));
   return import('../../learn/course/source')
-    .then((m) => m.loadCatalog())
-    .then((cat) => (known = cat.filter((c) => !charted.has(c.num))))
+    .then((m) => (COURSE === course ? m.loadCatalog() : []))
+    .then((cat) => {
+      if (COURSE !== course) return [];
+      const chapters = cat.filter((c) => !charted.has(c.num));
+      known.set(course.id, chapters);
+      return chapters;
+    })
     .catch(() => []);
 }
 

@@ -64,7 +64,8 @@ export let CREW_ORDERS: Readonly<Record<Crew, CrewOrder>> = {} as Record<Crew, C
 export let BEST_LINE: Readonly<Record<Workspace, string>> = {} as Record<Workspace, string>;
 
 onCourse(() => {
-  const c = puzzleMaybe<WorkspacesFile>('workspaces');
+  const file = puzzleMaybe<WorkspacesFile>('workspaces');
+  const c = file?.disabled ? null : file;
   const crews = puzzleMaybe<ChannelRoutingFile>('channel-routing')?.crews;
   const acts = Object.fromEntries((c?.places ?? []).map((p) => [p.id, p.acts])) as Record<string, Workspace>;
   const byPlace = <T>(r: Readonly<Record<string, T>>) =>

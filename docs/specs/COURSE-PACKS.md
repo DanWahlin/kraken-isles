@@ -79,7 +79,13 @@ courses/
   "id": "copilot-app",
   "version": 1,
   "title": "GitHub Copilot app for Beginners",
-  "tagline": "Learn the GitHub Copilot app, one island at a time",
+  "tagline": "From your first setup to your own automations",
+  "description": "…",
+  "about": {
+    "why": "Why the course matters, in a sentence or two",
+    "learn": ["What you'll be able to do", "… 1 to 6 items"],
+    "audience": "Who it's for"
+  },
   "language": "en",
   "source": {
     "kind": "github",
@@ -315,9 +321,38 @@ Step 1 changes no save key.
 
 ## 8. Course selection (step 3: done, see "Step 3 as built")
 
-- The title's **New Voyage** opens a course list when players can choose more than one (from the eager
-  catalog: title, tagline, language, chapters, minutes, license); with one, it goes straight to captain
-  select on that course. **Continue** resumes the last course played, if it's still listed.
+- **Picking a course.** When players can choose more than one course (from the eager catalog: title,
+  tagline, language, chapters, minutes, license) and this browser has no course yet
+  (`kraken-isles.course`, `rememberedCourse`), the game opens on the course list (the gate), before
+  the title. A pick is remembered, and the title shows that course: on a later visit the game goes
+  straight to it. The title's **Change course** opens the list again (with one course, **Add a
+  course**). **New Voyage** goes straight to captain select on the title's course. **Continue**
+  resumes the last course played, if it's still listed. In the list, each course with a saved voyage
+  has its own **Continue voyage** button, and its card starts a new voyage (after the overwrite
+  warning). So a player can go back to any course without losing its place.
+- **The site's catalog** (`public/catalog.json`, served at `<base>catalog.json`) adds published
+  packages to the list, after the built-in courses: `{ "packages": [{ "url": "./beacons/" }] }`.
+  Each `url` resolves against the catalog's URL, and must pass the same checks as `?package=` (HTTPS
+  or this origin, no credentials, query or fragment). Boot reads the catalog (at most 16 entries)
+  beside the backend probe, then reads every package's `course.json` (the catalog's and the
+  player's own, all at once) before the title. A missing or invalid catalog lists nothing more, and a
+  package that fails to load (or a second listing of the same folder) is left out with a console
+  warning. The catalog and its packages share one 8 s deadline, so the title never waits on them for
+  more than 8 s (`openListedPackages`, src/course/published.ts).
+  A catalog course keeps the built-in default and is a normal pick: Continue at the title can resume
+  it. `?package=` still opens one package on its own and skips the catalog. `npm run topic --
+  preview` serves a catalog with its package, so its first URL shows both courses.
+- **Add a course** (the course list's form) lets a player play a package that isn't on the site's
+  catalog. The player pastes the package folder's `https://` URL; the game reads its `course.json`
+  with the same checks as `?package=` and lists it. The browser keeps **only the URL**
+  (`kraken-isles.packages.v1`, at most 16, `src/game/own-packages.ts`): nothing is uploaded, the site
+  stays static, and the package's files load from their host each visit, so that host must allow
+  cross-origin GET requests from the game's origin. A package that can't be read on a later visit
+  stays on the list as unread, so the player can remove it. **Remove** takes the URL off the list;
+  the course's saves stay in this browser, so adding it again resumes them. A URL that's already
+  listed (by the site or the player) is refused, and each course the player added shows the host it
+  came from (two hosts can serve the same package). A `?package=` link opens one package on its own:
+  no course list, no **Change course** or **Add a course** on the title, and no added courses.
 - A course still being written has `"listed": false` in `course.json` (copilot-cli, for now): it's in
   the build, but the course list and Continue leave it out (`PLAYABLE_COURSES` in
   `src/course/catalog.ts`). Credits still names it: its snapshot ships in the build, so its license
@@ -345,7 +380,7 @@ Step 1 changes no save key.
 | Barks in `npcs.ts`, `meridian-npcs.ts`, `thousand-bough-npcs.ts` | `quests/<island>.json` `barks[npc]` | Poses and looks stay |
 | `arrivals.ts` card text; `archipelago.ts` chapter, minutes, seal, topics | `course.json` `islands[]` | Flights, names, blurbs, map positions stay |
 | `setup.ts` `COURSE_ISSUE*`, `COURSE_BRANCH`; `fork.ts` `COURSE_REPO`; install/fork URLs | `course.json` `practice`, `links` | |
-| `TitleScreen` subtitle, `CreditsScreen` course attribution | `course.json` `tagline`, `source.attribution` | |
+| `TitleScreen` course ribbon, the title ship's course pennant, `CourseSelect` card tagline, `CreditsScreen` course attribution | `course.json` `title`, `tagline`, `source.attribution` | |
 | `tools/voice/lines.testcove.json` | `voice/lines.json` | `git mv`, unchanged |
 | `public/voice/testcove/**` (24 MB) | `courses/copilot-app/public/voice/**` | `git mv` |
 | `public/course/**` (2.4 MB) | `courses/copilot-app/public/course/**` | `git mv`; in-pack paths (`course/ch02/x.webp`) unchanged |
@@ -493,10 +528,14 @@ instead of audio: a manifest marked `textOnly`, one `<id>.json` per line with it
 the interact key or the gamepad's A moves on sooner. Reduced motion turns the caption's fade off. The
 cabin briefing shows each line's whole text.
 
-**Course picker.** **New Voyage** opens **Choose a course** (`src/ui/screens/CourseSelect.tsx`) when
-players can choose more than one course (unlisted ones only with `?courses=all`; see §8): title, tagline, chapters charted of the course's chapters,
+**Course picker.** **New Voyage** opened **Choose a course** (`src/ui/screens/CourseSelect.tsx`) when
+players could choose more than one course (now the list comes before the title on a first visit, and
+the title's **Change course** opens it; see §8) (unlisted ones only with `?courses=all`; see §8): title, tagline, chapters charted of the course's chapters,
 minutes, voiced or captions, description, license and source link; arrow keys, the gamepad and taps
-choose. **Continue** resumes the last course played (`kraken-isles.course`). The chart, Logbook,
+choose. A card with an `about` block (optional: `why`, `learn`, `audience`; `src/ui/components/CourseAbout.tsx`)
+also shows why it matters and the first three things you'll learn. The title's **About this course**
+(`src/ui/screens/AboutScreen.tsx`) shows the whole `about`, the description and the route (each island,
+its label and minutes). **Continue** resumes the last course played (`kraken-isles.course`). The chart, Logbook,
 credits (every listed course, its license and link) and boards read the active pack.
 
 **Saves (§6).** `src/game/save-keys.ts`: `kraken-isles.<course>.save.v1` and
@@ -516,7 +555,7 @@ the packs, and a test checks it.
 **Proof.** The step-2 dump runs on `92c6a04` and on this tree for copilot-app. Two sections differ, both
 on purpose: `credits` (both courses are attributed) and `saveKeys` (new; the old commit records the
 legacy keys). Every other section is byte-identical. `src/course/copilot-cli.test.ts`, the content check
-(`--course=copilot-cli`), `tests/e2e/courses.spec.ts` (New Voyage straight to the Copilot app course, and the CLI course from the picker with `?courses=all`) and
+(`--course=copilot-cli`), `tests/e2e/courses.spec.ts` (New Voyage straight to the Copilot app course, the CLI course from the course list with `?courses=all`, and Change course) and
 `tools/clitest.mjs` (the CLI quests end to end) cover the new pack.
 
 ### Still course-specific in code after step 3

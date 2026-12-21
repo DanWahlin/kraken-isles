@@ -16,5 +16,5 @@ export function launchChrome(options?: {
   uncapped?: boolean;
 }): Promise<Browser>;
 export function collectLogs(page: Page, options?: { types?: string[]; logs?: string[] }): string[];
-export function waitForTitle(page: Page, timeout?: number): Promise<number>;
+export function waitForTitle(page: Page, timeout?: number, course?: string): Promise<number>;
 export function watchPage(page: Page, port?: number): Promise<() => Promise<void>>;

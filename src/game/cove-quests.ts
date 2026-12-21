@@ -1,4 +1,4 @@
-import { courseScript, islandQuests, onCourse } from '../course/active';
+import { courseScript, hasIslandQuests, islandQuests, onCourse } from '../course/active';
 import { COURSE } from '../course/catalog';
 import type { QuestDef, QuestTarget } from '../course/pack';
 import { beatSteps, pickBeat, type Beat } from './beats';
@@ -53,6 +53,15 @@ const pointToMeridian = (steps: readonly ScriptStep[]): readonly ScriptStep[] =>
 };
 
 onCourse(() => {
+  if (!hasIslandQuests(ISLAND)) {
+    COVE_QUESTS = [];
+    BEATS = [];
+    SURI_SOLVED = POL_SOLVED = [];
+    QUEST_TARGETS = {};
+    SCRIPTS = {};
+    COVE_ISLAND = { name: 'Anchorage Cay', chapter: '', goal: '', next: '' };
+    return;
+  }
   const q = islandQuests(ISLAND);
   COVE_QUESTS = q.quests;
   QUEST_TARGETS = q.targets;

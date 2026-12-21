@@ -1,6 +1,7 @@
 import type { Object3D } from 'three/webgpu';
 import type { IslesAudio } from '../../audio';
 import type { Input } from '../../engine/input';
+import { CHESTS } from '../../learn/content';
 import type { LearnStore } from '../../learn/store';
 import type { CircleObstacle } from '../../world/contracts';
 import type { CoveScene } from '../../world/cove-scene';
@@ -56,6 +57,7 @@ export function createTreasure(host: TreasureHost) {
   };
   /** A chest at a spot (Thousand-Bough's sit by the booths and behind the falls, not by an NPC). */
   const placeChestAt = (id: string, x: number, y: number, z: number, heading: number, detail: FarCull) => {
+    if (!CHESTS.has(id)) return null;
     const c = { id };
     const chest = createChest({ lite: host.lite });
     chest.group.position.set(x, y, z);
@@ -117,6 +119,10 @@ export function createTreasure(host: TreasureHost) {
   // Message bottles on the beaches (B0.1-B0.4): optional troubleshooting pages.
   const bottleSpots = bottles.spots();
   for (const [id, p] of Object.entries(bottleSpots)) {
+    if (!CHESTS.has(id)) {
+      bottles.setCollected(id, true);
+      continue;
+    }
     if (learn?.isChestOpen(id)) bottles.setCollected(id, true);
     interactions.add({
       id: `bottle:${id}`,
@@ -147,6 +153,7 @@ export function createTreasure(host: TreasureHost) {
     removeChests,
     /** Opens a chest in a script (its lid, then its page), wherever you're standing. */
     async open(id: string): Promise<void> {
+      if (!CHESTS.has(id)) return;
       const c = chests.find((v) => v.id === id);
       if (c && !c.chest.opened) {
         audio?.sfx.oneShot('step_wood', c.chest.group.position, 1);

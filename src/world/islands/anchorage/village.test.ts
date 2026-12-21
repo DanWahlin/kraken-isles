@@ -276,4 +276,31 @@ describe('village walkable surfaces', () => {
     expect(walkable(COVE.village.center.x, COVE.village.center.z)).toBeNull();
     expect(walkable(COVE.pier.x + COVE.pier.width + 3, -100)).toBeNull();
   });
+
+  it('takes the landing stairs down from the quay to the sea, one walkable step at a time', () => {
+    // They once rose outward from inside the wall: a walker fell 1.65 m into it and couldn't climb out.
+    const face = COVE.quay.z - 2.85;
+    for (const x of [-130.6, -128, -125.4]) {
+      let last = walkable(x, COVE.quay.z + 1)!;
+      expect(last).toBe(COVE.quay.height);
+      for (let z = COVE.quay.z + 1; z > face - 4.2; z -= 0.05) {
+        const h = walkable(x, z);
+        expect(h, `x ${x}, z ${z.toFixed(2)}`).not.toBeNull();
+        expect(h!).toBeLessThanOrEqual(last);
+        expect(last - h!).toBeLessThanOrEqual(0.66);
+        // Nothing lower than the quay inside its wall.
+        if (z >= face) expect(h).toBe(COVE.quay.height);
+        last = h!;
+      }
+      expect(last).toBeLessThan(0.5);
+      expect(last).toBeGreaterThan(0);
+    }
+    expect(walkable(-128, face - 4.5)).toBeNull();
+  });
+
+  it('keeps the landing stairs off the ground inland of the quay', () => {
+    for (const z of [COVE.quay.z + 9, -45, 0, 50]) {
+      expect(walkable(-128, z), `z ${z}`).toBe(walkable(-133, z));
+    }
+  });
 });

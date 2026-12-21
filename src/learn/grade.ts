@@ -1,8 +1,10 @@
 import type { ChoiceQuiz, HotspotQuiz, MatchingQuiz, MultiQuiz, OrderingQuiz, Quiz } from './types';
 import { inRect } from './content/index';
+import { numericCorrect } from './numeric';
 
 /** A player's answer, shaped by quiz type. */
 export type Answer =
+  | { type: 'numeric'; value: string }
   | { type: 'mc' | 'scenario'; option: string }
   | { type: 'multi'; options: readonly string[] }
   | { type: 'hotspot'; x: number; y: number }
@@ -22,6 +24,11 @@ export interface Grade {
 
 export function grade(quiz: Quiz, answer: Answer): Grade {
   switch (quiz.type) {
+    case 'numeric': {
+      if (answer.type !== 'numeric') throw new Error(`answer type ${answer.type} for ${quiz.id}`);
+      const correct = numericCorrect(quiz, answer.value);
+      return { correct, feedback: correct ? quiz.explain.correct : quiz.explain.wrong };
+    }
     case 'mc':
     case 'scenario':
       return gradeChoice(quiz, answer);
@@ -33,6 +40,25 @@ export function grade(quiz: Quiz, answer: Answer): Grade {
       return gradeOrdering(quiz, answer);
     case 'matching':
       return gradeMatching(quiz, answer);
+  }
+}
+
+/** Reference inputs for authoring checks and the dev page. */
+export function exampleAnswer(quiz: Quiz): Answer {
+  switch (quiz.type) {
+    case 'numeric':
+      return { type: 'numeric', value: quiz.answer.toFixed(quiz.decimals) };
+    case 'mc':
+    case 'scenario':
+      return { type: quiz.type, option: quiz.answer };
+    case 'multi':
+      return { type: 'multi', options: quiz.answers };
+    case 'hotspot':
+      return { type: 'hotspot-target', target: quiz.targets.find((t) => t.correct)!.id };
+    case 'ordering':
+      return { type: 'ordering', order: quiz.items.map((i) => i.id) };
+    case 'matching':
+      return { type: 'matching', pairs: Object.fromEntries(quiz.pairs.map((p) => [p.left.id, p.right.id])) };
   }
 }
 

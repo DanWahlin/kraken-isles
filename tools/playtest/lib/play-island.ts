@@ -173,7 +173,7 @@ async function wander(g: Game, model: CourseModel, isle: IslandModel, d: Driver)
   const first = model.islands.indexOf(isle) === 0;
   const me = await g.state();
   const cast = (await g.cast(first))
-    .filter((c) => Math.hypot(c.x - me.x, c.z - me.z) < CAST_REACH)
+    .filter((c) => c.talks && Math.hypot(c.x - me.x, c.z - me.z) < CAST_REACH)
     .sort((a, b) => a.id.localeCompare(b.id));
   for (const c of cast) {
     g.act('wander', { npc: c.id });

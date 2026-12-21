@@ -1,9 +1,10 @@
 import { COURSE, courseIsland } from '../course/catalog';
 import { loadPageParts } from '../course/load';
 import { islandEntry, isIslandId } from '../islands/registry';
+import { PAGES } from './content/index';
 import { chapterUrl } from './course/chapters';
 import { fieldPrompt, fieldSteps } from './field-guide';
-import { escapeHtml, inlineHtml } from './inline-markup';
+import { escapeHtml, inlineHtml, inlineParts } from './inline-markup';
 import { APP_TASKS, LEARNING, objectivesOf, REFLECTIONS } from './learning';
 import { chartedIslands, type LearnStore } from './store';
 
@@ -12,8 +13,12 @@ export async function handbook(store: LearnStore): Promise<string> {
   const course = COURSE;
   const d = store.progress.data;
   const tasks = LEARNING.file.appTasks.filter((t) => d.appTasks[t.id]);
-  await loadPageParts(tasks.flatMap((t) => (t.promptPage ? [t.promptPage] : [])));
+  await loadPageParts([...d.pages, ...tasks.flatMap((t) => (t.promptPage ? [t.promptPage] : []))]);
   if (COURSE !== course || store.progress.data !== d) throw new Error('Voyage changed');
+  const formulas = d.pages.flatMap((id) => {
+    const page = PAGES.get(id);
+    return page && inlineParts(page.caption).some((part) => part.kind === 'math') ? [page] : [];
+  });
   const sections = chartedIslands().map(({ chapter, label, island, seal }) => {
     const port = courseIsland(island);
     const held = seal && d.seals.includes(seal);
@@ -26,7 +31,16 @@ export async function handbook(store: LearnStore): Promise<string> {
         o.covers.appTasks?.some((id) => d.appTasks[id]),
     );
     const list = tasks.filter((t) => t.chapter === chapter);
-    if (!held && !picked && !list.length && !objectives.length && !d.arrivals.includes(island)) return '';
+    const notes = formulas.filter((p) => p.source.chapter === chapter);
+    if (
+      !held &&
+      !picked &&
+      !list.length &&
+      !objectives.length &&
+      !notes.length &&
+      !d.arrivals.includes(island)
+    )
+      return '';
     const heading = isIslandId(island) ? islandEntry(island).name : label;
     const icon =
       held && isIslandId(island)
@@ -58,6 +72,7 @@ export async function handbook(store: LearnStore): Promise<string> {
       ${held ? `<strong>${escapeHtml(seal)}</strong> · ${escapeHtml(port?.homecoming ?? '')}` : ''}
       ${picked ? `<p>My takeaway: ${inlineHtml(picked.text)}</p>` : ''}
       <ul>${lines.join('')}</ul>${work.join('')}
+      ${notes.map((p) => `<article><h3>${escapeHtml(p.title)}</h3><p>${inlineHtml(p.caption)}</p></article>`).join('')}
       <a href="${escapeHtml(chapterUrl(chapter))}">Open chapter</a></section>`;
   });
   const voyage = LEARNING.file.commission;
@@ -85,10 +100,11 @@ export async function handbook(store: LearnStore): Promise<string> {
       a,span,small,strong{color:#08695e}section{border-bottom:1px solid #a2bfbb}
       svg{float:right;margin-left:.75rem;padding:.5rem;border-radius:50%;background:#f4dfaf}
       h3{font-size:1.08rem;margin-bottom:0}span{font-size:.85rem;margin-right:.55rem}
+      [role=math]{font:italic 1.12em Georgia,serif;margin:0}
       pre{white-space:pre-wrap;background:#dfeee6;border-left:3px solid #087467;padding:.9em;font-size:.92rem}
       article{break-inside:avoid}h2,h3{break-after:avoid}@media print{body,header{background:white;color:black}header small{color:#113541}}
     </style><header><small>Kraken Isles · ${escapeHtml(course.title)}</small>
     <h1>Captain’s Handbook</h1>${escapeHtml(d.captainName ? `Captain ${d.captainName}` : 'Captain')} · ${escapeHtml(store.progress.shipName)}
-    <p>${d.seals.length} ${d.seals.length === 1 ? 'Seal' : 'Seals'} · ${done} practical ${done === 1 ? 'task' : 'tasks'} complete</p></header>
+    <p>${d.seals.length} ${d.seals.length === 1 ? 'Seal' : 'Seals'}${LEARNING.file.appTasks.length ? ` · ${done} practical ${done === 1 ? 'task' : 'tasks'} complete` : ''}</p></header>
     ${sections.join('') || '<section>Your first lesson will appear here as you explore.</section>'}${challenge}</html>`;
 }

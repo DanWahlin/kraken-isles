@@ -387,11 +387,28 @@ export function createSetPieces(kit: VillageKit, statics: Buckets, signs: SignSe
   };
   place();
 
+  const placeFlag = (i: number) => {
+    const f = flags[i]!;
+    const p = posts[i]!;
+    const top = blocks[i]!;
+    const h = p.y + 1.6 + (top.y - 0.6 - (p.y + 1.6)) * f.t;
+    f.sign.object.position.set(p.x + (top.x - p.x) * f.t, h, p.z + (top.z - p.z) * f.t);
+  };
+
   const self: SetPieces = {
     group,
-    async hoist(halyard, ok) {
+    async hoist(halyard, ok, snap = false) {
       const f = flags[halyard];
       if (!f) return;
+      if (snap) {
+        const done = f.done;
+        f.done = null;
+        f.drop = false;
+        f.target = f.t = ok ? 1 : 0;
+        placeFlag(halyard);
+        done?.();
+        return;
+      }
       await new Promise<void>((done) => {
         f.target = 1;
         f.drop = !ok;
@@ -491,12 +508,7 @@ export function createSetPieces(kit: VillageKit, statics: Buckets, signs: SignSe
         if (f.drop && f.t >= 0.98) f.target = 0;
         const before = f.t;
         f.t += Math.sign(want - f.t) * Math.min(Math.abs(want - f.t), dt * 0.55);
-        if (f.t !== before) {
-          const p = posts[i]!;
-          const top = blocks[i]!;
-          const h = p.y + 1.6 + (top.y - 0.6 - (p.y + 1.6)) * f.t;
-          f.sign.object.position.set(p.x + (top.x - p.x) * f.t, h, p.z + (top.z - p.z) * f.t);
-        }
+        if (f.t !== before) placeFlag(i);
         if (f.done && f.t === want && (want === 1 || f.drop)) {
           if (!f.drop || f.t === 0) {
             const d = f.done;

@@ -69,12 +69,21 @@ export function collectLogs(page, { types = ['error', 'warning'], logs = [] } = 
 
 /**
  * Waits for the game's title screen with the splash gone (it holds for a moment even on a fast load, so
- * `screen === 'title'` alone can still show it). Returns `Date.now()` from when the title was reached.
+ * `screen === 'title'` alone can still show it). Returns `Date.now()` from when the first menu was
+ * reached. A first visit to a site with two or more courses opens on the course list (the gate,
+ * docs/specs/COURSE-PACKS.md §8): it picks `course` there (default: the first listed, the site's
+ * default course) and waits for the title.
  */
-export async function waitForTitle(page, timeout = 120_000) {
-  await page.waitForFunction(() => window.__flow?.getState().screen === 'title', null, { timeout });
+export async function waitForTitle(page, timeout = 120_000, course) {
+  const gate =
+    "window.__flow?.getState().screen === 'course' && window.__flow.getState().courseGate === true";
+  await page.waitForFunction(`window.__flow?.getState().screen === 'title' || (${gate})`, null, { timeout });
   const reachedAt = Date.now();
   await page.waitForFunction(() => !document.getElementById('loading'), null, { timeout: 15_000 });
+  if (await page.evaluate(gate)) {
+    await page.click(course ? `[data-course="${course}"]` : '[data-course]');
+    await page.waitForFunction(() => window.__flow.getState().screen === 'title', null, { timeout: 15_000 });
+  }
   return reachedAt;
 }
 

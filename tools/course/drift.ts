@@ -83,14 +83,17 @@ for (const [form, copy] of Object.entries(pack.meta.setup ?? {}))
 const lines: string[] = [];
 const say = (s = '') => lines.push(s);
 const short = (s?: string) => (s ? s.slice(0, 7) : 'none');
-const COURSE = `https://github.com/${pack.meta.source.repo}`;
+const { source } = pack.meta;
+const COURSE = source.kind === 'github' ? `https://github.com/${source.repo}` : null;
 
 say(`## Course drift report`);
 say();
 say(
-  previous && previous.sha !== lock.sha
-    ? `Course moved from [\`${short(previous.sha)}\`](${COURSE}/commit/${previous.sha}) to [\`${short(lock.sha)}\`](${COURSE}/commit/${lock.sha}) ([compare](${COURSE}/compare/${previous.sha}...${lock.sha})).`
-    : `Course snapshot at [\`${short(lock.sha)}\`](${COURSE}/commit/${lock.sha}).`,
+  !COURSE
+    ? `Bundled course snapshot at \`${short(lock.sha)}\`.`
+    : previous && previous.sha !== lock.sha
+      ? `Course moved from [\`${short(previous.sha)}\`](${COURSE}/commit/${previous.sha}) to [\`${short(lock.sha)}\`](${COURSE}/commit/${lock.sha}) ([compare](${COURSE}/compare/${previous.sha}...${lock.sha})).`
+      : `Course snapshot at [\`${short(lock.sha)}\`](${COURSE}/commit/${lock.sha}).`,
 );
 say();
 
@@ -112,9 +115,9 @@ if (!changed.size && !missing.length)
 for (const [key, list] of changed) {
   const [chapter, anchor] = key.split('#');
   const sec = lockDoc(lock, chapter)!.sections[anchor];
-  say(
-    `- **[${chapter} · ${sec.title}](${COURSE}/blob/${lock.sha}/${courseDoc(chapter).path}#${anchor})** (now \`${sec.hash}\`, written against \`${list[0].ref.hash}\`)`,
-  );
+  const title = `${chapter} · ${sec.title}`;
+  const link = COURSE ? `[${title}](${COURSE}/blob/${lock.sha}/${courseDoc(chapter).path}#${anchor})` : title;
+  say(`- **${link}** (now \`${sec.hash}\`, written against \`${list[0].ref.hash}\`)`);
   say(`  - ${list.map((i) => `${i.kind} \`${i.id}\``).join(', ')}`);
 }
 if (missing.length) {

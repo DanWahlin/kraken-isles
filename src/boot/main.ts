@@ -18,10 +18,13 @@ import { installDebug } from '../engine/debug';
 import { prepareAudioContext } from '../audio/early-context';
 import { TIER_NAMES, TIER_ORDER } from '../engine/tier-info';
 import { browserStorage, isOldScope, renameStorageKeys } from '../game/storage-rename';
+import { readOwnPackageUrls } from '../game/own-packages';
 import type { Tier } from '../world/contracts';
 
 const stage = (p: number, msg: string) => window.__load?.(p, msg);
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+/** The longest the title waits for the course catalog and its packages (COURSE-PACKS.md §8). */
+const CATALOG_WAIT_MS = 8000;
 
 async function boot(): Promise<void> {
   stage(0.05, 'Charting the isles');
@@ -31,6 +34,43 @@ async function boot(): Promise<void> {
   // URL options: ?webgl forces the WebGL2 backend; ?hdr enables HDR output on HDR displays (WebGPU);
   // ?tier= overrides the quality tier; ?forceGpu / ?forceSoftware are test overrides.
   const q = new URLSearchParams(location.search);
+  if (q.has('package')) {
+    stage(0.05, 'Opening the course package');
+    try {
+      const { openPackage } = await import('../course/published');
+      await openPackage(q.get('package')!);
+    } catch (error) {
+      console.error(error);
+      stage(1, 'Cannot open the course package. Check its URL, format and sharing settings.');
+      return;
+    }
+  }
+  // The site's catalog adds its packages to the course list (COURSE-PACKS.md §8), read while the
+  // graphics card is probed, then the packages this player added by URL. A missing catalog lists
+  // only the built-in courses. The whole step has one deadline, so the title never waits longer.
+  const catalogDeadline = performance.now() + CATALOG_WAIT_MS;
+  const catalog = q.has('package')
+    ? Promise.resolve()
+    : import('../course/catalog')
+        .then(async ({ readCatalog, packageBase }) => {
+          const listed = await readCatalog(`${import.meta.env.BASE_URL}catalog.json`, CATALOG_WAIT_MS);
+          const own = readOwnPackageUrls(browserStorage('local')).flatMap((url) => {
+            try {
+              const base = packageBase(url);
+              return listed.includes(base) ? [] : [base];
+            } catch {
+              return [];
+            }
+          });
+          if (!listed.length && !own.length) return;
+          const { openListedPackages } = await import('../course/published');
+          await openListedPackages(
+            listed,
+            [...new Set(own)],
+            Math.max(0, catalogDeadline - performance.now()),
+          );
+        })
+        .catch((error: unknown) => console.warn('Course catalog not loaded:', error));
   // Always probe WebGPU: even with ?webgl, a device without WebGL2 should still get WebGPU (not the 2D stub).
   const { webgpu, webgl, choice } = await probeBackend(
     async () => {
@@ -171,6 +211,7 @@ async function boot(): Promise<void> {
   const input = new Input(canvas);
   const audio = createAudio();
   const renderInfo = `${backend === 'webgpu' ? 'WebGPU' : 'WebGL2'} · ${TIER_NAMES[tier.tier]}`;
+  await catalog;
   const flow = new GameFlow({
     engine,
     input,

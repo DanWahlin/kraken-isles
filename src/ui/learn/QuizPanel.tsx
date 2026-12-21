@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { COURSE } from '../../course/catalog';
 import { usePadFocus } from '../hooks/pad-focus';
+import { dialTurn } from '../../game/puzzles/circuit/logic';
 import { courseUrl } from '../../learn/content/index';
 import { CourseLink } from './CourseMarkdown';
 import { plainSetupText } from '../../learn/setup';
@@ -9,6 +10,8 @@ import { quizOptions } from '../../learn/option-order';
 import type { ActiveQuiz, LearnStore } from '../../learn/store';
 import type { ChoiceQuiz, MatchingQuiz, MultiQuiz, Option, OrderingQuiz } from '../../learn/types';
 import { Hotspot } from './Hotspot';
+import { NumericBody } from './NumericBody';
+import { SightTriangle } from './SightTriangle';
 import { Rich, useSetupText } from './Rich';
 import { guideTerm } from '../../learn/field-guide';
 import { objectivesOf, APP_TASKS } from '../../learn/learning';
@@ -20,6 +23,7 @@ const TYPE_LABEL = {
   hotspot: 'Find it on the screen',
   ordering: 'Put in order',
   matching: 'Match them up',
+  numeric: 'Calculate the answer',
 } as const;
 
 export function QuizPanel({ store, active }: { store: LearnStore; active: ActiveQuiz }) {
@@ -39,9 +43,18 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
   // The panel is keyed per quiz instance (LearnLayer), so pending starts fresh for each quiz, and it
   // survives a retry so an unchanged ordering/matching answer can be checked again after edits.
   const [pending, setPending] = useState<Answer | null>(null);
+  const dial = active.station?.dial;
+  const [position, setPosition] = useState(dial?.start ?? 0);
+  const turn = (by: number) => {
+    if (!dial || last || quiz.type !== 'mc') return;
+    const next = dialTurn(position, by, quiz.options.length);
+    setPosition(next);
+    dial.turn(next);
+  };
   const answer = (a: Answer) => store.submit(a);
 
-  const needsCheck = quiz.type === 'multi' || quiz.type === 'ordering' || quiz.type === 'matching';
+  const needsCheck =
+    quiz.type === 'multi' || quiz.type === 'ordering' || quiz.type === 'matching' || quiz.type === 'numeric';
   // The options in the order they show (shuffled per quiz and voyage): the number keys follow it.
   const shown = useMemo(
     () => (quiz.type === 'mc' || quiz.type === 'scenario' || quiz.type === 'multi' ? quizOptions(quiz) : []),
@@ -50,6 +63,7 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
   const primary = () => {
     if (last?.correct) store.closeQuiz();
     else if (last) store.retry();
+    else if (dial && quiz.type === 'mc') answer({ type: 'mc', option: quiz.options[position].id });
     else if (needsCheck && pending) answer(pending);
   };
 
@@ -57,6 +71,7 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
     const key = (e: KeyboardEvent) => {
       if (e.repeat || store.getState().spyglass?.full) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' && e.key !== 'Enter' && e.key !== 'Escape') return;
       if (e.key === 'Escape') {
         e.preventDefault();
         store.closeQuiz();
@@ -66,6 +81,11 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
         primary();
       } else if (e.code === 'KeyQ' && !last?.correct) {
         store.hint();
+      } else if (dial) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          turn(e.key === 'ArrowLeft' ? -1 : 1);
+        }
       } else if (!last && (quiz.type === 'mc' || quiz.type === 'scenario')) {
         const n = Number(e.key);
         const opt = n >= 1 ? shown[n - 1] : undefined;
@@ -88,7 +108,7 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
       : undefined;
 
   return (
-    <div className="ci-quiz-backdrop">
+    <div className={`ci-quiz-backdrop${active.station ? ' ci-at-station' : ''}`}>
       <section
         ref={root}
         className={`ci-quiz ci-quiz-${quiz.type}${recap ? ' ci-quiz-recap' : ''}`}
@@ -109,7 +129,7 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
                 ? `${trial.title} · ${trial.index + 1} of ${trial.total}`
                 : recap
                   ? `🦜 Wingman remembers · ${recap.index + 1} of ${recap.total}`
-                  : TYPE_LABEL[quiz.type]}
+                  : (active.station?.label ?? TYPE_LABEL[quiz.type])}
             </span>
             {trial && (
               <span className="ci-quiz-dots" aria-hidden>
@@ -145,7 +165,32 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
           </h2>
 
           <div className="ci-quiz-body">
-            {(quiz.type === 'mc' || quiz.type === 'scenario') && (
+            {quiz.figure && <SightTriangle figure={quiz.figure} />}
+            {quiz.type === 'numeric' && <NumericBody quiz={quiz} locked={!!last} onChange={setPending} />}
+            {dial && quiz.type === 'mc' && (
+              <div className="ci-dial" role="group" aria-label="Turn the dial">
+                <button
+                  className="ci-btn"
+                  type="button"
+                  disabled={!!last}
+                  aria-label="Turn back"
+                  onClick={() => turn(-1)}
+                >
+                  ←
+                </button>
+                <output aria-live="polite">{quiz.options[position].text}</output>
+                <button
+                  className="ci-btn"
+                  type="button"
+                  disabled={!!last}
+                  aria-label="Turn forward"
+                  onClick={() => turn(1)}
+                >
+                  →
+                </button>
+              </div>
+            )}
+            {!dial && (quiz.type === 'mc' || quiz.type === 'scenario') && (
               <ChoiceBody quiz={quiz} options={shown} active={active} onAnswer={answer} />
             )}
             {quiz.type === 'multi' && (
@@ -208,9 +253,15 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
                 <kbd>Q</kbd> Ask Wingman
               </button>
             )}
-            {(needsCheck || last) && (
-              <button type="button" className="ci-btn primary" onClick={primary} disabled={!last && !pending}>
-                <kbd>E</kbd> {last?.correct ? 'Continue' : last ? 'Try again' : 'Check'}
+            {(dial || needsCheck || last) && (
+              <button
+                type="button"
+                className="ci-btn primary"
+                onClick={primary}
+                disabled={!dial && !last && !pending}
+              >
+                <kbd>{quiz.type === 'numeric' && !last ? 'Enter' : 'E'}</kbd>{' '}
+                {last?.correct ? 'Continue' : last ? 'Try again' : dial ? 'Set dial' : 'Check'}
               </button>
             )}
           </span>

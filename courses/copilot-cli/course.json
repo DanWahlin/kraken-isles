@@ -4,8 +4,17 @@
   "version": 1,
   "listed": false,
   "title": "GitHub Copilot CLI for Beginners",
-  "tagline": "Learn GitHub Copilot CLI, one island at a time",
+  "tagline": "AI-powered help, right in your terminal",
   "description": "Learn to supercharge your development workflow with AI-powered command-line assistance from your terminal.",
+  "about": {
+    "why": "GitHub Copilot CLI brings AI help into your terminal. You can ask questions, review code, write tests and debug issues without leaving the command line.",
+    "learn": [
+      "Install GitHub Copilot CLI",
+      "Sign in with your GitHub account",
+      "Check that it works with a simple test"
+    ],
+    "audience": "Developers and terminal users. If you can use a terminal, you can learn this. You need a GitHub account and Copilot access."
+  },
   "language": "en",
   "voice": false,
   "source": {

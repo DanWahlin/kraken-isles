@@ -212,6 +212,11 @@ The session makes one content object for each streamed island when the voyage st
 - Add them through a site (`createIslandSite(host)`, `src/game/island-site.ts`): `site.colliders`,
   `site.cast`, `site.chest`, `site.bottles`, `site.interaction` and `site.puzzle`. The site keeps what
   it adds.
+- To let a course run a challenge at a site, add the site to `STATIONS` (`src/course/challenges.ts`)
+  and bind it with `stationPuzzles(host.puzzleHost, host, island, site, () => adapter)`
+  (`src/game/puzzles/station.ts`). A circuit uses `circuitStation`. Give the adapter a `shot`, a
+  `fail` response and a `solve({ restore, snap, position })`. The station frames the camera, skips
+  the shot with reduced motion, undoes the `fail` response after a beat and plays the sounds.
 - `teardown` calls `site.clear()`, which removes all of that: colliders, interactions, puzzles,
   chests, the cast and the bottles. Stop the island's own sounds and set pieces there too. The next
   `setup` reads the save again.
