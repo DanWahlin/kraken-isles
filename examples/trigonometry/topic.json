@@ -1,0 +1,266 @@
+{
+  "brief": {
+    "id": "trigonometry-at-sea",
+    "version": 2,
+    "title": "Trigonometry at Sea",
+    "tagline": "Measure a light you cannot reach.",
+    "description": "Light the beacon at Anchorage Cay, then operate the wheel works and set the tide clock at Tidewheel Caldera.",
+    "why": "Surveyors, sailors and builders use the tangent to measure heights and distances they can't reach. With one angle and one distance, you can find the height of a lighthouse from the shore.",
+    "audience": "First-time surveyors who can multiply decimals and use a calculator in degree mode.",
+    "language": "en",
+    "license": "MIT",
+    "copyright": "Kraken Isles contributors",
+    "route": [
+      {
+        "island": "anchorage",
+        "goals": [
+          {
+            "id": "ratio",
+            "objective": "Choose the ratio for a vertical rise and a horizontal distance.",
+            "npc": "nell",
+            "site": "lighthouse",
+            "puzzle": { "mechanic": "choice", "difficulty": "guided" },
+            "activity": "mc"
+          }
+        ]
+      },
+      {
+        "island": "tidewheel",
+        "goals": [
+          {
+            "id": "height",
+            "objective": "Calculate the height of a beacon above level ground.",
+            "npc": "ansel",
+            "site": "the-lever",
+            "puzzle": {
+              "mechanic": "measurement",
+              "rule": "height-from-elevation",
+              "difficulty": "standard",
+              "variants": [
+                { "distance": 30, "angle": 35, "reference": 2 },
+                { "distance": 45, "angle": 28, "reference": 1.5 }
+              ]
+            },
+            "activity": "numeric"
+          },
+          {
+            "id": "period",
+            "objective": "Use the period of a tide model to predict the next high tide.",
+            "npc": "greta",
+            "site": "gears-and-bells",
+            "puzzle": { "mechanic": "dial", "difficulty": "standard" },
+            "activity": "mc"
+          }
+        ]
+      }
+    ]
+  },
+  "briefing": "Welcome aboard! We’ll measure a lighthouse without climbing it. Start with Nell at Anchorage Cay.",
+  "lessons": [
+    {
+      "island": "anchorage",
+      "title": "Choose a ratio",
+      "minutes": 5,
+      "welcome": "Talk to Nell about the light above the harbour.",
+      "sections": [
+        {
+          "title": "The sight line",
+          "text": "Look from the instrument to the light. The sight line is the longest side of a right triangle."
+        },
+        {
+          "title": "Elevation",
+          "text": "Measure the angle upwards from the horizontal at your eye. Set the calculator to degrees."
+        },
+        {
+          "title": "Two legs",
+          "text": "The horizontal distance is the adjacent leg. The rise from eye level to the light is the opposite leg."
+        },
+        {
+          "title": "Tangent",
+          "text": "Use [[math:tan θ = rise / distance|the tangent of the angle equals rise divided by horizontal distance]]. Try both stations. The farther station sees the same light at a smaller angle.",
+          "figure": {
+            "alt": "A right triangle runs from the instrument to the beacon. Its vertical leg is the rise above eye level.",
+            "distance": 40,
+            "angle": 45,
+            "station": 80,
+            "reference": 1.5
+          }
+        },
+        {
+          "title": "Equal legs",
+          "text": "A rise of 20 m over a horizontal distance of 20 m gives a ratio of 1. The angle is 45°."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Tangent",
+          "definition": "For an acute angle in a right triangle, the opposite leg divided by the adjacent leg."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "ratio",
+          "section": 4,
+          "dialogue": "At the lighthouse door, choose the ratio for the rise and the horizontal distance. That’ll light the beacon. Then come back to me.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Which ratio gives the tangent of the angle of elevation?",
+            "options": [
+              { "id": "a", "text": "Rise divided by horizontal distance" },
+              { "id": "b", "text": "Rise divided by sight line length" },
+              { "id": "c", "text": "Horizontal distance divided by rise" }
+            ],
+            "answer": "a",
+            "hints": ["Find the right angle.", "Use the two legs.", "Divide rise by horizontal distance."],
+            "explain": {
+              "correct": "The rise is opposite the angle. The horizontal distance is adjacent.",
+              "wrong": "The sight line is the hypotenuse. Tangent uses the two shorter sides."
+            }
+          },
+          "trial": {
+            "type": "scenario",
+            "situation": "A lookout sees a flag 12 m above eye level and 30 m away horizontally.",
+            "prompt": "Which calculation gives the tangent of the lookout’s angle?",
+            "options": [
+              { "id": "a", "text": "30 / 12" },
+              { "id": "b", "text": "12 / 30" },
+              { "id": "c", "text": "12 + 30" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "The tangent is 12 / 30, or 0.4.",
+              "wrong": "Divide the vertical rise by the horizontal distance."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "tidewheel",
+      "title": "Survey the beacon",
+      "minutes": 9,
+      "welcome": "Find Ansel at the works. He needs the height of the light.",
+      "sections": [
+        {
+          "title": "Level ground",
+          "text": "Use two stations on level ground at the same elevation as the base of the beacon."
+        },
+        {
+          "title": "Reference height",
+          "text": "The instrument sits above the ground. Its height is the reference height."
+        },
+        {
+          "title": "Rise",
+          "text": "Multiply the horizontal distance by the tangent of the angle. This gives the rise above the instrument."
+        },
+        {
+          "title": "Beacon height",
+          "text": "Add the reference height to the rise. At 40 m and 45°, the rise is 40 m. With the instrument at 1.5 m, the light is 41.5 m high.",
+          "figure": {
+            "alt": "The beacon extends below the instrument’s horizontal line by the reference height.",
+            "distance": 40,
+            "angle": 45,
+            "station": 60,
+            "reference": 1.5
+          }
+        },
+        {
+          "title": "Check the result",
+          "text": "Move to the second station. The angle changes but the beacon height stays the same. Round only the final result."
+        },
+        {
+          "title": "The tide clock",
+          "text": "Our model tide follows a repeating wave. The period is the time between two high tides. If the period is 12 hours and one high tide is at 8 p.m., the next is at 8 a.m. Real tides don’t follow this exact schedule."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Reference height",
+          "definition": "Height of the instrument above the level ground at the base of the beacon."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "height",
+          "section": 4,
+          "dialogue": "Take the survey readings at the great lever. Add the instrument height to the rise. Set the right height to start the works, then come back.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "How high is the light above level ground? Use these readings.",
+            "figure": {
+              "alt": "A sight line from station A to the light. The vertical leg shows rise from eye level.",
+              "distance": 25,
+              "angle": 45,
+              "reference": 1.5
+            },
+            "answer": 26.5,
+            "decimals": 1,
+            "tolerance": 0,
+            "unit": "m",
+            "hints": [
+              "Separate the rise from the total height.",
+              "Use the tangent of the elevation angle in degrees.",
+              "Multiply the distance by the tangent, then add the eye height."
+            ],
+            "explain": {
+              "correct": "The works are running! The rise plus eye height gives the beacon height:",
+              "wrong": "Multiply by the tangent, then add the instrument height."
+            }
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "From level ground 60 m away horizontally, your instrument reads 30°. It stands 2 m above ground. How high is the light to the nearest tenth of a metre?",
+            "answer": 36.6,
+            "decimals": 1,
+            "tolerance": 0,
+            "unit": "m",
+            "explain": {
+              "correct": "60 × tan 30° + 2 is about 36.641 m. That rounds to 36.6 m.",
+              "wrong": "Use degree mode. Add the 2 m reference height before rounding."
+            }
+          }
+        },
+        {
+          "goal": "period",
+          "section": 6,
+          "dialogue": "Turn the clock crank to the next high tide in our model. Then come back for your Trial.",
+          "practice": {
+            "type": "mc",
+            "prompt": "The last high tide was at 10 p.m. The model has a 12-hour period. Set the lighthouse clock to the next high tide.",
+            "options": [
+              { "id": "8", "text": "8 a.m." },
+              { "id": "9", "text": "9 a.m." },
+              { "id": "10", "text": "10 a.m." },
+              { "id": "11", "text": "11 a.m." },
+              { "id": "12", "text": "Noon" }
+            ],
+            "answer": "10",
+            "hints": [
+              "Find the time to midnight.",
+              "Two hours take you to midnight.",
+              "Count ten more hours after midnight."
+            ],
+            "explain": {
+              "correct": "The clock is set. Twelve hours after 10 p.m. is 10 a.m.",
+              "wrong": "Count the hours before and after midnight. They must add up to twelve."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A wave reaches a peak at 3 a.m. and again at 11 a.m. There’s no peak between them. What’s its period?",
+            "options": [
+              { "id": "six", "text": "6 hours" },
+              { "id": "eight", "text": "8 hours" },
+              { "id": "twelve", "text": "12 hours" }
+            ],
+            "answer": "eight",
+            "explain": {
+              "correct": "The peaks are eight hours apart.",
+              "wrong": "Subtract the first peak time from the next peak time."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

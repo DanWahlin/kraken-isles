@@ -401,6 +401,11 @@ one cell. The nightly seed changes, so the sample turns over each night.
 
 GitHub-hosted runners have no GPU. Real WebGPU runs need the Mac.
 
+A built topic package (docs/adding-a-course.md) plays the same way. Serve it with
+`npm run topic -- preview <folder>`, then run `npm run playtest -- --package=<folder>`. The runner reads the
+package's files, loads the game with `?package=/__lesson/` (`--package-url=` changes the path) and gives a later
+island the seals of the islands before it. `--journey` and `--gamepad` need a bundled course.
+
 ## 12. Game-side changes (small, debug only)
 
 All of these are read-only or attributes. None changes gameplay. They are available only in dev builds or with
