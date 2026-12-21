@@ -143,9 +143,28 @@ function hillScore(x: number, z: number, y: number, masks: VegetationMasks): num
   return clamp01(hill * smoothstep(3.5, 15, y) * (masks.grass * 0.9 + masks.rock * 0.18));
 }
 
+/** Broadleaf groves on Anchorage's hill, as offsets from the hill centre and their half-widths. */
+export const ANCHORAGE_TREE_GROVES = [
+  [-58, -42, 30, 23],
+  [-17, -67, 28, 22],
+  [28, -46, 31, 25],
+  [52, 6, 29, 25],
+  [9, 45, 27, 24],
+  [-48, 31, 28, 22],
+] as const;
+
 /** Where the hill's trees gather into groves, with open meadow between them (0 meadow → 1 grove). */
 function groveScore(x: number, z: number): number {
-  return smoothstep(0.4, 0.72, valueNoise(x, z, 36, 0x6a0e5) * 0.7 + valueNoise(x, z, 14, 0x2b7f1) * 0.3);
+  let score = 0;
+  for (let i = 0; i < ANCHORAGE_TREE_GROVES.length; i += 1) {
+    const [ox, oz, rx, rz] = ANCHORAGE_TREE_GROVES[i]!;
+    const dx = (x - COVE.hill.center.x - ox) / rx;
+    const dz = (z - COVE.hill.center.z - oz) / rz;
+    const distance = Math.hypot(dx, dz);
+    const edge = 0.88 + valueNoise(x, z, 16, 0x6a0e5 + i * 37) * 0.2;
+    score = Math.max(score, 1 - smoothstep(0.72, edge, distance));
+  }
+  return score;
 }
 
 function logScore(_x: number, z: number, y: number, masks: VegetationMasks): number {
@@ -215,14 +234,14 @@ const RULES: SpeciesRuleMap = {
     lean: (_x, _z, rng) => ({ x: rng.signed(0.03), z: rng.signed(0.03) }),
   },
   broadleafTree: {
-    // Groves of round broadleaf trees over the grassy hill, with meadow between (Dan: Disney hills).
+    // The tree groups leave broad meadow paths across the hill.
     countHigh: 64,
     minDistance: 8.5,
     maxSlopeDeg: 35,
     score: (x, z, y, masks) =>
       hillScore(x, z, y, masks) *
       smoothstep(5, 14, y) *
-      (0.2 + groveScore(x, z) * 0.8) *
+      groveScore(x, z) *
       (1 - ridgePalmScore(x, z, y, masks) * 0.55),
     scale: (rng) => rng.range(0.74, 1.12),
     lean: (_x, _z, rng) => ({ x: rng.signed(0.02), z: rng.signed(0.02) }),

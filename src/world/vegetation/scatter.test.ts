@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { HeightField } from '../contracts';
 import { COVE } from '../layout';
-import { ANCHORAGE_VEGETATION, isVegetationExcluded } from '../islands/anchorage/vegetation-rules';
+import {
+  ANCHORAGE_TREE_GROVES,
+  ANCHORAGE_VEGETATION,
+  isVegetationExcluded,
+} from '../islands/anchorage/vegetation-rules';
 import { exclusionWeight } from './exclusions';
 import { scatterVegetation, slopeDegFromNormal } from './scatter';
 import type { PlantInstance } from './types';
@@ -55,6 +59,26 @@ describe('vegetation scatter', () => {
     });
     expect(a.plants).toEqual(b.plants);
     expect(a.attempts).toBe(b.attempts);
+  });
+
+  it('keeps Anchorage broadleaf trees in hill groves with meadow between them', () => {
+    const { plants } = scatterVegetation({
+      heightField: new TestHeightField(),
+      tier: 'high',
+      island: ANCHORAGE_VEGETATION,
+      seed: 1234,
+    });
+    const trees = plants.broadleafTree;
+    expect(trees.length).toBeGreaterThan(30);
+    expect(
+      trees.every((tree) =>
+        ANCHORAGE_TREE_GROVES.some(([x, z, rx, rz]) => {
+          const dx = (tree.x - COVE.hill.center.x - x) / rx;
+          const dz = (tree.z - COVE.hill.center.z - z) / rz;
+          return Math.hypot(dx, dz) < 1.2;
+        }),
+      ),
+    ).toBe(true);
   });
 
   it('keeps instances off pads, quay, pier, wet line, cliffs, and harbor basin', () => {
