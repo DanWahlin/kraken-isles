@@ -418,7 +418,7 @@ export function transform(
   return geometry;
 }
 
-export function paint(geometry: BufferGeometry, colour: number): void {
+export function paint(geometry: BufferGeometry, colour: number | Color): void {
   if (geometry.hasAttribute('tangent')) geometry.deleteAttribute('tangent');
   if (geometry.hasAttribute('uv1')) geometry.deleteAttribute('uv1');
   if (geometry.hasAttribute('uv2')) geometry.deleteAttribute('uv2');

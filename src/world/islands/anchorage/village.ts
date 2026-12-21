@@ -24,6 +24,7 @@ import { islandsTakeSunShadows, type TierSettings } from '../../../engine/qualit
 import type { CircleObstacle, HeightField } from '../../contracts';
 import { COVE } from '../../layout';
 import { BUILDINGS, type BuildingSpec } from './buildings';
+import { addTownRoof, townRoof } from './town-roofs';
 import { ANCHORAGE_BATTERIES } from './batteries';
 import { addShoreBatteries, cannonDetail, shoreBatteryWalkable } from '../../village/shore-battery';
 import {
@@ -43,7 +44,7 @@ import {
   createLighthouseLitMaterial,
   lampBurning,
 } from '../../lighthouse-lamp';
-import { coloredIndexedGeometry } from '../../sites/geo';
+import { coloredIndexedGeometry, linearHex, MeshBuilder } from '../../sites/geo';
 import { WaterStrips } from '../../sites/water';
 import type { PlantInstance } from '../../vegetation/types';
 import {
@@ -103,6 +104,7 @@ import { COURSE_BOARDS } from '../course-boards';
 import { addAnchorageMarket } from './model-market';
 import { hangerHeight, lampHanger } from '../../village/lamp-hanger';
 import { SIT } from '../../characters/seat-fit';
+import { tintFor } from '../../village/veranda-house';
 
 interface VillageMetrics {
   staticDraws: number;
@@ -444,179 +446,76 @@ function lighthousePathWalkable(x: number, z: number): number | null {
   return streetHeightField.heightAt(x, z) + 0.08;
 }
 
-type BuildingHousePlan = Omit<HouseSpec, 'id' | 'origin' | 'rotY' | 'tint' | 'roofTint'> & {
-  seed: number;
-};
+type BuildingHousePlan = Pick<HouseSpec, 'footprint' | 'windows' | 'stairs' | 'vines'> &
+  Required<Pick<HouseSpec, 'doorSegment' | 'seed'>>;
 
 const BUILDING_HOUSE_PLANS = {
   harbourmaster: {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 1,
-    chimney: true,
-    balcony: true,
-    overhang: true,
     stairs: true,
     vines: 1,
     seed: 11,
   },
   tavern: {
     footprint: { w: 6, d: 8 },
-    storeys: 3,
-    ground: 'unevenbrick',
-    upper: 'woodgrid',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 2,
-    chimney: true,
-    balcony: true,
-    overhang: true,
     stairs: true,
-    vines: false,
     seed: 17,
   },
   chandlery: {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 1,
-    chimney: true,
-    balcony: false,
-    overhang: false,
     stairs: true,
-    vines: false,
     seed: 23,
   },
   'fish-market': {
     footprint: { w: 6, d: 4 },
-    storeys: 1,
-    ground: 'unevenbrick',
-    upper: 'plaster',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'sparse',
-    roof: 'gable',
-    dormers: false,
-    chimney: false,
-    balcony: false,
-    overhang: false,
-    stairs: false,
     vines: 1,
     seed: 31,
   },
   storehouse: {
     footprint: { w: 6, d: 6 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'plaster',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'sparse',
-    roof: 'gable',
-    dormers: false,
-    chimney: false,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 37,
   },
   'sky-blue-house': {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: false,
-    chimney: true,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 41,
   },
   'lime-cottage': {
     footprint: { w: 4, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'plaster',
-    doorSide: 'front',
     doorSegment: 0,
     windows: 'regular',
-    roof: 'gable',
-    dormers: false,
-    chimney: true,
-    balcony: false,
-    overhang: false,
-    stairs: false,
     vines: 1,
     seed: 43,
   },
   chartmaker: {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'woodgrid',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 1,
-    chimney: true,
-    balcony: true,
-    overhang: true,
     stairs: true,
     vines: 1,
     seed: 47,
   },
   'cream-rowhouse': {
     footprint: { w: 4, d: 6 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 0,
     windows: 'regular',
-    roof: 'gable',
-    dormers: false,
-    chimney: true,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 53,
   },
   'green-leaning-house': {
     footprint: { w: 4, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'woodgrid',
-    doorSide: 'front',
     doorSegment: 0,
     windows: 'sparse',
-    roof: 'gable',
-    dormers: false,
-    chimney: false,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 59,
   },
 } as const satisfies Record<string, BuildingHousePlan>;
@@ -625,19 +524,8 @@ function buildingHousePlan(spec: BuildingSpec): BuildingHousePlan {
   return (
     BUILDING_HOUSE_PLANS[spec.id as keyof typeof BUILDING_HOUSE_PLANS] ?? {
       footprint: { w: 6, d: 4 },
-      storeys: spec.floors,
-      ground: 'unevenbrick',
-      upper: 'mixed',
-      doorSide: 'front',
       doorSegment: 1,
       windows: 'regular',
-      roof: 'gable',
-      dormers: false,
-      chimney: spec.chimney ?? false,
-      balcony: spec.balcony ?? false,
-      overhang: false,
-      stairs: false,
-      vines: false,
       seed: 7,
     }
   );
@@ -648,21 +536,51 @@ function buildingFootprint(spec: BuildingSpec): HouseFootprint {
 }
 
 /** The kit house a village building is (its footprint, storeys, walls and roof, tints). */
-export function houseSpecForBuilding(spec: BuildingSpec, baseY: number, low: boolean): HouseSpec {
+function houseSpecForBuilding(spec: BuildingSpec, baseY: number, low: boolean): HouseSpec {
   const plan = buildingHousePlan(spec);
+  const office = spec.id === 'harbourmaster';
   return {
     ...plan,
     id: spec.id,
-    dormers: low ? false : plan.dormers,
-    chimney: !low && (spec.chimney ?? plan.chimney),
-    balcony: !low && Boolean(spec.balcony && plan.balcony),
-    overhang: !low && Boolean(plan.overhang),
+    storeys: spec.floors,
+    doorSide: 'front',
+    ground: office || spec.id === 'storehouse' ? 'unevenbrick' : 'plaster',
+    upper: office ? 'mixed' : 'plaster',
+    flatWindows: !office && spec.id !== 'storehouse',
+    roof: office ? 'gable' : 'none',
+    dormers: office && !low ? 1 : false,
+    chimney: office && !low,
+    balcony: !low && spec.balcony === true,
+    overhang: office && !low,
     vines: low ? false : plan.vines,
     origin: { x: spec.x, y: baseY, z: spec.z },
     rotY: spec.rot,
     tint: spec.colour,
     roofTint: spec.roofColour,
   };
+}
+
+const TOWN_TRIM = 0xffe6c6;
+const WOOD_PAINT = new Color().setRGB(2.6, 3.6, 5.3);
+
+export function buildVillageHouse(spec: BuildingSpec, baseY: number, low: boolean) {
+  const house = houseSpecForBuilding(spec, baseY, low);
+  const hero = spec.id === 'harbourmaster';
+  const placements = buildHouse(house);
+  if (!hero)
+    for (const p of placements) {
+      if (p.role === 'shutters' || p.role === 'door') p.tint = spec.shutterColour;
+      else if (p.role === 'corner' || p.role === 'doorframe' || p.role === 'window' || p.role === 'balcony')
+        p.tint = TOWN_TRIM;
+    }
+  const colour = (key: MaterialKey, tint?: number): number | Color => {
+    if (!hero && tint !== undefined) {
+      if (key === 'plaster') return new Color().setRGB(...tintFor(key, tint));
+      if (key === 'wood') return new Color(tint === spec.colour ? TOWN_TRIM : tint).multiply(WOOD_PAINT);
+    }
+    return kitPaintColour(key, tint);
+  };
+  return { house, placements, colour };
 }
 
 function addBuilding(
@@ -676,18 +594,30 @@ function addBuilding(
   low: boolean,
 ): void {
   const baseY = spec.quay ? COVE.quay.height : heightField.heightAt(spec.x, spec.z);
-  const house = houseSpecForBuilding(spec, baseY, low);
-  const placements = buildHouse(house);
+  const { house, placements, colour } = buildVillageHouse(spec, baseY, low);
   const hero = spec.id === 'harbourmaster';
+  const roof = hero ? null : townRoof(spec, house, baseY);
   addBuildingFoundation(spec, heightField, house.footprint, baseY, buckets);
   for (const placement of placements)
-    addKitPlacement(buckets, kit, placement, hero ? HARBOUR_OFFICE_STONE : undefined);
+    addKitPlacement(buckets, kit, placement, colour, hero ? HARBOUR_OFFICE_STONE : undefined);
   if (hero) addHarbourOffice(spec, house, placements, baseY, buckets, perches, low);
-  if (!low) addColonialBuildingDetails(spec, house.footprint, baseY, buckets);
-  perches.push(...housePerches(house, placements));
+  if (!low) addColonialBuildingDetails(spec, house, placements, baseY, buckets);
+  if (roof) {
+    perches.push(...addTownRoof(buckets, spec, roof, buckets.roofTile.length ? 'roofTile' : 'plaster'));
+    cameraBlockers.push({
+      x: spec.x,
+      z: spec.z,
+      hx: roof.a,
+      hz: roof.b,
+      rot: roof.yaw,
+      y0: roof.y - 0.17,
+      y1: roof.y + 0.02,
+    });
+  } else perches.push(...housePerches(house, placements));
 
   const footprint = house.footprint;
-  const maxY = placements.reduce((max, placement) => Math.max(max, placementWorldMaxY(placement)), baseY);
+  const maxY =
+    roof?.ridge ?? placements.reduce((max, placement) => Math.max(max, placementWorldMaxY(placement)), baseY);
   colliders.boxes.push({
     x: spec.x,
     z: spec.z,
@@ -969,52 +899,30 @@ function addBuildingFoundation(
 
 function addColonialBuildingDetails(
   spec: BuildingSpec,
-  footprint: HouseFootprint,
+  house: HouseSpec,
+  placements: readonly PiecePlacement[],
   baseY: number,
   buckets: Record<MaterialKey, BufferGeometry[]>,
 ): void {
-  const shutterPalette = [0x2f6f7f, 0x6f3f35, 0x3f7a52, 0x8f4b38, 0xb7833e] as const;
-  const accent = shutterPalette[Math.abs(spec.id.length + Math.round(spec.x)) % shutterPalette.length]!;
+  const { footprint } = house;
   const frontZ = -footprint.d * 0.5 - 0.08;
-  const windowXs = footprint.w > 5 ? [-footprint.w * 0.24, footprint.w * 0.24] : [0];
-  const storeyYs = spec.floors > 1 ? [1.65, 3.55] : [1.55];
-
-  for (const yOffset of storeyYs) {
-    for (const lx of windowXs) {
-      const p = localToWorld(spec.x, spec.z, spec.rot, lx, frontZ);
-      addWindowShutters(buckets, p.x, baseY + yOffset, p.z, spec.rot, accent);
-      if (yOffset < 2.1) addFlowerBox(buckets, p.x, baseY + yOffset - 0.55, p.z, spec.rot);
+  if (spec.id !== 'storehouse') {
+    for (const p of placements) {
+      if (p.role !== 'window' || p.side !== 'front' || p.storey !== 0) continue;
+      const planter = localToWorld(spec.x, spec.z, spec.rot, p.local.x, frontZ - 0.13);
+      addFlowerBox(buckets, planter.x, baseY + 0.84, planter.z, spec.rot);
     }
   }
 
   const doorSign = localToWorld(spec.x, spec.z, spec.rot, -footprint.w * 0.34, frontZ - 0.08);
-  const lamp = houseDoorSideSpot(houseSpecForBuilding(spec, baseY, false));
+  const lamp = houseDoorSideSpot(house);
   addWallLantern(buckets, lamp, lamp.y + 1.5);
   if (spec.sign) addHangingShopSign(buckets, doorSign.x, baseY + 2.1, doorSign.z, spec.rot, spec.sign);
   if (spec.awning) {
-    addDoorAwning(buckets, spec.x, baseY + 2.2, spec.z, spec.rot, footprint.w, frontZ, spec.awning);
-    // The awning reaches about 0.7 m past the façade blocker; keep the camera out of its cloth too.
-    const p = localToWorld(spec.x, spec.z, spec.rot, 0, frontZ - 0.3);
-    const hx = Math.min(footprint.w * 0.72, 3.55) * 0.5;
-    cameraBlockers.push({ x: p.x, z: p.z, hx, hz: 0.55, rot: spec.rot, y0: baseY + 2.05, y1: baseY + 2.5 });
+    const door = houseDoorSideSpot(house, 0);
+    addDoorAwning(buckets, door.x, baseY + 2.56, door.z, spec.rot, footprint.w, spec.awning);
   }
   if (spec.id === 'tavern') addBoardedWindowPatch(buckets, spec, footprint, baseY);
-}
-
-function addWindowShutters(
-  buckets: Record<MaterialKey, BufferGeometry[]>,
-  x: number,
-  y: number,
-  z: number,
-  rot: number,
-  colour: number,
-): void {
-  const left = localToWorld(x, z, rot, -0.42, 0);
-  const right = localToWorld(x, z, rot, 0.42, 0);
-  addBox(buckets.wood, left.x, y - 0.34, left.z, 0.16, 0.72, 0.08, rot, colour);
-  addBox(buckets.wood, right.x, y - 0.34, right.z, 0.16, 0.72, 0.08, rot, colour);
-  addBox(buckets.wood, left.x, y - 0.02, left.z, 0.2, 0.055, 0.1, rot, 0xd0b06f);
-  addBox(buckets.wood, right.x, y - 0.02, right.z, 0.2, 0.055, 0.1, rot, 0xd0b06f);
 }
 
 function addFlowerBox(
@@ -1082,12 +990,41 @@ function addDoorAwning(
   z: number,
   rot: number,
   width: number,
-  frontZ: number,
   colour: number,
 ): void {
-  const p = localToWorld(x, z, rot, 0, frontZ - 0.22);
-  addBox(buckets.cloth, p.x, y, p.z, Math.min(width * 0.7, 3.4), 0.09, 0.95, rot, colour, 0.18, 0);
-  addBox(buckets.wood, p.x, y - 0.04, p.z - 0.45, Math.min(width * 0.72, 3.55), 0.09, 0.08, rot, 0x6c482d);
+  const span = Math.min(width * 0.6, 3.4);
+  const out = 0.82;
+  const drop = 0.15;
+  const hem = 0.16;
+  const at = (lx: number, ly: number, lz: number) => ({ ...localToWorld(x, z, rot, lx, lz), y: y + ly });
+  const canvas = new MeshBuilder('xz', 0.5);
+  const stripes = 11;
+  for (let i = 0; i < stripes; i++) {
+    canvas.color(linearHex(i % 2 === 0 ? colour : 0xffe9bd));
+    const a = (i / stripes - 0.5) * span;
+    const b = ((i + 1) / stripes - 0.5) * span;
+    const left = at(a, -drop, -out);
+    const right = at(b, -drop, -out);
+    canvas.quad(left, at(a, 0, 0), at(b, 0, 0), right);
+    canvas.quad(right, left, at(a, -drop - hem, -out), at(b, -drop - hem, -out));
+  }
+  buckets.cloth.push(canvas.geometry());
+  const beam = at(0, -drop, -out + 0.035);
+  addBox(buckets.wood, beam.x, beam.y - 0.065, beam.z, span, 0.07, 0.08, rot, 0x7d6146);
+  for (const side of [-1, 1]) {
+    const arm = at(side * (span * 0.5 - 0.1), -drop - 0.11, -out * 0.5 + 0.03);
+    addBox(buckets.wood, arm.x, arm.y, arm.z, 0.055, 0.06, out, rot, 0x7d6146);
+  }
+  const p = at(0, 0, -out * 0.5);
+  cameraBlockers.push({
+    x: p.x,
+    z: p.z,
+    hx: span * 0.5,
+    hz: out * 0.5 + 0.03,
+    rot,
+    y0: y - drop - hem,
+    y1: y + 0.03,
+  });
 }
 
 function addBoardedWindowPatch(
@@ -1156,10 +1093,11 @@ function addBoardedWindowPatch(
   }
 }
 
-export function addKitPlacement(
+function addKitPlacement(
   buckets: Record<MaterialKey, BufferGeometry[]>,
   kit: VillageKit,
   placement: PiecePlacement,
+  colour: (key: MaterialKey, tint?: number) => number | Color,
   /** Linear paint for the piece's stone (its brick and steps), over the kit's cool grey. */
   stonePaint?: readonly [number, number, number],
 ): void {
@@ -1168,7 +1106,7 @@ export function addKitPlacement(
   for (const base of parts) {
     const geometry = base.geometry.clone();
     geometry.applyMatrix4(placement.matrix);
-    paint(geometry, kitPaintColour(base.materialKey, placement.tint));
+    paint(geometry, colour(base.materialKey, placement.tint));
     if (stonePaint && base.materialKey === 'stone') scaleColours(geometry, stonePaint);
     buckets[base.materialKey].push(geometry);
   }
@@ -1181,7 +1119,7 @@ function scaleColours(geometry: BufferGeometry, [r, g, b]: readonly [number, num
 }
 
 /** The vertex colour a kit part is painted (`paint`) with: a placement's tint on plaster and roof tiles. */
-export function kitPaintColour(materialKey: MaterialKey, tint?: number): number {
+function kitPaintColour(materialKey: MaterialKey, tint?: number): number {
   if (materialKey === 'plaster') return tint ?? 0xffffff;
   if (materialKey === 'roofTile') return tint ?? 0xffffff;
   if (materialKey === 'wood') return 0x9b7651;

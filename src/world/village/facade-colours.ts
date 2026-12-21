@@ -99,7 +99,7 @@ function eachTriangle(
   texels: KitTexels,
   placements: readonly PiecePlacement[],
   frame: Matrix4,
-  paint: (key: MaterialKey, tint?: number) => number,
+  paint: (key: MaterialKey, tint?: number) => number | Color,
   visit: (cx: number, cy: number, cz: number, normal: Vector3, area: number, colour: Color) => void,
   spacing = SAMPLE_SPACING,
 ): void {
@@ -187,7 +187,7 @@ export function houseFaces(
   texels: KitTexels,
   placements: readonly PiecePlacement[],
   origin: { x: number; y: number; z: number },
-  paint: (key: MaterialKey, tint?: number) => number,
+  paint: (key: MaterialKey, tint?: number) => number | Color,
   cache = new Map<string, number[]>(),
 ): FacadeFace[] {
   const steps = houseFaceSteps(kit, texels, placements, origin, paint, cache);
@@ -202,7 +202,7 @@ export function* houseFaceSteps(
   texels: KitTexels,
   placements: readonly PiecePlacement[],
   origin: { x: number; y: number; z: number },
-  paint: (key: MaterialKey, tint?: number) => number,
+  paint: (key: MaterialKey, tint?: number) => number | Color,
   /** Wall cells already worked out (share one across a town's houses). */
   cache = new Map<string, number[]>(),
 ): Generator<void, FacadeFace[], void> {
