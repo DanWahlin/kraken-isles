@@ -53,7 +53,8 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
 
   switch (body) {
     case 'nell':
-      addBicorne(root, 0x202a3a, 0xd8ad5a);
+      addBicorne(root, 0xf0e6cf, 0xc8402f);
+      addNavalCoat(root, 0x1b6a70, 0xf0e6cf, false, 0xd8ad5a);
       addSpectacles(root, SPECTACLES.nell);
       addLedgerInHand(root, 0x5a3925, 1);
       break;

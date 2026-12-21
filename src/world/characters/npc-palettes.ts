@@ -164,14 +164,16 @@ const OUTFIT = {
 } as const;
 
 export const NPC_PALETTES: Record<NpcId, PaletteSlots> = {
+  // The harbourmaster in the lighthouse's colours: black hair under a pale hat, so she never reads as
+  // the red-haired captain in a navy tricorn.
   nell: {
     skin: SKIN.fair,
     eyes: EYES.hazel,
-    hair: HAIR.auburn,
+    hair: HAIR.black,
     shirt: OUTFIT.cream,
-    vest: OUTFIT.navy,
-    trousers: OUTFIT.brown,
-    sash: OUTFIT.ochre,
+    vest: OUTFIT.aqua,
+    trousers: OUTFIT.navy,
+    sash: OUTFIT.red,
   },
   merchant: {
     skin: SKIN.fair,

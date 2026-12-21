@@ -37,9 +37,11 @@ export const BUILDINGS: readonly BuildingSpec[] = [
     d: 8.3,
     rot: -8 * DEG,
     floors: 2,
-    colour: 0x91aeb5,
+    // Whitewashed, with the lighthouse's red trim, so the harbour's own office reads as one family with it.
+    colour: 0xfff7e8,
     roof: 'hip',
     roofColour: 0xa86648,
+    stoneColour: 0xc3a37a,
     quay: true,
     balcony: true,
     sign: 0xd6b259,

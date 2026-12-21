@@ -678,20 +678,11 @@ function addBuilding(
   const baseY = spec.quay ? COVE.quay.height : heightField.heightAt(spec.x, spec.z);
   const house = houseSpecForBuilding(spec, baseY, low);
   const placements = buildHouse(house);
+  const hero = spec.id === 'harbourmaster';
   addBuildingFoundation(spec, heightField, house.footprint, baseY, buckets);
-  for (const placement of placements) addKitPlacement(buckets, kit, placement);
-  if (spec.id === 'harbourmaster') {
-    // Carry the lighthouse bands down to the office steps, inside the existing facade blocker.
-    const p = houseDoorSideSpot(house, 0);
-    const lintel = localToWorld(p.x, p.z, p.heading, 0, 0.16);
-    for (const side of [-1, 1]) {
-      const post = localToWorld(lintel.x, lintel.z, p.heading, side * 0.78, 0);
-      addBox(buckets.plaster, post.x, baseY, post.z, 0.17, 2.52, 0.25, spec.rot, 0xfff1cf);
-      for (const y of [1.05, 1.94])
-        addBox(buckets.cloth, post.x, baseY + y, post.z, 0.21, 0.22, 0.28, spec.rot, 0xe55239);
-    }
-    addBox(buckets.plaster, lintel.x, baseY + 2.5, lintel.z, 1.95, 0.18, 0.28, spec.rot, 0xfff1cf);
-  }
+  for (const placement of placements)
+    addKitPlacement(buckets, kit, placement, hero ? HARBOUR_OFFICE_STONE : undefined);
+  if (hero) addHarbourOffice(spec, house, placements, baseY, buckets, perches, low);
   if (!low) addColonialBuildingDetails(spec, house.footprint, baseY, buckets);
   perches.push(...housePerches(house, placements));
 
@@ -747,6 +738,197 @@ function addBuilding(
   }
   const stairs = houseStairsSpan(house);
   if (stairs) stairSpans.push(stairs);
+}
+
+/** The harbour office's sandstone: linear paint that warms the kit's cool grey brick and steps. */
+const HARBOUR_OFFICE_STONE = [1.95, 1.4, 0.82] as const;
+const HARBOUR_RED = 0xe55239;
+const HARBOUR_WHITE = 0xfff1cf;
+const HARBOUR_BRASS = 0xd8ad5a;
+
+/**
+ * Nell's harbour office, the first building you walk to: the lighthouse's red and white at its door,
+ * a whitewashed lookout on its ridge with a flagstaff and pennant (it reads from the quay and the sea),
+ * signal flags dressing its roof and an anchor crest on its gable. Only looks the town already draws
+ * (plaster, roof tile, cloth, metal, glow and rope), never the wood's, whose chunks are full: no new
+ * draw or shader.
+ */
+function addHarbourOffice(
+  spec: BuildingSpec,
+  house: HouseSpec,
+  placements: readonly PiecePlacement[],
+  baseY: number,
+  buckets: Record<MaterialKey, BufferGeometry[]>,
+  perches: Vector3[],
+  low: boolean,
+): void {
+  // Carry the lighthouse bands down to the office steps, inside the existing facade blocker.
+  const door = houseDoorSideSpot(house, 0);
+  const lintel = localToWorld(door.x, door.z, door.heading, 0, 0.16);
+  for (const side of [-1, 1]) {
+    const post = localToWorld(lintel.x, lintel.z, door.heading, side * 0.78, 0);
+    addBox(buckets.plaster, post.x, baseY, post.z, 0.17, 2.52, 0.25, spec.rot, HARBOUR_WHITE);
+    for (const y of [1.05, 1.94])
+      addBox(buckets.cloth, post.x, baseY + y, post.z, 0.21, 0.22, 0.28, spec.rot, HARBOUR_RED);
+  }
+  addBox(buckets.plaster, lintel.x, baseY + 2.5, lintel.z, 1.95, 0.18, 0.28, spec.rot, HARBOUR_WHITE);
+
+  const roof = placements.find((p) => p.role === 'roof');
+  if (!roof) return;
+  const rot = spec.rot;
+  const at = (lx: number, lz: number) => localToWorld(spec.x, spec.z, rot, lx, lz);
+  const ridgeY = placementWorldMaxY(roof);
+
+  // The lookout: a whitewashed box astride the ridge (its foot sunk into both slopes), a red band,
+  // a lit window each way and a tiled pyramid cap.
+  const lookZ = 0.5;
+  const half = 0.85;
+  const look = at(0, lookZ);
+  const top = ridgeY + 1.0;
+  addBox(
+    buckets.plaster,
+    look.x,
+    ridgeY - 0.75,
+    look.z,
+    half * 2,
+    top - ridgeY + 0.75,
+    half * 2,
+    rot,
+    HARBOUR_WHITE,
+  );
+  addBox(buckets.cloth, look.x, top - 0.19, look.z, half * 2 + 0.06, 0.15, half * 2 + 0.06, rot, HARBOUR_RED);
+  for (const [lx, lz, turn] of [
+    [0, -half, 0],
+    [0, half, 0],
+    [-half, 0, Math.PI / 2],
+    [half, 0, Math.PI / 2],
+  ] as const) {
+    const p = at(lx, lookZ + lz);
+    addBox(buckets.glow, p.x, ridgeY + 0.1, p.z, 0.74, 0.56, 0.05, rot + turn, 0xffffff);
+    addBox(buckets.plaster, p.x, ridgeY + 0.1, p.z, 0.05, 0.56, 0.08, rot + turn, HARBOUR_WHITE);
+    addBox(buckets.plaster, p.x, ridgeY + 0.35, p.z, 0.74, 0.05, 0.08, rot + turn, HARBOUR_WHITE);
+  }
+  // In the roofs' tiles when the town has some already (a kit without them gets no new look for it).
+  const capBucket = buckets.roofTile.length ? buckets.roofTile : buckets.plaster;
+  addCylinder(capBucket, look.x, top, look.z, 0, 1.3, 1.0, 4, rot + Math.PI / 4, spec.roofColour);
+
+  // The flagstaff: a white pole through the cap, a yard across it, a brass truck and a long pennant.
+  const staffTop = top + 4.3;
+  addBox(buckets.plaster, look.x, top + 0.5, look.z, 0.08, staffTop - top - 0.5, 0.08, rot, HARBOUR_WHITE);
+  addBox(buckets.plaster, look.x, top + 3.3, look.z, 1.6, 0.05, 0.05, rot, HARBOUR_WHITE);
+  addCylinder(buckets.metal, look.x, staffTop, look.z, 0.075, 0.075, 0.12, 8, rot, HARBOUR_BRASS);
+  addPennant(buckets.cloth, look.x, staffTop - 0.08, look.z, rot);
+  perches.push(new Vector3(look.x, staffTop + 0.12, look.z));
+  if (low) return;
+
+  // Signal flags from the yard's ends down to the front eaves.
+  const roofY = baseY + house.storeys * HOUSE_STOREY_HEIGHT;
+  const { w, d } = house.footprint;
+  for (const side of [-1, 1]) {
+    const from = at(side * 0.78, lookZ);
+    const to = at(side * (w * 0.5 + 0.2), -d * 0.5 - 0.2);
+    addSignalLine(buckets, { x: from.x, y: top + 3.32, z: from.z }, { x: to.x, y: roofY + 0.2, z: to.z }, [
+      HARBOUR_RED,
+      0xf3d36b,
+      0x1f5f8b,
+      HARBOUR_WHITE,
+    ]);
+  }
+
+  // The anchor crest on the front gable: a navy roundel in a brass ring, a brass anchor on it.
+  const crestZ = -d * 0.5 - 0.12;
+  const crestY = roofY + 1.15;
+  const crest = at(0, crestZ);
+  const disc = new CylinderGeometry(0.5, 0.5, 0.05, 20, 1);
+  disc.rotateX(Math.PI / 2);
+  transform(disc, crest.x, crestY, crest.z, rot, 0, 0, 1, 1, 1);
+  paint(disc, 0x1d2d4a);
+  buckets.cloth.push(disc);
+  const face = at(0, crestZ - 0.05);
+  addTorus(buckets.metal, face.x, crestY, face.z, 0.5, 0.03, 20, HARBOUR_BRASS, 0, rot, 0);
+  addBox(buckets.metal, face.x, crestY - 0.3, face.z, 0.06, 0.56, 0.04, rot, HARBOUR_BRASS);
+  addBox(buckets.metal, face.x, crestY + 0.15, face.z, 0.34, 0.06, 0.04, rot, HARBOUR_BRASS);
+  addTorus(buckets.metal, face.x, crestY + 0.33, face.z, 0.06, 0.016, 10, HARBOUR_BRASS, 0, rot, 0);
+  for (const side of [-1, 1]) {
+    const arm = at(side * 0.13, crestZ - 0.05);
+    addBox(buckets.metal, arm.x, crestY - 0.3, arm.z, 0.3, 0.05, 0.04, rot, HARBOUR_BRASS, 0, side * 0.62);
+  }
+}
+
+/**
+ * A long pennant flying from (x, y, z) along the house's +x, rippled and tapering to a point: a white
+ * hoist and a red fly. Cloth is double-sided, so one face does.
+ */
+function addPennant(target: BufferGeometry[], x: number, y: number, z: number, rot: number): void {
+  const length = 2.6;
+  const hoist = 0.82;
+  const columns = 8;
+  const c = Math.cos(rot);
+  const s = Math.sin(rot);
+  const white = new Color(HARBOUR_WHITE);
+  const red = new Color(HARBOUR_RED);
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let i = 0; i <= columns; i += 1) {
+    const t = i / columns;
+    const lx = t * length;
+    const lz = Math.sin(t * Math.PI * 1.6) * 0.14 * t;
+    const drop = t * 0.18;
+    const height = hoist * (1 - t * 0.92);
+    const colour = t < 0.24 ? white : red;
+    for (const ly of [-drop, -drop - height]) {
+      positions.push(x + lx * c + lz * s, y + ly, z - lx * s + lz * c);
+      colors.push(colour.r, colour.g, colour.b);
+      uvs.push(t, ly);
+    }
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+  geometry.setAttribute('uv', new BufferAttribute(new Float32Array(uvs), 2));
+  geometry.setAttribute('color', new BufferAttribute(new Float32Array(colors), 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  target.push(geometry);
+}
+
+/** A taut halyard from `a` down to `b` with triangle signal flags hung along it. */
+function addSignalLine(
+  buckets: Record<MaterialKey, BufferGeometry[]>,
+  a: FestoonPoint,
+  b: FestoonPoint,
+  colours: readonly number[],
+): void {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const dz = b.z - a.z;
+  const across = Math.hypot(dx, dz);
+  const rot = Math.atan2(-dz, dx);
+  const length = Math.hypot(across, dy);
+  const mid = { x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5, z: (a.z + b.z) * 0.5 };
+  addBox(
+    buckets.rope,
+    mid.x,
+    mid.y - 0.0125,
+    mid.z,
+    length,
+    0.025,
+    0.025,
+    rot,
+    0xd8c7a0,
+    0,
+    Math.atan2(dy, across),
+  );
+  const count = Math.max(3, Math.floor(length / 0.75));
+  for (let i = 1; i < count; i += 1) {
+    const t = i / count;
+    addTriangleFlag(buckets, a.x + dx * t, a.y + dy * t, a.z + dz * t, rot, colours[i % colours.length]!);
+  }
 }
 
 function addBuildingFoundation(
@@ -978,6 +1160,8 @@ export function addKitPlacement(
   buckets: Record<MaterialKey, BufferGeometry[]>,
   kit: VillageKit,
   placement: PiecePlacement,
+  /** Linear paint for the piece's stone (its brick and steps), over the kit's cool grey. */
+  stonePaint?: readonly [number, number, number],
 ): void {
   const parts = kit.pieces.get(placement.piece);
   if (!parts) return;
@@ -985,8 +1169,15 @@ export function addKitPlacement(
     const geometry = base.geometry.clone();
     geometry.applyMatrix4(placement.matrix);
     paint(geometry, kitPaintColour(base.materialKey, placement.tint));
+    if (stonePaint && base.materialKey === 'stone') scaleColours(geometry, stonePaint);
     buckets[base.materialKey].push(geometry);
   }
+}
+
+function scaleColours(geometry: BufferGeometry, [r, g, b]: readonly [number, number, number]): void {
+  const colour = geometry.getAttribute('color') as BufferAttribute;
+  for (let i = 0; i < colour.count; i += 1)
+    colour.setXYZ(i, colour.getX(i) * r, colour.getY(i) * g, colour.getZ(i) * b);
 }
 
 /** The vertex colour a kit part is painted (`paint`) with: a placement's tint on plaster and roof tiles. */
