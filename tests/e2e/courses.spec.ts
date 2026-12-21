@@ -174,6 +174,8 @@ test('menus: Back and the speaker button sit side by side, both clickable', asyn
     for (const [menu, opener] of menus) {
       const where = `${menu} at ${size.width}×${size.height}`;
       await page.getByRole('button', { name: opener }).click();
+      // Focusing the selected portrait can scroll the panel after the first paint.
+      if (menu === 'captain') await expect(page.getByRole('radio', { checked: true })).toBeFocused();
       await expect(back, where).toBeVisible();
       await expect(mute, where).toHaveCount(1);
       expect(await onTop(back), `${where}: Back`).toBe(true);
