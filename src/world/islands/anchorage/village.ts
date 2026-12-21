@@ -1200,7 +1200,7 @@ function addQuay(
   const cx = (q.x0 + q.x1) * 0.5;
   addBox(buckets.stone, cx, 0, q.z - 1.35, length, q.height, 3.0, 0, 0xb4a487);
   addQuayFrontBand(buckets);
-  addBox(buckets.paving, cx, q.height - 0.1, q.z + 3.2, length - 3.0, 0.16, 8.2, 0, 0xb9a783);
+  addBox(buckets.paving, cx, q.height - 0.1, q.z + 3.2, length - 3.0, 0.16, 8.2, 0, 0xc3a77d);
   addQuayBackCurb(buckets);
   addBox(buckets.stone, cx, 0.35, q.z - 2.95, length - 1.2, 0.72, 0.22, 0, 0x253d2e);
   for (const x of [-145, -133, -120, -96, -81]) {
@@ -1361,10 +1361,11 @@ function addQuayBollard(
   y: number,
   z: number,
 ): void {
-  addCylinder(buckets.metal, x, y, z, 0.34, 0.42, 0.16, 14, 0, 0x8b857b);
-  addCylinder(buckets.metal, x, y + 0.16, z, 0.22, 0.26, 0.52, 14, 0, 0x9a9287);
-  addCylinder(buckets.metal, x, y + 0.66, z, 0.5, 0.28, 0.18, 14, 0, 0x91897f);
-  addTorus(buckets.metal, x, y + 0.72, z, 0.39, 0.045, 16, 0xa89d90, Math.PI / 2, 0, 0);
+  addCylinder(buckets.rope, x, y, z, 0.34, 0.42, 0.16, 20, 0, 0x68452c);
+  addCylinder(buckets.rope, x, y + 0.16, z, 0.22, 0.26, 0.52, 20, 0, 0x704a2c);
+  addCylinder(buckets.rope, x, y + 0.66, z, 0.5, 0.28, 0.18, 20, 0, 0x795436);
+  addTorus(buckets.metal, x, y + 0.59, z, 0.235, 0.022, 16, 0x40362a, Math.PI / 2, 0, 0);
+  addTorus(buckets.rope, x, y + 0.72, z, 0.39, 0.045, 20, 0x8a6745, Math.PI / 2, 0, 0);
 }
 
 /** The landing stairs: solid steps out from the quay's sea face, down to just above the sea. */
@@ -1434,12 +1435,13 @@ function addWeatheredPierDeck(
     0.14,
     length + 0.72,
     0,
-    0x2c251e,
+    0x191510,
   );
 
   const usableWidth = pier.width + 0.28;
-  const plankDepth = low ? 0.34 : 0.255;
-  const gap = low ? 0.035 : 0.026;
+  // Keep the old row pitch: make each plank slightly wider as the gap shrinks, so no new rows or draws.
+  const plankDepth = low ? 0.355 : 0.267;
+  const gap = low ? 0.02 : 0.014;
   let index = 0;
   for (let z = minZ + 0.2; z <= maxZ - 0.2; z += plankDepth + gap) {
     const noise = organicNoise(index * 0.53, z * 0.18);
