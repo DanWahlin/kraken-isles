@@ -4,7 +4,11 @@
   "description": "Rounds on a choice card, each with one option that fits: Rook's dispatch board (which session is set up for the order) and Lyra's re-take (which bar doesn't match the chart, the focused fix, the play-back). A wrong pick stays on the card, dimmed, with why it doesn't fit; the right one shows what it does, and the player moves on when they've read it. `text` has `eyebrow`, `title`, `next`, `done`, `hint1`, `hint2` and `bridge` (where the same thing is in the real tool, shown with the last round's result). Every puzzle file has an `id`, its `mechanic`, and may set `disabled` (the site stays as scenery), `text` (its words by key, `{name}` filled in by the game) and `lines` (its voice line ids by what they're for). docs/specs/COURSE-PACKS.md §4.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "mechanic", "items"],
+  "required": ["id", "mechanic"],
+  "anyOf": [
+    { "required": ["items"] },
+    { "required": ["disabled"], "properties": { "disabled": { "const": true } } }
+  ],
   "properties": {
     "$schema": {
       "type": "string"

@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { coursePack, courseScript, setActiveCourse } from '../course/active';
 import { COURSE } from '../course/catalog';
+import { COURSE_REPO } from './course/chapters';
 import { runScript } from '../game/script';
 import type { Dialogue } from '../game/dialogue';
-import { QUIZZES } from './content/index';
+import { PAGES, QUIZZES } from './content/index';
 import { resetCheckLimit } from './github-check';
 import { APP_TASKS, questLogLine } from './learning';
 import { Progress, type ProgressStorage } from './progress';
@@ -36,6 +37,7 @@ const silent = {
 function answerRight(l: LearnStore): void {
   const q = l.getState().quiz!.quiz;
   if (q.type === 'mc' || q.type === 'scenario') l.submit({ type: q.type, option: q.answer });
+  else if (q.type === 'numeric') l.submit({ type: 'numeric', value: q.answer.toFixed(q.decimals) });
   else if (q.type === 'multi') l.submit({ type: 'multi', options: q.answers });
   else if (q.type === 'ordering') l.submit({ type: 'ordering', order: q.items.map((x) => x.id) });
   else if (q.type === 'matching')
@@ -113,6 +115,22 @@ describe('"Do this in the app" (learning.json app tasks)', () => {
     }
     expect(l.hint()).toBe(quiz.hints![1]);
     l.closeQuiz();
+  });
+
+  it('includes an equation and its spoken equivalent only after collecting its page', async () => {
+    const l = store();
+    const page = [...PAGES.values()].find((p) => p.source.chapter === chartedIslands()[0].chapter)!;
+    const caption = page.caption;
+    try {
+      page.caption = '[[math:h < d|height is less than distance]]';
+      expect(await handbook(l)).not.toContain('height is less than distance');
+      l.progress.add('pages', page.id);
+      expect(await handbook(l)).toContain(
+        '<span role="math" aria-label="height is less than distance">h &lt; d</span>',
+      );
+    } finally {
+      page.caption = caption;
+    }
   });
 
   it('keeps the optional final exercise separate and exports only the captain’s public study record', async () => {
@@ -250,7 +268,7 @@ describe('the opt-in GitHub checks from the checklist', () => {
     const l = store();
     const fetchFn = vi.fn(
       async () =>
-        new Response(JSON.stringify({ fork: true, parent: { full_name: COURSE.source.repo } }), {
+        new Response(JSON.stringify({ fork: true, parent: { full_name: COURSE_REPO } }), {
           status: 200,
         }),
     );

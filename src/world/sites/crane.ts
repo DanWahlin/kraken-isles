@@ -21,12 +21,13 @@ import { deckHeightAt } from '../ship/lines';
 import { world } from '../../engine/uniforms';
 import type { VillageAnchor, VillageBoxCollider, VillageKit } from '../village/kit';
 import { CRANE_CARGO, CRANE_FACINGS, craneContent, jibLines, lineTone, type LineTone } from './crane-logic';
-import { textOf } from '../../course/puzzles';
+import { puzzleOn, textOf } from '../../course/puzzles';
 import { box, cylinder, merge, paint, plank, TRIM } from './geo';
 import { SignSet, type PaintedSign } from './sign';
 import { createBerthFlags, createSloop, type Sloop } from './sloop';
 
-const T = (key: string, v?: Readonly<Record<string, string | number>>) => textOf(craneContent(), key, v);
+const T = (key: string, v?: Readonly<Record<string, string | number>>) =>
+  puzzleOn('crane') ? textOf(craneContent(), key, v) : '';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyNode = any;
@@ -155,9 +156,9 @@ export function createCrane(o: CraneOptions): CraneSite {
   shipProxy.position.set(m.x, 0, m.z);
   shipProxy.rotation.y = m.heading;
   shipProxy.updateMatrixWorld(true);
-  const youFacing = CRANE_FACINGS.findIndex((f) => f.owner === 'you');
+  const youFacing = CRANE_FACINGS.findIndex((f) => f.berth === 1);
   berthFrames[youFacing] = { obj: shipProxy, local: BRIGANTINE_CARGO.clone() };
-  const quayFacing = CRANE_FACINGS.findIndex((f) => !f.owner);
+  const quayFacing = CRANE_FACINGS.findIndex((f) => f.berth === null);
 
   const flags = [
     { berth: 1 as const, kind: 'you' as const, x: C.x + 2.15, y: DECK, z: C.z + 1.8, ry: 0 },
@@ -372,7 +373,8 @@ export function createCrane(o: CraneOptions): CraneSite {
   const signHang = new Group();
   signHang.position.set(0, SIGN.top, SIGN.z);
   slew.add(signHang);
-  const sign = signs.add(jibLines([T('repositoryEmpty'), T('pullDryRun')]), SIGN.w, SIGN.h, {
+  const initialLines = puzzleOn('crane') ? jibLines([T('repositoryEmpty'), T('pullDryRun')]) : [''];
+  const sign = signs.add(initialLines, SIGN.w, SIGN.h, {
     twoSided: true,
     offsetY: -SIGN.h / 2 - 0.34,
   });

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { COURSE } from '../../course/catalog';
+import { COURSE, isDedicatedCourse, PLAYABLE_COURSES } from '../../course/catalog';
 import type { GameBridge, UiState } from '../bridge';
 import { prefetchUnchartedChapters } from '../chart/UnchartedFog';
 import { MenuButton } from '../components/MenuButton';
@@ -19,10 +19,12 @@ export function TitleScreen({ state, bridge }: { state: UiState; bridge: GameBri
         <p className="ci-kicker">A pirate island adventure</p>
         <h1 id="title-wordmark">KRAKEN ISLES</h1>
         <div id="title-wordmark-gull" className="ci-title-gull" aria-hidden="true" />
-        <p className="ci-subtitle">{COURSE.tagline}</p>
+        <p className="ci-course-banner">
+          <span>{COURSE.title}</span>
+        </p>
       </div>
       <nav className="ci-menu-list" aria-label="Main menu">
-        <MenuButton onClick={bridge.chooseCourse} initial={!state.hasSave}>
+        <MenuButton onClick={bridge.chooseCaptain} initial={!state.hasSave}>
           New Voyage
         </MenuButton>
         {state.hasSave && (
@@ -34,7 +36,15 @@ export function TitleScreen({ state, bridge }: { state: UiState; bridge: GameBri
             Continue · {state.save?.location ?? 'Anchorage Cay'}
           </MenuButton>
         )}
+        <MenuButton onClick={bridge.openAbout}>About this course</MenuButton>
         <MenuButton onClick={bridge.openChart}>Chart</MenuButton>
+        {/* With one course, the list is where a course is added by its package's URL. A package's own
+            URL (`?package=`) plays that course alone, so it has no list. */}
+        {!isDedicatedCourse(COURSE.id) && (
+          <MenuButton onClick={bridge.chooseCourse}>
+            {PLAYABLE_COURSES.length >= 2 ? 'Change course' : 'Add a course'}
+          </MenuButton>
+        )}
         <MenuButton onClick={bridge.openSettings}>Settings</MenuButton>
         <MenuButton onClick={bridge.openControls}>Controls</MenuButton>
         <MenuButton onClick={bridge.openCredits}>Credits</MenuButton>

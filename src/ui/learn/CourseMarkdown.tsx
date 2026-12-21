@@ -26,6 +26,12 @@ function Inlines({ c }: { c: readonly Inline[] }): ReactNode {
     switch (n.t) {
       case 'text':
         return <Fragment key={i}>{n.v}</Fragment>;
+      case 'math':
+        return (
+          <span key={i} role="math" aria-label={n.spoken}>
+            {n.v}
+          </span>
+        );
       case 'strong':
         return (
           <strong key={i}>

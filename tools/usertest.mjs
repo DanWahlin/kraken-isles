@@ -55,7 +55,7 @@ await step('title menu', async () => {
 });
 
 await step('title mute', async () => {
-  const sound = page.locator('.ci-title-sound');
+  const sound = page.locator('.ci-corner-sound');
   await sound.click();
   const muted = (await ui()).settings.muted && (await sound.getAttribute('aria-pressed')) === 'true';
   await sound.click();

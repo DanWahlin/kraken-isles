@@ -1,4 +1,5 @@
 import { COURSE, onCourseSelected } from '../course/catalog';
+import { inlinePlain } from './inline-markup';
 
 /**
  * "Your setup": what the player tells the game about their own copy of the course, so it can show
@@ -269,7 +270,7 @@ export function fillSetup(text: string, s: SetupData, detected: OsId): string {
     .replaceAll('{model}', modelLabel(s.model));
 }
 
-/** Removes inline code and bold markers from setup-filled text used in accessible names. */
+/** The spoken form of setup-filled text used in accessible names. */
 export function plainSetupText(text: string): string {
-  return text.replaceAll('`', '').replaceAll('**', '');
+  return inlinePlain(text);
 }

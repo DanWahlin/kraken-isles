@@ -1,3 +1,5 @@
+import { onCourseSelected, routeVoyage } from '../../course/catalog';
+
 /**
  * Paint Your Sails (POC §4.4): six sail palettes. For the Copilot app course, the app's theme lives
  * in Settings → Themes (Chapter 01 · Settings), and the course shows one theme there, **GitHub**, so
@@ -27,7 +29,7 @@ export interface SailPalette {
 /** The default GitHub theme's warm canvas colour; change this single constant to retint the starting sails. */
 export const GITHUB_SAIL_CLOTH = 0xdfca9b;
 
-export const SAIL_PALETTES: readonly SailPalette[] = [
+const THEMED_PALETTES: readonly SailPalette[] = [
   {
     id: 'github',
     name: 'GitHub',
@@ -73,6 +75,15 @@ export const SAIL_PALETTES: readonly SailPalette[] = [
     stripe: 0x37352f,
   },
 ];
+
+const PLAIN_PALETTES = THEMED_PALETTES.map((p) =>
+  p.card ? { id: p.id, name: 'Classic Canvas', cloth: p.cloth, stripe: p.stripe } : p,
+);
+
+export let SAIL_PALETTES: readonly SailPalette[] = THEMED_PALETTES;
+onCourseSelected((course) => {
+  SAIL_PALETTES = routeVoyage(course) ? PLAIN_PALETTES : THEMED_PALETTES;
+});
 
 /** The GitHub theme (the one the course shows), and the sails you start with. */
 export const DEFAULT_SAIL_PALETTE = 'github';

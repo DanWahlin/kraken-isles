@@ -52,7 +52,8 @@ import type { CircleObstacle } from './contracts';
 import { FarCull } from './far-cull';
 import type { IslandStream, ResidentIsland } from './islands/island-stream';
 import { BLOB_RANGE, BlobShadows } from './blob-shadows';
-import { COURSE, courseIsland } from '../course/catalog';
+import { COURSE, courseIsland, routeVoyage } from '../course/catalog';
+import { islandOpen } from '../islands/open';
 import { HOME_ISLAND, ISLAND_REGISTRY, STREAMED_ISLANDS, type IslandId } from '../islands/registry';
 import { loadIslandPart } from '../course/load';
 
@@ -219,7 +220,10 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
       skipShadows: skipIslandShadows,
       disabled: params.has(`no${island.flag}`),
       island,
-      nearLoads: () => island.stream!.nearLoads === 'always' || !!courseIsland(island.id, COURSE),
+      nearLoads: () =>
+        routeVoyage()
+          ? islandOpen(island.id)
+          : island.stream!.nearLoads === 'always' || !!courseIsland(island.id, COURSE),
       // Its chapter's part of the course pack loads with its terrain (src/course/load.ts).
       courseData:
         island.stream!.courseData === 'chapter-part'

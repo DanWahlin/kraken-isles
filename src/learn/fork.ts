@@ -24,9 +24,10 @@ let COURSE_OWNER = '';
 /** What the game shows when the player hasn't told it their fork. */
 export let FORK_PLACEHOLDER = '';
 onCourseSelected((c) => {
-  COURSE_OWNER = c.source.repo.split('/')[0]!.toLowerCase();
-  COURSE_REPO = c.practice?.repoName ?? c.source.repo.split('/').pop()!;
-  FORK_PLACEHOLDER = `your-handle/${COURSE_REPO}`;
+  const repo = c.source.kind === 'github' ? c.source.repo : '';
+  COURSE_OWNER = repo.split('/')[0]!.toLowerCase();
+  COURSE_REPO = c.practice?.repoName ?? repo.split('/').pop()!;
+  FORK_PLACEHOLDER = COURSE_REPO ? `your-handle/${COURSE_REPO}` : '';
 });
 /** Longer than any real GitHub URL a player would paste (owner 39 + name 100 + host and path). */
 export const FORK_INPUT_MAX = 200;

@@ -2,7 +2,7 @@ import { COURSE_BOARDS_DATA } from '../content/course-boards';
 import { onCourse } from '../course/active';
 import { onCourseSelected } from '../course/catalog';
 import { COURSE_BOARDS } from '../world/islands/course-boards';
-import { COURSE_CHAPTERS, COURSE_REPO, chapterUrl, type ChapterId } from './course/chapters';
+import { COURSE_CHAPTERS, chapterUrl, courseHome, type ChapterId } from './course/chapters';
 import type { ChapterLock } from './course/lock';
 import type { SourceRef } from './types';
 
@@ -49,8 +49,8 @@ export let COURSE_BOARD_SKIP_ANCHORS: readonly string[] = [];
 export let COURSE_BOARD_SKIP_TITLES: readonly string[] = [];
 
 export let COURSE_HOME_URL = '';
-onCourseSelected(() => {
-  COURSE_HOME_URL = `https://github.com/${COURSE_REPO}`;
+onCourseSelected((c) => {
+  COURSE_HOME_URL = courseHome(c);
 });
 
 let locked: Partial<Record<ChapterId, ChapterLock>> = {};

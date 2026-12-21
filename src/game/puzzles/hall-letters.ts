@@ -89,7 +89,8 @@ export interface Letter {
 export let LETTERS: readonly Letter[] = [];
 
 onCourse(() => {
-  const c = puzzleMaybe<LostLettersFile>('lost-letters') ?? {
+  const file = puzzleMaybe<LostLettersFile>('lost-letters');
+  const c = (file?.disabled ? null : file) ?? {
     id: '',
     mechanic: 'classify',
     cites: {},

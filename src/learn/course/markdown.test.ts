@@ -19,6 +19,14 @@ const html = (md: string, opts: MarkdownOptions = chapterResolvers('00-setup', '
   renderToStaticMarkup(createElement(CourseBlocks, { blocks: parseMarkdown(md, opts) }));
 
 describe('course markdown', () => {
+  it('renders equations as accessible text in the lesson excerpt without interpreting markup', () => {
+    const text = 'Use [[math:h < d|height is less than distance]].';
+    expect(html(text)).toBe(
+      '<p>Use <span role="math" aria-label="height is less than distance">h &lt; d</span>.</p>',
+    );
+    expect(inlineText(parseInline(text))).toBe('Use height is less than distance.');
+  });
+
   it('renders the course’s inline marks', () => {
     expect(html('Select **New**, then *Chat*, and run `gh auth status`.')).toBe(
       '<p>Select <strong>New</strong>, then <em>Chat</em>, and run <code>gh auth status</code>.</p>',

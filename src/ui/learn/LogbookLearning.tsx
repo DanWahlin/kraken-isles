@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { hasActiveCourse, coursePack } from '../../course/active';
+import { COURSE } from '../../course/catalog';
 import { courseUrl } from '../../learn/content/index';
 import { chapterUrl } from '../../learn/course/chapters';
 import { APP_TASKS, LEARNING, REFLECTIONS, objectivesOf, type AppTask } from '../../learn/learning';
@@ -116,7 +117,10 @@ export function CourseMapView({ store, state }: { store: LearnStore; state: Lear
       </p>
       <div className="ci-lj-sealrow">
         <HandbookButton store={store} />
-        <small>Includes your captain, ship and progress. Your repository details stay out.</small>
+        <small>
+          Includes your captain, ship and progress.
+          {COURSE.source.kind === 'github' && ' Your repository details stay out.'}
+        </small>
       </div>
       {complete && (
         <p className="ci-lj-complete">
@@ -198,7 +202,10 @@ export function CourseMapView({ store, state }: { store: LearnStore; state: Lear
               )}
               <a
                 className="ci-course-link"
-                href={chapterUrl(isl.chapter, 'learning-objectives')}
+                href={chapterUrl(
+                  isl.chapter,
+                  COURSE.source.kind === 'github' ? 'learning-objectives' : undefined,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${isl.label} in the course (opens in a new tab)`}

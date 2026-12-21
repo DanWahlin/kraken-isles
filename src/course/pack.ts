@@ -9,6 +9,7 @@ import type { CourseLock } from '../learn/course/lock';
 import type { ChapterContent, ChapterId, Quiz, SourceRef } from '../learn/types';
 import type { LearningFile } from '../learn/learning';
 import type { CourseMeta } from './catalog';
+import type { Challenge } from './challenges';
 
 /**
  * A course pack, assembled (docs/specs/COURSE-PACKS.md §2): `courses/<id>/` less its served files
@@ -18,6 +19,7 @@ import type { CourseMeta } from './catalog';
 
 /** A quest's text: its title, the tracker's task, and what each step says to do. */
 export interface QuestDef {
+  challenge?: Challenge;
   id: string;
   /** The island's name for the step (pirate flavour). */
   title: string;
@@ -119,6 +121,21 @@ export function chapterIndex(c: Pick<ChapterContent, 'chapter' | 'quizzes' | 'pa
     })),
   };
 }
+
+/**
+ * The cue that plays each island's Seal moment (its lighthouse lit, its works run). A course runs it
+ * after the island's trial is passed; the island sessions register them (`<prefix>-seal`).
+ */
+export const SEAL_CUES: Readonly<Record<string, string>> = {
+  anchorage: 'anchorage-lighthouse',
+  meridian: 'lighthouse',
+  'thousand-bough': 'tb-seal',
+  keelhaven: 'kh-seal',
+  guildcrest: 'gc-seal',
+  sunspire: 'ss-seal',
+  inkwell: 'iw-seal',
+  tidewheel: 'tw-seal',
+};
 
 /**
  * The signs each island's dressing asks the course for (`quests/<island>.json` → `signs`): Thousand-

@@ -118,13 +118,11 @@ export interface CourseMeta {
   /** The title screen's line under the game's name. */
   tagline: string;
   description: string;
+  /** Its introduction: on its course card and the title's About this course screen. */
+  about?: CourseAbout;
   language: string;
-  /** Where the course lives (the live course and its snapshot), and its license. */
-  source: {
-    kind: 'github';
-    /** owner/name. */
-    repo: string;
-    ref: string;
+  /** A live repository (owner/name) with a snapshot, or just the pack's own documents. */
+  source: ({ kind: 'github'; repo: string; ref: string } | { kind: 'bundled' }) & {
     license: string;
     copyright: string;
     chapters: readonly CourseChapterMeta[];
@@ -154,10 +152,26 @@ export interface CourseMeta {
   /** Whether players can choose it (default true); an unlisted course is still being written. */
   listed?: boolean;
   /**
+   * `route`: the islands open in the course's order, each on the previous island's Seal, and the ship
+   * sails on to the next, with no Model Market, passage battles or message bottles. Every package has
+   * it. Left out, each island's own gate opens it (src/islands/open.ts).
+   */
+  voyage?: 'route';
+  /**
    * Wingman's spaced recap (src/learn/recap.ts): short questions from quizzes the player has already
    * met, when they land on an island or come back to the voyage. Left out, there's no recap.
    */
   recap?: RecapSettings;
+}
+
+/** What a course is for, before the player starts it. */
+export interface CourseAbout {
+  /** Why the subject is worth learning. */
+  why?: string;
+  /** What the player will be able to do by the end (1-6 short outcomes). */
+  learn: readonly string[];
+  /** Who it's for and what they need first. */
+  audience?: string;
 }
 
 /** The quiz kinds a recap can ask: the short ones. */
@@ -218,22 +232,22 @@ function meta(file: object): CourseMeta {
 }
 
 /** Every course, in the picker's order. A new course adds one line here. */
-export const COURSES: readonly CourseMeta[] = [meta(COPILOT_APP), meta(COPILOT_CLI)];
+export let COURSES: readonly CourseMeta[] = [meta(COPILOT_APP), meta(COPILOT_CLI)];
 
 /**
  * The courses players can choose: the listed ones, or every course with `?courses=all` (for a course
  * still being written). The course list and Continue read this; Credits and tools read `COURSES`
  * (an unlisted course's snapshot still ships in the build, so it keeps its credit).
  */
-export const PLAYABLE_COURSES: readonly CourseMeta[] =
+export let PLAYABLE_COURSES: readonly CourseMeta[] =
   typeof location !== 'undefined' && new URLSearchParams(location.search).get('courses') === 'all'
     ? COURSES
     : COURSES.filter((c) => c.listed !== false);
 
-export const PLAYABLE_IDS: readonly string[] = PLAYABLE_COURSES.map((c) => c.id);
+export let PLAYABLE_IDS: readonly string[] = PLAYABLE_COURSES.map((c) => c.id);
 
 /** The course to start with when none is chosen yet: the first players can choose. */
-export const DEFAULT_COURSE_ID: string = (PLAYABLE_COURSES[0] ?? COURSES[0]!).id;
+export let DEFAULT_COURSE_ID: string = (PLAYABLE_COURSES[0] ?? COURSES[0]!).id;
 
 /** The course saves from before course packs belong to (`"legacySaves": true`), if any. */
 export const LEGACY_COURSE: string | null = COURSES.find((c) => c.legacySaves)?.id ?? null;
@@ -273,12 +287,82 @@ export function selectCourse(id: string): CourseMeta {
 /** Whether a course's lines have voices (a text-only course's don't). */
 export const courseVoiced = (c: CourseMeta = COURSE): boolean => c.voice !== false;
 
+/** Published packages (course id → folder URL): the site's catalog, or one `?package=` course. */
+const published = new Map<string, string>();
+let dedicated: string | undefined;
+
+export function isPublishedCourse(id: string): boolean {
+  return published.has(id);
+}
+
+/** Whether a course has the page to itself (`?package=`): it doesn't change the picker's Continue. */
+export function isDedicatedCourse(id: string): boolean {
+  return dedicated === id;
+}
+
+function register(course: CourseMeta, base: string): void {
+  if (dedicated || courseMeta(course.id)) throw new Error('Course already registered');
+  published.set(course.id, base);
+  COURSES = [...COURSES, course];
+}
+
+/** A package URL opens a dedicated title. The normal URL keeps the built-in picker and saves. */
+export function usePublishedCourse(course: CourseMeta, base: string): void {
+  if (published.size) throw new Error('Course already registered');
+  register(course, base);
+  dedicated = course.id;
+  PLAYABLE_COURSES = [course];
+  PLAYABLE_IDS = [course.id];
+  DEFAULT_COURSE_ID = course.id;
+  selectCourse(course.id);
+}
+
+/** A package from the site's catalog (`catalog.json`): listed after the built-in courses. */
+export function addCatalogCourse(course: CourseMeta, base: string): void {
+  register(course, base);
+  PLAYABLE_COURSES = [...PLAYABLE_COURSES, course];
+  PLAYABLE_IDS = PLAYABLE_COURSES.map((c) => c.id);
+}
+
+/** A package the player added by its URL ("Add a course"): the course's id, or null if it couldn't be read. */
+export interface OwnPackage {
+  url: string;
+  id: string | null;
+}
+
+/** The player's own packages this visit, in the order they were added. */
+const own = new Map<string, string | null>();
+
+/** Lists a package the player added (`course` null: it's kept, but couldn't be read this visit). */
+export function addOwnPackage(base: string, course: CourseMeta | null): void {
+  if (course) addCatalogCourse(course, base);
+  own.set(base, course?.id ?? null);
+}
+
+export function ownPackages(): OwnPackage[] {
+  return [...own].map(([url, id]) => ({ url, id }));
+}
+
+/** Takes a package the player added off the course list (its saves stay, so adding it again resumes). */
+export function removeOwnPackage(base: string): void {
+  if (!own.has(base)) return;
+  const id = own.get(base);
+  own.delete(base);
+  if (!id) return;
+  published.delete(id);
+  COURSES = COURSES.filter((c) => c.id !== id);
+  PLAYABLE_COURSES = PLAYABLE_COURSES.filter((c) => c.id !== id);
+  PLAYABLE_IDS = PLAYABLE_COURSES.map((c) => c.id);
+}
+
 /**
  * Where a course's own files are served: its snapshot (`course/…`) and voice (`voice/…`), from the
  * pack's `public/` folder (`coursePackAssets` in vite.config.ts). Through `BASE_URL`, so it works from
  * a sub-path (GitHub Pages).
  */
 export function courseAssetBase(id: string = COURSE.id): string {
+  const base = published.get(id);
+  if (base) return base;
   return `${import.meta.env?.BASE_URL || '/'}courses/${id}/`;
 }
 
@@ -309,6 +393,62 @@ export function welcomeLines(island: string, withTips = true, c: CourseMeta = CO
 }
 
 /** The island's entry in the course, if the course uses it. */
+/** Whether the course is a route voyage (`voyage: "route"`): see `CourseMeta.voyage`. */
+export function routeVoyage(c: CourseMeta = COURSE): boolean {
+  return c.voyage === 'route';
+}
+
 export function courseIsland(island: string, c: CourseMeta = COURSE): CourseIslandMeta | null {
   return c.islands.find((i) => i.island === island) ?? null;
+}
+
+/** Packages supply data, never modules, arbitrary asset roots or executable expressions. */
+export function packageBase(value: string): string {
+  if (!value.trim()) throw new Error('Missing package URL');
+  const url = new URL(value, location.href);
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if (
+    (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  )
+    throw new Error('Use an HTTPS folder URL or a local preview URL');
+  if (!url.pathname.endsWith('/')) url.pathname += '/';
+  return url.href;
+}
+
+/** The most packages a catalog may list. */
+const CATALOG_MAX = 16;
+
+/**
+ * The site's course catalog (`catalog.json` beside the game: `{ "packages": [{ "url": "…" }] }`):
+ * the package folders it lists, each resolved against the catalog's own URL. A missing or invalid
+ * catalog lists nothing, so the built-in courses always play.
+ */
+export async function readCatalog(url: string, timeout = 8000): Promise<string[]> {
+  try {
+    const response = await fetch(url, {
+      credentials: 'omit',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(timeout),
+    });
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    if (text.length > 16384) throw new Error('Catalog is too large');
+    const { packages } = JSON.parse(text) as { packages?: unknown };
+    if (!Array.isArray(packages) || packages.length > CATALOG_MAX) throw new Error('Invalid packages list');
+    const at = new URL(url, location.href);
+    return packages.map((p: unknown) => {
+      const href = (p as { url?: unknown } | null)?.url;
+      if (typeof href !== 'string') throw new Error('Each package needs a url');
+      return packageBase(new URL(href, at).href);
+    });
+  } catch (error) {
+    console.warn('No course catalog:', error);
+    return [];
+  }
 }

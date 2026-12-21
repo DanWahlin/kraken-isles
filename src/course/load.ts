@@ -1,5 +1,5 @@
 import packs from 'virtual:course-packs';
-import { COURSE, courseMeta, type CourseMeta } from './catalog';
+import { COURSE, courseMeta, isPublishedCourse, type CourseMeta } from './catalog';
 import { addCoursePart, hasActiveCourse, coursePack, setActiveCourse } from './active';
 import { assemblePack, type CoursePack, type PackFiles } from './pack';
 import { isIslandId } from '../islands/registry';
@@ -50,7 +50,10 @@ function loadCore(id: string): Promise<CourseState> {
   let p = cores.get(id);
   if (!p) {
     const meta = courseMeta(id);
-    const load = packs[id];
+    const load =
+      meta && isPublishedCourse(id)
+        ? () => import('./published').then((m) => m.loadPublishedCore(meta))
+        : packs[id];
     p =
       meta && load
         ? load().then((split) => {
@@ -83,10 +86,18 @@ function loadPart(s: CourseState, chapter: string, priority: RequestPriority): P
   if (!src || s.loaded.has(chapter)) return Promise.resolve();
   let p = s.inflight.get(chapter);
   if (!p) {
-    p = (typeof src === 'string' ? fetchPart(src, priority) : Promise.resolve(src)).then((part) => {
-      s.files = mergePackPart(s.files, part);
+    const partRequest =
+      typeof src === 'string' && isPublishedCourse(s.meta.id)
+        ? import('./published').then((m) => m.loadPublishedPart(s.meta, chapter, s.files, src, priority))
+        : typeof src === 'string'
+          ? fetchPart(src, priority)
+          : Promise.resolve(src);
+    p = partRequest.then((part) => {
+      const files = mergePackPart(s.files, part);
+      const pack = assemblePack(s.meta, files);
+      s.files = files;
       s.loaded.add(chapter);
-      s.pack = assemblePack(s.meta, s.files);
+      s.pack = pack;
       addCoursePart(s.pack, chapter);
     });
     const forget = () => s.inflight.delete(chapter);

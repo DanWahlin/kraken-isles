@@ -23,19 +23,20 @@ export interface JourneyOptions {
 
 const flowState = <T>(g: Game, expr: string) => g.js<T>(`((f) => ${expr})(window.__flow)`);
 
-/** New Voyage, the course (when the title lists more than one), the captain and Set sail. */
+/** The course (Change course on the title, when it shows another), New Voyage, the captain and Set sail. */
 async function newVoyage(g: Game, course: string): Promise<void> {
   const page = g.page;
+  if ((await flowState<string>(g, 'f.getState().course')) !== course) {
+    g.act('click', { button: 'Change course' });
+    await page.getByRole('button', { name: 'Change course' }).click();
+    await page.waitForFunction("window.__flow.getState().screen === 'course'", null, { timeout: 15_000 });
+    g.act('click', { course });
+    await page.click(`[data-course="${course}"]`);
+    await page.waitForFunction("window.__flow.getState().screen === 'title'", null, { timeout: 15_000 });
+  }
   await g.shot('title');
   g.act('click', { button: 'New Voyage' });
   await page.getByRole('button', { name: /New Voyage/ }).click();
-  await page.waitForFunction("['course', 'captain'].includes(window.__flow.getState().screen)", null, {
-    timeout: 15_000,
-  });
-  if ((await flowState<string>(g, 'f.getState().screen')) === 'course') {
-    g.act('click', { course });
-    await page.click(`[data-course="${course}"]`);
-  }
   await page.waitForFunction("window.__flow.getState().screen === 'captain'", null, { timeout: 15_000 });
   const selected = await flowState<string>(g, 'f.getState().course');
   if (selected !== course) throw new Error(`Expected course ${course}, but the title selected ${selected}`);

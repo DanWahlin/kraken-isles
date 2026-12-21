@@ -13,6 +13,10 @@ export function Rich({ text, values }: { text: string; values?: Readonly<Record<
           <em key={i}>{part.text}</em>
         ) : part.kind === 'code' ? (
           <code key={i}>{part.text}</code>
+        ) : part.kind === 'math' ? (
+          <span key={i} role="math" aria-label={part.spoken}>
+            {part.text}
+          </span>
         ) : (
           <Fragment key={i}>{part.text}</Fragment>
         ),

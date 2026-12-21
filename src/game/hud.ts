@@ -225,14 +225,29 @@ export class Hud {
     parent.append(this.root);
   }
 
-  async loadSubtitles(manifestUrl: string): Promise<void> {
+  async loadSubtitles(manifestUrl: string, required = false): Promise<void> {
     try {
-      const res = await fetch(manifestUrl);
+      const res = await fetch(manifestUrl, { credentials: 'omit' });
+      if (!res.ok) throw new Error(`Cannot load course captions (${res.status})`);
       const m = (await res.json()) as { lines: SubtitleLine[] };
-      for (const l of m.lines) this.lines.set(l.id, l);
+      if (required && !m.lines.length) throw new Error('The course has no captions');
+      for (const l of m.lines) {
+        if (
+          required &&
+          (!l.id ||
+            typeof l.text !== 'string' ||
+            typeof l.speaker !== 'string' ||
+            !(l.duration > 0) ||
+            !Number.isFinite(l.duration) ||
+            !Array.isArray(l.words))
+        )
+          throw new Error('Invalid course caption');
+        this.lines.set(l.id, l);
+      }
       await this.loadLipSync(manifestUrl);
-    } catch {
-      // Subtitles are optional in dev.
+    } catch (error) {
+      if (required) throw error;
+      // Built-in dev packs can run before voice assets are generated.
     }
   }
 

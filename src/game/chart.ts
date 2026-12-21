@@ -1,6 +1,7 @@
 import type { ChartData, ChartPoint } from '../ui/bridge';
 import { ARCHIPELAGO } from '../ui/chart/archipelago';
-import { islandOpen } from '../islands/open';
+import { routeVoyage } from '../course/catalog';
+import { islandOpen, routeOpen, VOYAGE } from '../islands/open';
 import { ISLAND_IDS } from '../islands/registry';
 import { COVE } from '../world/layout';
 import { extractShoreline } from '../world/terrain/bake';
@@ -131,13 +132,15 @@ export function prewarmChart(): void {
 export function buildChart(
   anchors: Record<string, { x: number; z: number; heading: number }>,
   player: { x: number; z: number; heading: number; onShip: boolean } | null,
-  here: string = 'anchorage',
+  here: string = VOYAGE[0]!.id,
   savedSeals?: readonly string[],
 ): ChartData {
   const { coast, reef } = coveCoast();
   const points = coveTravelPoints(anchors).map(({ id, label, kind, x, y }) => ({ id, label, kind, x, y }));
   // The island you're on is current; the others you can reach are charted.
-  const open = new Set<string>(ISLAND_IDS.filter(islandOpen));
+  const open = new Set<string>(
+    routeVoyage() ? ISLAND_IDS.filter((id) => routeOpen(id, savedSeals)) : ISLAND_IDS.filter(islandOpen),
+  );
   const islands = ARCHIPELAGO.map((i) =>
     open.has(i.id) || (savedSeals && (i.id === here || (i.seal && savedSeals.includes(i.seal))))
       ? { ...i, status: i.id === here ? ('current' as const) : ('visited' as const) }

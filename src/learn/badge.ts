@@ -19,7 +19,7 @@ export interface BadgeInput {
   captain: string | null;
   ship: string;
   courseTitle: string;
-  /** The course's home page (its repository on GitHub). */
+  /** The course's home page (repository or bundled README). */
   courseUrl: string;
   /** The course's charted islands in voyage order, each with its Seal. */
   islands: readonly BadgeIsland[];

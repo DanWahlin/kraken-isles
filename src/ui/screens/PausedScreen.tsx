@@ -20,6 +20,9 @@ export function PausedScreen({ state, bridge }: { state: UiState; bridge: GameBr
         {!state.battle && bridge.unstuck && <MenuButton onClick={bridge.unstuck}>Unstuck</MenuButton>}
         <MenuButton onClick={bridge.openChart}>Chart</MenuButton>
         <MenuButton onClick={bridge.openLogbook}>Logbook</MenuButton>
+        <MenuButton onClick={() => bridge.updateSettings({ muted: !state.settings.muted })}>
+          {state.settings.muted ? 'Unmute sound' : 'Mute sound'}
+        </MenuButton>
         <MenuButton onClick={bridge.openSettings}>Settings</MenuButton>
         <MenuButton onClick={bridge.openControls}>Controls</MenuButton>
         <MenuButton onClick={bridge.quitToTitle}>Quit to title</MenuButton>

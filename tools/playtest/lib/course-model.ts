@@ -6,7 +6,17 @@
  * compass points, so the playtests and the game can't disagree. Nothing here names a course, a quest
  * or a puzzle: every id comes from the pack.
  */
-import type { CoursePack, QuestDef, QuestTarget } from '../../../src/course/pack';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { CourseMeta } from '../../../src/course/catalog';
+import {
+  assemblePack,
+  type CoursePack,
+  type PackFiles,
+  type QuestDef,
+  type QuestTarget,
+} from '../../../src/course/pack';
+import { mergePackPart } from '../../../src/course/split';
 import { PUZZLE_ISLANDS } from '../../../src/course/puzzle-islands';
 import { PUZZLE_STEPS } from '../../../src/course/puzzles';
 import { SHIP_TARGET } from '../../../src/game/compass-goals';
@@ -80,6 +90,8 @@ export interface IslandModel {
   id: string;
   chapter: string;
   label: string;
+  /** The seal its trial gives (a route voyage opens the next island with it). */
+  seal: string | null;
   quests: readonly QuestDef[];
   main: readonly QuestDef[];
   optional: readonly QuestDef[];
@@ -162,6 +174,7 @@ export function courseModel(pack: CoursePack): CourseModel {
       id: i.island,
       chapter: i.chapter,
       label: i.label,
+      seal: i.seal ?? null,
       quests,
       main: quests.filter((d) => !d.optional),
       optional: quests.filter((d) => d.optional),
@@ -260,6 +273,16 @@ export function courseModel(pack: CoursePack): CourseModel {
 /** A course's model, read from disk (`courses/<id>/`). */
 export function readCourse(id: string, root?: string): CourseModel {
   return courseModel(readCoursePack(id, root));
+}
+
+/** A built course package's model (`npm run topic -- build`): its core with every part merged in. */
+export function readPackage(dir: string): { meta: CourseMeta; model: CourseModel } {
+  const json = (file: string) => JSON.parse(readFileSync(join(dir, file), 'utf8')) as Record<string, unknown>;
+  const meta = json('course.json') as unknown as CourseMeta;
+  let files = json('core.json') as PackFiles;
+  for (const { chapter } of meta.islands)
+    files = mergePackPart(files, json(`parts/${chapter}.json`)) as PackFiles;
+  return { meta, model: courseModel(assemblePack(meta, files)) };
 }
 
 type StationFile = {

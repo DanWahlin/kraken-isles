@@ -1,4 +1,4 @@
-import { islandOpen } from '../islands/open';
+import { islandOpen, VOYAGE } from '../islands/open';
 import {
   HOME_ISLAND,
   ISLAND_LIST,
@@ -187,5 +187,5 @@ export function islandAt(x: number, z: number): IslandId {
 
 /** The islands you can dock at right now, in voyage order. */
 export function openIslands(): IslandBerth[] {
-  return ISLAND_LIST.filter((e) => islandOpen(e.id));
+  return VOYAGE.filter((e) => islandOpen(e.id));
 }

@@ -5,6 +5,7 @@ import {
   courseKey,
   lastCourse,
   migrateSaves,
+  rememberedCourse,
   setLastCourse,
   writeCourseKey,
 } from './save-keys';
@@ -128,6 +129,17 @@ describe('saves per course (COURSE-PACKS.md §6)', () => {
     expect(lastCourse(s, known)).toBe('copilot-cli');
     setLastCourse(s, 'retired-course');
     expect(lastCourse(s, known)).toBe('copilot-app');
+  });
+
+  it('remembers a course only while it’s still listed (none: the title asks for a course)', () => {
+    const s = new Mem();
+    const known = ['copilot-app', 'copilot-cli'];
+    expect(rememberedCourse(s, known)).toBeNull();
+    setLastCourse(s, 'copilot-cli');
+    expect(rememberedCourse(s, known)).toBe('copilot-cli');
+    setLastCourse(s, 'removed-course');
+    expect(rememberedCourse(s, known)).toBeNull();
+    expect(rememberedCourse(null, known)).toBeNull();
   });
 
   it('switches a Progress between courses, each keeping its own', () => {

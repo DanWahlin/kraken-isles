@@ -55,9 +55,9 @@ onCourse(() => {
   MAIN = MERIDIAN_QUESTS.filter((d) => !d.optional);
   BEATS = q.beats;
   MERIDIAN_TARGETS = q.targets;
-  ANDERS_SOLVED = script('anders.solved');
-  PELL_LETTERS_DEBRIEF = script('pell.letters.debrief');
-  PELL_SOLVED = script('pell.solved');
+  ANDERS_SOLVED = q.scripts['anders.solved'] ?? [];
+  PELL_LETTERS_DEBRIEF = q.scripts['pell.letters.debrief'] ?? [];
+  PELL_SOLVED = q.scripts['pell.solved'] ?? [];
 });
 
 /** The Meridian step you're on: the first unfinished one in order (it starts once you land). */

@@ -120,8 +120,8 @@ export interface SpireView {
 }
 
 export interface SignalMastView {
-  /** Runs a halyard's flag up (0 the first on the rail); a wrong one drops back. */
-  hoist(halyard: number, ok: boolean): Promise<void>;
+  /** Runs a halyard's flag up (0 the first on the rail); a wrong one drops back. `snap`: no animation. */
+  hoist(halyard: number, ok: boolean, snap?: boolean): Promise<void>;
   lowerAll(): void;
 }
 

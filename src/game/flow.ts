@@ -8,6 +8,7 @@ import type { Input } from '../engine/input';
 import { createTitleBackdrop, type TitleBackdrop } from '../title/title-scene';
 import {
   DEFAULT_SETTINGS,
+  type AddCourseResult,
   type CaptainBody,
   type GameBridge,
   type GraphicsInfo,
@@ -25,14 +26,32 @@ import { prewarmWaterDepthTexture } from '../world/ocean/water-depth-texture';
 import { world } from '../engine/uniforms';
 import { isSeaStateId, seaState } from '../world/ocean/sea-state';
 import { buildChart, coveTravelPoints, prewarmChart } from './chart';
-import { islandOpen } from '../islands/open';
+import { islandOpen, VOYAGE } from '../islands/open';
 import { HOME_ISLAND, ISLAND_LIST, ISLAND_REGISTRY, isIslandId } from '../islands/registry';
 import type { GameSession, StreamedIsland } from './session';
 import { LearnStore } from '../learn/store';
 import { activateCourse } from '../course/load';
-import { DEFAULT_COURSE_ID, PLAYABLE_COURSES, PLAYABLE_IDS, selectCourse } from '../course/catalog';
+import {
+  COURSE,
+  DEFAULT_COURSE_ID,
+  isDedicatedCourse,
+  ownPackages,
+  PLAYABLE_COURSES,
+  PLAYABLE_IDS,
+  removeOwnPackage,
+  selectCourse,
+} from '../course/catalog';
 import { Progress } from '../learn/progress';
-import { courseKey, lastCourse, migrateSaves, safeStorage, setLastCourse, writeCourseKey } from './save-keys';
+import {
+  courseKey,
+  lastCourse,
+  migrateSaves,
+  rememberedCourse,
+  safeStorage,
+  setLastCourse,
+  writeCourseKey,
+} from './save-keys';
+import { OWN_PACKAGES_MAX, readOwnPackageUrls, writeOwnPackageUrls } from './own-packages';
 import type { OsId } from '../learn/setup';
 import type { Opening } from '../opening/opening';
 import { BRIEFING_LINES } from '../opening/briefing';
@@ -62,6 +81,9 @@ const BRIDGE_METHODS = [
   'subscribe',
   'chooseCourse',
   'pickCourse',
+  'continueCourse',
+  'addCourse',
+  'removeCourse',
   'newVoyage',
   'continueVoyage',
   'chooseCaptain',
@@ -71,6 +93,7 @@ const BRIDGE_METHODS = [
   'openSettings',
   'openControls',
   'openCredits',
+  'openAbout',
   'openLogbook',
   'back',
   'travelTo',
@@ -242,8 +265,17 @@ export class GameFlow implements GameBridge {
   showTitle(): void {
     this.title ??= createTitleBackdrop(this.o.engine);
     this.title.setSails(this.learn.getState().sails);
+    // With two or more courses and none picked or played yet in this browser, the course list comes
+    // first (the gate), and the mast's pennant waits for the pick.
+    const gate = PLAYABLE_COURSES.length >= 2 && rememberedCourse(safeStorage(), PLAYABLE_IDS) === null;
+    this.title.setCourseTitle(gate ? '' : COURSE.title);
     if (this.audioReady) this.o.audio.music.setIsland('harbour');
-    this.set({ screen: 'title', returnTo: 'title', hasSave: !!this.readSave() });
+    this.set({
+      screen: gate ? 'course' : 'title',
+      returnTo: 'title',
+      courseGate: gate,
+      hasSave: !!this.readSave(),
+    });
     this.o.onTitleReady?.();
     this.prefetchTitleAudio();
     // The chart's terrain is also the island's. Let the song buffer before fetching it.
@@ -270,20 +302,62 @@ export class GameFlow implements GameBridge {
     this.set({ screen: 'captain', returnTo: 'title' });
   }
 
-  /** Title → the course list (with more than one course to choose), else straight to captain select. */
+  /** The title's Change course (or Add a course): the course list, with Back to the title. */
   chooseCourse(): void {
-    if (PLAYABLE_COURSES.length < 2) {
-      this.useCourse(DEFAULT_COURSE_ID);
-      return this.chooseCaptain();
-    }
+    if (isDedicatedCourse(this.course)) return;
     void this.unlockAudio();
-    this.set({ screen: 'course', returnTo: 'title' });
+    this.set({ screen: 'course', returnTo: 'title', courseGate: false });
   }
 
-  /** The course list's pick: that course's voyage starts at captain select. */
+  /** The course list's pick: that course is remembered, and the title shows it (New Voyage, Continue). */
   pickCourse(id: string): void {
+    if (!PLAYABLE_IDS.includes(id)) return;
+    void this.unlockAudio();
     this.useCourse(id);
-    this.chooseCaptain();
+    setLastCourse(safeStorage(), this.course);
+    this.set({ screen: 'title', returnTo: 'title', courseGate: false });
+  }
+
+  /**
+   * "Add a course": reads the package at `url` and lists its course. Only the URL is kept in this
+   * browser; the package's files load from its host each visit. The player's message on failure.
+   */
+  async addCourse(url: string): Promise<AddCourseResult> {
+    if (isDedicatedCourse(this.course))
+      return { ok: false, message: "This page plays one course. Open the game's main page to add one." };
+    const storage = safeStorage();
+    if (ownPackages().length >= OWN_PACKAGES_MAX)
+      return { ok: false, message: `You can add up to ${OWN_PACKAGES_MAX} courses. Remove one first.` };
+    const { addPackage, AddCourseError } = await import('../course/published');
+    try {
+      const { base, course } = await addPackage(url);
+      // Read the list after the wait: a course removed meanwhile must not come back.
+      const kept = readOwnPackageUrls(storage).filter((u) => u !== base);
+      const remembered = writeOwnPackageUrls(storage, [...kept, base]);
+      this.set({});
+      return {
+        ok: true,
+        course: course.id,
+        note: remembered ? undefined : "This browser won't keep it, so add it again on your next visit.",
+      };
+    } catch (error) {
+      if (error instanceof AddCourseError) return { ok: false, message: error.message };
+      console.warn(error);
+      return { ok: false, message: "Couldn't add that course. Try again." };
+    }
+  }
+
+  /** Takes a course the player added off the list. Its saves stay, so adding it again resumes them. */
+  removeCourse(url: string): void {
+    const id = ownPackages().find((p) => p.url === url)?.id ?? null;
+    removeOwnPackage(url);
+    const storage = safeStorage();
+    writeOwnPackageUrls(
+      storage,
+      readOwnPackageUrls(storage).filter((u) => u !== url),
+    );
+    if (id && id === this.course) this.useCourse(DEFAULT_COURSE_ID);
+    else this.set({});
   }
 
   /** Makes a course the current one: its saves, its progress, its chart and its lines. */
@@ -291,6 +365,7 @@ export class GameFlow implements GameBridge {
     const known = PLAYABLE_IDS.includes(id);
     this.course = known ? id : this.course;
     selectCourse(this.course);
+    this.title?.setCourseTitle(COURSE.title);
     this.learn.useCourse(this.course);
     const save = this.readSave();
     this.set({ course: this.course, hasSave: !!save, captain: save?.captain ?? 'man' });
@@ -320,6 +395,18 @@ export class GameFlow implements GameBridge {
     // Continue resumes the last course played.
     const last = lastCourse(safeStorage(), PLAYABLE_IDS);
     if (last !== this.course) this.useCourse(last);
+    this.resumeVoyage();
+  }
+
+  /** The course list's Continue: that course's saved voyage, or a new one when it has none. */
+  continueCourse(id: string): void {
+    if (!PLAYABLE_IDS.includes(id)) return;
+    this.useCourse(id);
+    if (this.readSave()) this.resumeVoyage();
+    else this.chooseCaptain();
+  }
+
+  private resumeVoyage(): void {
     setLastCourse(safeStorage(), this.course);
     const save = this.readSave();
     void this.voyage(save?.captain ?? this.state.captain, save);
@@ -384,6 +471,10 @@ export class GameFlow implements GameBridge {
     this.set({ screen: 'credits', returnTo: this.menuReturn() });
   }
 
+  openAbout(): void {
+    this.set({ screen: 'about', returnTo: this.menuReturn() });
+  }
+
   openLogbook(): void {
     if (!this.session) return;
     this.learn.openLogbook();
@@ -394,6 +485,8 @@ export class GameFlow implements GameBridge {
 
   back(): void {
     if (this.state.screen === 'playing' || this.state.screen === 'title') return;
+    // The first-visit course list has nothing behind it to go back to: a course must be picked.
+    if (this.state.screen === 'course' && this.state.courseGate) return;
     if (this.state.qualityNotice?.kind === 'applying') return;
     if (this.state.qualityNotice) this.state = { ...this.state, qualityNotice: null };
     const to = this.state.returnTo;
@@ -421,6 +514,7 @@ export class GameFlow implements GameBridge {
   /** Fast travel to a point on Anchorage's chart, or to another island's quay (`island:<id>`). */
   travelTo(pointId: string): void {
     if (!this.session || !this.cove) return;
+    if (!pointId.startsWith('island:') && !islandOpen(HOME_ISLAND)) return;
     const session = this.session;
     const to = pointId.startsWith('island:')
       ? session.islandQuay(pointId.slice('island:'.length))
@@ -432,7 +526,7 @@ export class GameFlow implements GameBridge {
     void (async () => {
       await session.hud.fade(true, 260);
       // A jump to another island waits for it to stream in and warm (behind the fade).
-      const id = pointId.slice('island:'.length);
+      const id = pointId.startsWith('island:') ? pointId.slice('island:'.length) : HOME_ISLAND;
       if (this.cove && isIslandId(id)) await this.islandWarmed(this.cove, session, id);
       if (this.session !== session) return;
       await session.travel(p.x, p.z, p.heading);
@@ -608,6 +702,7 @@ export class GameFlow implements GameBridge {
   private menuReturn(): Screen {
     const s = this.state.screen;
     if (s === 'playing') this.session?.setPaused(true);
+    if (s === 'course') return 'course';
     return s === 'paused' || s === 'playing' ? 'paused' : 'title';
   }
 
@@ -616,6 +711,7 @@ export class GameFlow implements GameBridge {
     this.state = {
       ...this.state,
       savedCourses: PLAYABLE_IDS.filter((id) => readJson(courseKey(id, 'save'))),
+      ownPackages: ownPackages(),
       save: hasSave ? this.saveSummary() : null,
       learn: this.learnSummary(),
       ...patch,
@@ -734,7 +830,7 @@ export class GameFlow implements GameBridge {
     void this.unlockAudio();
     this.prefetchOpeningAudio();
     const { engine } = this.o;
-    const destination = save?.place ?? 'Anchorage Cay';
+    const destination = save?.place ?? VOYAGE[0]!.name;
     const progressNow = { value: 0.02, message: 'Weighing anchor', destination, cinematic: true };
     const report = (value: number, message: string) => {
       progressNow.value = value;
@@ -840,9 +936,8 @@ export class GameFlow implements GameBridge {
       engine.camera.updateProjectionMatrix();
       engine.clock.set(16.2, 0);
       cove.sky.invalidate();
-      // The other islands stream in later, when something needs them, except for a save on one:
-      // it's put in now and warmed with the home island.
-      const savedOn = save ? islandAt(save.x, save.z) : HOME_ISLAND;
+      // A save or the first lesson may start away from home. Stream and warm that port before landing.
+      const savedOn = save ? islandAt(save.x, save.z) : VOYAGE[0]!.id;
       const first = savedOn !== HOME_ISLAND ? (cove.islands[savedOn] ?? null) : null;
       if (first) {
         report(0.78, `Sighting ${ISLANDS[savedOn].name}`);
@@ -937,15 +1032,14 @@ export class GameFlow implements GameBridge {
       const island = this.session.island;
       const c = engine.camera;
       const look = c.getWorldDirection(c.position.clone()).multiplyScalar(30).add(c.position);
-      const key = arrivalFlight(ISLAND_REGISTRY[HOME_ISLAND].arrival, true).keys[0]!;
-      const target =
-        !save && island === HOME_ISLAND
-          ? {
-              island,
-              eye: { x: key.x, y: key.y, z: key.z },
-              look: { x: key.tx, y: key.ty, z: key.tz },
-            }
-          : { island, eye: c.position.clone(), look };
+      const key = arrivalFlight(ISLAND_REGISTRY[island].arrival, true).keys[0]!;
+      const target = !save
+        ? {
+            island,
+            eye: { x: key.x, y: key.y, z: key.z },
+            look: { x: key.tx, y: key.ty, z: key.tz },
+          }
+        : { island, eye: c.position.clone(), look };
       await opening.dive(target);
       // The opening's song plays on to its end; the island's theme comes in as the arrival nears
       // the captain (see tick).

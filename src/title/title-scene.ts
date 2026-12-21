@@ -1,9 +1,10 @@
-import { Vector3 } from 'three/webgpu';
+import { Mesh, Vector3 } from 'three/webgpu';
 import type { Engine } from '../engine/engine';
 import { createOcean } from '../world/ocean/ocean';
 import { createSky } from '../world/sky/sky-system';
 import { createDistantRanges } from '../world/terrain/distant-ranges';
 import { createBrigantine, gullPerches, type BrigantineEnv } from '../world/ship';
+import { createStreamerGeometry, makeStreamerMaterial } from '../world/ship/ship-flags';
 import type { LeapsSystem, ScreenRect } from '../world/life/leaps';
 import type { BirdsSystem } from '../world/life/birds';
 import { world } from '../engine/uniforms';
@@ -16,6 +17,8 @@ export interface TitleBackdrop {
   setAvoidRects(rects: ScreenRect[]): void;
   /** Flies the voyage's sail palette (Paint Your Sails). */
   setSails(paletteId: string | null): void;
+  /** Paints the course's name on the streamer at the main mast. */
+  setCourseTitle(title: string): void;
   /** Whether dragging the scene turns the view (only while the title menu itself is showing). */
   setInteractive(on: boolean): void;
   /** Drag-to-look state, for tests. */
@@ -50,6 +53,24 @@ export function createTitleBackdrop(engine: Engine): TitleBackdrop {
   const ranges = createDistantRanges(backdropTier);
   const ship = createBrigantine({ tier: tier.tier });
   const anchor = { x: 0, z: 0, heading: 2.3 };
+  // The course's name on a long streamer under the jolly roger: the title's alone (the voyage's ship has
+  // none). It rides the flags' wind and casts no shadow, so it adds one look and no shadow shaders.
+  const streamerPaint = makeStreamerMaterial(
+    { yaw: ship.uniforms.flagYaw, phase: ship.uniforms.flagPhase, strength: ship.uniforms.flagStrength },
+    '',
+  );
+  const streamer = new Mesh(createStreamerGeometry(), streamerPaint.material);
+  streamer.name = 'title course streamer';
+  streamer.castShadow = false;
+  streamer.receiveShadow = true;
+  ship.group.add(streamer);
+  let courseTitle = '';
+  // Fraunces may still be loading: paint the name again once the page's fonts are in.
+  if (typeof document !== 'undefined' && document.fonts) {
+    void document.fonts.ready.then(() => {
+      if (!disposed && courseTitle) streamerPaint.setTitle(courseTitle);
+    });
+  }
   let leaps: LeapsSystem | null = null;
   let birds: BirdsSystem | null = null;
   const wordmarkGull = createTitleWordmarkGull(undefined, { object: ship.group, perches: gullPerches() });
@@ -196,6 +217,10 @@ export function createTitleBackdrop(engine: Engine): TitleBackdrop {
     setSails(paletteId: string | null) {
       ship.setSails(paletteId);
     },
+    setCourseTitle(title: string) {
+      courseTitle = title;
+      streamerPaint.setTitle(title);
+    },
     setInteractive(on: boolean) {
       interactive = on;
       wordmarkGull.setEnabled(on);
@@ -229,6 +254,9 @@ export function createTitleBackdrop(engine: Engine): TitleBackdrop {
       if (birds) scene.remove(birds.group);
       birds?.dispose();
       wordmarkGull.dispose();
+      ship.group.remove(streamer);
+      streamer.geometry.dispose();
+      streamerPaint.material.dispose();
       ship.dispose();
       ocean.dispose();
       sky.dispose();

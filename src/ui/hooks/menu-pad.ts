@@ -30,7 +30,8 @@ export function titleMenuPad(screen: string): boolean {
     screen === 'paused' ||
     screen === 'chart' ||
     screen === 'controls' ||
-    screen === 'credits'
+    screen === 'credits' ||
+    screen === 'about'
   );
 }
 

@@ -123,7 +123,7 @@ onCourse(() => {
   MAIN = THOUSAND_BOUGH_QUESTS.filter((d) => !d.optional);
   BEATS = q.beats;
   THOUSAND_BOUGH_TARGETS = q.targets;
-  FEN_SOLVED = script('fen.solved');
+  FEN_SOLVED = q.scripts['fen.solved'] ?? [];
   // The welcome and tips, the set pieces' lines, the beats' lines, the island's puzzles' lines and
   // every script's, from the course pack.
   const hooks = islandHooks(ISLAND);

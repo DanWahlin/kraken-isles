@@ -57,9 +57,21 @@ export interface Option {
   pinned?: boolean;
 }
 
+/** Horizontal distances from stations A and B to one beacon, in metres, measured from eye level. */
+export interface SightFigure {
+  alt: string;
+  distance: number;
+  /** Station A's angle of elevation, in degrees. */
+  angle: number;
+  station?: number;
+  /** Eye height above ground, in metres. */
+  reference?: number;
+}
+
 interface QuizBase {
   id: string;
   prompt: string;
+  figure?: SightFigure;
   explain: { correct: string; wrong: string };
   source: SourceRef;
   /** Wingman's three hint tiers: a nudge, a direction, then the answer (tier 3 is off in Trials). */
@@ -113,12 +125,23 @@ export interface MatchingQuiz extends QuizBase {
   pairs: readonly { left: Option; right: Option }[];
 }
 
-export type Quiz = ChoiceQuiz | MultiQuiz | HotspotQuiz | OrderingQuiz | MatchingQuiz;
+export interface NumericQuiz extends QuizBase {
+  type: 'numeric';
+  answer: number;
+  /** Inclusive absolute error, in the displayed unit. */
+  tolerance: number;
+  /** Exact number of decimal places the player should enter. */
+  decimals: number;
+  unit: string;
+}
+
+export type Quiz = ChoiceQuiz | MultiQuiz | HotspotQuiz | OrderingQuiz | MatchingQuiz | NumericQuiz;
 
 export interface Page {
   id: string;
   title: string;
   image?: string;
+  figure?: SightFigure;
   /** 1-3 plain sentences. `**bold**` marks UI labels. */
   caption: string;
   /** Optional code block (e.g. the setup commands page). */

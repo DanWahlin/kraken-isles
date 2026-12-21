@@ -24,6 +24,7 @@ import {
 import { lineOf, puzzleOn, textOf } from '../course/puzzles';
 import { storyHolds, type StoryCondition } from './story';
 import { createPracticeSession } from './puzzles/practice-session';
+import { stationPuzzles } from './puzzles/station';
 import { createChoiceCard } from './choice-card';
 import type { ScriptStep } from './script';
 import { THOUSAND_BOUGH_NPCS, thousandBoughExtras } from './thousand-bough-npcs';
@@ -224,6 +225,22 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
     hoistView.set({ busy: false });
   }
 
+  /** From the trunk side of the deck, looking out past the mast to the cove (the sun's to the right). */
+  function mastShot() {
+    const m = A.flagMast;
+    const ix = TREE_X - m.x,
+      iz = TREE_Z - m.z;
+    const il = Math.hypot(ix, iz) || 1;
+    return shotOf(
+      {
+        x: m.x + (ix / il) * 7.5 - (iz / il) * 2.5,
+        y: m.y + 3.4,
+        z: m.z + (iz / il) * 7.5 + (ix / il) * 2.5,
+      },
+      { x: m.x - (ix / il) * 4, y: m.y + 6.5, z: m.z - (iz / il) * 4 },
+    );
+  }
+
   async function runHoist(): Promise<void> {
     if (!sys) return;
     hoist = new FlagHoist();
@@ -237,21 +254,7 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
         blocked: () => !!host.learn?.busy,
       });
     }
-    // From the trunk side of the deck, looking out past the mast to the cove (the sun's to the right).
-    const m = A.flagMast;
-    const ix = TREE_X - m.x,
-      iz = TREE_Z - m.z;
-    const il = Math.hypot(ix, iz) || 1;
-    host.frame(
-      shotOf(
-        {
-          x: m.x + (ix / il) * 7.5 - (iz / il) * 2.5,
-          y: m.y + 3.4,
-          z: m.z + (iz / il) * 7.5 + (ix / il) * 2.5,
-        },
-        { x: m.x - (ix / il) * 4, y: m.y + 6.5, z: m.z - (iz / il) * 4 },
-      ),
-    );
+    host.frame(mastShot());
     setModal(true);
     host.label(`puzzle:${HOIST_ID}`);
     hoistView.set({
@@ -434,6 +437,18 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
     // Rook's dispatch board: played in his brief (the `tb-practice-dispatch` cue).
     practice = !puzzleOn('practice-session') ? null : createPracticeSession(card);
     for (const p of [routing, practice]) if (p) site.puzzle(p);
+    for (const p of stationPuzzles(host.puzzleHost, host, 'thousand-bough', 'flag-hoist', () => ({
+      spot: A.flagMast,
+      shot: mastShot,
+      // The flag goes up and drops back down its halyard.
+      fail(reduced) {
+        if (!reduced) void s.mast.hoist(0, false);
+      },
+      solve({ snap }) {
+        void s.mast.hoist(0, true, snap);
+      },
+    })))
+      site.puzzle(p);
     addInteraction({
       id: 'gondola:bell',
       label: () => 'Ring the gondola bell',
@@ -491,7 +506,8 @@ export function createThousandBoughContent(host: ThousandBoughHost): ThousandBou
     gondolaBusy = true;
     sfx('gondola_bell', A.gondolaBell, 0.9);
     void sys.fx.gondolaSend();
-    await host.say([COURSE.hooks.setPieces.gondola!]);
+    const line = COURSE.hooks.setPieces.gondola;
+    if (line) await host.say([line]);
     gondolaBusy = false;
   }
 

@@ -1,8 +1,7 @@
 /**
  * A small JSON Schema checker for the course packs' files (docs/content-data.md). It knows the keywords the
  * schemas in `courses/schemas/` use, from draft 2020-12, and throws on any other, so a schema can't
- * ask for a check that silently doesn't happen. Dev-only: the tests and `npm run content:check` use it;
- * the game never imports it (it reads the course packs' JSON, already checked).
+ * ask for a check that silently doesn't happen. Shared by the authoring tools and the optional URL loader.
  */
 
 export type JsonSchema = boolean | { [keyword: string]: unknown };
@@ -39,6 +38,7 @@ const KEYWORDS = new Set([
   'minimum',
   'maximum',
   'exclusiveMinimum',
+  'exclusiveMaximum',
   'minLength',
   'pattern',
   '$ref',
@@ -130,10 +130,13 @@ function check(schema: JsonSchema, v: unknown, path: string, root: JsonSchema, o
       fail(`should match ${schema.pattern}`);
   }
   if (typeof v === 'number') {
+    if (!Number.isFinite(v)) fail('must be finite');
     if (typeof schema.minimum === 'number' && v < schema.minimum) fail(`should be ≥ ${schema.minimum}`);
     if (typeof schema.maximum === 'number' && v > schema.maximum) fail(`should be ≤ ${schema.maximum}`);
     if (typeof schema.exclusiveMinimum === 'number' && v <= schema.exclusiveMinimum)
       fail(`should be > ${schema.exclusiveMinimum}`);
+    if (typeof schema.exclusiveMaximum === 'number' && v >= schema.exclusiveMaximum)
+      fail(`should be < ${schema.exclusiveMaximum}`);
   }
   if (Array.isArray(v)) {
     if (typeof schema.minItems === 'number' && v.length < schema.minItems)

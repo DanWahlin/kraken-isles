@@ -1,6 +1,6 @@
 import { ISLAND_LIST, type IslandId } from '../islands/registry';
 import type { IslandChart, IslandChartTerrain } from '../islands/types';
-import { ARCHIPELAGO, ARCH_H, ARCH_W } from '../ui/chart/archipelago';
+import { ARCH_H, ARCH_W, PLACES } from '../ui/chart/archipelago';
 
 /**
  * The living chart's map (docs/specs/OPENING-living-chart.md): the parchment's size on the desk, and
@@ -71,7 +71,8 @@ export const CARTOUCHE = { u: 0.79, v: 0.895, halfW: 0.15, halfD: 0.045 };
 
 /** The sheet position (0-1 across and down) of a course island. */
 export function artPoint(id: string): { u: number; v: number } {
-  const i = ARCHIPELAGO.find((a) => a.id === id) ?? ARCHIPELAGO[0]!;
+  // The opening models all the islands, even those left off the course's route.
+  const i = PLACES.find((a) => a.id === id) ?? PLACES[0]!;
   return sheetUV(i.x, i.y);
 }
 

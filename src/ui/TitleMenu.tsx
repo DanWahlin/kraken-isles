@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef } from 'react';
-import type { GameBridge } from './bridge';
-import { SoundButton } from './SoundButton';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import type { GameBridge, Screen } from './bridge';
+import { PanelSound, SoundButton } from './SoundButton';
 import { TitleHint } from './components/TitleHint';
 import { focusable, initialFocusable } from './hooks/focus';
 import { titleMenuPad, useMenuPad } from './hooks/menu-pad';
 import { useBridgeState } from './hooks/useBridgeState';
+import { AboutScreen } from './screens/AboutScreen';
 import { CaptainSelect } from './screens/CaptainSelect';
 import { CourseSelect } from './screens/CourseSelect';
 import { ChartScreen } from './screens/ChartScreen';
@@ -14,6 +15,17 @@ import { PausedScreen } from './screens/PausedScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { TitleScreen } from './screens/TitleScreen';
 import { VoyageLoading } from './screens/VoyageLoading';
+
+/** Menus whose panel has a Back button (the course list at the gate has none): their speaker button sits beside it, not in the screen's corner. */
+const PANEL_BACK: ReadonlySet<Screen> = new Set([
+  'course',
+  'captain',
+  'chart',
+  'settings',
+  'controls',
+  'credits',
+  'about',
+]);
 
 interface TitleMenuProps {
   bridge: GameBridge;
@@ -71,28 +83,33 @@ export function TitleMenu({ bridge }: TitleMenuProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [bridge, state.screen]);
 
+  const { muted } = state.settings;
+  const toggleMute = useCallback(() => bridge.updateSettings({ muted: !muted }), [bridge, muted]);
+  const panelBack = PANEL_BACK.has(state.screen) && !(state.screen === 'course' && state.courseGate);
+  const sound = useMemo(() => ({ muted, onToggle: toggleMute }), [muted, toggleMute]);
+
   return (
-    <div ref={rootRef} className={`ci-ui ci-screen-${state.screen}`} aria-live="polite">
-      {state.screen === 'title' && <TitleScreen state={state} bridge={bridge} />}
-      {state.screen === 'title' && <TitleHint />}
-      {state.screen === 'title' && (
-        <SoundButton
-          className="ci-title-sound"
-          muted={state.settings.muted}
-          onToggle={() => bridge.updateSettings({ muted: !state.settings.muted })}
-        />
-      )}
-      {state.screen === 'course' && <CourseSelect state={state} bridge={bridge} />}
-      {/* Back keeps the draft for this course without changing the saved voyage. */}
-      {(state.screen === 'title' || state.screen === 'course' || state.screen === 'captain') && (
-        <CaptainSelect key={state.course} bridge={bridge} state={state} />
-      )}
-      {state.screen === 'voyage-loading' && <VoyageLoading state={state} bridge={bridge} />}
-      {state.screen === 'paused' && <PausedScreen state={state} bridge={bridge} />}
-      {state.screen === 'chart' && <ChartScreen state={state} bridge={bridge} />}
-      {state.screen === 'settings' && <SettingsScreen state={state} bridge={bridge} />}
-      {state.screen === 'controls' && <ControlsScreen bridge={bridge} />}
-      {state.screen === 'credits' && <CreditsScreen bridge={bridge} />}
-    </div>
+    <PanelSound.Provider value={sound}>
+      <div ref={rootRef} className={`ci-ui ci-screen-${state.screen}`} aria-live="polite">
+        {state.screen === 'title' && <TitleScreen state={state} bridge={bridge} />}
+        {state.screen === 'title' && <TitleHint />}
+        {state.screen === 'course' && <CourseSelect state={state} bridge={bridge} />}
+        {/* Back keeps the draft for this course without changing the saved voyage. */}
+        {(state.screen === 'title' || state.screen === 'course' || state.screen === 'captain') && (
+          <CaptainSelect key={state.course} bridge={bridge} state={state} />
+        )}
+        {state.screen === 'voyage-loading' && <VoyageLoading state={state} bridge={bridge} />}
+        {state.screen === 'paused' && <PausedScreen state={state} bridge={bridge} />}
+        {state.screen === 'chart' && <ChartScreen state={state} bridge={bridge} />}
+        {state.screen === 'settings' && <SettingsScreen state={state} bridge={bridge} />}
+        {state.screen === 'controls' && <ControlsScreen bridge={bridge} />}
+        {state.screen === 'credits' && <CreditsScreen bridge={bridge} />}
+        {state.screen === 'about' && <AboutScreen bridge={bridge} />}
+        {/* In play the purse (or, in a cinematic, the learn layer) has its own speaker button. */}
+        {state.screen !== 'playing' && !panelBack && (
+          <SoundButton className="ci-corner-sound" muted={muted} onToggle={toggleMute} />
+        )}
+      </div>
+    </PanelSound.Provider>
   );
 }

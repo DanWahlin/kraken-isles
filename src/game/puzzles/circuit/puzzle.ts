@@ -34,6 +34,9 @@ export interface StationAt {
   lap: number;
   place: string;
   kind: string;
+  /** A portable dial uses its actual solved position, not a native story default. */
+  position?: number;
+  restoring?: boolean;
 }
 
 /** The world's side of a circuit: where its stations are and what moves when one runs. */
@@ -53,6 +56,7 @@ export interface CircuitStage {
    * station opened): the world turns what the control turns. A stage with no dials leaves it out.
    */
   dial?(at: StationAt, index: number, count: number): void;
+  resetDial?(): void;
   /** Lays the world out as the quests say (where the hulls are, which lamps are lit). */
   settle(): void;
 }

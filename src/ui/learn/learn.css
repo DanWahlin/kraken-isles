@@ -131,6 +131,37 @@
 .ci-quiz-hotspot {
   width: min(64rem, 100%);
 }
+.ci-at-station {
+  background: linear-gradient(90deg, transparent 35%, rgba(4, 10, 16, 0.55));
+  justify-items: end;
+}
+.ci-at-station .ci-quiz {
+  width: min(33rem, 46vw);
+}
+.ci-dial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--ci-gold);
+}
+.ci-dial .ci-btn {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: 1.4rem;
+}
+@media (max-width: 880px) {
+  .ci-at-station {
+    place-items: end center;
+    background: linear-gradient(transparent, rgba(4, 10, 16, 0.55));
+  }
+  .ci-at-station .ci-quiz {
+    width: 100%;
+    max-height: max(65%, min(22rem, 100%));
+  }
+}
 .ci-quiz-head {
   display: flex;
   align-items: center;
@@ -204,6 +235,87 @@
 }
 .ci-quiz-body {
   margin-bottom: 0.4rem;
+}
+
+.ci-learn [role='math'] {
+  color: var(--ci-gold);
+  font: italic 1.1em var(--ci-display, Georgia, serif);
+}
+.ci-sight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: rgba(63, 208, 201, 0.06);
+  font-variant-numeric: tabular-nums;
+}
+.ci-sight svg {
+  width: min(100%, 19rem);
+  font-size: 15px;
+  font-weight: 700;
+}
+.ci-sight figcaption {
+  line-height: 1.5;
+}
+.ci-sight .selected {
+  color: var(--ci-gold);
+  font-weight: 700;
+}
+.ci-sight-controls {
+  flex-wrap: wrap;
+}
+.ci-sight-controls,
+.ci-numeric label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ci-sight-controls,
+.ci-number-pad {
+  margin-top: 0.5rem;
+}
+.ci-sight-controls .ci-btn,
+.ci-number-pad .ci-btn {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0.4rem;
+}
+.ci-numeric {
+  max-width: 29rem;
+  margin-inline: auto;
+}
+.ci-numeric input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.26);
+  color: inherit;
+  font: 600 1.1rem var(--ci-ui);
+}
+.ci-numeric-format {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.ci-numeric .invalid {
+  color: var(--bad);
+}
+.ci-number-pad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.4rem, 1fr));
+  gap: 0.3rem;
+}
+.ci-number-pad .ci-btn {
+  border-radius: 8px;
 }
 
 .ci-options {

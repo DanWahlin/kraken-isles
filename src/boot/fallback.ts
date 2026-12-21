@@ -1,6 +1,6 @@
 /**
  * PLAN §14.4 stub: devices without WebGL2 or with software rendering will get the
- * 2D Chart & Logbook mode (Phase 1). For now, explain and link to the course: the catalog's first,
+ * 2D Chart & Logbook mode (Phase 1). For now, explain and link to the selected course,
  * loaded on demand so the boot chunk doesn't carry it.
  */
 export function showFallback(reason: 'no-webgl2' | 'software'): void {
@@ -32,13 +32,11 @@ export function showFallback(reason: 'no-webgl2' | 'software'): void {
     box.append(retry);
   }
   root.append(box);
-  void import('../course/catalog')
-    .then(({ COURSES }) => {
-      const c = COURSES[0];
-      if (!c?.source?.repo) return;
+  void Promise.all([import('../course/catalog'), import('../learn/course/chapters')])
+    .then(([{ COURSE }, { courseHome }]) => {
       const a = document.createElement('a');
-      a.href = `https://github.com/${c.source.repo}`;
-      a.textContent = `Open the ${c.title} course ↗`;
+      a.href = courseHome(COURSE);
+      a.textContent = `Open the ${COURSE.title} course ↗`;
       a.style.color = 'inherit';
       box.append(a);
     })

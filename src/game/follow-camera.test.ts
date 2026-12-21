@@ -12,6 +12,19 @@ function run(cam: FollowCamera, three: PerspectiveCamera, seconds: number, look 
 }
 
 describe('FollowCamera.frame', () => {
+  it('keeps the eye above the terrace when a bottom sheet moves a distant instrument up', () => {
+    const cam = new FollowCamera();
+    const three = new PerspectiveCamera(55, 390 / 844);
+    cam.cut({ x: 0, y: 39, z: 90, tx: 0, ty: 64, tz: 0 });
+    cam.setScreenPan(0, -0.5, true);
+    run(cam, three, 2);
+    three.updateMatrixWorld();
+    expect(three.position.y).toBeCloseTo(39);
+    const dial = new Vector3(0, 64, 0).project(three);
+    expect(dial.y).toBeGreaterThan(0.4);
+    expect(dial.y).toBeLessThan(0.8);
+  });
+
   it('keeps a speaker above tall captions when the screen rotates during a conversation', () => {
     const cam = new FollowCamera();
     const three = new PerspectiveCamera(55, 16 / 9);

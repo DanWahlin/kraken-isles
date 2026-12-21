@@ -9,6 +9,7 @@ import type { IslandContentHost } from './island-code';
 import { createIslandCircuits, type IslandCircuits } from './island-circuits';
 import type { CircuitHost } from './puzzles/circuit/puzzle';
 import { TIDEWHEEL_QUESTS } from './tidewheel-quests';
+import { islandQuestList } from '../course/active';
 
 /**
  * Tidewheel's two circuits in the session (docs/specs/ISLAND-07-tidewheel-caldera.md §5): the Lever in
@@ -34,9 +35,18 @@ export type TidewheelCircuits = IslandCircuits<TidewheelWorld, Kind, TwShow> & {
  * The ring's own shot: from the court's north side over the crank, up at the Lighthouse's north
  * clock face, so the ring on the tower turns in the shot as the crank does.
  */
-function ringShot(): CameraShot {
+function ringShot(close = false): CameraShot {
   const e = toWorld(COURT.u - 6, COURT.v + 4);
   const t = toWorld(LIGHTHOUSE.u, LIGHTHOUSE.v + 2);
+  if (close)
+    return {
+      x: (e.x + t.x) / 2,
+      y: LIGHTHOUSE.clock - 6,
+      z: (e.z + t.z) / 2,
+      tx: t.x,
+      ty: LIGHTHOUSE.clock,
+      tz: t.z,
+    };
   return { x: e.x, y: COURT.y + 3.2, z: e.z, tx: t.x, ty: LIGHTHOUSE.clock - 5, tz: t.z };
 }
 
@@ -46,6 +56,7 @@ export function createTidewheelCircuits(
 ): TidewheelCircuits {
   /** Morning comes to the gauge this many seconds from now (Gears & Bells' watch at the log). */
   let morning = -1;
+  const courseDial = islandQuestList('tidewheel').some((q) => q.challenge?.site === 'gears-and-bells');
 
   const circuits = createIslandCircuits<'tidewheel', TidewheelWorld, Kind, TwShow>(host, o, {
     island: 'tidewheel',
@@ -58,7 +69,7 @@ export function createTidewheelCircuits(
     toWorld,
     script: TIDEWHEEL_QUESTS.script,
     // The ring is watched on the Lighthouse's clock.
-    shot: (kind, place) => (kind === 'clock' && place === 'ring' ? ringShot() : null),
+    shot: (kind, place) => (kind === 'clock' && place === 'ring' ? ringShot(courseDial) : null),
     station({ world, kind, at, event, seconds, where }, { reduced }) {
       const sfx = host.audio?.sfx;
       if (kind === 'lever') {
@@ -88,8 +99,10 @@ export function createTidewheelCircuits(
       }
       // The ring is set: its marker stands on eight.
       if (at.place === 'ring' && event === 'pass') {
-        world.ring(EIGHT, reduced());
-        world.hours('both');
+        if (!courseDial) {
+          world.ring(EIGHT, reduced());
+          world.hours('both');
+        }
         sfx?.oneShot('chime_solve', where, 0.6);
       }
       if (at.place === 'pegs' && event === 'pass') {
@@ -115,22 +128,27 @@ export function createTidewheelCircuits(
         world.tide(0.9, reduced());
         sfx?.oneShot('book_close', where, 0.7);
       }
-      if (event === 'done') world.show('scheduled', true, !reduced());
+      if (event === 'done') {
+        if (at.position !== undefined) {
+          world.ring(at.position, !!at.restoring || reduced());
+          world.dayGear(true);
+        } else world.show('scheduled', true, !reduced());
+      }
     },
     dial(world, kind, at, index, { reduced }) {
       if (kind !== 'clock' || at.place !== 'ring') return;
       world.ring(index, reduced());
-      host.frame(ringShot());
+      if (!reduced()) host.frame(ringShot(courseDial));
+    },
+    resetDial(world) {
+      world.ring(RING_START, true);
     },
     // The pinned drum and the Works in gear, the ring at eight with the nine peg cleared, the Seal's
     // banners and the lit lamp.
-    shows: [
-      ['reportRan', 'ran'],
-      ['reportScheduled', 'scheduled'],
-    ],
+    shows: [['reportRan', 'ran'], ...(!courseDial ? [['reportScheduled', 'scheduled'] as const] : [])],
     sealed: ['sealed', 'sealed'],
     settle(world) {
-      if (world.circuit.look('clock:ring') === 'ready') {
+      if (!courseDial && world.circuit.look('clock:ring') === 'ready') {
         world.ring(EIGHT, true);
         world.hours(world.circuit.look('clock:pegs') === 'ready' ? 'eight' : 'both');
       }

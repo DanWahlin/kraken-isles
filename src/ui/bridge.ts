@@ -18,7 +18,8 @@ export type Screen =
   | 'chart'
   | 'settings'
   | 'controls'
-  | 'credits';
+  | 'credits'
+  | 'about';
 
 export type CaptainBody = 'man' | 'woman';
 export type QualitySetting = 'auto' | Tier;
@@ -182,6 +183,13 @@ export interface UiState {
   course: string;
   /** The courses with a saved voyage (the course list marks them). */
   savedCourses?: readonly string[];
+  /**
+   * The course list is the first-visit gate: two or more courses and none picked yet in this browser,
+   * so it has no Back (a course must be picked first).
+   */
+  courseGate?: boolean;
+  /** The packages the player added by URL ("Add a course"); `id` null: it couldn't be read this visit. */
+  ownPackages?: readonly { url: string; id: string | null }[];
   /** A save of the current course to continue. */
   hasSave: boolean;
   save: SaveSummary | null;
@@ -199,26 +207,37 @@ export interface UiState {
   battle?: boolean;
 }
 
+/** What "Add a course" did: the course it listed, or a message for the player. */
+export type AddCourseResult = { ok: true; course: string; note?: string } | { ok: false; message: string };
+
 export interface GameBridge {
   getState(): UiState;
   subscribe(listener: (state: UiState) => void): () => void;
   newVoyage(captain: CaptainBody, names?: VoyageNames): void;
   continueVoyage(): void;
-  /** Title's New Voyage → the course list (more than one course), else captain select. */
+  /** The title's Change course (Add a course with one course) → the course list. */
   chooseCourse(): void;
-  /** The course list's pick → captain select for that course. */
+  /** The course list's pick → the title, showing that course (remembered for the next visit). */
   pickCourse(id: string): void;
+  /** The course list's Continue → that course's saved voyage (captain select when it has none). */
+  continueCourse(id: string): void;
   /** Title → captain select. */
   chooseCaptain(): void;
+  /** "Add a course": lists the package at a URL the player typed; only the URL is kept. */
+  addCourse?(url: string): Promise<AddCourseResult>;
+  /** Takes a course the player added off the list (by its package URL); its saves stay. */
+  removeCourse?(url: string): void;
   resume(): void;
   pause(): void;
   openChart(): void;
   openSettings(): void;
   openControls(): void;
   openCredits(): void;
+  /** The title's About this course: what the course teaches, why and for whom. */
+  openAbout(): void;
   /** Closes the pause menu and opens the learning Logbook overlay. */
   openLogbook(): void;
-  /** Closes chart/settings/controls/credits back to `returnTo`. */
+  /** Closes chart/settings/controls/credits/about back to `returnTo`. */
   back(): void;
   /** Fast travel to a chart point on the current island (docks the ship first if sailing). */
   travelTo(pointId: string): void;

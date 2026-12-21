@@ -1,5 +1,5 @@
-import { islandOpen } from '../islands/open';
-import { ISLAND_LIST, islandEntry, type IslandId } from '../islands/registry';
+import { nextPortOpen } from '../islands/open';
+import { islandEntry, type IslandId } from '../islands/registry';
 import type { IslandStreamFactory } from '../world/islands/island-stream';
 import type { IslandWays } from '../world/islands/waypoints';
 import type { MarketStallLayout } from '../world/market-stall/layout';
@@ -67,8 +67,6 @@ export function streamedIslandCode<W, C extends StreamedContent<W>>(
   spec: StreamedIslandCodeSpec<W, C>,
 ): IslandCode<W> {
   const { quests } = spec;
-  /** The island this one's Seal opens (the next in the voyage), if the game has it. */
-  const next = ISLAND_LIST.find((e) => e.open?.after?.island === spec.id) ?? null;
   const gate = islandEntry(spec.id).open?.after;
   /** Each session's content, for its walk surfaces (made before the content, read once it's there). */
   const own = new WeakMap<IslandContent<W>, C>();
@@ -84,7 +82,7 @@ export function streamedIslandCode<W, C extends StreamedContent<W>>(
       tracker: (q) => {
         const t = quests.tracker(q);
         const sail = quests.nextSail();
-        return sail && next && islandOpen(next.id) ? { ...t, next: sail } : t;
+        return sail && nextPortOpen(spec.id) ? { ...t, next: sail } : t;
       },
       target: quests.target,
       current: quests.current,

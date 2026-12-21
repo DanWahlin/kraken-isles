@@ -12,7 +12,7 @@ import type {
 import { everyCoursePart, onCourse } from '../../course/active';
 import type { ChapterIndex, PageIndex, QuizIndex } from '../../course/pack';
 import { courseAssetBase } from '../../course/catalog';
-import { COURSE_BLOB } from '../course/chapters';
+import { chapterUrl } from '../course/chapters';
 
 /**
  * The active course's teaching content (docs/specs/COURSE-PACKS.md): its chapters
@@ -66,7 +66,7 @@ onCourse((p) => {
 
 /** "Open in the course ↗" link for a source ref. */
 export function courseUrl(s: SourceRef): string {
-  return `${COURSE_BLOB}/${s.chapter}/README.md#${s.anchor}`;
+  return chapterUrl(s.chapter, s.anchor);
 }
 
 /** URL for a course image id: the pack's snapshot, through BASE_URL (a sub-path deploy works too). */

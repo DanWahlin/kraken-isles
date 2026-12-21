@@ -28,6 +28,8 @@ export interface GameOptions {
    * script's `navigator.getGamepads`) that takes every key it has a button or a stick for (§6.4).
    */
   input?: 'keys' | 'pad';
+  /** A built package's URL on the server (`?package=`), in place of a course pack from `courses/`. */
+  package?: string;
 }
 
 /** The standard mapping's buttons (W3C Gamepad), by the names the game's controls use. */
@@ -90,6 +92,8 @@ export interface LearnState {
   welcome: boolean;
   /** A conversation's script runs (a scene plays between its lines). */
   scripting: boolean;
+  /** Someone's talking (a bark holds its speaker a moment): no talk prompt shows. */
+  talking: boolean;
   mode: string;
   focus: string | null;
   quests: Record<string, string>;
@@ -126,6 +130,8 @@ export interface CastMember {
   h: number;
   keepY: boolean;
   ground: number;
+  /** Whether E on them starts anything (a script, a voiced line or a bark). */
+  talks: boolean;
 }
 
 export interface SessionEvent {
@@ -153,7 +159,7 @@ const LEARN_STATE = `(() => {
   const s = window.__dev.state();
   const p = window.__dev.learn.progress.data;
   return {
-    quiz: l.quiz ? { id: l.quiz.quiz.id, type: l.quiz.quiz.type, correct: l.quiz.last?.correct ?? null } : null,
+    quiz: l.quiz ? { id: l.quiz.quiz.id, type: l.quiz.station?.dial ? 'dial' : l.quiz.quiz.type, correct: l.quiz.last?.correct ?? null } : null,
     reveal: l.reveal?.page.id ?? null,
     banner: l.banner?.title ?? null,
     forkForm: l.forkForm?.from ?? null,
@@ -345,7 +351,8 @@ export class Game {
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: 'load' });
-    await waitForTitle(page, 180_000);
+    // A first visit with two or more courses opens on the course list: pick this run's course there.
+    await waitForTitle(page, 180_000, opts.package ? undefined : opts.course);
     return game;
   }
 
@@ -376,7 +383,9 @@ export class Game {
       'quiet',
       'shot',
       'debug',
-      `pack=${encodeURIComponent(opts.course)}`,
+      opts.package
+        ? `package=${encodeURIComponent(opts.package)}`
+        : `pack=${encodeURIComponent(opts.course)}`,
       ...(opts.backend === 'webgl' ? ['webgl'] : []),
       ...(opts.tier ? [`tier=${opts.tier}`] : []),
       ...(opts.allparts ? ['allparts'] : []),

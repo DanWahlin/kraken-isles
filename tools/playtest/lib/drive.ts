@@ -188,6 +188,8 @@ export class Driver {
       await this.shot('trial-leave');
       await g.page.keyboard.press('Escape');
       this.trialLeaves++;
+      // The trial offered again is a new round, even when its first item is the one just left.
+      this.lastQuiz = null;
       await g.wait(800);
       return true;
     }
@@ -210,14 +212,41 @@ export class Driver {
     const wrongKey = `${q.id}@${this.trialRound}`;
     const wrongFirst = failing || this.plan.wrongAll || this.plan.wrongOnce.has(q.id);
     if (q.correct) await g.tap('KeyE');
-    else if (q.correct === false && g.real) {
+    else if (q.correct === false && (g.real || q.type === 'dial')) {
       // A wrong answer stands until "Try again" (E): a player presses it before the next go.
       g.act('quiz', { id: q.id, pick: 'try again' });
       await g.tap('KeyE');
       await g.wait(400);
+    } else if (q.type === 'dial') {
+      const wrong = wrongFirst && !this.wrongDone.has(wrongKey);
+      if (wrong) this.wrongDone.add(wrongKey);
+      const turns = await g.js<number>(`(() => {
+        const q=window.__dev.learn.getState().quiz.quiz;
+        const text=document.querySelector('.ci-dial output').textContent;
+        const at=q.options.findIndex(o=>o.text===text);
+        const want=q.options.findIndex(o=>o.id===q.answer);
+        if(at<0||want<0)throw new Error('Dial position does not match a stop');
+        return ${wrong} ? Number(at===want) : (want-at+q.options.length)%q.options.length;
+      })()`);
+      for (let i = 0; i < turns; i++) {
+        if (g.pad) await this.padQuizButton('.ci-dial button:last-child');
+        else await g.page.getByRole('button', { name: 'Turn forward' }).click();
+      }
+      if (g.pad) await this.padQuizButton('.ci-quiz-foot .primary');
+      else await g.page.locator('.ci-quiz-foot .primary').click();
+      g.act('dial', { id: q.id, turns });
     } else if (q.type === 'hotspot') {
       g.act('quiz', { id: q.id, pick: 'hotspot' });
       await this.clickHotspot();
+    } else if (q.type === 'numeric') {
+      const wrong = wrongFirst && !this.wrongDone.has(wrongKey);
+      if (wrong) this.wrongDone.add(wrongKey);
+      g.act('quiz', { id: q.id, pick: wrong ? 'wrong' : 'right' });
+      await this.answerNumeric(wrong);
+      if (wrong) {
+        await g.wait(900);
+        await this.shot(`quiz-${q.id}-wrong`);
+      }
     } else if (wrongFirst && ONE_ANSWER.has(q.type) && !this.wrongDone.has(wrongKey)) {
       this.wrongDone.add(wrongKey);
       g.act('quiz', { id: q.id, pick: 'wrong' });
@@ -238,6 +267,44 @@ export class Driver {
       await this.answerRight();
     }
     return false;
+  }
+
+  private async answerNumeric(wrong: boolean): Promise<void> {
+    const g = this.game;
+    if (!g.real && !wrong) return this.answerRight();
+    const value = await g.js<string>(`(() => {
+      const q = window.__dev.learn.getState().quiz.quiz;
+      return (${wrong} ? q.answer + q.tolerance + 1 : q.answer).toFixed(q.decimals);
+    })()`);
+    if (!g.real) {
+      await g.js(`window.__dev.learn.submit({type: 'numeric', value: ${JSON.stringify(value)}})`);
+    } else if (!g.pad) {
+      const field = g.page.locator('.ci-numeric input');
+      await field.fill(value);
+      await field.press('Enter');
+    } else {
+      const keys = [...value].map((key) => (key === '-' ? '±' : key));
+      if (await g.page.locator('.ci-numeric input').inputValue()) keys.unshift('Clear');
+      for (const key of keys) await this.padQuizButton('.ci-number-pad button', key);
+      await this.padQuizButton('.ci-quiz-foot .primary');
+    }
+  }
+
+  private async padQuizButton(selector: string, text?: string): Promise<void> {
+    const g = this.game;
+    const steps = await g.js<number>(`(async () => {
+          const { focusable } = await import('/src/ui/hooks/focus.ts');
+          const controls = focusable(document.querySelector('.ci-quiz'));
+          const key = ${JSON.stringify(text ?? null)};
+          const selector = ${JSON.stringify(selector)};
+          const target = controls.findIndex(el => el.matches(selector) && (key===null||el.textContent===key));
+          if (target < 0) throw new Error("Couldn't focus quiz control " + selector);
+          const at = controls.indexOf(document.activeElement);
+          const down = (target - at + controls.length) % controls.length;
+          return at < 0 ? target + 1 : down > controls.length / 2 ? down - controls.length : down;
+        })()`);
+    for (let step = 0; step < Math.abs(steps); step++) await g.padPress(steps > 0 ? PAD.DOWN : PAD.UP);
+    await g.padPress(PAD.A);
   }
 
   /**

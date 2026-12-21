@@ -36,6 +36,8 @@ npm run build && npm run check:audio  # streaming audio on Slow 4G, served like 
 npm run check:memory -- --base=http://127.0.0.1:5353  # GPU (renderer.info, honest) + JS heap per stop of Anchorage → Meridian → Thousand-Bough → Anchorage ×2, High+Lite × WebGPU+WebGL2: fails over budgets.json `memory` ceilings, > +10 % tracked / +15 % heap back home, growth between round trips, hitches or WebGPU errors, then quits with Anchorage dormant and starts a new voyage (one Anchorage, memory as the first) (--tiers, --backends, --trips, --out)
 npm run playtest -- --course=<id> [--island=<id>|all] [--persona=<id>|all]  # scripted players play each island (L1 reaches steps by shortcuts); report in playtest-results/ (docs/specs/PLAYTESTS.md; dev server, `--base=`)
 npm run playtest -- --course=<id> --island=<id> --layer=2 [--input=pad]  # the same with real input only: the walker, the helm, the quiz buttons (a later island starts from a fixture)
+npm run topic -- studio [WORKSPACE] [--port=5310]  # the Course Studio: brief → Copilot draft → review → build → play on 5311 (workspace tmp/studio; docs/adding-a-course.md)
+npm run playtest -- --package=<folder> [--persona=all] [--layer=2]  # a built topic package, served by `npm run topic -- preview <folder>` on the default --base
 npm run playtest -- --course=<id> --journey [--chart] [--battle=win|breakoff|skip]  # L2 first-timer from the title (New Voyage, the opening) through the first two islands and the battle between, no shortcuts
 npm run playtest -- --course=<id> --reach [--island=<id>]  # the walker follows the compass to every quest step's target and must come in reach
 npm run playtest -- --course=<id> --battles[=win,breakoff,kraken,skip]  # sea battles through the real controls (board, sail, fight, dock)

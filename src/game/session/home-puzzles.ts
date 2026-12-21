@@ -14,8 +14,11 @@ import { createCrane } from '../puzzles/crane';
 import { createFirstWords } from '../puzzles/first-words';
 import { createGearRack } from '../puzzles/gear-rack';
 import { createPaintSails } from '../puzzles/paint-sails';
-import { createSluice } from '../puzzles/sluice';
+import { createSluice, openMillGate } from '../puzzles/sluice';
 import type { Puzzle, PuzzleHost } from '../puzzles/types';
+import { shotToward, stationPuzzles, type StationView } from '../puzzles/station';
+import { CRANE_FACINGS } from '../../world/sites/crane-logic';
+import { LIGHTHOUSE_GROUND_DOOR } from '../lighthouse-transit';
 
 /** The christening's shot of the port bow name board, in ship-local space (+x is the pier side). */
 const CHRISTEN_EYE = new Vector3(-7.2, 4.4, 4.6);
@@ -34,6 +37,7 @@ export interface HomePuzzlesHost {
   aspect(): number;
   /** The ship lies at Anchorage's berth with you on that island. */
   atHomeBerth(): boolean;
+  lightBeacon(lit: boolean): void;
 }
 
 /**
@@ -95,7 +99,63 @@ export function createHomePuzzles(host: HomePuzzlesHost): Puzzle[] {
       cam.release();
     };
   };
+  const view: StationView = {
+    frame: (shot) => cam.frame(shot),
+    reducedMotion: () => world.reducedMotion.value > 0.5,
+  };
   const puzzles: Puzzle[] = [
+    ...stationPuzzles(puzzleHost, view, 'anchorage', 'lighthouse', () => {
+      const { x, z, top } = COVE.lighthouse;
+      return {
+        spot: LIGHTHOUSE_GROUND_DOOR,
+        shot: { x: x + 24, y: top + 7, z: z - 21, tx: x, ty: top + 16, portraitTy: top + 21, tz: z },
+        // The lamp catches, then gutters out.
+        fail: (reduced) => {
+          if (reduced) return;
+          host.lightBeacon(true);
+          return () => host.lightBeacon(false);
+        },
+        solve: () => host.lightBeacon(true),
+      };
+    }),
+    ...stationPuzzles(puzzleHost, view, 'anchorage', 'crane', () => {
+      const { capstan } = sites.crane.spots();
+      const C = COVE.crane;
+      return {
+        spot: capstan,
+        shot: shotToward(capstan, { x: C.x, y: capstan.y + 4, z: C.z - 4 }, 10, 5),
+        fail: (reduced) => {
+          if (!reduced) sites.crane.refuse();
+        },
+        solve({ snap }) {
+          sites.crane.setFacing(
+            CRANE_FACINGS.findIndex((f) => f.berth === 1),
+            snap,
+          );
+          sites.crane.setBanner(true, snap);
+        },
+      };
+    }),
+    ...stationPuzzles(puzzleHost, view, 'anchorage', 'sluice', () => {
+      const { millLever, millGate, millWheel } = sites.mill.anchors;
+      const spot = { ...millLever!, y: sites.mill.top };
+      const at = {
+        x: (millGate!.x + millWheel!.x) / 2,
+        y: sites.mill.top,
+        z: (millGate!.z + millWheel!.z) / 2,
+      };
+      return {
+        spot,
+        shot: shotToward(spot, at, 7, 5),
+        // The lever goes over, but the jammed gate doesn't lift; it swings back.
+        fail: (reduced) => {
+          if (reduced) return;
+          sites.mill.setLever(true);
+          return () => sites.mill.setLever(false);
+        },
+        solve: ({ snap }) => openMillGate(sites.mill, snap),
+      };
+    }),
     ...(puzzleOn('palette') ? [createPaintSails(puzzleHost, sites.palette, ship, revealSails)] : []),
     ...(puzzleOn('bard')
       ? [

@@ -158,6 +158,11 @@ async function writeIfChanged(file, data) {
 
 async function main() {
   const lock = await readJson(LOCK);
+  if (META.source.kind === 'bundled') {
+    console.log(`${COURSE} uses bundled documents. There’s no upstream repository to sync.`);
+    await output({ changed: false, sha: lock?.sha ?? '', previous: lock?.sha ?? '' });
+    return;
+  }
   // `--ref=<sha>` syncs that commit but keeps following the lock's branch.
   const pinned = typeof args.ref === 'string' && /^[0-9a-f]{40}$/i.test(args.ref);
   const ref = typeof args.ref === 'string' && !pinned ? args.ref : (lock?.ref ?? 'main');

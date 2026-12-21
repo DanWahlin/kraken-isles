@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Course packs (docs/specs/COURSE-PACKS.md §8): with one listed course, New Voyage goes straight to
-// captain select on it; `?courses=all` lists the unlisted CLI course too, and each course's voyage
-// reaches Anchorage Cay with its own quest line, chapter and save. Locally this runs on WebGPU;
+// Course packs (docs/specs/COURSE-PACKS.md §8): with one listed course, the title opens on it and New
+// Voyage goes straight to captain select; `?courses=all` lists the unlisted CLI course too, so a first
+// visit opens on the course list (the gate) and the title's Change course switches later. Each
+// course's voyage reaches Anchorage Cay with its own quest line, chapter and save. Locally this runs on WebGPU;
 // CI's Chromium has no WebGPU, so it forces the WebGL2 backend on SwiftShader (slow: a whole voyage).
 const CI = Boolean(process.env.CI);
 const query = CI ? '/?debug&webgl&forceGpu&tier=lite' : '/?debug';
@@ -33,12 +34,12 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   });
   await expect(page.locator('#loading')).toHaveCount(0, { timeout: CI ? 20_000 : 8_000 });
 
-  await page.getByRole('button', { name: /New Voyage/ }).click();
   if (all) {
     await expect(page.getByRole('heading', { name: 'Choose your course' })).toBeVisible();
     await expect(page.locator('[data-course]')).toHaveCount(2);
     await page.click(`[data-course="${course}"]`);
   }
+  await page.getByRole('button', { name: /New Voyage/ }).click();
   await expect(page.getByRole('heading', { name: 'Choose your captain' })).toBeVisible();
   expect((await flow(page)).course).toBe(course);
 
@@ -101,14 +102,18 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   expect(keys).toContain('kraken-isles.course');
   expect(await page.evaluate(() => localStorage.getItem('kraken-isles.course'))).toBe(course);
   if (!all) {
+    // A remembered course skips the gate: the title opens on it, and Change course picks another.
     await page.goto(`${query}&courses=all`);
-    await page.getByRole('button', { name: /New Voyage/ }).click({ timeout: CI ? 120_000 : 45_000 });
+    const change = page.getByRole('button', { name: 'Change course' });
+    await change.click({ timeout: CI ? 120_000 : 45_000 });
     await page.click('[data-course="copilot-cli"]');
+    await page.getByRole('button', { name: /New Voyage/ }).click();
     await expect(name).toHaveValue('');
     await expect(page.getByRole('radio', { name: /bearded/ })).toBeChecked();
     await page.getByRole('button', { name: 'Back' }).first().click();
-    await page.getByRole('button', { name: /New Voyage/ }).click();
+    await change.click();
     await page.click(`[data-course="${course}"]`);
+    await page.getByRole('button', { name: /New Voyage/ }).click();
     await expect(captain).toBeChecked();
     await expect(captain).toBeFocused();
     await expect(name).toHaveValue('Rowan');
@@ -129,4 +134,59 @@ test('course list (?courses=all): the unlisted Copilot CLI course reaches Anchor
 }) => {
   test.setTimeout(CI ? 1_200_000 : 180_000);
   await voyage(page, 'copilot-cli', 'Chapter 00 · Quick Start', true);
+});
+
+// Every menu with a Back button keeps a speaker button beside it, not over it (a click on Back once
+// muted the game on a phone held sideways, where the screen's corner button covered it). The gate's
+// course list has no Back, so its speaker stays in the corner.
+test('menus: Back and the speaker button sit side by side, both clickable', async ({ page }) => {
+  test.setTimeout(CI ? 300_000 : 60_000);
+  await page.goto(`${query}&courses=all`);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.waitForFunction(() => Boolean((window as unknown as { __flow?: Flow }).__flow), null, {
+    timeout: CI ? 120_000 : 45_000,
+  });
+  const mute = page.getByRole('button', { name: /^(Mute|Unmute) sound$/ });
+  const back = page.locator('.ci-panel-corner .ci-back');
+  const speaker = page.locator('.ci-panel-corner .ci-sound-btn');
+  const onTop = (button: typeof back) =>
+    button.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    });
+  await expect(page.getByRole('heading', { name: 'Choose your course' })).toBeVisible();
+  await expect(page.locator('.ci-back')).toHaveCount(0);
+  await expect(mute).toHaveCount(1);
+  await page.click('[data-course="copilot-app"]');
+  const menus: [string, RegExp][] = [
+    ['course list', /Change course/],
+    ['settings', /^Settings$/],
+    ['about', /About this course/],
+    ['credits', /^Credits$/],
+    ['captain', /New Voyage/],
+  ];
+  for (const size of [
+    { width: 1280, height: 720 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const [menu, opener] of menus) {
+      const where = `${menu} at ${size.width}×${size.height}`;
+      await page.getByRole('button', { name: opener }).click();
+      // Focusing the selected portrait can scroll the panel after the first paint.
+      if (menu === 'captain') await expect(page.getByRole('radio', { checked: true })).toBeFocused();
+      await expect(back, where).toBeVisible();
+      await expect(mute, where).toHaveCount(1);
+      expect(await onTop(back), `${where}: Back`).toBe(true);
+      expect(await onTop(speaker), `${where}: speaker`).toBe(true);
+      await back.click();
+      await expect(page.getByRole('button', { name: opener })).toBeVisible();
+    }
+  }
+  await page.getByRole('button', { name: /^Settings$/ }).click();
+  await speaker.click();
+  await expect(speaker).toHaveAccessibleName('Unmute sound');
+  await back.click();
+  await expect(page.getByRole('button', { name: 'Unmute sound' })).toHaveCount(1);
 });

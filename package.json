@@ -29,6 +29,7 @@
     "check:memory": "node tools/memorytest.mjs",
     "check:perf": "node tools/perftest.mjs",
     "course:sync": "node tools/course/sync.mjs",
+    "topic": "tsx tools/topic/cli.ts",
     "course:drift": "tsx tools/course/drift.ts",
     "course:refs": "node tools/course/refs.mjs",
     "course:node-lts": "tsx tools/course/node-lts.ts",

@@ -1,3 +1,5 @@
+import { equationStart, inlinePart } from '../inline-markup';
+
 /**
  * A small, allow-listed markdown parser for course text (PLAN §8.2). It turns markdown into a plain
  * data tree that `CourseMarkdown` renders as React elements, so nothing is ever set as HTML. Raw
@@ -8,6 +10,7 @@
 
 export type Inline =
   | { t: 'text'; v: string }
+  | { t: 'math'; v: string; spoken: string }
   | { t: 'strong' | 'em' | 'del'; c: Inline[] }
   | { t: 'code'; v: string }
   | { t: 'link'; href: string; c: Inline[] }
@@ -43,8 +46,10 @@ const IMAGE_EXT = /\.(webp|png|jpe?g|gif|avif)$/i;
 /** A course pack's snapshot picture: `[<base>]courses/<id>/course/…` (or a bare `course/…`). */
 const BUNDLED_IMAGE = /^(?:\.?\/|\/[\w-]+\/)?(?:courses\/[a-z0-9-]+\/)?course\/(?:[\w-]+\/)*[\w-]+\.\w+$/;
 
-/** An http(s) URL as a string, or null (javascript:, data:, relative, and malformed URLs fail). */
+/** An http(s) URL or a local course document, never an arbitrary relative path. */
 export function safeHref(href: string): string | null {
+  if (/^(?:\.?\/|\/[\w-]+\/)courses\/[a-z0-9-]+\/course\/(?:[\w-]+\/)?[\w-]+\.md(?:#[^\s]*)?$/.test(href))
+    return href;
   try {
     const u = new URL(href);
     return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;
@@ -175,6 +180,15 @@ export function parseInline(src: string, opts: MarkdownOptions = {}, depth = 0):
     }
 
     if (ch === '[') {
+      const equation = equationStart.exec(rest)?.[0];
+      if (equation) {
+        const part = inlinePart(equation);
+        if (part.kind === 'math') {
+          push({ t: 'math', v: part.text, spoken: part.spoken });
+          i += equation.length;
+          continue;
+        }
+      }
       const m = linkAt(src, i, opts.refs);
       if (m) {
         const url = opts.link ? opts.link(m.target) : m.target;
@@ -574,6 +588,7 @@ export function inlineText(c: readonly Inline[]): string {
   return c
     .map((n) => {
       if (n.t === 'text' || n.t === 'code') return n.v;
+      if (n.t === 'math') return n.spoken;
       if (n.t === 'img') return n.alt;
       if (n.t === 'br') return ' ';
       return inlineText(n.c);

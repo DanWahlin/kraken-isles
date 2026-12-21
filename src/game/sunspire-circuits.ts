@@ -96,11 +96,17 @@ export function createSunspireCircuits(
           flashes = 6;
           flashIn = 0;
         }
-        if (event === 'done') world.show('beam', true);
+        if (event === 'done') {
+          if (at.restoring) {
+            world.aim(SPIRE_BEARING, true);
+            world.beam(true);
+          }
+          world.show('beam', true);
+        }
       } else {
         if (at.place === 'scale' && event === 'open') host.audio?.sfx.oneShot('hatch_clank', where, 0.7);
         if (at.place === 'bell' && event === 'pass') host.audio?.sfx.oneShot('gondola_bell', where, 0.8);
-        if (event === 'done') world.show('crate', true, !reduced());
+        if (event === 'done') world.show('crate', true, !at.restoring && !reduced());
       }
     },
     dial(world, kind, at, index, { reduced }) {
@@ -109,7 +115,11 @@ export function createSunspireCircuits(
       world.beam(true);
       // The Sunspire stays dark while you turn the mirror: its flash is the answer.
       world.hush(40);
-      host.frame(beamShot(index));
+      if (!reduced()) host.frame(beamShot(index));
+    },
+    resetDial(world) {
+      world.beam(false);
+      world.aim(0, true);
     },
     // The beam standing on the Sunspire, the crate open on Samir's bench, the Seal's pennants and lit
     // mirrors.
