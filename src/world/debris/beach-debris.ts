@@ -72,7 +72,7 @@ function targetCounts(tier: TierSettings): Record<DebrisKind, number> {
   return {
     pebble: Math.round(640 * density),
     shell: Math.round(210 * density),
-    driftwood: Math.round(34 * density),
+    driftwood: Math.round(48 * density),
     seaweed: Math.round(135 * density),
   };
 }
@@ -153,7 +153,7 @@ function makeInstances(options: DebrisOptions): Record<DebrisKind, DebrisInstanc
               ? kindRng.range(0.08, 0.16)
               : weed
                 ? kindRng.range(0.35, 0.9)
-                : kindRng.range(0.32, 0.92),
+                : kindRng.range(0.54, 1.15),
         yaw: kindRng.range(-Math.PI, Math.PI),
         roll: kindRng.signed(0.18),
         color:
@@ -163,7 +163,7 @@ function makeInstances(options: DebrisOptions): Record<DebrisKind, DebrisInstanc
               ? [0xf1dec1, 0xe4bd9e, 0xffeed1][Math.floor(kindRng.next() * 3)]!
               : weed
                 ? [0x3a5631, 0x536533, 0x624b2c][Math.floor(kindRng.next() * 3)]!
-                : [0x79583a, 0x9a7146, 0x5f432d][Math.floor(kindRng.next() * 3)]!,
+                : [0xb7a27c, 0x9b896b, 0x786849][Math.floor(kindRng.next() * 3)]!,
       });
     }
   }
@@ -221,7 +221,7 @@ export function createBeachDebris(options: DebrisOptions): BeachDebrisSystem {
   const geometries: Record<DebrisKind, BufferGeometry> = {
     pebble: new DodecahedronGeometry(1, 0),
     shell: new ConeGeometry(1, 0.42, 12, 1, true),
-    driftwood: new CylinderGeometry(1, 1, 1, 7, 1),
+    driftwood: new CylinderGeometry(0.82, 1, 1, 7, 1),
     seaweed: new PlaneGeometry(1, 1, 1, 3),
   };
   geometries.driftwood.rotateX(Math.PI / 2);

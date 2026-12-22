@@ -33,8 +33,8 @@ const STYLE: BoothStyle = {
   counterCloth: [0x3f8fb0, 0xeadcb4],
   curtain: 0x2f6f74,
   cork: 0xb07a45,
-  boardFace: [0x8fae74, 0x3e7fc6, 0xb3302a],
-  boardFrame: [0x5b3a20, 0x5b3a20, 0xe6b44c],
+  boardFace: [0xa8b58e, 0x456f8b, 0xa85a4d],
+  boardFrame: [0x5b3a20, 0x5b3a20, 0xc89a44],
   shelfTints: [0x3f8fb0, 0x4d9a52, 0xd9644a, 0xe6b94a, 0x2a5f8f, 0x8fb34a],
 };
 /** The canopy's stripes: the square's stall's blue and sun-faded canvas. */

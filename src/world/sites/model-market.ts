@@ -46,8 +46,8 @@ export interface ModelMarketSite {
 const INK = '#3b2616';
 const CREAM = '#fbefd6';
 const GOLD = '#ffe2a0';
-/** Board faces by category: sage, sky blue, red (the size and the stars say it too). */
-const FILL = ['#93ad74', '#3a78bd', '#ad2c26'] as const;
+/** Board faces by category: sage, slate blue and terracotta (the size and the stars say it too). */
+const FILL = ['#a8b58e', '#456f8b', '#a85a4d'] as const;
 /** Lettering per board: dark ink on the pale sage board, cream on the blue and red ones. */
 const INK_ON = ['#24301c', CREAM, CREAM] as const;
 const TITLE_ON = ['#2f4a1f', GOLD, GOLD] as const;
