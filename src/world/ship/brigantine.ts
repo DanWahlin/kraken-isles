@@ -766,11 +766,9 @@ export function createBrigantine({
     setGangway(foot: { x: number; y: number; z: number } | null): void {
       gangway.visible = !!foot;
       if (!foot) return;
-      group.updateMatrixWorld();
       aimGangway(gangway, group.worldToLocal(gangwayFoot.set(foot.x, foot.y, foot.z)));
     },
     gangwayTopWorld(out: Vector3): Vector3 {
-      group.updateMatrixWorld();
       return group.localToWorld(out.set(GANGWAY_TOP.x, GANGWAY_TOP.y, GANGWAY_TOP.z));
     },
     christen(from: { x: number; y: number; z: number }): Promise<void> {
@@ -794,7 +792,6 @@ export function createBrigantine({
     },
     bowStemWorld(outWorld: Float32Array | number[]): Float32Array | number[] {
       bowStemTmp.set(BOW_STEM.x, BOW_STEM.y, BOW_STEM.z);
-      group.updateMatrixWorld(true);
       group.localToWorld(bowStemTmp);
       outWorld[0] = bowStemTmp.x;
       outWorld[1] = bowStemTmp.y;

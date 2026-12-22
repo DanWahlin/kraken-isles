@@ -41,5 +41,9 @@ export function plankHeightAt(span: PlankSpan, x: number, z: number): number | n
 
 /** A walk surface for the plank that's only there while `lowered()` says the gangway is down. */
 export function plankSurface(span: PlankSpan, lowered: () => boolean): WalkSurface {
-  return { heightAt: (x, z) => (lowered() ? plankHeightAt(span, x, z) : null), kind: 'wood' };
+  return {
+    heightAt: (x, z) => (lowered() ? plankHeightAt(span, x, z) : null),
+    kind: 'wood',
+    singleLevel: true,
+  };
 }

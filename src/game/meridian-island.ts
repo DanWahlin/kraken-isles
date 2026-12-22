@@ -41,8 +41,9 @@ export const MERIDIAN_CODE: IslandCode<MeridianWorld> = {
       {
         heightAt: (x, z) => stream?.world?.town.walkable(x, z) ?? null,
         kind: 'stone',
+        singleLevel: true,
       },
-      { heightAt: meridianQuayHeight, kind: 'stone' },
+      { heightAt: meridianQuayHeight, kind: 'stone', singleLevel: true },
     ],
     circles: meridianTownTrunks(tier.tier),
     // The tarn, cascade, brook, lake and outflow, as they're drawn over this tier's ground.

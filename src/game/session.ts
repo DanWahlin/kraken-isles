@@ -27,6 +27,7 @@ import { HOME_ISLAND, ISLAND_LIST, STREAMED_ISLANDS, isIslandId } from '../islan
 import { islandOpen, noteIslandStory, routeDestination, VOYAGE } from '../islands/open';
 import type { IslandContent, IslandContentHost, IslandCode, IslandWalk } from './island-code';
 import { terrainRockCameraBlockersSliced } from '../world/terrain/terrain-rocks';
+import { DEFAULT_TERRAIN_BOUNDS } from '../world/terrain/cove-height';
 import { world as worldUniforms } from '../engine/uniforms';
 import { Helm } from './helm';
 import { Hud } from './hud';
@@ -112,9 +113,18 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   const contentIds: IslandId[] = [];
 
   const pierKind = (x: number, z: number): SurfaceKind => (onPierDeck(x, z) ? 'wood' : 'stone');
-  const villageSurface: WalkSurface = { heightAt: village.walkable, kind: pierKind };
+  const villageSurface: WalkSurface = {
+    heightAt: village.walkable,
+    kind: pierKind,
+    box: DEFAULT_TERRAIN_BOUNDS,
+  };
   const sites = cove.sites;
-  const sitesSurface: WalkSurface = { heightAt: sites.heightAt, kind: 'stone' };
+  const sitesSurface: WalkSurface = {
+    heightAt: sites.heightAt,
+    kind: 'stone',
+    box: DEFAULT_TERRAIN_BOUNDS,
+    singleLevel: true,
+  };
   // Which island you start on (a save can be on any), and so where the ship lies.
   const start = o.start ?? VOYAGE[0]!.quay;
   let island: IslandId = islandAt(start.x, start.z);

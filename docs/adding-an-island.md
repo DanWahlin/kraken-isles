@@ -160,7 +160,7 @@ shows each table that still needs a row for the new island (section 6).
 | --- | --- |
 | `stream(ctx)` | Makes the island's stream (`IslandStream`, `src/world/islands/island-stream.ts`). `ctx.island` is the registry entry: read the ranges, the outline and the centre from it. |
 | `quests` | The quest line as the session reads it: `log`, `tracker`, `target`, `current`, `optionalTargets`, `hintTask`, and `sailHere` (the compass sends you here once the island before is done). |
-| `walk(ctx)` | The walk surfaces, the colliders that stand from the start, and the water that you can wade (`inland`). Read the streamed world through `ctx.stream` or the content through `ctx.content()`: both are live only after the island streams in. |
+| `walk(ctx)` | The walk surfaces, the colliders that stand from the start, and the water that you can wade (`inland`). Set `box` to the island's bounds. Mark a surface `singleLevel: true` only if its height at each `(x, z)` is independent of the walker's `y`. Read the streamed world through `ctx.stream` or the content through `ctx.content()`: both are live only after the island streams in. |
 | `content(host)` | Makes the island's content (section 5). |
 | `ways` | Its walk graph ashore and its sea lanes, for the compass, the crew and Unstuck. |
 | `chests` | The ids of the chests and message bottles that the island places. The course pack fills them. |
