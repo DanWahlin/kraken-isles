@@ -141,7 +141,9 @@ export interface CreateTerrainOptions {
    * ground isn't walked or waded. Default none: other islands' chunks keep every level.
    */
   seabed?: { below: number; level: number } | null;
-  /** A merged far block's triangle cap (Lite and Low; default `MAX_MERGED_TRIANGLES`). */
+  /** Also batch the coarsest level on denser tiers, in disjoint 2 × 2 blocks only. */
+  mergeFarSquares?: boolean;
+  /** A merged far block's triangle cap (default `MAX_MERGED_TRIANGLES`). */
   maxMergedTriangles?: number;
   /**
    * When a chunk changes level, its new level starts on the old level's surface and eases to its own
@@ -508,14 +510,15 @@ export function terrainLodThresholds(tier: Tier | TierSettings): readonly number
  */
 /**
  * A merged block draws whole even when only part of it is in view, so it's kept small (Low's whole
- * Thousand-Bough is over it, so there it merges 4 × 4). Only Lite and Low merge (PLAN §12.1: their
- * draw budgets are the tight ones; Medium and up have the room, and their coarse chunks are dense).
+ * Thousand-Bough is over it, so there it merges 4 × 4). On denser tiers, avoid keeping several
+ * copies of the same vertices: opt in to just the 2 × 2 blocks where draws limit CPU time.
  */
 const MAX_MERGED_TRIANGLES = 12_000;
+const FAR_SQUARES = [[2, 2]] as const;
 const MERGED_BLOCKS: readonly (readonly [number, number])[] = [
   [Infinity, Infinity],
   [4, 4],
-  [2, 2],
+  ...FAR_SQUARES,
   [2, 1],
   [1, 2],
 ];
@@ -1266,8 +1269,9 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
   const blocks: { meshes: (Mesh | null)[]; members: number[] }[] = [];
   const coarsestLod = steps.length - 1;
   const mergedLod = steps.length;
-  const merges = tier.tier === 'lite' || tier.tier === 'low';
-  for (const [sx, sz] of merges ? MERGED_BLOCKS : []) {
+  const blockSizes =
+    tier.tier === 'lite' || tier.tier === 'low' ? MERGED_BLOCKS : options.mergeFarSquares ? FAR_SQUARES : [];
+  for (const [sx, sz] of blockSizes) {
     const bySpot = new Map<string, number[]>();
     chunks.forEach((c, i) => {
       const ix = Math.floor(Math.round((c.minX - data.minX) / TERRAIN_CHUNK_SIZE) / sx);

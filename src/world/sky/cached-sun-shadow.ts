@@ -138,7 +138,16 @@ interface ShadowTargetSetup {
 
 class DepthOnlyShadowNode extends ShadowNode {
   override updateBefore(frame: NodeFrame): boolean | undefined {
-    return keepsShadowMaps(frame) ? undefined : super.updateBefore(frame);
+    if (keepsShadowMaps(frame)) return undefined;
+    // The enclosing render already updated the scene. The nested shadow draw only needs its camera.
+    const scene = frame.scene;
+    if (!scene?.matrixWorldAutoUpdate) return super.updateBefore(frame);
+    scene.matrixWorldAutoUpdate = false;
+    try {
+      return super.updateBefore(frame);
+    } finally {
+      scene.matrixWorldAutoUpdate = true;
+    }
   }
 
   // three's own hook (documented in ShadowNode.js; missing from @types/three 0.186).
