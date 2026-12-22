@@ -135,8 +135,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   const pathTexel = textureNode(pathTexture, flatUv.mul(0.036)) as AnyNode;
   const closeUvA = vec2(P.x.mul(0.54).add(P.z.mul(0.2)), P.z.mul(0.54).sub(P.x.mul(0.2)));
   const closeUvB = vec2(P.x.mul(-0.43).add(P.z.mul(0.78)), P.z.mul(0.43).add(P.x.mul(0.78)));
-  const pathClose = textureNode(pathTexture, closeUvA.mul(1.16)) as AnyNode;
-  const rockClose = textureNode(rockTexture, closeUvB.mul(1.02)) as AnyNode;
+  const pathClose = detail >= 2 ? (textureNode(pathTexture, closeUvA.mul(1.16)) as AnyNode) : pathTexel;
+  const rockClose = detail >= 2 ? (textureNode(rockTexture, closeUvB.mul(1.02)) as AnyNode) : rockTexel;
   const noiseLowUv = vec2(P.x.mul(0.00878).sub(P.z.mul(0.00662)), P.x.mul(0.00662).add(P.z.mul(0.00878)));
   const noiseMidUv = vec2(P.x.mul(0.02052).sub(P.z.mul(0.05956)), P.x.mul(0.05956).add(P.z.mul(0.02052)));
   const noiseFineUv = vec2(P.x.mul(0.2773).sub(P.z.mul(0.0848)), P.x.mul(0.0848).add(P.z.mul(0.2773)));
@@ -165,6 +165,61 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     noise: faceNoise,
     miniature: !!options.miniature,
   });
+  // Low keeps broad island palettes and baked masks while dropping sub-pixel surface layers.
+  if (detail === 1 && !options.miniature) {
+    const broad = saturate(noiseLow.g.mul(0.62).add(noiseMid.a.mul(0.38)));
+    const sand = mix(color(0xc5a76f), color(0xe3ce98), broad);
+    const grass = mix(color(0x315b34), color(0x789c48), broad);
+    const dryGrass = mix(color(0x6b6132), color(0xc4a85d), broad);
+    const soil = mix(color(0x68492e), color(0xa47c4a), broad);
+    let rock = mix(color(0x514f49), rockTexel, broad.mul(0.72));
+    rock = mix(rock, color(0x8c7552), R.bluff.max(R.limestoneRidge));
+    rock = mix(rock, color(0x484d48), R.basalt);
+    rock = mix(rock, color(0x98543a), R.redRock);
+    rock = mix(rock, color(0xc8bda5), R.chalk);
+    rock = mix(rock, color(0x383431), R.lavaRock);
+
+    const underwater = smoothstep(0.04, 12, y.negate());
+    const pathMask = masks.x.mul(R.paths.max(R.villageGround));
+    let lowBase = mix(sand, grass, masks.y);
+    lowBase = mix(lowBase, soil, pathMask.mul(0.84));
+    lowBase = mix(
+      lowBase,
+      soil,
+      saturate(masks.x.add(masks.z.mul(0.6)))
+        .mul(R.town)
+        .mul(0.9),
+    );
+    lowBase = mix(lowBase, mix(color(0xb66b42), color(0xe2b772), broad), R.desertSand);
+    lowBase = mix(lowBase, color(0x343231), R.blackSand);
+    lowBase = mix(lowBase, rock, saturate(masks.z.add(masks.w)));
+    lowBase = mix(lowBase, mix(grass, dryGrass, R.dryGrass), masks.y);
+    lowBase = mix(lowBase, color(0x405238), R.forestFloor);
+    lowBase = mix(lowBase, color(0x46632c), R.paliWall.mul(masks.y));
+    lowBase = mix(lowBase, color(0x312d28), R.cave);
+    lowBase = mix(lowBase, mix(color(0x789b8b), color(0xb8a979), broad), underwater);
+    const lowDetailDistance = cameraPosition.sub(P).length();
+    const lowNearDetail = float(1).sub(smoothstep(18, 64, lowDetailDistance));
+    const lowGrain = saturate(noiseFine.r.mul(0.5).add(noiseFine.g.mul(0.3)).add(noiseFine.b.mul(0.2)));
+    const lowSandGrain = mix(color(0x9d8054), color(0xf2ddb0), lowGrain);
+    const lowBeachSand = saturate(masks.x.sub(pathMask).sub(R.town));
+    lowBase = mix(
+      lowBase,
+      lowSandGrain,
+      lowBeachSand.mul(float(1).sub(underwater)).mul(lowNearDetail).mul(0.2),
+    );
+    lowBase = lowBase.mul(float(1).add(lowGrain.sub(0.5).mul(0.36).mul(lowNearDetail)));
+
+    const lowSunVis = mix(light.y, light.z, uSunBlend);
+    const lowCloud = options.cloudShadowNode ?? float(1);
+    const lowLight = saturate(light.x.mul(0.64).add(lowSunVis.mul(lowCloud).mul(0.36))).mul(
+      float(1).sub(world.night.mul(0.42)),
+    );
+    material.colorNode = lowBase.mul(float(0.62).add(lowLight.mul(0.58)));
+    material.roughnessNode = float(0.9);
+    material.aoNode = light.x;
+    return material;
+  }
   const fineNoise = noiseMid.g.mul(0.48).add(noiseFine.r.mul(0.34)).add(noiseLow.b.mul(0.18));
   const rippleNoise = noiseMid.b.mul(0.66).add(noiseFine.g.mul(0.34));
   const sandGrain = noiseFine.b.mul(0.62).add(noiseFine.a.mul(0.38));
@@ -955,7 +1010,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .mul(float(1).sub(underwater.mul(0.85)))
     .mul(float(1).sub(paliBump))
     .add(paliBump.mul(0.5));
-  if (!options.miniature)
+  // Keep close relief and its high-frequency texture samples on Medium and above.
+  if (!options.miniature && detail >= 2)
     material.normalNode = bumpMap(mix(detailHeight, paliDetail, paliBump), bumpStrength);
 
   const viewDir = cameraPosition.sub(positionWorld).normalize();
