@@ -95,7 +95,7 @@ function tower(b: Buckets, out: SsOut, lite: boolean): void {
       colour,
     );
     // A red stone band at each tier's top, a hand proud of the wall.
-    if (!('stone' in t))
+    if (!('stone' in t)) {
       uvSpan(
         b,
         'stone',
@@ -107,6 +107,34 @@ function tower(b: Buckets, out: SsOut, lite: boolean): void {
         y + t.y1,
         SS_PAINT.redStone,
       );
+      // Glazed corner blocks break up the tall adobe faces above the market.
+      for (const du of [-1, 1])
+        for (const dv of [-1, 1]) {
+          const offset = t.side / 2 - 0.19;
+          ubox(
+            b,
+            'plaster',
+            s.u + du * offset,
+            y + t.y1 - 1.28,
+            s.v + dv * offset,
+            0.54,
+            1.6,
+            0.54,
+            SS_PAINT.indigo,
+          );
+          ubox(
+            b,
+            'plaster',
+            s.u + du * offset,
+            y + t.y1 - 2.13,
+            s.v + dv * offset,
+            0.58,
+            0.18,
+            0.58,
+            SS_PAINT.saffron,
+          );
+        }
+    }
   }
   // The gallery: a stone floor a metre wider than the shaft's top, with a rail of brass posts.
   const gy = y + 38;

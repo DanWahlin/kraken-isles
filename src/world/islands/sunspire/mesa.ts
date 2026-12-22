@@ -1,4 +1,5 @@
 import { stairFlights } from '../terrace-town';
+import { pavingInlay } from '../paving-inlay';
 import { CylinderGeometry, type BufferGeometry } from 'three/webgpu';
 import { box, rod, rope, type Buckets } from '../../village/pieces';
 import { uvDeck } from '../../village/walk-decks';
@@ -134,6 +135,7 @@ function court(b: Buckets, out: SsOut, lite: boolean): void {
   const c = COURT;
   const y = c.y + 0.03;
   ubox(b, 'paving', c.u, c.y - 0.07, c.v, c.halfU * 2, 0.2, c.halfV * 2, SS_PAINT.paving);
+  pavingInlay(b, at(c.u, y, c.v), 9, 16, [SS_PAINT.saffron, SS_PAINT.madder, SS_PAINT.indigo], YAW_U);
   out.decks.push(uvDeck(c.u - c.halfU, c.u + c.halfU, c.v - c.halfV, c.v + c.halfV, y, false));
   // A low wall round it, open on the north (from the Signal House) and on the east side's south end
   // (the way on to the yard).

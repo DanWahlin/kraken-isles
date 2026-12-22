@@ -29,7 +29,7 @@ import {
   vec3,
 } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { markInstancesChanged, sharedInstancedMesh } from '../../engine/instancing';
+import { markAttributeChanged, markInstancesChanged, sharedInstancedMesh } from '../../engine/instancing';
 import { releaseInstanceAttributes } from '../../engine/instance-buffers';
 import { releaseSpriteQuad, useSpriteQuad } from '../../engine/sprite-quad';
 import type { TierSettings } from '../../engine/quality';
@@ -240,7 +240,7 @@ export class BallPool {
       this.mesh.setMatrixAt(n++, tmpM);
     }
     this.mesh.count = n;
-    markInstancesChanged(this.mesh);
+    if (n) markInstancesChanged(this.mesh);
   }
 
   clear(): void {
@@ -324,10 +324,11 @@ export class SplashPool {
       n++;
     }
     this.mesh.count = n;
+    if (!n) return;
     markInstancesChanged(this.mesh);
-    this.ageAttr.needsUpdate = true;
-    this.seedAttr.needsUpdate = true;
-    this.kindAttr.needsUpdate = true;
+    markAttributeChanged(this.ageAttr, n);
+    markAttributeChanged(this.seedAttr, n);
+    markAttributeChanged(this.kindAttr, n);
   }
 
   clear(): void {
@@ -464,8 +465,9 @@ export class SmokePool {
     }
     this.mesh.count = n;
     this.mesh.visible = n > 0;
-    this.posAttr.needsUpdate = true;
-    this.dataAttr.needsUpdate = true;
+    if (!n) return;
+    markAttributeChanged(this.posAttr, n * 3);
+    markAttributeChanged(this.dataAttr, n * 3);
   }
 
   clear(): void {
@@ -590,7 +592,7 @@ export class SplinterPool {
       n++;
     }
     this.mesh.count = n;
-    markInstancesChanged(this.mesh, true);
+    if (n) markInstancesChanged(this.mesh, true);
   }
 
   clear(): void {
@@ -699,8 +701,9 @@ export class StorePool {
       n++;
     }
     this.mesh.count = n;
+    if (!n) return;
     markInstancesChanged(this.mesh, true);
-    this.show.needsUpdate = true;
+    markAttributeChanged(this.show, n * 4);
   }
 
   clear(): void {
@@ -778,8 +781,9 @@ export class BoatPool {
       );
       this.mesh.setMatrixAt(n++, tmpM);
     }
-    this.row.needsUpdate = true;
     this.mesh.count = n;
+    if (!n) return;
+    markAttributeChanged(this.row, n * 4);
     markInstancesChanged(this.mesh);
   }
 

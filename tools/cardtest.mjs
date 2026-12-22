@@ -174,6 +174,11 @@ async function checkCard(page, view, name, cardSel = '[aria-modal="true"]') {
 /** The battle's own panels against each other (and the screen). */
 async function checkBattlePanels(page, view, when) {
   const list = await boxes(page, BATTLE_PANELS);
+  if (view.touch && when === 'fight-9s') {
+    const subtitle = list.find((box) => box.sel === '.hud-subtitle');
+    if (!subtitle || subtitle.h > view.viewport.height * 0.16)
+      fails.push(`${view.name}: the crew's caption is missing or covers too much of the fight`);
+  }
   for (let i = 0; i < list.length; i++)
     for (let j = i + 1; j < list.length; j++)
       if (list[i].sel !== list[j].sel && overlap(list[i], list[j]) > 4)

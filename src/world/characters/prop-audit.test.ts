@@ -1,5 +1,16 @@
 import { readFileSync } from 'node:fs';
-import { Frustum, Matrix4, Mesh, PerspectiveCamera, Vector3 } from 'three/webgpu';
+import {
+  CylinderGeometry,
+  Frustum,
+  Group,
+  Matrix4,
+  Mesh,
+  PerspectiveCamera,
+  SkinnedMesh,
+  Vector3,
+} from 'three/webgpu';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { dressNpcCharacter } from './npc-accessories';
 import { describe, expect, it } from 'vitest';
 import { BODY_CONFIG } from './index';
 import {
@@ -61,6 +72,42 @@ const NPCS = Object.keys(BODY_CONFIG).filter((b) => b !== 'man' && b !== 'woman'
 const mode = (name: string) => AUDIT_MODES.find((m) => m.name === name)!;
 
 describe('held-prop audit', () => {
+  it.each([
+    ['mina', 'sun hat crown'],
+    ['tobias', 'merchant hat crown'],
+    ['tamsin', 'straw crown'],
+    ['greta', 'merchant hat crown'],
+  ] as const)('keeps the front of %s’s head inside the hat above the brim', async (id, name) => {
+    const rig = clone((await source(BODY_CONFIG[id].source)).scene);
+    if (!(rig instanceof Group)) throw new Error('Expected a character group');
+    dressNpcCharacter(rig, id);
+    rig.updateMatrixWorld(true);
+    const crown = rig.getObjectByName(name);
+    if (!(crown instanceof Mesh) || !(crown.geometry instanceof CylinderGeometry))
+      throw new Error(`Missing ${name}`);
+    const { height, radiusTop, radiusBottom, radialSegments } = crown.geometry.parameters;
+    const p = new Vector3();
+    const inv = crown.matrixWorld.clone().invert();
+    let samples = 0;
+    let worst = -Infinity;
+    rig.traverse((o) => {
+      if (!(o instanceof SkinnedMesh)) return;
+      const bones = o.geometry.getAttribute('skinIndex');
+      for (let i = 0; i < bones.count; i++) {
+        if (o.skeleton.bones[bones.getX(i)]?.name !== 'Head') continue;
+        o.getVertexPosition(i, p).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        // Henry's bandana trails behind him. Check the crown above the face, not the ties.
+        if (p.z < 0 || p.y < -height / 2 + 0.02) continue;
+        samples++;
+        const t = p.y / height + 0.5;
+        const edge = (radiusBottom + (radiusTop - radiusBottom) * t) * Math.cos(Math.PI / radialSegments);
+        worst = Math.max(worst, p.y - height / 2, Math.hypot(p.x, p.z) - edge);
+      }
+    });
+    expect(samples).toBeGreaterThan(10);
+    expect(worst).toBeLessThan(0);
+  });
+
   it.each(['idle', 'sit'] as const)(
     'keeps the fretting hand on the neck as Lyra strums (%s)',
     async (clip) => {

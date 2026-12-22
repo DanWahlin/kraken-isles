@@ -86,11 +86,16 @@ export function createCrateYard(
   site.setHome(home());
   if (solved && host.quests()[quest] === S.crates) host.setQuest(quest, S.solved);
 
+  const facing: { from: [number, number]; dir: keyof typeof DIR; crate: number } = {
+    from: [0, 0],
+    dir: 'n',
+    crate: -1,
+  };
   /** The cell the player's standing in and the crate in front of them, if any. */
-  const ahead = (): { from: [number, number]; dir: 'n' | 's' | 'e' | 'w'; crate: number } | null => {
+  const ahead = () => {
     const p = host.player;
     if (Math.abs(p.y - site.top) > 0.8) return null;
-    const from = site.cellAt(p.x, p.z);
+    const from = site.cellAt(p.x, p.z, facing.from);
     if (!from) {
       // Standing just outside the yard's edge, facing in.
       return null;
@@ -98,7 +103,10 @@ export function createCrateYard(
     const dir = site.facing(p.heading);
     const d = DIR[dir];
     const crate = crateAt(state, from[0] + d[0], from[1] + d[1]);
-    return crate >= 0 ? { from, dir, crate } : null;
+    if (crate < 0) return null;
+    facing.dir = dir;
+    facing.crate = crate;
+    return facing;
   };
   let focus: ReturnType<typeof ahead> = null;
   const target = () => {

@@ -137,10 +137,11 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
 
   // One interaction for each place (its spot moves with the lap: the flight's lamps are at the lock
   // that runs).
-  const spots = new Map<string, Interactable>();
+  const spots = new Map<string, Interactable & { lamp: string }>();
   for (const [place, p] of Object.entries(places)) {
-    const it: Interactable = {
+    const it = {
       id: `${kind}:${place}`,
+      lamp: '',
       label: () => p.name,
       x: 0,
       y: 0,
@@ -161,6 +162,7 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
       it.x = s.x;
       it.y = s.y;
       it.z = s.z;
+      it.lamp = s.lamp;
     }
   }
 
@@ -178,14 +180,14 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
     }
     host.stage.settle();
   }
-  /** The waiting station's lamp, when it's dark, blinks (the next one to walk to). */
+  /** Mark the next station with steady amber under reduced motion. */
   function blinkWaiting(dt: number): void {
     if (!run || run.done || open) return;
     const s = run.station!;
     if (run.lamps.get(s.at) !== 'dark') return;
     blink += dt;
-    const key = host.stage.spot(acts(s.at), lapIndex).lamp;
-    host.stage.lamp(key, blink % 1.2 < 0.6 ? 'blink' : 'dark');
+    const key = spots.get(acts(s.at))!.lamp;
+    host.stage.lamp(key, host.reducedMotion() || blink % 1.2 < 0.6 ? 'blink' : 'dark');
   }
   function lampOf(s: CircuitStation, look: Lamp): void {
     host.stage.lamp(host.stage.spot(acts(s.at), lapIndex).lamp, look);
@@ -584,7 +586,7 @@ export function createCircuit(host: CircuitHost, name: string): Puzzle {
     engaged: () => {
       if (open) return true;
       if (!run || run.done) return false;
-      const sp = host.stage.spot(acts(run.station!.at), lapIndex);
+      const sp = spots.get(acts(run.station!.at))!;
       return Math.hypot(sp.x - host.player.x, sp.z - host.player.z) < 8;
     },
     hint(tier: HintTier) {

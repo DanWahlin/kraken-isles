@@ -4,6 +4,7 @@ import { paint, type MaterialKey, type VillageKit } from '../../village/kit';
 import { flatTriangles } from '../plate-geometry';
 import { box, cone, lanternPaint, rod, rope, type Buckets } from '../../village/pieces';
 import { lampHead } from './lamps';
+import { signalFlag } from '../../village/signal-flag';
 import { KEELHAVEN_ANCHORS } from './anchors';
 import { SIT, seatBlock } from '../../characters/seat-fit';
 import { hangerHeight, lampHanger } from '../../village/lamp-hanger';
@@ -235,12 +236,7 @@ function house(
       YARD_PAINT.tar,
       0.05,
     );
-    const fy = top + 5.6;
-    const flagYaw = yaw + Math.PI / 2;
-    const fx = Math.cos(flagYaw);
-    const fz = -Math.sin(flagYaw);
-    box(b, 'cloth', c.x + fx * 1.25, fy, c.z + fz * 1.25, 2.4, 1.5, 0.03, flagYaw, 0xb8322a);
-    box(b, 'cloth', c.x + fx * 1.25, fy, c.z + fz * 1.25, 2.42, 0.32, 0.035, flagYaw, 0xf2efe6);
+    signalFlag(b, { x: c.x, y: top + 5.52, z: c.z }, yaw + 0.85, 3.3, [YARD_PAINT.red, YARD_PAINT.canvas]);
   }
   out.colliders.push({ x: c.x, z: c.z, hx: h.w * 0.52, hz: h.d * 0.52, rot: yaw, height: eave - base + 2 });
   out.cameraBoxes.push({

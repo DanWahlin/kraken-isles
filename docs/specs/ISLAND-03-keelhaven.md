@@ -844,7 +844,7 @@ Wingman, after part 2: "Two seals, Captain. And not one hull launched. That's th
 - A station's lamp is **green** only when its evidence is real (right choice, or a demo that the player
   has already done once). **Red** sends the hull back to the station that fixes it (lap 1: the stack;
   lap 2: the stack; round 2: the barge). There's no fail state, no move limit and no timer.
-- The order is fixed. The next station's lamp blinks; the compass points to it.
+- The order is fixed. The compass points to the next station. Its lamp blinks amber, or stays amber with reduced motion.
 - A save at any station resumes at that station's start (POC §3.9 checkpoints).
 - **Hints** (Wingman, Q; three tiers, this isn't a Trial): (1) a question ("Which check shows a different
   tally with the bug?"); (2) the right choice's reason, without the choice; (3) the right choice pulses.
@@ -1812,7 +1812,7 @@ The wiring follows W.1–W.11 with these changes. The places are in W.5.
 | Part | As wired | Code |
 |---|---|---|
 | The `circuit` mechanic | The rules are pure (`LapRun`: `pass`, `choose`, `backTo`; `petitionReady`; `gateDark`). Each station waits at its place as an interaction (`ring:<place>`, `flight:<place>`) that is usable only while it is the station that waits, so the compass points to it. A station opens on the island's choice card. A wrong pick turns its lamp red, shows its reason and sends the hull back to the latest station at `backTo`. A `backTo` with no station before the pick (the repair barge) keeps the hull at the station. The save keeps the lap and the station. | `src/game/puzzles/circuit/` |
-| The stage | Each station has a lamp on a post (the island's `LampSet`: one glow mesh, colours set in place, no new shader). The next station's lamp blinks. Your hull moves down the flight with part 1 (to the basin's canal mouth, into Lock 1 as it fills, down with its water, then into the pound, where it waits). The two pull-request hulls stay in Lock 2. The Stats Check hull heels when its gauge is filed down. The three hulls are the dock hull at half size. | `src/game/keelhaven-circuits.ts`, `src/world/islands/keelhaven/circuit.ts`, `lamps.ts` |
+| The stage | Each station has a lamp on a post (the island's `LampSet`: one glow mesh, colours set in place, no new shader). The next station's lamp blinks unless reduced motion is on. Your hull moves down the flight with part 1 (to the basin's canal mouth, into Lock 1 as it fills, down with its water, then into the pound, where it waits). The two pull-request hulls stay in Lock 2. The Stats Check hull heels when its gauge is filed down. The three hulls are the dock hull at half size. | `src/game/keelhaven-circuits.ts`, `src/world/islands/keelhaven/circuit.ts`, `lamps.ts` |
 | W.2 `searchHullDown`, `prHullsDown` | Your hull waits in the pound (u 44), not in the basin; the pull-request hulls stay in Lock 2. Lock 2 is too narrow for a third hull, and the cut is the sea's. | `keelhaven-circuits.ts` `settle` |
 | The Sea Gate | New: shut mitre leaves across the cut's mouth at u -24. The cut's walls are as high as Lock 2's (3.6), so the terrace runs level along both; the steps between their copings went with the step. | `shipyard.ts`, `works.ts` |
 | `kh-ring`, `kh-flight` | Frame the circuit's first station and say its `intro` (unvoiced). | `keelhaven-circuits.ts` |

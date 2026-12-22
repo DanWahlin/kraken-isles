@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { Mesh, Vector3 } from 'three/webgpu';
+import { Mesh, Raycaster, Vector3 } from 'three/webgpu';
 import { tierSettings } from '../../engine/quality';
+import { SIT } from '../characters/seat-fit';
 import type { CircleObstacle, HeightField, WaveSampler } from '../contracts';
 import { MERIDIAN, meridianHeight, meridianMasks } from '../islands/meridian';
 import {
@@ -260,6 +261,15 @@ describe('createMeridianTown', () => {
         id,
       ).toBe(false);
     }
+
+    const bench = town.anchors.extraBench!;
+    expect(town.walkable(bench.x, bench.z)).toBeCloseTo(bench.y - SIT.height);
+    // The logical citadel floor extends beyond the paving over the cliff.
+    const guard = town.anchors.extraCitadel!;
+    const down = new Raycaster(new Vector3(guard.x, guard.y + 0.1, guard.z), new Vector3(0, -1, 0), 0, 0.2);
+    expect(
+      down.intersectObjects(town.group.children).some((hit) => hit.object.name === 'meridian-town-paving'),
+    ).toBe(true);
 
     const fountain = town.anchors.extraFountain!;
     expect(

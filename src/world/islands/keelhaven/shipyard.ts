@@ -17,6 +17,7 @@ import {
 import { BRIGANTINE_HALF_LENGTH, halfBeamAt, keelHeightAt, sheerHeightAt } from '../../ship/lines';
 import { mulberry32 } from '../../../util/math';
 import { addVerandaHouse, type VerandaHouseInfo } from '../../village/veranda-house';
+import { signalFlag } from '../../village/signal-flag';
 import { FRAME, toWorld } from './layout';
 import { keelhavenHeight } from './height';
 import {
@@ -1133,6 +1134,7 @@ function jibCrane(
 export function bollard(b: Buckets, out: ShipyardOut, u: number, v: number, y: number): void {
   const p = at(u, y, v);
   rod(b, 'metal', p, { x: p.x, y: y + 0.6, z: p.z }, 0.2, 8, YARD_PAINT.iron, 0.24);
+  rod(b, 'metal', { ...p, y: y + 0.55 }, { ...p, y: y + 0.66 }, 0.28, 8, YARD_PAINT.ochre);
   out.circles.push({ x: p.x, z: p.z, r: 0.3, y0: y - 0.5, y1: y + 0.7, height: 0.7 });
 }
 
@@ -1199,6 +1201,15 @@ function quay(b: Buckets, out: ShipyardOut): void {
   });
   lanternPaint(lampTop.glass);
   jibCrane(b, out, q.u1 - 16, q.v + 2, q.top, -Math.PI / 2 - 0.4, 7);
+  const mast = at(q.u1 - 16, q.top + 6.9, q.v + 2);
+  rod(b, 'wood', mast, { ...mast, y: mast.y + 2.8 }, 0.09, 6, YARD_PAINT.oak, 0.055);
+  signalFlag(b, { ...mast, y: mast.y + 1.8 }, YAW_U - 1.1, 3.4, [YARD_PAINT.canvas, YARD_PAINT.red]);
+  for (const side of [-1, 1]) {
+    const v = q.v + side * (q.half - 1.25);
+    ubox(b, 'stone', (q.u0 + q.u1) / 2, q.top, v, len, 0.05, 0.28, YARD_PAINT.slate);
+    for (let u = q.u0 + 6; u < q.u1; u += 6)
+      ubox(b, 'stone', u, q.top + 0.02, v, 0.46, 0.06, 0.46, YARD_PAINT.ochre, Math.PI / 4);
+  }
   stores(b, q.u1 - 10, q.v + 1.5, q.top, 0x51, out.cameraBoxes);
   ropeCoil(b, q.u0 + 18, q.v - 2.6, q.top);
   ropeCoil(b, q.u0 + 42, q.v - 2.6, q.top, 0.36);

@@ -247,7 +247,7 @@ export function dressHarbourWall(
   }
   if (detail !== 'lite') {
     for (let x = x0 + 4.5, i = 0; x < x1 - 2; x += 11, i += 1) {
-      addPottedPlant(b, x, top + 0.22, faceZ - 0.45, 0.7, i % 3 === 1 ? 'leafy' : 'flowers', 'full', 40 + i);
+      addPottedPlant(b, x, top + 0.02, faceZ - 0.45, 0.7, i % 3 === 1 ? 'leafy' : 'flowers', 'full', 40 + i);
       if (detail === 'full' && i % 2 === 0) addIvy(b, x + 2.4, top + 0.1, faceZ, 0, 2.2 + (i % 3) * 0.5, i);
     }
   }

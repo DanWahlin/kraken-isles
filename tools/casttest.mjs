@@ -74,12 +74,28 @@ for (let i = 0; i < 80; i++) {
   if (st.dialogue) await S(() => window.__dev.tap('KeyE'));
   await page.waitForTimeout(400);
 }
-await page
-  .waitForFunction(() => window.__dev.session().debug.cast().length > 0, null, { timeout: 60000 })
-  .catch(() => fail('no cast came'));
+if (quay)
+  await page.waitForFunction(
+    (id) =>
+      window.__dev
+        .session()
+        .islandSetups()
+        .some((s) => s.id === id),
+    island,
+    { timeout: 60000 },
+  );
 await page.waitForTimeout(4000);
 
-const cast = await D('d.cast()');
+// The previous island can still be resident. Measure only this island, on each actor's own deck.
+const cast = await S(async (id) => {
+  const { islandAt } = await import('/src/game/islands.ts');
+  const s = window.__dev.session();
+  return s.debug
+    .cast(true)
+    .filter((n) => islandAt(n.x, n.z) === id)
+    .map((n) => ({ ...n, ground: s.world.groundAt(n.x, n.z, n.y + 0.3) }));
+}, island);
+if (!cast.length) fail(`no cast came for ${island}`);
 const rows = [];
 const figures = [];
 const feet = [];

@@ -210,6 +210,7 @@ export const TERRACE = { u: 207, v: 100, y: DOME_HEAD.y, r: 9 } as const;
  * the tip of the brass quill (the weathervane).
  */
 export const DOME = { u: 226, v: 94, r: 6.5, base: DOME_HEAD.y, gallery: 79, top: 90, quill: 98 } as const;
+export const QUILL_PIVOT_Y = DOME.quill - 2.2;
 
 /** The Quills: white sea stacks off the cliff, and the Old Quill by the cove's mouth. */
 export const STACKS = [

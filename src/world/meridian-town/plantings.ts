@@ -2,13 +2,7 @@ import type { CircleObstacle, Tier } from '../contracts';
 import { PLANT_SPECIES } from '../vegetation/blockers';
 import { MERIDIAN, meridianHeight, meridianWater } from '../islands/meridian';
 import type { PlantInstance, PlantSpecies } from '../vegetation/types';
-import {
-  HARBOUR_FRONT_ROW,
-  TERRACE_ROWS,
-  terraceHasBackRow,
-  terraceRun,
-  type TerraceRowSpec,
-} from './terraces';
+import { HARBOUR_FRONT_ROW, ALL_TERRACE_ROWS as ROWS, terraceHasBackRow, terraceRun } from './terraces';
 import { segmentDistance, sinHash } from '../../util/math';
 import { RIM_PLANTS, inPlazaRim } from './plaza-rim';
 
@@ -45,7 +39,7 @@ const SPOTS: readonly (readonly [number, number])[] = [
   [802, -778.5],
   [821.4, -800.2],
   [809.4, -785.3],
-  [786.3, -803.3],
+  [797, -798],
   [793.4, -812.4],
 ];
 
@@ -91,8 +85,6 @@ const BUILT: readonly (readonly [number, number, number, number])[] = [
   [807, -940, 2, 2],
   [668, -824.8, 5, 5],
 ];
-
-const ROWS: readonly TerraceRowSpec[] = [HARBOUR_FRONT_ROW, ...TERRACE_ROWS];
 
 /** Every terrace house's footprint (front and back runs) on the fullest tier. */
 const HOUSES = ROWS.flatMap((row) =>
@@ -173,7 +165,7 @@ export function meridianTownPlants(tier: Tier): PlantInstance[] {
       quay.height,
       quay.z0 + 2.2,
       900 + i,
-      0.88 + sinHash(i, 1, 12) * 0.2,
+      0.84 + sinHash(i, 1, 12) * 0.43,
     );
   }
 

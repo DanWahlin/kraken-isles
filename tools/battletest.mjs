@@ -387,7 +387,9 @@ function krakenWave(page, t0) {
     if (key === 'kraken-tell') await sample(page, 'kraken tell');
   };
   return {
-    done: () => Date.now() - t0 > 45_000,
+    done: () =>
+      (seen.has('kraken-dodge') && seen.has('kraken-lure') && seen.has('kraken-player-hit')) ||
+      Date.now() - t0 > 45_000,
     async step() {
       const age = Date.now() - t0;
       const l = await krakenLog(page);
@@ -470,6 +472,8 @@ async function play() {
     const kr = kraken ? krakenWave(page, t0) : null;
     const { fired, hit, struck } = await fightWave(page, (js) => S(page, js), {
       step: kr ? () => kr.step() : undefined,
+      // Even at full hull strength the last raider can strike before the player-hit scenario.
+      canFire: kr ? kr.done : undefined,
       // Hurry the raiders along a little (each still has to be hit to strike).
       hurry: async () => {
         if (!kr || kr.done())

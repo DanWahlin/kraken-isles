@@ -41,6 +41,7 @@ export function* buildTown(b: Buckets, out: SsOut, lite: boolean): Generator<voi
     paving: SS_PAINT.paving,
     fender: SS_PAINT.darkTimber,
     iron: SS_PAINT.iron,
+    signal: [SS_PAINT.saffron, SS_PAINT.indigo],
   });
   yield;
   for (const h of HOUSES) {

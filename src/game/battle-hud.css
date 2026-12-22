@@ -780,5 +780,10 @@ body:has(.bh.show) .hud.has-label .hud-subtitle.show {
   }
   body:has(.bh.show) .hud-subtitle {
     top: max(24.5rem, 21vh + 13.5rem);
+    /* Don't shrink to the half-screen space remaining to the right of left: 50%. */
+    width: max-content;
+    max-width: min(36rem, 92vw);
+    box-sizing: border-box;
+    padding: 0.55em 0.85em;
   }
 }

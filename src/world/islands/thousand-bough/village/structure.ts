@@ -5,6 +5,7 @@ import { HELIX, THOUSAND_BOUGH as TB, TREE, atBearing, helixY } from '../layout'
 import { thousandBoughHeight } from '../height';
 import { BRANCHES, ROOT_GATE } from '../tree/shape';
 import { PAINT, beam, box, gridSurface, rod, rope, type Buckets } from './pieces';
+import { signalFlag } from '../../../village/signal-flag';
 import {
   BASKET,
   BASKET_LANDING,
@@ -1271,12 +1272,17 @@ function wharfAndLanding(buckets: Buckets, out: StructureOut): void {
     out.circles.push({ x: j.x0 + 0.55, z, r: 0.3, y0: top - 0.5, y1: top + 0.7, height: 0.7 });
   }
   // A rail down the landward side and across the end.
-  rail(buckets, out, [
-    { x: j.x1 - 0.1, y: rampY(WHARF_RAMP.z1 - 1), z: WHARF_RAMP.z1 - 1 },
-    { x: j.x1 - 0.1, y: top, z: WHARF_RAMP.z1 },
-    { x: j.x1 - 0.1, y: top, z: j.z1 - 0.1 },
-    { x: j.x0 + 0.4, y: top, z: j.z1 - 0.1 },
-  ]);
+  rail(
+    buckets,
+    out,
+    [
+      { x: j.x1 - 0.1, y: rampY(WHARF_RAMP.z1 - 1), z: WHARF_RAMP.z1 - 1 },
+      { x: j.x1 - 0.1, y: top, z: WHARF_RAMP.z1 },
+      { x: j.x1 - 0.1, y: top, z: j.z1 - 0.1 },
+      { x: j.x0 + 0.4, y: top, z: j.z1 - 0.1 },
+    ],
+    { lanternEvery: 9, topColour: PAINT.plank },
+  );
 
   // Bough Landing: boards on joists, stilts to the graded ground, a rail round its sea and land sides.
   const L = LANDING_DECK;
@@ -1382,6 +1388,16 @@ export function* buildStructureSteps(
   fallsLedge(buckets, out);
   yield;
   wharfAndLanding(wharfBuckets, out);
+  // The crews' three colours lead inland along the rail. Keep the flag cloth in the village batch.
+  const j = TB.harbor.jetty;
+  const colours = [PAINT.blue, PAINT.green, PAINT.teal];
+  for (const [i, colour] of colours.entries()) {
+    const p = { x: j.x1 - 0.1, y: j.height + RAIL.height, z: WHARF_RAMP.z1 + 4 + i * 11 };
+    const top = p.y + 3.4 - i * 0.35;
+    rod(wharfBuckets, 'wood', p, { ...p, y: top }, 0.08, 6, PAINT.weathered, 0.055);
+    signalFlag(buckets, { ...p, y: top - 0.68 }, -0.65, 2.2, [colour, PAINT.cream]);
+    out.cameraBoxes.push({ x: p.x, z: p.z, hx: 0.1, hz: 0.1, rot: 0, y0: p.y, y1: top });
+  }
   walkSlabs(out);
   // The Root Gate's two roots: their feet fence the walker, the arch over the path the camera.
   for (const pts of ROOT_GATE) {
