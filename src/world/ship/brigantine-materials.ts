@@ -334,10 +334,10 @@ export function makeShipMaterial(
   const deckSeam = abs(sin(positionLocal.x.mul(8.2)))
     .smoothstep(0.965, 1.0)
     .mul(0.22);
-  const hull = hullWood
-    .mul(mix(color(0x090706), color(0x352018), plankNoise.mul(0.22).add(0.08)))
+  const hullPaint = mix(color(0x1d434f), color(0x3b6d5d), plankNoise.mul(0.22).add(0.08));
+  const hull = mix(hullPaint, hullWood.mul(color(0x352018)), 0.14)
     .sub(color(0x1a0905).mul(hullSeam.add(hullButts)))
-    .add(color(0x6f6f60).mul(hullWeather));
+    .add(color(0x938269).mul(hullWeather));
   const deck = deckWood.mul(mix(color(0xc08c55), color(0xffce87), 0.34)).sub(color(0x2a170c).mul(deckSeam));
   const paintGrain = hullWood.mul(0.28).add(0.72);
   const red = paintGrain.mul(mix(color(0x9c2418), color(0x4f1c18), livery));

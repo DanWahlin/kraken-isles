@@ -1385,7 +1385,7 @@ function addWeatheredPierDeck(
     const noise = organicNoise(index * 0.53, z * 0.18);
     const replaced = !low && (index === 145 || index === 161);
     const missingEdge = !low && (index === 173 || index === 181);
-    const tint = replaced ? 0xa99b8a : noise > 0.42 ? 0xb6a18a : noise < -0.42 ? 0x9b8f80 : 0xaa9982;
+    const tint = replaced ? 0xa17b55 : noise > 0.42 ? 0xa67c54 : noise < -0.42 ? 0x916540 : 0x9e7048;
     const depth = plankDepth + organicNoise(index * 1.7, z * 0.3) * 0.018;
     const y = pier.deck - 0.12 + organicNoise(index * 0.7, z * 0.2) * 0.006;
     if (missingEdge) {
@@ -1659,8 +1659,8 @@ function addMooringHardware(
 ): void {
   const x = pier.x + pier.width * 0.5 + 0.16;
   for (const z of [-103, DOCK_GULL_Z]) {
-    addCylinder(buckets.metal, x, pier.deck, z, 0.24, 0.3, 0.64, 12, 0, 0x252320);
-    addTorus(buckets.metal, x, pier.deck + 0.62, z, 0.28, 0.035, 12, 0x2f2c26, Math.PI / 2, 0, 0);
+    addCylinder(buckets.metal, x, pier.deck, z, 0.24, 0.3, 0.64, 16, 0, 0x252320);
+    addTorus(buckets.metal, x, pier.deck + 0.62, z, 0.28, 0.035, 16, 0x2f2c26, Math.PI / 2, 0, 0);
     addBox(buckets.rope, x + 0.95, pier.deck + 0.36, z - 0.28, 2.0, 0.06, 0.06, 0.22, 0xc4a576);
     colliders.circles.push({ x, z, r: 0.55 });
     // The pier-end bollard belongs to the dock gull (life/dock-gull.ts), so the flock keeps off it.
