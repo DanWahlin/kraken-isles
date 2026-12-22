@@ -103,6 +103,8 @@ export interface TerrainMaterialOptions {
   worldNormal?: Node<'vec3'>;
   /** Drawn small and seen from afar (the opening's chart): far detail only, no close bump. */
   miniature?: boolean;
+  /** Use the cheaper color graph on Low. Opt in only after checking the island's terrain palette. */
+  simplifyOnLow?: boolean;
   /** The islands' own ground regions (default: every island's, `ISLAND_TERRAIN_REGIONS`). */
   regions?: readonly TerrainRegions[];
 }
@@ -135,8 +137,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   const pathTexel = textureNode(pathTexture, flatUv.mul(0.036)) as AnyNode;
   const closeUvA = vec2(P.x.mul(0.54).add(P.z.mul(0.2)), P.z.mul(0.54).sub(P.x.mul(0.2)));
   const closeUvB = vec2(P.x.mul(-0.43).add(P.z.mul(0.78)), P.z.mul(0.43).add(P.x.mul(0.78)));
-  const pathClose = detail >= 2 ? (textureNode(pathTexture, closeUvA.mul(1.16)) as AnyNode) : pathTexel;
-  const rockClose = detail >= 2 ? (textureNode(rockTexture, closeUvB.mul(1.02)) as AnyNode) : rockTexel;
+  const pathClose = textureNode(pathTexture, closeUvA.mul(1.16)) as AnyNode;
+  const rockClose = textureNode(rockTexture, closeUvB.mul(1.02)) as AnyNode;
   const noiseLowUv = vec2(P.x.mul(0.00878).sub(P.z.mul(0.00662)), P.x.mul(0.00662).add(P.z.mul(0.00878)));
   const noiseMidUv = vec2(P.x.mul(0.02052).sub(P.z.mul(0.05956)), P.x.mul(0.05956).add(P.z.mul(0.02052)));
   const noiseFineUv = vec2(P.x.mul(0.2773).sub(P.z.mul(0.0848)), P.x.mul(0.0848).add(P.z.mul(0.2773)));
@@ -166,7 +168,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     miniature: !!options.miniature,
   });
   // Low keeps broad island palettes and baked masks while dropping sub-pixel surface layers.
-  if (detail === 1 && !options.miniature) {
+  if (detail === 1 && options.simplifyOnLow && !options.miniature) {
     const broad = saturate(noiseLow.g.mul(0.62).add(noiseMid.a.mul(0.38)));
     const sand = mix(color(0xc5a76f), color(0xe3ce98), broad);
     const grass = mix(color(0x315b34), color(0x789c48), broad);
@@ -1010,8 +1012,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .mul(float(1).sub(underwater.mul(0.85)))
     .mul(float(1).sub(paliBump))
     .add(paliBump.mul(0.5));
-  // Keep close relief and its high-frequency texture samples on Medium and above.
-  if (!options.miniature && detail >= 2)
+  if (!options.miniature)
     material.normalNode = bumpMap(mix(detailHeight, paliDetail, paliBump), bumpStrength);
 
   const viewDir = cameraPosition.sub(positionWorld).normalize();

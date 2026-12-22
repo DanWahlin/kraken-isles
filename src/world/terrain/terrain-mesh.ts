@@ -101,6 +101,8 @@ export interface CreateTerrainOptions {
   name?: string;
   createRocks?: ((heightField: HeightField, data: TerrainBakeData, tier: Tier) => Group | null) | null;
   cloudShadowNode?: Node<'float'> | null;
+  /** Use the cheaper terrain material on Low. */
+  simplifyOnLow?: boolean;
   /**
    * Where a mesh covers the steep faces (the headland's cliff): there, every level of detail lowers its
    * vertices on the steep faces (see `meshVertexHeight`), so its triangles stay behind that mesh
@@ -1186,7 +1188,11 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
   const group = new Group();
   group.name = options.name ?? 'test-cove-terrain';
   const material = plainShadowColor(
-    createTerrainMaterial({ tier: tier.tier, cloudShadowNode: options.cloudShadowNode }),
+    createTerrainMaterial({
+      tier: tier.tier,
+      cloudShadowNode: options.cloudShadowNode,
+      simplifyOnLow: options.simplifyOnLow,
+    }),
   );
   const chunks: TerrainChunk[] = [];
   const morphFrames = options.morphFrames ?? 0;
