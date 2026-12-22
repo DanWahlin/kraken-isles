@@ -1,5 +1,10 @@
 // Adapted from Tidewater © 2026 DRG Software Solutions LLC, MIT, src/world/vegetation/Impostors.js@d32799f
-import { markInstancesChanged, sharedInstancedMesh } from '../../engine/instancing';
+import {
+  cullEmptyInstances,
+  markAttributeChanged,
+  markInstancesChanged,
+  sharedInstancedMesh,
+} from '../../engine/instancing';
 import {
   Box3,
   Color,
@@ -224,7 +229,7 @@ export class ImpostorBatch {
       count: 0,
     });
     this.mesh.name = 'vegetation-impostors';
-    this.mesh.frustumCulled = false;
+    cullEmptyInstances(this.mesh);
   }
 
   update(camera: PerspectiveCamera): void {
@@ -301,10 +306,11 @@ export class ImpostorBatch {
       this.visible += 1;
     }
     this.mesh.count = this.visible;
+    if (!this.visible) return;
     markInstancesChanged(this.mesh);
-    this.tint.needsUpdate = true;
-    this.atlasUv.needsUpdate = true;
-    this.fade.needsUpdate = true;
+    markAttributeChanged(this.tint, this.visible * this.tint.itemSize);
+    markAttributeChanged(this.atlasUv, this.visible * this.atlasUv.itemSize);
+    markAttributeChanged(this.fade, this.visible * this.fade.itemSize);
   }
 
   stats(): { visibleInstances: number; drawCalls: number; triangles: number } {

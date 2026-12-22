@@ -4,6 +4,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  Frustum,
   InstancedMesh,
   Matrix4,
   MeshBasicMaterial,
@@ -12,10 +13,12 @@ import {
 } from 'three/webgpu';
 import {
   bakeInstances,
+  cullEmptyInstances,
   markInstancesChanged,
   sharedInstancedMesh,
   SHARED_INSTANCE_CAPACITY,
 } from './instancing';
+import { warmProgressively } from './warm';
 
 /** The vertex buffers a mesh's draw takes: the geometry's (interleaved once) and its two matrix buffers. */
 function vertexBuffers(mesh: InstancedMesh): number {
@@ -26,6 +29,26 @@ function vertexBuffers(mesh: InstancedMesh): number {
 }
 
 describe('sharedInstancedMesh', () => {
+  it('warms empty CPU-selected batches and admits them only while populated during play', async () => {
+    const mesh = sharedInstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 4, { count: 0 });
+    cullEmptyInstances(mesh);
+    const view = new Frustum();
+    const draws = () => !mesh.frustumCulled || mesh.intersectsFrustum(view);
+    let warmed = false;
+    await warmProgressively(mesh, async () => {
+      if (mesh.layers.isEnabled(0) && draws()) warmed = true;
+    });
+    expect(warmed).toBe(true);
+    expect(draws()).toBe(false);
+    mesh.count = 1;
+    expect(draws()).toBe(true);
+    mesh.count = 0;
+    expect(draws()).toBe(false);
+    mesh.dispose();
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  });
+
   it('leaves room for the matrices in a batch past the uniform buffer (more than 1,024 instances)', () => {
     for (const count of [16, SHARED_INSTANCE_CAPACITY + 500]) {
       const geometry = new BufferGeometry();

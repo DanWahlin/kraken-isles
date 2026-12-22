@@ -1,5 +1,6 @@
 // Adapted from Tidewater © 2026 DRG Software Solutions LLC, MIT, src/world/vegetation/GrassField.js@d32799f
 import {
+  cullEmptyInstances,
   interleaveVertexAttributes,
   markAttributeChanged,
   markInstancesChanged,
@@ -713,7 +714,7 @@ export class GrassField {
     const mesh = sharedInstancedMesh(geometry, this.material, maxInstances, { count: 0 });
     mesh.name =
       kind === 'blade' ? 'grass-blades' : kind === 'seedHead' ? 'grass-seed-heads' : `flowers-${kind}`;
-    mesh.frustumCulled = false;
+    cullEmptyInstances(mesh);
     mesh.receiveShadow = true;
     this.group.add(mesh);
     const tierMesh: TierMesh = {

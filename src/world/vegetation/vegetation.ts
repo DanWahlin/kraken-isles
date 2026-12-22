@@ -16,7 +16,12 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { buildSlice } from '../../engine/build-slice';
-import { markInstancesChanged, sharedInstancedMesh } from '../../engine/instancing';
+import {
+  cullEmptyInstances,
+  markAttributeChanged,
+  markInstancesChanged,
+  sharedInstancedMesh,
+} from '../../engine/instancing';
 import { islandsTakeSunShadows, tierSettings, type TierSettings } from '../../engine/quality';
 import { assignCaster } from '../shadow-casters';
 import type { CircleObstacle, Tier } from '../contracts';
@@ -232,10 +237,7 @@ function createBatch(
   const mesh = sharedInstancedMesh(geometry, part.material as Material, instances.length, { count: 0 });
   mesh.name = `vegetation-${species}`;
   mesh.receiveShadow = true;
-  // The instances are culled on the CPU (`updateBatch`), so three's own test always passes. A warm-up
-  // clears `frustumCulled` to draw a mesh whatever the camera sees: then every plant in range draws.
-  mesh.frustumCulled = true;
-  mesh.intersectsFrustum = () => true;
+  cullEmptyInstances(mesh);
   // Flowering bushes hand off to the shrub impostor: drawn small, their alpha-tested leaves thin out
   // and leave only the red blooms, which read as red blobs on the hills.
   const nearOnly = TREE_LIKE.has(species) || species === 'flowerBush';
@@ -364,9 +366,10 @@ function updateBatch(batch: PlantBatch, camera: PerspectiveCamera): void {
     batch.visible += 1;
   }
   batch.mesh.count = batch.visible;
+  if (!batch.visible) return;
   markInstancesChanged(batch.mesh);
-  batch.tint.needsUpdate = true;
-  batch.fade.needsUpdate = true;
+  markAttributeChanged(batch.tint, batch.visible * batch.tint.itemSize);
+  markAttributeChanged(batch.fade, batch.visible * batch.fade.itemSize);
 }
 
 function collectTreeLike(scatter: Record<PlantSpecies, PlantInstance[]>): PlantInstance[] {
