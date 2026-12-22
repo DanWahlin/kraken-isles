@@ -61,6 +61,23 @@ describe('buildHouse', () => {
     ).toBe('Roof_RoundTiles_8x8');
   });
 
+  it('fits flat windows and shutters into matching wall openings without changing entrances', () => {
+    const house = { ...SPEC, flatWindows: true, roof: 'none' } as const;
+    const placements = buildHouse(house);
+    const windows = placements.filter((p) => p.role === 'window');
+    expect(windows.length).toBeGreaterThan(0);
+    for (const window of windows) {
+      expect(window.piece).toBe('Window_Wide_Flat1');
+      const bay = placements.filter(
+        (p) => p.side === window.side && p.storey === window.storey && p.segment === window.segment,
+      );
+      expect(bay.find((p) => p.role === 'wall')?.piece).toMatch(/_Window_Wide_Flat$/);
+      expect(bay.find((p) => p.role === 'shutters')?.piece).toBe('WindowShutters_Wide_Flat_Open');
+    }
+    expect(placements.some((p) => p.role === 'roof' || p.role === 'gable')).toBe(false);
+    expect(houseDoorAnchor(house)).toEqual(houseDoorAnchor(SPEC));
+  });
+
   it('keeps wall centres closed on a two metre grid with no gaps', () => {
     const placements = buildHouse(SPEC);
 

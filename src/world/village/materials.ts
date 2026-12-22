@@ -71,11 +71,11 @@ export function withSunBounce<M extends MeshStandardNodeMaterial>(material: M): 
 export function createPavingMaterial(): MeshStandardNodeMaterial {
   const material = new MeshStandardNodeMaterial({ roughness: 0.98, metalness: 0, vertexColors: true });
   const p = positionWorld as AnyNode;
-  const cobbleRow = abs(sin(p.z.mul(11.4).add(sin(p.x.mul(0.45)).mul(0.7)))).smoothstep(
+  const cobbleRow = abs(sin(p.z.mul(15.6).add(sin(p.x.mul(0.45)).mul(0.7)))).smoothstep(
     float(0.982),
     float(0.999),
   );
-  const cobbleCol = abs(sin(p.x.mul(9.8).add(p.z.mul(0.62)))).smoothstep(float(0.984), float(0.999));
+  const cobbleCol = abs(sin(p.x.mul(13.8).add(p.z.mul(0.62)))).smoothstep(float(0.984), float(0.999));
   const chip = sin(p.x.mul(23.1).add(p.z.mul(19.7)).add(p.y.mul(2.3)))
     .mul(0.5)
     .add(0.5);

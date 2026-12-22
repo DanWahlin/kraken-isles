@@ -24,6 +24,7 @@ import { islandsTakeSunShadows, type TierSettings } from '../../../engine/qualit
 import type { CircleObstacle, HeightField } from '../../contracts';
 import { COVE } from '../../layout';
 import { BUILDINGS, type BuildingSpec } from './buildings';
+import { addTownRoof, townRoof } from './town-roofs';
 import { ANCHORAGE_BATTERIES } from './batteries';
 import { addShoreBatteries, cannonDetail, shoreBatteryWalkable } from '../../village/shore-battery';
 import {
@@ -43,7 +44,7 @@ import {
   createLighthouseLitMaterial,
   lampBurning,
 } from '../../lighthouse-lamp';
-import { coloredIndexedGeometry } from '../../sites/geo';
+import { coloredIndexedGeometry, linearHex, MeshBuilder } from '../../sites/geo';
 import { WaterStrips } from '../../sites/water';
 import type { PlantInstance } from '../../vegetation/types';
 import {
@@ -103,6 +104,7 @@ import { COURSE_BOARDS } from '../course-boards';
 import { addAnchorageMarket } from './model-market';
 import { hangerHeight, lampHanger } from '../../village/lamp-hanger';
 import { SIT } from '../../characters/seat-fit';
+import { tintFor } from '../../village/veranda-house';
 
 interface VillageMetrics {
   staticDraws: number;
@@ -444,179 +446,76 @@ function lighthousePathWalkable(x: number, z: number): number | null {
   return streetHeightField.heightAt(x, z) + 0.08;
 }
 
-type BuildingHousePlan = Omit<HouseSpec, 'id' | 'origin' | 'rotY' | 'tint' | 'roofTint'> & {
-  seed: number;
-};
+type BuildingHousePlan = Pick<HouseSpec, 'footprint' | 'windows' | 'stairs' | 'vines'> &
+  Required<Pick<HouseSpec, 'doorSegment' | 'seed'>>;
 
 const BUILDING_HOUSE_PLANS = {
   harbourmaster: {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 1,
-    chimney: true,
-    balcony: true,
-    overhang: true,
     stairs: true,
     vines: 1,
     seed: 11,
   },
   tavern: {
     footprint: { w: 6, d: 8 },
-    storeys: 3,
-    ground: 'unevenbrick',
-    upper: 'woodgrid',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 2,
-    chimney: true,
-    balcony: true,
-    overhang: true,
     stairs: true,
-    vines: false,
     seed: 17,
   },
   chandlery: {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 1,
-    chimney: true,
-    balcony: false,
-    overhang: false,
     stairs: true,
-    vines: false,
     seed: 23,
   },
   'fish-market': {
     footprint: { w: 6, d: 4 },
-    storeys: 1,
-    ground: 'unevenbrick',
-    upper: 'plaster',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'sparse',
-    roof: 'gable',
-    dormers: false,
-    chimney: false,
-    balcony: false,
-    overhang: false,
-    stairs: false,
     vines: 1,
     seed: 31,
   },
   storehouse: {
     footprint: { w: 6, d: 6 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'plaster',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'sparse',
-    roof: 'gable',
-    dormers: false,
-    chimney: false,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 37,
   },
   'sky-blue-house': {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: false,
-    chimney: true,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 41,
   },
   'lime-cottage': {
     footprint: { w: 4, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'plaster',
-    doorSide: 'front',
     doorSegment: 0,
     windows: 'regular',
-    roof: 'gable',
-    dormers: false,
-    chimney: true,
-    balcony: false,
-    overhang: false,
-    stairs: false,
     vines: 1,
     seed: 43,
   },
   chartmaker: {
     footprint: { w: 6, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'woodgrid',
-    doorSide: 'front',
     doorSegment: 1,
     windows: 'regular',
-    roof: 'gable',
-    dormers: 1,
-    chimney: true,
-    balcony: true,
-    overhang: true,
     stairs: true,
     vines: 1,
     seed: 47,
   },
   'cream-rowhouse': {
     footprint: { w: 4, d: 6 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'mixed',
-    doorSide: 'front',
     doorSegment: 0,
     windows: 'regular',
-    roof: 'gable',
-    dormers: false,
-    chimney: true,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 53,
   },
   'green-leaning-house': {
     footprint: { w: 4, d: 4 },
-    storeys: 2,
-    ground: 'unevenbrick',
-    upper: 'woodgrid',
-    doorSide: 'front',
     doorSegment: 0,
     windows: 'sparse',
-    roof: 'gable',
-    dormers: false,
-    chimney: false,
-    balcony: false,
-    overhang: false,
-    stairs: false,
-    vines: false,
     seed: 59,
   },
 } as const satisfies Record<string, BuildingHousePlan>;
@@ -625,19 +524,8 @@ function buildingHousePlan(spec: BuildingSpec): BuildingHousePlan {
   return (
     BUILDING_HOUSE_PLANS[spec.id as keyof typeof BUILDING_HOUSE_PLANS] ?? {
       footprint: { w: 6, d: 4 },
-      storeys: spec.floors,
-      ground: 'unevenbrick',
-      upper: 'mixed',
-      doorSide: 'front',
       doorSegment: 1,
       windows: 'regular',
-      roof: 'gable',
-      dormers: false,
-      chimney: spec.chimney ?? false,
-      balcony: spec.balcony ?? false,
-      overhang: false,
-      stairs: false,
-      vines: false,
       seed: 7,
     }
   );
@@ -648,21 +536,51 @@ function buildingFootprint(spec: BuildingSpec): HouseFootprint {
 }
 
 /** The kit house a village building is (its footprint, storeys, walls and roof, tints). */
-export function houseSpecForBuilding(spec: BuildingSpec, baseY: number, low: boolean): HouseSpec {
+function houseSpecForBuilding(spec: BuildingSpec, baseY: number, low: boolean): HouseSpec {
   const plan = buildingHousePlan(spec);
+  const office = spec.id === 'harbourmaster';
   return {
     ...plan,
     id: spec.id,
-    dormers: low ? false : plan.dormers,
-    chimney: !low && (spec.chimney ?? plan.chimney),
-    balcony: !low && Boolean(spec.balcony && plan.balcony),
-    overhang: !low && Boolean(plan.overhang),
+    storeys: spec.floors,
+    doorSide: 'front',
+    ground: office || spec.id === 'storehouse' ? 'unevenbrick' : 'plaster',
+    upper: office ? 'mixed' : 'plaster',
+    flatWindows: !office && spec.id !== 'storehouse',
+    roof: office ? 'gable' : 'none',
+    dormers: office && !low ? 1 : false,
+    chimney: office && !low,
+    balcony: !low && spec.balcony === true,
+    overhang: office && !low,
     vines: low ? false : plan.vines,
     origin: { x: spec.x, y: baseY, z: spec.z },
     rotY: spec.rot,
     tint: spec.colour,
     roofTint: spec.roofColour,
   };
+}
+
+const TOWN_TRIM = 0xffe6c6;
+const WOOD_PAINT = new Color().setRGB(2.6, 3.6, 5.3);
+
+export function buildVillageHouse(spec: BuildingSpec, baseY: number, low: boolean) {
+  const house = houseSpecForBuilding(spec, baseY, low);
+  const hero = spec.id === 'harbourmaster';
+  const placements = buildHouse(house);
+  if (!hero)
+    for (const p of placements) {
+      if (p.role === 'shutters' || p.role === 'door') p.tint = spec.shutterColour;
+      else if (p.role === 'corner' || p.role === 'doorframe' || p.role === 'window' || p.role === 'balcony')
+        p.tint = TOWN_TRIM;
+    }
+  const colour = (key: MaterialKey, tint?: number): number | Color => {
+    if (!hero && tint !== undefined) {
+      if (key === 'plaster') return new Color().setRGB(...tintFor(key, tint));
+      if (key === 'wood') return new Color(tint === spec.colour ? TOWN_TRIM : tint).multiply(WOOD_PAINT);
+    }
+    return kitPaintColour(key, tint);
+  };
+  return { house, placements, colour };
 }
 
 function addBuilding(
@@ -676,27 +594,30 @@ function addBuilding(
   low: boolean,
 ): void {
   const baseY = spec.quay ? COVE.quay.height : heightField.heightAt(spec.x, spec.z);
-  const house = houseSpecForBuilding(spec, baseY, low);
-  const placements = buildHouse(house);
+  const { house, placements, colour } = buildVillageHouse(spec, baseY, low);
+  const hero = spec.id === 'harbourmaster';
+  const roof = hero ? null : townRoof(spec, house, baseY);
   addBuildingFoundation(spec, heightField, house.footprint, baseY, buckets);
-  for (const placement of placements) addKitPlacement(buckets, kit, placement);
-  if (spec.id === 'harbourmaster') {
-    // Carry the lighthouse bands down to the office steps, inside the existing facade blocker.
-    const p = houseDoorSideSpot(house, 0);
-    const lintel = localToWorld(p.x, p.z, p.heading, 0, 0.16);
-    for (const side of [-1, 1]) {
-      const post = localToWorld(lintel.x, lintel.z, p.heading, side * 0.78, 0);
-      addBox(buckets.plaster, post.x, baseY, post.z, 0.17, 2.52, 0.25, spec.rot, 0xfff1cf);
-      for (const y of [1.05, 1.94])
-        addBox(buckets.cloth, post.x, baseY + y, post.z, 0.21, 0.22, 0.28, spec.rot, 0xe55239);
-    }
-    addBox(buckets.plaster, lintel.x, baseY + 2.5, lintel.z, 1.95, 0.18, 0.28, spec.rot, 0xfff1cf);
-  }
-  if (!low) addColonialBuildingDetails(spec, house.footprint, baseY, buckets);
-  perches.push(...housePerches(house, placements));
+  for (const placement of placements)
+    addKitPlacement(buckets, kit, placement, colour, hero ? HARBOUR_OFFICE_STONE : undefined);
+  if (hero) addHarbourOffice(spec, house, placements, baseY, buckets, perches, low);
+  if (!low) addColonialBuildingDetails(spec, house, placements, baseY, buckets);
+  if (roof) {
+    perches.push(...addTownRoof(buckets, spec, roof, buckets.roofTile.length ? 'roofTile' : 'plaster'));
+    cameraBlockers.push({
+      x: spec.x,
+      z: spec.z,
+      hx: roof.a,
+      hz: roof.b,
+      rot: roof.yaw,
+      y0: roof.y - 0.17,
+      y1: roof.y + 0.02,
+    });
+  } else perches.push(...housePerches(house, placements));
 
   const footprint = house.footprint;
-  const maxY = placements.reduce((max, placement) => Math.max(max, placementWorldMaxY(placement)), baseY);
+  const maxY =
+    roof?.ridge ?? placements.reduce((max, placement) => Math.max(max, placementWorldMaxY(placement)), baseY);
   colliders.boxes.push({
     x: spec.x,
     z: spec.z,
@@ -749,6 +670,197 @@ function addBuilding(
   if (stairs) stairSpans.push(stairs);
 }
 
+/** The harbour office's sandstone: linear paint that warms the kit's cool grey brick and steps. */
+const HARBOUR_OFFICE_STONE = [1.95, 1.4, 0.82] as const;
+const HARBOUR_RED = 0xe55239;
+const HARBOUR_WHITE = 0xfff1cf;
+const HARBOUR_BRASS = 0xd8ad5a;
+
+/**
+ * Nell's harbour office, the first building you walk to: the lighthouse's red and white at its door,
+ * a whitewashed lookout on its ridge with a flagstaff and pennant (it reads from the quay and the sea),
+ * signal flags dressing its roof and an anchor crest on its gable. Only looks the town already draws
+ * (plaster, roof tile, cloth, metal, glow and rope), never the wood's, whose chunks are full: no new
+ * draw or shader.
+ */
+function addHarbourOffice(
+  spec: BuildingSpec,
+  house: HouseSpec,
+  placements: readonly PiecePlacement[],
+  baseY: number,
+  buckets: Record<MaterialKey, BufferGeometry[]>,
+  perches: Vector3[],
+  low: boolean,
+): void {
+  // Carry the lighthouse bands down to the office steps, inside the existing facade blocker.
+  const door = houseDoorSideSpot(house, 0);
+  const lintel = localToWorld(door.x, door.z, door.heading, 0, 0.16);
+  for (const side of [-1, 1]) {
+    const post = localToWorld(lintel.x, lintel.z, door.heading, side * 0.78, 0);
+    addBox(buckets.plaster, post.x, baseY, post.z, 0.17, 2.52, 0.25, spec.rot, HARBOUR_WHITE);
+    for (const y of [1.05, 1.94])
+      addBox(buckets.cloth, post.x, baseY + y, post.z, 0.21, 0.22, 0.28, spec.rot, HARBOUR_RED);
+  }
+  addBox(buckets.plaster, lintel.x, baseY + 2.5, lintel.z, 1.95, 0.18, 0.28, spec.rot, HARBOUR_WHITE);
+
+  const roof = placements.find((p) => p.role === 'roof');
+  if (!roof) return;
+  const rot = spec.rot;
+  const at = (lx: number, lz: number) => localToWorld(spec.x, spec.z, rot, lx, lz);
+  const ridgeY = placementWorldMaxY(roof);
+
+  // The lookout: a whitewashed box astride the ridge (its foot sunk into both slopes), a red band,
+  // a lit window each way and a tiled pyramid cap.
+  const lookZ = 0.5;
+  const half = 0.85;
+  const look = at(0, lookZ);
+  const top = ridgeY + 1.0;
+  addBox(
+    buckets.plaster,
+    look.x,
+    ridgeY - 0.75,
+    look.z,
+    half * 2,
+    top - ridgeY + 0.75,
+    half * 2,
+    rot,
+    HARBOUR_WHITE,
+  );
+  addBox(buckets.cloth, look.x, top - 0.19, look.z, half * 2 + 0.06, 0.15, half * 2 + 0.06, rot, HARBOUR_RED);
+  for (const [lx, lz, turn] of [
+    [0, -half, 0],
+    [0, half, 0],
+    [-half, 0, Math.PI / 2],
+    [half, 0, Math.PI / 2],
+  ] as const) {
+    const p = at(lx, lookZ + lz);
+    addBox(buckets.glow, p.x, ridgeY + 0.1, p.z, 0.74, 0.56, 0.05, rot + turn, 0xffffff);
+    addBox(buckets.plaster, p.x, ridgeY + 0.1, p.z, 0.05, 0.56, 0.08, rot + turn, HARBOUR_WHITE);
+    addBox(buckets.plaster, p.x, ridgeY + 0.35, p.z, 0.74, 0.05, 0.08, rot + turn, HARBOUR_WHITE);
+  }
+  // In the roofs' tiles when the town has some already (a kit without them gets no new look for it).
+  const capBucket = buckets.roofTile.length ? buckets.roofTile : buckets.plaster;
+  addCylinder(capBucket, look.x, top, look.z, 0, 1.3, 1.0, 4, rot + Math.PI / 4, spec.roofColour);
+
+  // The flagstaff: a white pole through the cap, a yard across it, a brass truck and a long pennant.
+  const staffTop = top + 4.3;
+  addBox(buckets.plaster, look.x, top + 0.5, look.z, 0.08, staffTop - top - 0.5, 0.08, rot, HARBOUR_WHITE);
+  addBox(buckets.plaster, look.x, top + 3.3, look.z, 1.6, 0.05, 0.05, rot, HARBOUR_WHITE);
+  addCylinder(buckets.metal, look.x, staffTop, look.z, 0.075, 0.075, 0.12, 8, rot, HARBOUR_BRASS);
+  addPennant(buckets.cloth, look.x, staffTop - 0.08, look.z, rot);
+  perches.push(new Vector3(look.x, staffTop + 0.12, look.z));
+  if (low) return;
+
+  // Signal flags from the yard's ends down to the front eaves.
+  const roofY = baseY + house.storeys * HOUSE_STOREY_HEIGHT;
+  const { w, d } = house.footprint;
+  for (const side of [-1, 1]) {
+    const from = at(side * 0.78, lookZ);
+    const to = at(side * (w * 0.5 + 0.2), -d * 0.5 - 0.2);
+    addSignalLine(buckets, { x: from.x, y: top + 3.32, z: from.z }, { x: to.x, y: roofY + 0.2, z: to.z }, [
+      HARBOUR_RED,
+      0xf3d36b,
+      0x1f5f8b,
+      HARBOUR_WHITE,
+    ]);
+  }
+
+  // The anchor crest on the front gable: a navy roundel in a brass ring, a brass anchor on it.
+  const crestZ = -d * 0.5 - 0.12;
+  const crestY = roofY + 1.15;
+  const crest = at(0, crestZ);
+  const disc = new CylinderGeometry(0.5, 0.5, 0.05, 20, 1);
+  disc.rotateX(Math.PI / 2);
+  transform(disc, crest.x, crestY, crest.z, rot, 0, 0, 1, 1, 1);
+  paint(disc, 0x1d2d4a);
+  buckets.cloth.push(disc);
+  const face = at(0, crestZ - 0.05);
+  addTorus(buckets.metal, face.x, crestY, face.z, 0.5, 0.03, 20, HARBOUR_BRASS, 0, rot, 0);
+  addBox(buckets.metal, face.x, crestY - 0.3, face.z, 0.06, 0.56, 0.04, rot, HARBOUR_BRASS);
+  addBox(buckets.metal, face.x, crestY + 0.15, face.z, 0.34, 0.06, 0.04, rot, HARBOUR_BRASS);
+  addTorus(buckets.metal, face.x, crestY + 0.33, face.z, 0.06, 0.016, 10, HARBOUR_BRASS, 0, rot, 0);
+  for (const side of [-1, 1]) {
+    const arm = at(side * 0.13, crestZ - 0.05);
+    addBox(buckets.metal, arm.x, crestY - 0.3, arm.z, 0.3, 0.05, 0.04, rot, HARBOUR_BRASS, 0, side * 0.62);
+  }
+}
+
+/**
+ * A long pennant flying from (x, y, z) along the house's +x, rippled and tapering to a point: a white
+ * hoist and a red fly. Cloth is double-sided, so one face does.
+ */
+function addPennant(target: BufferGeometry[], x: number, y: number, z: number, rot: number): void {
+  const length = 2.6;
+  const hoist = 0.82;
+  const columns = 8;
+  const c = Math.cos(rot);
+  const s = Math.sin(rot);
+  const white = new Color(HARBOUR_WHITE);
+  const red = new Color(HARBOUR_RED);
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let i = 0; i <= columns; i += 1) {
+    const t = i / columns;
+    const lx = t * length;
+    const lz = Math.sin(t * Math.PI * 1.6) * 0.14 * t;
+    const drop = t * 0.18;
+    const height = hoist * (1 - t * 0.92);
+    const colour = t < 0.24 ? white : red;
+    for (const ly of [-drop, -drop - height]) {
+      positions.push(x + lx * c + lz * s, y + ly, z - lx * s + lz * c);
+      colors.push(colour.r, colour.g, colour.b);
+      uvs.push(t, ly);
+    }
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+  geometry.setAttribute('uv', new BufferAttribute(new Float32Array(uvs), 2));
+  geometry.setAttribute('color', new BufferAttribute(new Float32Array(colors), 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  target.push(geometry);
+}
+
+/** A taut halyard from `a` down to `b` with triangle signal flags hung along it. */
+function addSignalLine(
+  buckets: Record<MaterialKey, BufferGeometry[]>,
+  a: FestoonPoint,
+  b: FestoonPoint,
+  colours: readonly number[],
+): void {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const dz = b.z - a.z;
+  const across = Math.hypot(dx, dz);
+  const rot = Math.atan2(-dz, dx);
+  const length = Math.hypot(across, dy);
+  const mid = { x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5, z: (a.z + b.z) * 0.5 };
+  addBox(
+    buckets.rope,
+    mid.x,
+    mid.y - 0.0125,
+    mid.z,
+    length,
+    0.025,
+    0.025,
+    rot,
+    0xd8c7a0,
+    0,
+    Math.atan2(dy, across),
+  );
+  const count = Math.max(3, Math.floor(length / 0.75));
+  for (let i = 1; i < count; i += 1) {
+    const t = i / count;
+    addTriangleFlag(buckets, a.x + dx * t, a.y + dy * t, a.z + dz * t, rot, colours[i % colours.length]!);
+  }
+}
+
 function addBuildingFoundation(
   spec: BuildingSpec,
   heightField: HeightField,
@@ -787,52 +899,30 @@ function addBuildingFoundation(
 
 function addColonialBuildingDetails(
   spec: BuildingSpec,
-  footprint: HouseFootprint,
+  house: HouseSpec,
+  placements: readonly PiecePlacement[],
   baseY: number,
   buckets: Record<MaterialKey, BufferGeometry[]>,
 ): void {
-  const shutterPalette = [0x2f6f7f, 0x6f3f35, 0x3f7a52, 0x8f4b38, 0xb7833e] as const;
-  const accent = shutterPalette[Math.abs(spec.id.length + Math.round(spec.x)) % shutterPalette.length]!;
+  const { footprint } = house;
   const frontZ = -footprint.d * 0.5 - 0.08;
-  const windowXs = footprint.w > 5 ? [-footprint.w * 0.24, footprint.w * 0.24] : [0];
-  const storeyYs = spec.floors > 1 ? [1.65, 3.55] : [1.55];
-
-  for (const yOffset of storeyYs) {
-    for (const lx of windowXs) {
-      const p = localToWorld(spec.x, spec.z, spec.rot, lx, frontZ);
-      addWindowShutters(buckets, p.x, baseY + yOffset, p.z, spec.rot, accent);
-      if (yOffset < 2.1) addFlowerBox(buckets, p.x, baseY + yOffset - 0.55, p.z, spec.rot);
+  if (spec.id !== 'storehouse') {
+    for (const p of placements) {
+      if (p.role !== 'window' || p.side !== 'front' || p.storey !== 0) continue;
+      const planter = localToWorld(spec.x, spec.z, spec.rot, p.local.x, frontZ - 0.13);
+      addFlowerBox(buckets, planter.x, baseY + 0.84, planter.z, spec.rot);
     }
   }
 
   const doorSign = localToWorld(spec.x, spec.z, spec.rot, -footprint.w * 0.34, frontZ - 0.08);
-  const lamp = houseDoorSideSpot(houseSpecForBuilding(spec, baseY, false));
+  const lamp = houseDoorSideSpot(house);
   addWallLantern(buckets, lamp, lamp.y + 1.5);
   if (spec.sign) addHangingShopSign(buckets, doorSign.x, baseY + 2.1, doorSign.z, spec.rot, spec.sign);
   if (spec.awning) {
-    addDoorAwning(buckets, spec.x, baseY + 2.2, spec.z, spec.rot, footprint.w, frontZ, spec.awning);
-    // The awning reaches about 0.7 m past the façade blocker; keep the camera out of its cloth too.
-    const p = localToWorld(spec.x, spec.z, spec.rot, 0, frontZ - 0.3);
-    const hx = Math.min(footprint.w * 0.72, 3.55) * 0.5;
-    cameraBlockers.push({ x: p.x, z: p.z, hx, hz: 0.55, rot: spec.rot, y0: baseY + 2.05, y1: baseY + 2.5 });
+    const door = houseDoorSideSpot(house, 0);
+    addDoorAwning(buckets, door.x, baseY + 2.56, door.z, spec.rot, footprint.w, spec.awning);
   }
   if (spec.id === 'tavern') addBoardedWindowPatch(buckets, spec, footprint, baseY);
-}
-
-function addWindowShutters(
-  buckets: Record<MaterialKey, BufferGeometry[]>,
-  x: number,
-  y: number,
-  z: number,
-  rot: number,
-  colour: number,
-): void {
-  const left = localToWorld(x, z, rot, -0.42, 0);
-  const right = localToWorld(x, z, rot, 0.42, 0);
-  addBox(buckets.wood, left.x, y - 0.34, left.z, 0.16, 0.72, 0.08, rot, colour);
-  addBox(buckets.wood, right.x, y - 0.34, right.z, 0.16, 0.72, 0.08, rot, colour);
-  addBox(buckets.wood, left.x, y - 0.02, left.z, 0.2, 0.055, 0.1, rot, 0xd0b06f);
-  addBox(buckets.wood, right.x, y - 0.02, right.z, 0.2, 0.055, 0.1, rot, 0xd0b06f);
 }
 
 function addFlowerBox(
@@ -900,12 +990,41 @@ function addDoorAwning(
   z: number,
   rot: number,
   width: number,
-  frontZ: number,
   colour: number,
 ): void {
-  const p = localToWorld(x, z, rot, 0, frontZ - 0.22);
-  addBox(buckets.cloth, p.x, y, p.z, Math.min(width * 0.7, 3.4), 0.09, 0.95, rot, colour, 0.18, 0);
-  addBox(buckets.wood, p.x, y - 0.04, p.z - 0.45, Math.min(width * 0.72, 3.55), 0.09, 0.08, rot, 0x6c482d);
+  const span = Math.min(width * 0.6, 3.4);
+  const out = 0.82;
+  const drop = 0.15;
+  const hem = 0.16;
+  const at = (lx: number, ly: number, lz: number) => ({ ...localToWorld(x, z, rot, lx, lz), y: y + ly });
+  const canvas = new MeshBuilder('xz', 0.5);
+  const stripes = 11;
+  for (let i = 0; i < stripes; i++) {
+    canvas.color(linearHex(i % 2 === 0 ? colour : 0xffe9bd));
+    const a = (i / stripes - 0.5) * span;
+    const b = ((i + 1) / stripes - 0.5) * span;
+    const left = at(a, -drop, -out);
+    const right = at(b, -drop, -out);
+    canvas.quad(left, at(a, 0, 0), at(b, 0, 0), right);
+    canvas.quad(right, left, at(a, -drop - hem, -out), at(b, -drop - hem, -out));
+  }
+  buckets.cloth.push(canvas.geometry());
+  const beam = at(0, -drop, -out + 0.035);
+  addBox(buckets.wood, beam.x, beam.y - 0.065, beam.z, span, 0.07, 0.08, rot, 0x7d6146);
+  for (const side of [-1, 1]) {
+    const arm = at(side * (span * 0.5 - 0.1), -drop - 0.11, -out * 0.5 + 0.03);
+    addBox(buckets.wood, arm.x, arm.y, arm.z, 0.055, 0.06, out, rot, 0x7d6146);
+  }
+  const p = at(0, 0, -out * 0.5);
+  cameraBlockers.push({
+    x: p.x,
+    z: p.z,
+    hx: span * 0.5,
+    hz: out * 0.5 + 0.03,
+    rot,
+    y0: y - drop - hem,
+    y1: y + 0.03,
+  });
 }
 
 function addBoardedWindowPatch(
@@ -974,23 +1093,33 @@ function addBoardedWindowPatch(
   }
 }
 
-export function addKitPlacement(
+function addKitPlacement(
   buckets: Record<MaterialKey, BufferGeometry[]>,
   kit: VillageKit,
   placement: PiecePlacement,
+  colour: (key: MaterialKey, tint?: number) => number | Color,
+  /** Linear paint for the piece's stone (its brick and steps), over the kit's cool grey. */
+  stonePaint?: readonly [number, number, number],
 ): void {
   const parts = kit.pieces.get(placement.piece);
   if (!parts) return;
   for (const base of parts) {
     const geometry = base.geometry.clone();
     geometry.applyMatrix4(placement.matrix);
-    paint(geometry, kitPaintColour(base.materialKey, placement.tint));
+    paint(geometry, colour(base.materialKey, placement.tint));
+    if (stonePaint && base.materialKey === 'stone') scaleColours(geometry, stonePaint);
     buckets[base.materialKey].push(geometry);
   }
 }
 
+function scaleColours(geometry: BufferGeometry, [r, g, b]: readonly [number, number, number]): void {
+  const colour = geometry.getAttribute('color') as BufferAttribute;
+  for (let i = 0; i < colour.count; i += 1)
+    colour.setXYZ(i, colour.getX(i) * r, colour.getY(i) * g, colour.getZ(i) * b);
+}
+
 /** The vertex colour a kit part is painted (`paint`) with: a placement's tint on plaster and roof tiles. */
-export function kitPaintColour(materialKey: MaterialKey, tint?: number): number {
+function kitPaintColour(materialKey: MaterialKey, tint?: number): number {
   if (materialKey === 'plaster') return tint ?? 0xffffff;
   if (materialKey === 'roofTile') return tint ?? 0xffffff;
   if (materialKey === 'wood') return 0x9b7651;
@@ -1009,7 +1138,7 @@ function addQuay(
   const cx = (q.x0 + q.x1) * 0.5;
   addBox(buckets.stone, cx, 0, q.z - 1.35, length, q.height, 3.0, 0, 0xb4a487);
   addQuayFrontBand(buckets);
-  addBox(buckets.paving, cx, q.height - 0.1, q.z + 3.2, length - 3.0, 0.16, 8.2, 0, 0xb9a783);
+  addBox(buckets.paving, cx, q.height - 0.1, q.z + 3.2, length - 3.0, 0.16, 8.2, 0, 0xc3a77d);
   addQuayBackCurb(buckets);
   addBox(buckets.stone, cx, 0.35, q.z - 2.95, length - 1.2, 0.72, 0.22, 0, 0x253d2e);
   for (const x of [-145, -133, -120, -96, -81]) {
@@ -1170,10 +1299,11 @@ function addQuayBollard(
   y: number,
   z: number,
 ): void {
-  addCylinder(buckets.metal, x, y, z, 0.34, 0.42, 0.16, 14, 0, 0x8b857b);
-  addCylinder(buckets.metal, x, y + 0.16, z, 0.22, 0.26, 0.52, 14, 0, 0x9a9287);
-  addCylinder(buckets.metal, x, y + 0.66, z, 0.5, 0.28, 0.18, 14, 0, 0x91897f);
-  addTorus(buckets.metal, x, y + 0.72, z, 0.39, 0.045, 16, 0xa89d90, Math.PI / 2, 0, 0);
+  addCylinder(buckets.rope, x, y, z, 0.34, 0.42, 0.16, 20, 0, 0x68452c);
+  addCylinder(buckets.rope, x, y + 0.16, z, 0.22, 0.26, 0.52, 20, 0, 0x704a2c);
+  addCylinder(buckets.rope, x, y + 0.66, z, 0.5, 0.28, 0.18, 20, 0, 0x795436);
+  addTorus(buckets.metal, x, y + 0.59, z, 0.235, 0.022, 16, 0x40362a, Math.PI / 2, 0, 0);
+  addTorus(buckets.rope, x, y + 0.72, z, 0.39, 0.045, 20, 0x8a6745, Math.PI / 2, 0, 0);
 }
 
 /** The landing stairs: solid steps out from the quay's sea face, down to just above the sea. */
@@ -1243,12 +1373,13 @@ function addWeatheredPierDeck(
     0.14,
     length + 0.72,
     0,
-    0x2c251e,
+    0x191510,
   );
 
   const usableWidth = pier.width + 0.28;
-  const plankDepth = low ? 0.34 : 0.255;
-  const gap = low ? 0.035 : 0.026;
+  // Keep the old row pitch: make each plank slightly wider as the gap shrinks, so no new rows or draws.
+  const plankDepth = low ? 0.355 : 0.267;
+  const gap = low ? 0.02 : 0.014;
   let index = 0;
   for (let z = minZ + 0.2; z <= maxZ - 0.2; z += plankDepth + gap) {
     const noise = organicNoise(index * 0.53, z * 0.18);

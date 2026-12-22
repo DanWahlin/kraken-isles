@@ -202,6 +202,7 @@ Lever · rotatable pipe tile · sluice gate · flowing-water channel (a GPU-anim
 - **Shape:** a crescent of about 350 × 180 m around a shallow turquoise lagoon, with a small forested hill and a waterfall in the middle.
 - **Light:** dawn to early morning, sun elevation 12° → 25°, warm key light with cool sky fill. Fair-weather cumulus drift from the SW.
 - **Palette:** lagoon `#3FD0C9`, deep `#0F5A7A`, sand `#F3E6C8`, palm `#3E8E4E`, driftwood `#9A7B5B`, sun-bleached canvas `#EFE7D6`.
+- **Town:** Anchorage uses painted plaster, colored shutters, low tile roofs, and thatch. The coral tavern, ochre chandlery, and sea-green chartmaker help players find their way. These finishes are specific to Anchorage.
 - **Horizon:** **Port Meridian's citadel is faintly visible to the NE** (your next goal), and a volcanic silhouette sits far to the E (a nod to Tidewheel Caldera).
 - **Water (PLAN §6 Water system):**
   - The **lagoon** gets turquoise absorption, **caustics dancing on the sand floor**, and the planar mirror on High/Ultra. Palms and stilt huts reflect in the calm water.

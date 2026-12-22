@@ -6,7 +6,7 @@ export const HOUSE_STOREY_HEIGHT = 3.12;
 export type HouseSide = 'front' | 'back' | 'left' | 'right';
 type HouseGround = 'unevenbrick' | 'plaster';
 type HouseUpper = 'plaster' | 'woodgrid' | 'mixed';
-type HouseRoof = 'gable' | 'tower';
+type HouseRoof = 'gable' | 'tower' | 'none';
 type HouseWindowPattern = 'regular' | 'sparse' | 'busy' | Partial<Record<HouseSide, readonly number[]>>;
 type HouseWidth = 4 | 6 | 8;
 type HouseDepth = 4 | 6 | 8;
@@ -25,6 +25,8 @@ export interface HouseSpec {
   doorSide: HouseSide;
   doorSegment?: number;
   windows?: HouseWindowPattern;
+  /** Use flat-headed windows in both the wall openings and the fitted parts. */
+  flatWindows?: boolean;
   roof: HouseRoof;
   dormers?: boolean | number;
   chimney?: boolean;
@@ -189,7 +191,7 @@ export function buildHouse(spec: HouseSpec): PiecePlacement[] {
     addCorners(placements, root, spec, storey);
   }
 
-  addRoof(placements, root, spec);
+  if (spec.roof !== 'none') addRoof(placements, root, spec);
   if (spec.balcony && spec.storeys > 1) addBalcony(placements, root, spec);
   if (spec.stairs) addStairs(placements, root, spec, doorSegment);
   if (spec.vines) addVines(placements, root, spec);
@@ -331,25 +333,28 @@ function addWindowPlacements(
   local: { x: number; z: number },
   seed: number,
 ): void {
-  const thin = isThinWindow(spec, side, storey, segment, seed);
-  const round = storey === 0 || hash(seed, storey, segment, sideIndex(side)) % 3 !== 0;
-  const window = thin ? 'Window_Thin_Round1' : round ? 'Window_Wide_Round1' : 'Window_Wide_Flat1';
-  const shutters = thin
-    ? 'WindowShutters_Thin_Round_Open'
-    : round
-      ? 'WindowShutters_Wide_Round_Open'
-      : 'WindowShutters_Wide_Flat_Open';
+  const shape = windowShape(spec, side, storey, segment, seed);
   placements.push(
-    place(root, spec, window, 'window', local.x, storey * HOUSE_STOREY_HEIGHT, local.z, sideRotation(side), {
-      centerX: true,
-      side,
-      storey,
-      segment,
-    }),
     place(
       root,
       spec,
-      shutters,
+      `Window_${shape}1`,
+      'window',
+      local.x,
+      storey * HOUSE_STOREY_HEIGHT,
+      local.z,
+      sideRotation(side),
+      {
+        centerX: true,
+        side,
+        storey,
+        segment,
+      },
+    ),
+    place(
+      root,
+      spec,
+      `WindowShutters_${shape}_Open`,
       'shutters',
       local.x,
       storey * HOUSE_STOREY_HEIGHT,
@@ -588,12 +593,7 @@ function wallPiece(
 ): keyof typeof HOUSE_PIECE_BOUNDS {
   const prefix = storey === 0 && spec.ground === 'unevenbrick' ? 'Wall_UnevenBrick' : 'Wall_Plaster';
   if (door) return `${prefix}_Door_Round` as keyof typeof HOUSE_PIECE_BOUNDS;
-  if (window) {
-    if (isThinWindow(spec, side, storey, segment, seed))
-      return `${prefix}_Window_Thin_Round` as keyof typeof HOUSE_PIECE_BOUNDS;
-    const flat = storey > 0 && hash(seed, storey, segment, sideIndex(side)) % 3 === 0;
-    return `${prefix}_Window_Wide_${flat ? 'Flat' : 'Round'}` as keyof typeof HOUSE_PIECE_BOUNDS;
-  }
+  if (window) return `${prefix}_Window_${windowShape(spec, side, storey, segment, seed)}`;
   if (storey > 0) {
     if (spec.overhang && side === 'front' && hash(seed, storey, segment, 8) % 2 === 0)
       return 'Overhang_Plaster_Long';
@@ -603,6 +603,12 @@ function wallPiece(
     return hash(seed, storey, segment, 11) % 2 === 0 ? 'Wall_Plaster_Straight_Base' : 'Wall_Plaster_Straight';
   }
   return prefix === 'Wall_Plaster' ? 'Wall_Plaster_Straight_Base' : 'Wall_UnevenBrick_Straight';
+}
+
+function windowShape(spec: HouseSpec, side: HouseSide, storey: number, segment: number, seed: number) {
+  if (spec.flatWindows) return 'Wide_Flat';
+  if (isThinWindow(spec, side, storey, segment, seed)) return 'Thin_Round';
+  return storey > 0 && hash(seed, storey, segment, sideIndex(side)) % 3 === 0 ? 'Wide_Flat' : 'Wide_Round';
 }
 
 function hasWindow(spec: HouseSpec, side: HouseSide, storey: number, segment: number, seed: number): boolean {
