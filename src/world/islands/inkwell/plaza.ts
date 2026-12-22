@@ -993,10 +993,20 @@ function chartCourt(b: Buckets, out: IwOut, lite: boolean): void {
     out.circles.push({ x: p.x, z: p.z, r: 0.34, y0: y - 0.3, y1: y + 1.6, height: 1.6 });
   }
   // The bar runs on west of the first post to a stop, where the marker waits.
-  const r0 = at(R.posts[0]! - RAIL_PARK - 0.5, y + 1.2, R.v);
-  const r1 = at(R.posts[R.posts.length - 1]!, y + 1.2, R.v);
+  const startU = R.posts[0]! - RAIL_PARK - 0.5;
+  const endU = R.posts[R.posts.length - 1]!;
+  const r0 = at(startU, y + 1.2, R.v);
+  const r1 = at(endU, y + 1.2, R.v);
   rod(b, 'metal', r0, r1, 0.03, 6, IW_PAINT.brass);
-  const stop = at(R.posts[0]! - RAIL_PARK - 0.5, 0, R.v);
+  out.cameraBoxes.push({
+    ...at((startU + endU) / 2, 0, R.v),
+    hx: (endU - startU) / 2,
+    hz: 0.03,
+    rot: YAW_U,
+    y0: r0.y - 0.03,
+    y1: r0.y + 0.03,
+  });
+  const stop = at(startU, 0, R.v);
   rod(
     b,
     'metal',

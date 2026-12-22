@@ -172,18 +172,18 @@ function ranges(b: Buckets, out: GcOut, lite: boolean): void {
   // West range (the scriptorium), the slype through it.
   rangeBlock(b, out, w, wi, s, sl.v0, RANGE_EAVES);
   rangeBlock(b, out, w, wi, sl.v1, n, RANGE_EAVES);
-  uvSpan(b, 'stone', w, wi, sl.v0, sl.v1, FLOOR + 4.6, RANGE_EAVES, GC_PAINT.stone);
+  uvSpan(b, 'stone', w, wi, sl.v0, sl.v1, FLOOR + 4.6, RANGE_EAVES, GC_PAINT.stone, out);
   uvSpan(b, 'paving', w - 0.5, wi, sl.v0, sl.v1, FLOOR - 0.2, WALK, GC_PAINT.paving);
   // North range (the chained library), its open bay on the walk.
   rangeBlock(b, out, wi, bay.u0, ni, n, RANGE_EAVES, 0.12);
   rangeBlock(b, out, bay.u1, ei, ni, n, RANGE_EAVES, 0.12);
   uvSpan(b, 'stone', bay.u0, bay.u1, n - 0.8, n, FLOOR - 1.2, RANGE_EAVES, GC_PAINT.stone);
-  uvSpan(b, 'stone', bay.u0, bay.u1, ni, n - 0.8, FLOOR + 5.2, RANGE_EAVES, GC_PAINT.stone);
+  uvSpan(b, 'stone', bay.u0, bay.u1, ni, n - 0.8, FLOOR + 5.2, RANGE_EAVES, GC_PAINT.stone, out);
   solid(out, (bay.u0 + bay.u1) / 2, n - 0.4, bay.u1 - bay.u0, 0.8, FLOOR - 1, RANGE_EAVES + 3);
   // East range (the chapter house), the east gate through it.
   rangeBlock(b, out, ei, e, si, eg.v0, RANGE_EAVES, 0.14);
   rangeBlock(b, out, ei, e, eg.v1, ni, RANGE_EAVES, 0.14);
-  uvSpan(b, 'stone', ei, e, eg.v0, eg.v1, FLOOR + 4.6, RANGE_EAVES, GC_PAINT.stone);
+  uvSpan(b, 'stone', ei, e, eg.v0, eg.v1, FLOOR + 4.6, RANGE_EAVES, GC_PAINT.stone, out);
   uvSpan(b, 'paving', ei, e + 0.5, eg.v0, eg.v1, FLOOR - 0.2, WALK, GC_PAINT.paving);
   // South range (the church), on east to the tower, taller.
   rangeBlock(b, out, wi, ABBEY.churchEast, s, si, CHURCH_EAVES, 0.16);

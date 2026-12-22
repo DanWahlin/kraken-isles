@@ -367,7 +367,7 @@ function stall(
   }
   ubox(b, 'cloth', s.u - s.fv * 1.1, y + 1.02, s.v + s.fu * 1.1, 0.5, 0.18, 0.8, s.cloth, yaw);
   // The awning stands free over the counter: its high edge at the back.
-  awning(b, s.u - s.fu * 0.2, s.v - s.fv * 0.2, y + 2.9, s.fu, s.fv, 3.4, 2.4, s.cloth);
+  awning(b, out, s.u - s.fu * 0.2, s.v - s.fv * 0.2, y + 2.9, s.fu, s.fv, 3.4, 2.4, s.cloth);
   for (const side of [-1, 1]) {
     const pu = s.u - s.fv * side * 1.6 - s.fu * 1.3;
     const pv = s.v + s.fu * side * 1.6 - s.fv * 1.3;

@@ -151,8 +151,7 @@ const clusters = await page.evaluate(async (cfg) => {
     G.stamp = new Uint32Array(cap);
   };
   const key = (ix, iz) => (ix + 32768) * 65536 + (iz + 32768);
-  const addMesh = (geometry, e, ownerId, cx, cz, R) => {
-    const pos = geometry.attributes.position;
+  const addMesh = (geometry, e, ownerId, cx, cz, R, pos = geometry.attributes.position) => {
     const idx = geometry.index;
     // Only what's drawn: a mesh with levels of detail keeps its coarser lists after the full one.
     const start = geometry.drawRange.start;
@@ -242,6 +241,17 @@ const clusters = await page.evaluate(async (cfg) => {
           G.owners.push(owner);
           addMesh(g, e, G.owners.length - 1, cx, cz, R);
         }
+      } else if (o.sharedSkin) {
+        // Shared skinning uses plain meshes. Neither the bind-pose bounds nor its triangles
+        // follow the bones: a distant Kraken's resting arms tested inside Anchorage's hills.
+        const posed = g.attributes.position.clone();
+        const p = new Vector3();
+        for (let i = 0; i < posed.count; i++) {
+          o.getVertexPosition(i, p);
+          posed.setXYZ(i, p.x, p.y, p.z);
+        }
+        G.owners.push(owner);
+        addMesh(g, o.matrixWorld.elements, G.owners.length - 1, cx, cz, R, posed);
       } else {
         const e = o.matrixWorld.elements;
         if (!near(g, e)) return;

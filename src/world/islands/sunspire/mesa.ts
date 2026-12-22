@@ -149,13 +149,14 @@ function court(b: Buckets, out: SsOut, lite: boolean): void {
   lowWall(b, out, [c.u - 8, v1], [u1, v1], 0.9, 0.5, SS_PAINT.adobe);
   lowWall(b, out, [u1, v1], [u1, c.v - 3], 0.9, 0.5, SS_PAINT.adobe);
   if (!lite) {
-    pennants(b, [u0 + 0.3, v1 - 0.3, y + 3.4], [u1 - 0.3, v1 - 0.3, y + 3.4], 0.8);
+    const lineY = y + 4.4;
+    pennants(b, [u0 + 0.3, v1 - 0.3, lineY], [u1 - 0.3, v1 - 0.3, lineY], 0.8);
     for (const [pu, pv] of [
       [u0 + 0.3, v1 - 0.3],
       [u1 - 0.3, v1 - 0.3],
     ] as const) {
       const p = at(pu, y, pv);
-      rod(b, 'wood', p, { x: p.x, y: y + 3.45, z: p.z }, 0.05, 5, SS_PAINT.timber);
+      rod(b, 'wood', p, { x: p.x, y: lineY + 0.05, z: p.z }, 0.05, 5, SS_PAINT.timber);
     }
   }
   // The brass card: a stone plinth with a tilted brass plate (the pack's words: name, kind, bearing).
@@ -548,6 +549,14 @@ function yard(b: Buckets, out: SsOut, lite: boolean): void {
     ),
   );
   solid(out, bn.look.u, bn.look.v, 2.7, 1.0, y, y + 1.0, false);
+  out.cameraBoxes.push({
+    ...at(bn.look.u - 0.4, y, bn.look.v),
+    hx: 0.46,
+    hz: 0.38,
+    rot: YAW_U,
+    y0: y + 0.9,
+    y1: y + 1.52,
+  });
   // Stacks of crates along the east wall and by the arch.
   if (!lite)
     for (const [u, v, n] of [

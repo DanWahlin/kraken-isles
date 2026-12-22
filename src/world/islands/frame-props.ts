@@ -44,6 +44,7 @@ export function frameProps<S extends string>(
    */
   function awning(
     b: Buckets,
+    out: IslandOut<S>,
     u: number,
     v: number,
     y: number,
@@ -56,6 +57,14 @@ export function frameProps<S extends string>(
     const yaw = yawAlong(-fv, fu);
     const drop = 0.5;
     const pitch = Math.atan2(drop, reach);
+    out.cameraBoxes.push({
+      ...at(u, y, v),
+      hx: w / 2,
+      hz: reach / 2,
+      rot: yaw,
+      y0: y - drop - 0.02,
+      y1: y + 0.02,
+    });
     const stripes = Math.max(3, Math.round(w / 0.55));
     for (let k = 0; k < stripes; k++) {
       const t = -w / 2 + ((k + 0.5) * w) / stripes;
@@ -82,6 +91,7 @@ export function frameProps<S extends string>(
       const g = ground(pu, pv);
       const foot = at(pu, g - 0.2, pv);
       rod(b, 'wood', foot, { x: foot.x, y: y - drop + 0.02, z: foot.z }, 0.05, 5, paints.timber);
+      out.cameraBoxes.push({ ...foot, hx: 0.05, hz: 0.05, rot: yaw, y0: foot.y, y1: y - drop });
     }
   }
 
@@ -195,6 +205,7 @@ export function frameProps<S extends string>(
     box(b, 'wood', p.x, y + s - 0.04, p.z, s + 0.04, 0.06, s + 0.04, yaw, paints.timber);
     box(b, 'wood', p.x, y + 0.04, p.z, s + 0.04, 0.06, s + 0.04, yaw, paints.timber);
     if (!lift) out.circles.push({ x: p.x, z: p.z, r: s * 0.72, y0: y - 0.3, y1: y + s, height: s });
+    else out.cameraBoxes.push({ ...p, hx: s / 2 + 0.02, hz: s / 2 + 0.02, rot: yaw, y0: y, y1: y + s });
   }
 
   /** A two-wheeled hand cart at frame (u, v), its handles toward frame direction (du, dv). */

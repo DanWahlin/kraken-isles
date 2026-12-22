@@ -21,7 +21,7 @@ export function* buildSights(b: Buckets, out: TwOut): Generator<void, void, void
 function wheelPiers(b: Buckets, out: TwOut): void {
   for (const v of WHEEL_SHAPE.piers) {
     const bed = Math.min(ground(WHEEL.u - 2.5, v), ground(WHEEL.u + 2.5, v), ground(WHEEL.u, v)) - 1.5;
-    uvSpan(b, 'stone', WHEEL.u - 2.6, WHEEL.u + 2.6, v - 1, v + 1, bed, WHEEL.y - 0.7, TW_PAINT.basalt);
+    uvSpan(b, 'stone', WHEEL.u - 2.6, WHEEL.u + 2.6, v - 1, v + 1, bed, WHEEL.y - 0.7, TW_PAINT.basalt, out);
     uvSpan(
       b,
       'stone',
@@ -32,6 +32,7 @@ function wheelPiers(b: Buckets, out: TwOut): void {
       WHEEL.y - 0.7,
       WHEEL.y - 0.3,
       TW_PAINT.ash,
+      out,
     );
     // The bearing: an iron block with a brass cap over the axle.
     uvSpan(
@@ -44,6 +45,7 @@ function wheelPiers(b: Buckets, out: TwOut): void {
       WHEEL.y - 0.3,
       WHEEL.y + 0.55,
       TW_PAINT.iron,
+      out,
     );
     uvSpan(
       b,
@@ -55,6 +57,7 @@ function wheelPiers(b: Buckets, out: TwOut): void {
       WHEEL.y + 0.55,
       WHEEL.y + 0.7,
       TW_PAINT.brass,
+      out,
     );
   }
   // The ship keeps off the wheel and its outer pier.
