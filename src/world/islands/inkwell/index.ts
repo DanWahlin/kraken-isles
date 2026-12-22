@@ -23,7 +23,7 @@ import { INKWELL_ANCHORS } from './anchors';
 import { at, IW_PAINT, makeOut, YAW_U, type IwOut, type IwShow } from './build';
 import { CIRCUIT_SPOTS, GUILD_BOARD, LOGGIA_WALLS, RACK, RAIL, RAIL_PARK } from './circuit';
 import { buildDome } from './dome';
-import { COURT, DOME, GREAT_CHART, LOGGIA, STACKS, toWorld } from './layout';
+import { COURT, DOME, GREAT_CHART, LOGGIA, QUILL_PIVOT_Y, STACKS, toWorld } from './layout';
 import { addInkwellMarket } from './market';
 import { buildPlaza, chartPoint, KITE_POSTS, RAIL_STAGES } from './plaza';
 import { buildTown } from './town-build';
@@ -209,7 +209,7 @@ export async function createInkwellWorldAsync(
   );
   // (In the cloth material: the kit's metal is dark iron, and the quill must read gold against the sky.)
   const quill = piece('inkwell-quill', paintGeo(quillGeo.scale(1.5, 1.5, 1.5), 0xffc83c), 'cloth');
-  const dc = at(DOME.u, DOME.quill - 2.2, DOME.v);
+  const dc = at(DOME.u, QUILL_PIVOT_Y, DOME.v);
   quill.position.set(dc.x, dc.y, dc.z);
   const windYaw = Math.atan2(-DOWNWIND.z, DOWNWIND.x);
   quill.rotation.set(0, windYaw, 0);

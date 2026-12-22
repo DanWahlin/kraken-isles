@@ -226,7 +226,8 @@ function pool(strips: WaterStrips, water: FreshWater, b: WaterBasin, o: NaturalW
 
 const TANGENT: [number, number] = [0, 0];
 
-function tangentAt(s: WaterStream, i: number): [number, number] {
+/** The stream's tangent at a sample. Copy both components before the next call. */
+export function tangentAt(s: WaterStream, i: number): [number, number] {
   const a = Math.max(0, i - 1);
   const b = Math.min(s.count - 1, i + 1);
   const dx = s.x[b]! - s.x[a]!;

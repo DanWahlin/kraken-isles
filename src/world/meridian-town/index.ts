@@ -34,6 +34,7 @@ import {
 import { loadLodSimplifier, type LodSimplifier } from '../characters/character-lod';
 import { MERIDIAN, meridianQuayHeight } from '../islands/meridian';
 import {
+  ALL_TERRACE_ROWS,
   APRICOT,
   CREAM,
   HARBOUR_FRONT_ROW,
@@ -74,6 +75,8 @@ import {
   dressTerraceWall,
 } from './plaza-dressing';
 import { addBox, type Buckets } from './plaza-kit';
+import { addFelucca } from './felucca';
+import { addPottedPlant } from './plaza-plants';
 import { SIT, seatBlock } from '../characters/seat-fit';
 import { addTiledRoof } from './plaza-roofs';
 import { addPlazaRim, plazaRimWalk } from './plaza-rim';
@@ -199,7 +202,8 @@ const PLAZA = { x0: 638, x1: 698, z0: -819, z1: -780, height: MERIDIAN.pads.plaz
 /** The top of the mole's paving (8 cm over the mole's ground), what Old Bruno's bench stands on. */
 export const MOLE_PAVING_TOP = MERIDIAN.mole.height + 0.08;
 /** The top of the paving on Signora Rosa's bench platform by the east quay (what her bench stands on). */
-export const EXTRA_BENCH_PAVING = 3.51;
+export const EXTRA_BENCH_PAVING = MERIDIAN.harbor.quay.height + 0.34;
+const BENCH_PAD = { x: 684.2, z: -764.2, hx: 2.7, hz: 1.8 };
 const TAVERN_PAD = { x0: 607, x1: 637, z0: -813, z1: -779, height: MERIDIAN.pads.tavern.height } as const;
 const CITADEL = { x: MERIDIAN.pads.citadel.x, z: MERIDIAN.pads.citadel.z, r: 39, height: 40 } as const;
 /** The curtain wall's ring is an ellipse: these shares of the citadel's radius along x and z. */
@@ -308,6 +312,8 @@ function* buildMeridianTown({
     if (terraceLane !== null) return terraceLane;
     const lane = laneHeight(x, z);
     if (lane !== null) return lane;
+    if (Math.abs(x - BENCH_PAD.x) <= BENCH_PAD.hx && Math.abs(z - BENCH_PAD.z) <= BENCH_PAD.hz)
+      return EXTRA_BENCH_PAVING;
     const quay = meridianQuayHeight(x, z);
     if (quay !== null) return quay;
     if (inBox(x, z, SHIPYARD_APRON)) return SHIPYARD_APRON.height;
@@ -383,13 +389,13 @@ function* buildMeridianTown({
   anchor('extraQuayA', { x: 690, z: -762.6, heading: Math.PI / 2, tx: 704, ty: 3.2, tz: -758 });
   anchor('extraQuayB', { x: 716, z: -762.6, heading: -Math.PI / 2, tx: 704, ty: 3.2, tz: -758 });
   anchor('extraCitadel', {
-    x: 786.3,
+    x: 797,
     y: CITADEL.height,
-    z: -803.3,
+    z: -798,
     heading: 2.53,
-    tx: 784,
+    tx: 799,
     ty: CITADEL.height + 3,
-    tz: -800,
+    tz: -801,
   });
 
   group.add(lighthouseGlow, liftCar, mooringLines);
@@ -569,12 +575,13 @@ function addHarbour(
     0,
     0xf0d7aa,
   );
+  // The paving tops out 8 cm above the quay. Keep both sets of inlays above it.
   for (let x = quay.x0 + 6; x <= quay.x1 - 4; x += 8)
     addBox(
       buckets,
       'stone',
       x,
-      deck + 0.015,
+      deck + 0.07,
       (quay.z0 + quay.z1) / 2,
       0.1,
       0.035,
@@ -587,7 +594,7 @@ function addHarbour(
       buckets,
       'stone',
       (quay.x0 + quay.x1) / 2,
-      deck + 0.02,
+      deck + 0.055,
       z,
       quay.x1 - quay.x0 - 1.0,
       0.035,
@@ -595,12 +602,12 @@ function addHarbour(
       0,
       0xc8a06d,
     );
-  for (let z = eastArm.z1 + 7; z <= eastArm.z0 - 4; z += 8)
+  for (let z = quay.z1 + 7; z <= eastArm.z1 - 4; z += 8)
     addBox(
       buckets,
       'stone',
       (eastArm.x0 + eastArm.x1) / 2,
-      deck + 0.02,
+      deck + 0.055,
       z,
       eastArm.x1 - eastArm.x0 - 1.0,
       0.035,
@@ -613,11 +620,11 @@ function addHarbour(
       buckets,
       'stone',
       x,
-      deck + 0.015,
-      (eastArm.z0 + eastArm.z1) / 2,
+      deck + 0.07,
+      (quay.z1 + eastArm.z1) / 2,
       0.1,
       0.035,
-      eastArm.z1 - eastArm.z0 - 1.0,
+      eastArm.z1 - quay.z1 - 1.0,
       0,
       0xb99562,
     );
@@ -692,46 +699,109 @@ function addHarbour(
   for (const x of bollards) {
     addBollard(buckets, colliders, perches, x, deck, quay.z1 - 1.1);
   }
+  // Signal lines on the coping, with a break opposite the harbour stair.
+  const poles = bollards.map((x) => {
+    const y = deck + (x === 624 || x === 728 ? 5.6 : 4.6);
+    const z = quay.z1;
+    addCylinderGeom(buckets.wood, x, deck + 0.28, z, 0.07, 0.13, y - deck - 0.1, 6, 0, 0xac7847);
+    addSphere(buckets.metal, x, y + 0.2, z, 0.15, 0.19, 0.15, CLOTH_GOLD, 6, 4);
+    colliders.camera?.push({ x, z, hx: 0.14, hz: 0.14, rot: 0, y0: deck, y1: y + 0.4 });
+    return { x, y, z };
+  });
   for (let i = 0; i < bollards.length - 1; i += 1) {
     const a = bollards[i]!;
     const b = bollards[i + 1]!;
+    if (b - a >= 30) continue;
+    addBunting(buckets, poles[i]!, poles[i + 1]!, 1.1, 0.84, i);
     addSagRope(
       buckets,
-      { x: a, y: deck + 0.92, z: quay.z1 - 1.08 },
-      { x: b, y: deck + 0.92, z: quay.z1 - 1.08 },
+      { x: a, y: deck + 0.64, z: quay.z1 - 1.08 },
+      { x: b, y: deck + 0.64, z: quay.z1 - 1.08 },
     );
   }
   for (const z of [-760, -742, -724, -666])
     addBollard(buckets, colliders, perches, eastArm.x1 - 3.3, deck, z);
 
   const extraBenchFloor = EXTRA_BENCH_PAVING - 0.09;
+  const pad = BENCH_PAD;
   addBox(
     buckets,
     'stone',
-    684.2,
+    pad.x,
     deck - 0.05,
-    -764.2,
-    6.0,
+    pad.z,
+    2 * (pad.hx + 0.3),
     extraBenchFloor - deck + 0.04,
-    4.0,
+    2 * (pad.hz + 0.2),
     0,
     LIMESTONE_DARK,
   );
-  addBox(buckets, 'paving', 684.2, extraBenchFloor - 0.09, -764.2, 5.4, 0.18, 3.6, 0, 0xf0d7aa);
-  addBox(buckets, 'stone', 684.2, extraBenchFloor + 0.08, -762.4, 5.8, 0.28, 0.36, 0, LIMESTONE_LIGHT);
+  addBox(buckets, 'paving', pad.x, extraBenchFloor - 0.09, pad.z, 2 * pad.hx, 0.18, 2 * pad.hz, 0, 0xf0d7aa);
+  addBox(
+    buckets,
+    'stone',
+    pad.x,
+    extraBenchFloor + 0.08,
+    pad.z + pad.hz,
+    5.8,
+    0.28,
+    0.36,
+    0,
+    LIMESTONE_LIGHT,
+  );
   // The camera keeps out of the platform and its back (issue 312).
   colliders.camera?.push(
-    { x: 684.2, z: -764.2, hx: 3.0, hz: 2.0, rot: 0, y0: deck - 0.1, y1: extraBenchFloor },
-    { x: 684.2, z: -762.4, hx: 2.9, hz: 0.18, rot: 0, y0: extraBenchFloor, y1: extraBenchFloor + 0.36 },
+    {
+      x: pad.x,
+      z: pad.z,
+      hx: pad.hx + 0.3,
+      hz: pad.hz + 0.2,
+      rot: 0,
+      y0: deck - 0.1,
+      y1: EXTRA_BENCH_PAVING,
+    },
+    {
+      x: pad.x,
+      z: pad.z + pad.hz,
+      hx: 2.9,
+      hz: 0.18,
+      rot: 0,
+      y0: extraBenchFloor,
+      y1: extraBenchFloor + 0.36,
+    },
   );
   // Rosa's bench stands on the platform's paving (its top 9 cm over the stone).
-  const extraBenchY = addBenchSeat(buckets, 684.2, EXTRA_BENCH_PAVING, -764.2, 0, 1.0);
+  const extraBenchY = addBenchSeat(buckets, pad.x, EXTRA_BENCH_PAVING, pad.z, 0, 1.0);
+  // An open shade house, on the existing platform and clear of the dockhand's route.
+  const canopy = EXTRA_BENCH_PAVING + 2.75;
+  addAwning(buckets, pad.x, canopy, pad.z + 0.75, 0, 5.1, 3, CLOTH_BLUE, FRAME_CREAM, colliders.camera);
+  for (const side of [-1, 1]) {
+    const x = pad.x + side * 2.28;
+    for (const z of [pad.z - 1.25, pad.z + 1.2]) {
+      const top = canopy + 0.05 + (z - pad.z) * Math.tan(0.18);
+      addCylinderGeom(
+        buckets.wood,
+        x,
+        EXTRA_BENCH_PAVING,
+        z,
+        0.07,
+        0.1,
+        top - EXTRA_BENCH_PAVING,
+        6,
+        0,
+        0xb07c4a,
+      );
+      colliders.camera?.push({ x, z, hx: 0.1, hz: 0.1, rot: 0, y0: EXTRA_BENCH_PAVING, y1: top });
+    }
+    colliders.boxes.push({ x, z: pad.z, hx: 0.36, hz: 1.35, rot: 0, height: 1 });
+    addPottedPlant(buckets, x, EXTRA_BENCH_PAVING, pad.z, 0.95, 'leafy', low ? 'lite' : 'full', 4 + side);
+  }
   anchor('extraBench', {
-    x: 684.2,
+    x: pad.x,
     y: extraBenchY,
-    z: -764.2,
+    z: pad.z,
     heading: 0,
-    tx: 684.2,
+    tx: pad.x,
     ty: extraBenchFloor + 1.2,
     tz: -752,
   });
@@ -1618,7 +1688,7 @@ function addCitadel(
 ): void {
   void heightField;
   const y = CITADEL.height;
-  addDiscPaving(buckets, CITADEL.x, y - 0.08, CITADEL.z, CITADEL.r * 0.78, 0xe4c991, 40);
+  addDiscPaving(buckets, CITADEL.x, y + 0.025, CITADEL.z, CITADEL.r * 0.78, 0xe4c991, 40);
   // The way out to the admiral's terrace stays open to walkers (the wall has no gate there yet).
   addCurtainWall(buckets, colliders, perches, CITADEL.x, y, CITADEL.z, CITADEL.r, CITADEL_EMBRASURES, [
     ADMIRAL_TERRACE,
@@ -2839,7 +2909,8 @@ function addFacadeRect(
   colour: number,
   flat = false,
 ): void {
-  if (liteTown || flat) {
+  // Low keeps deep shutters and doors. The narrow stone trim alone can use the Lite cards.
+  if (liteTown || flat || (townDetail === 'lite' && key === 'stone')) {
     // The box's front face (its 5.5 cm depth centred 8 cm out), facing out from the wall.
     const p = facadeWorldPoint(spec, side, along, 0.08 + 0.0275);
     const q = facadeWorldPoint(spec, side, along, 1.08);
@@ -3319,6 +3390,24 @@ function addHallOfRecords(
   addBox(buckets, 'paving', x, y + 0.42, z - 4.9, 16.2, 0.18, 3.7, 0, 0xf0d7aa);
   addBox(buckets, 'plaster', x, y + 0.45, z + 1.2, 14.2, 5.0, 7.2, 0, WHITEWASH);
   addBox(buckets, 'stone', x, y + 5.45, z + 1.2, 15.2, 0.55, 7.9, 0, LIMESTONE_DARK);
+  addTiledRoof(
+    buckets,
+    x,
+    y + 6,
+    z + 1.2,
+    15.2,
+    7.9,
+    0,
+    TERRACOTTA_DARK,
+    WHITEWASH,
+    'hip',
+    townDetail === 'full' ? 'full' : 'lite',
+  );
+  for (const dx of [-5.6, -2.8, 0, 2.8, 5.6]) {
+    addBox(buckets, 'stone', x + dx, y + 1.64, z + 4.84, 1.54, 2.74, 0.14, 0, FRAME_CREAM);
+    addBox(buckets, 'wood', x + dx, y + 1.82, z + 4.93, 1.25, 2.4, 0.1, 0, DEEP_BLUE);
+    addBox(buckets, 'stone', x + dx, y + 1.55, z + 4.94, 1.77, 0.18, 0.36, 0, FRAME_CREAM);
+  }
   addPediment(buckets, x, y + 6.0, z - 3.0, 8.4, 2.0, 0, LIMESTONE_LIGHT);
   for (let i = 0; i < 6; i += 1) {
     const px = x - 6.1 + i * 2.45;
@@ -3346,6 +3435,7 @@ function addHallOfRecords(
   colliders.boxes.push({ x: x + 1.7, z: z + 1.7, hx: 5.4, hz: 3.4, rot: 0, height: 6.8 });
   // The whole hall and its cornice, for the camera (the walk box above is smaller).
   colliders.camera?.push({ x, z: z + 1.2, hx: 7.6, hz: 3.95, rot: 0, y0: y + 0.45, y1: y + 6.0 });
+  colliders.camera?.push({ x, z: z + 1.2, hx: 8.05, hz: 4.4, rot: 0, y0: y + 5.7, y1: y + 8.2 });
 }
 
 function addAdmiralTerrace(
@@ -3576,7 +3666,37 @@ function addRoundTower(
   h: number,
   roof: boolean,
 ): void {
-  addCylinderGeom(buckets.stone, x, y, z, r, r * 1.08, h, 22, 0, 0xd4b57f);
+  addCylinderGeom(buckets.stone, x, y, z, r, r * 1.08, h, 22, 0, 0xe2c492);
+  for (let i = 0; i < 11; i++) {
+    const a = ((2 * i + 0.5) * Math.PI) / 11;
+    const radius = r * 1.025;
+    const dx = Math.sin(a);
+    const dz = Math.cos(a);
+    addBox(
+      buckets,
+      'stone',
+      x + radius * dx,
+      y + h * 0.59,
+      z + radius * dz,
+      0.88,
+      1.96,
+      0.32,
+      a,
+      FRAME_CREAM,
+    );
+    addBox(
+      buckets,
+      'metal',
+      x + (radius + 0.17) * dx,
+      y + h * 0.59 + 0.21,
+      z + (radius + 0.17) * dz,
+      0.4,
+      1.54,
+      0.06,
+      a,
+      0x232734,
+    );
+  }
   for (let band = 1.2; band < h; band += 2.1)
     addCylinderGeom(buckets.stone, x, y + band, z, r + 0.05, r + 0.06, 0.12, 22, 0, 0xf0d7aa);
   addCylinderGeom(buckets.stone, x, y + h - 0.22, z, r * 1.22, r * 1.16, 0.42, 22, 0, LIMESTONE_LIGHT);
@@ -3779,21 +3899,7 @@ function addFishingBoat(
   rot: number,
   s: number,
 ): void {
-  const y = -0.12;
-  addBox(buckets, 'wood', x, y, z, 2.4 * s, 0.55 * s, 7.2 * s, rot, 0x704a2b);
-  addBox(buckets, 'wood', x, y + 0.44 * s, z, 2.0 * s, 0.28 * s, 6.5 * s, rot, 0x9a6740);
-  addBox(buckets, 'paving', x, y + 0.72 * s, z, 1.6 * s, 0.08 * s, 5.2 * s, rot, 0xd0bc8b);
-  addCylinderGeom(buckets.wood, x, y + 0.72 * s, z, 0.045 * s, 0.06 * s, 3.6 * s, 6, 0, DARK_WOOD);
-  const a = localToWorld(x, z, rot, -1.0 * s, 0);
-  const b = localToWorld(x, z, rot, 1.0 * s, 0);
-  addTube(
-    buckets.wood,
-    0.035 * s,
-    { x: a.x, y: y + 1.0 * s, z: a.z },
-    { x: b.x, y: y + 1.0 * s, z: b.z },
-    DARK_WOOD,
-    6,
-  );
+  addFelucca(buckets, x, z, rot, s);
   colliders.boxes.push({ x, z, hx: 1.5 * s, hz: 4 * s, rot, height: 1.2 * s });
   shipObstacles.push({ x, z, r: 4.4 * s });
 }
@@ -4547,7 +4653,14 @@ function addCylinderGeom(
   ry: number,
   colour: number,
 ): void {
-  target.push(geoCylinder(rTop, rBottom, h, { x, y, z, ry }, colour, segments));
+  const g = geoCylinder(rTop, rBottom, h, { x, y, z, ry }, colour, segments);
+  // Repeat the masonry around the drum instead of stretching a single tile over a tower.
+  if (rBottom >= 2) {
+    const uv = g.getAttribute('uv');
+    const repeats = Math.round((Math.PI * (rTop + rBottom)) / 2);
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * repeats, (uv.getY(i) * h) / 2);
+  }
+  target.push(g);
 }
 
 function addCone(
@@ -4663,6 +4776,7 @@ function disc(
   g.rotateY(p.ry ?? 0);
   g.rotateZ(p.rz ?? 0);
   g.translate(p.x, p.y, p.z);
+  if (p.rx === -Math.PI / 2) worldUv(g, 0.5);
   paint(g, colour);
   return g;
 }
@@ -4703,8 +4817,7 @@ function terraceLaneHeight(x: number, z: number): number | null {
     Math.abs(x - STAIR_STREET.x) > STAIR_STREET.width * 0.65
   )
     return PLAZA.height;
-  const rows = [HARBOUR_FRONT_ROW, ...TERRACE_ROWS] as const;
-  for (const row of rows) {
+  for (const row of ALL_TERRACE_ROWS) {
     if (x < row.x0 - 0.5 || x > row.x1 + 0.5) continue;
     if (Math.abs(z - row.laneZ) <= row.laneWidth * 0.5 + 0.25) return row.height;
   }

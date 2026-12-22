@@ -1,6 +1,6 @@
 import type { Group } from 'three/webgpu';
 import type { Tier } from '../contracts';
-import { HARBOUR_FRONT_ROW, TERRACE_ROWS, terraceHasBackRow, terraceRun } from '../meridian-town/terraces';
+import { ALL_TERRACE_ROWS, roofColour, terraceHasBackRow, terraceRun } from '../meridian-town/terraces';
 import { smoothstep } from '../../util/math';
 import { sunState } from '../sky/sun';
 import { MERIDIAN, meridianHeight, meridianMasks } from './meridian';
@@ -34,7 +34,7 @@ const STOREY = 3.1;
  */
 function meridianMasses(tier: Tier): { blocks: SilhouetteBlock[]; towers: SilhouetteTower[] } {
   const blocks: SilhouetteBlock[] = [];
-  for (const row of [HARBOUR_FRONT_ROW, ...TERRACE_ROWS]) {
+  for (const row of ALL_TERRACE_ROWS) {
     const runs = [terraceRun(row, false)];
     if (terraceHasBackRow(row, tier)) runs.push(terraceRun(row, true));
     for (const run of runs)
@@ -48,7 +48,7 @@ function meridianMasses(tier: Tier): { blocks: SilhouetteBlock[]; towers: Silhou
           y0: row.height,
           y1: row.height + h.storeys * STOREY + 0.6,
           color: mixHex(h.tint, WEATHERED, 0.4),
-          ...(h.roof === 'gable' ? { roof: mixHex(h.roofTint, 0x9a3a26, 0.4), roofRise: 3 } : {}),
+          ...(h.roof === 'gable' ? { roof: roofColour(h.roofTint), roofRise: 3 } : {}),
         });
   }
   const stone = 0xd8bf8c;

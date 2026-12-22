@@ -155,7 +155,7 @@ const DARK_WOOD = 0x3c281a;
 const IRON = 0x2b2d2c;
 const SHUTTER = 0x2f6b4d;
 const GLASS = 0x1b2528;
-/** The stall's shared parts' colours: the boards sage, sky blue, and red framed in gold. */
+/** The stall's shared parts' colours, matched to the painted signs. */
 const STYLE: StallStyle = {
   wood: WOOD,
   woodLight: WOOD_LIGHT,
@@ -163,12 +163,12 @@ const STYLE: StallStyle = {
   plank: [0x8e5b33, 0x82522e],
   brass: 0xe9b54a,
   iron: IRON,
-  awning: [0xc8302a, 0xf5efe2],
-  counterCloth: [0x2f64aa, 0xf5efe2],
-  curtain: 0x23558a,
+  awning: [0xaf4936, 0xffeac3],
+  counterCloth: [0x317580, 0xffeac3],
+  curtain: 0x24555e,
   cork: 0xb07a45,
-  boardFace: [0x8fae74, 0x3e7fc6, 0xb3302a],
-  boardFrame: [0x5b3a20, 0x5b3a20, 0xe6b44c],
+  boardFace: [0xa8b58e, 0x456f8b, 0xa85a4d],
+  boardFrame: [0x5b3a20, 0x5b3a20, 0xc89a44],
   shelfTints: [0x2f5fa8, 0x3d8a4f, 0xb03a2e, 0xc8873a, 0x2a4f8f, 0x6a8f3a],
 };
 
@@ -396,8 +396,8 @@ function addOutside(l: StallBuckets, lite: boolean): void {
   // planter by the passage.
   const plants = makeBuckets();
   const detail = lite ? 'lite' : 'full';
-  addPottedPlant(plants, -4.45, 0, -1.25, 1.2, 'fan', detail, 11);
-  addPottedPlant(plants, 4.5, 0, -1.25, 1.1, 'fan', detail, 23);
+  addPottedPlant(plants, -4.45, 0, -1.25, 0.88, 'fan', detail, 11);
+  addPottedPlant(plants, 4.5, 0, -1.25, 0.84, 'fan', detail, 23);
   addPottedPlant(plants, -4.3, 0, -0.35, 0.62, 'flowers', detail, 5);
   addPottedPlant(plants, 4.35, 0, -0.35, 0.62, 'flowers', detail, 8);
   for (const key of Object.keys(plants) as MaterialKey[]) l[key].push(...plants[key]);

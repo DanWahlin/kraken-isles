@@ -47,6 +47,7 @@ export function* buildTown(b: Buckets, out: IwOut, lite: boolean): Generator<voi
       paving: IW_PAINT.paving,
       fender: IW_PAINT.darkTimber,
       iron: IW_PAINT.iron,
+      signal: [IW_PAINT.cobalt, IW_PAINT.saffron],
     },
     QUAY.v + 12,
   );

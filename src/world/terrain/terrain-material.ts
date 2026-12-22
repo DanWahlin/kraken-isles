@@ -390,9 +390,9 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .mul(smoothstep(8, 34, y))
     .mul(float(1).sub(bluffFractures.mul(0.8)));
   const meridianBluffCliff = mix(
-    color(0x755f43),
-    rockTexel.mul(vec3(1.42, 1.25, 0.86)),
-    broadNoise.mul(0.48).add(fineNoise.mul(0.28)).add(noiseLow.a.mul(0.18)),
+    color(0xb19268),
+    rockTexel.mul(vec3(1.52, 1.32, 0.94)),
+    faceNoise.mul(0.78).add(fineNoise.mul(0.18)),
   )
     .mul(float(0.86).add(noiseMid.g.mul(0.18)).add(noiseFine.b.mul(0.08)))
     .mul(float(1).sub(crevices.mul(0.28)))
@@ -649,14 +649,12 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     dirtSpots.mul(0.9),
   );
   base = mix(base, scrubTone, headlandScrub.mul(0.8));
-  base = mix(base, color(0x55633a), bluffScrub.mul(0.42));
   const sunnyHeadland = smoothstep(6, 18, y)
     .mul(float(1).sub(smoothstep(52, 88, detailDistance)))
     .mul(saturate(grassMask.mul(0.9).add(rockMask.mul(0.45))))
     .mul(smoothstep(0.28, 0.88, N.y));
   const warmHeadland = mix(color(0x5c7136), color(0xa29569), noiseLow.a.mul(0.46).add(noiseMid.r.mul(0.54)));
   base = mix(base, warmHeadland, sunnyHeadland.mul(0.24).mul(notPali));
-  base = mix(base, meridianBluffCliff, meridianBluffMask);
   // The town's bare ground: warm, trodden earth between the gardens, not pale beach sand.
   const townEarth = mix(color(0x6b4a2e), color(0xa07848), fineNoise.mul(0.5).add(sandDetail.mul(0.3)));
   base = mix(
@@ -667,6 +665,9 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
       .mul(float(1).sub(underwater))
       .mul(0.9),
   );
+  // Keep the town's earth off the bluff. Paint scrub last so the rock doesn't cover it.
+  base = mix(base, meridianBluffCliff, meridianBluffMask);
+  base = mix(base, color(0x55633a), bluffScrub.mul(0.42));
   // Port Meridian's ridge: pale, sunlit limestone with soft, broad bedding and dark-green maquis
   // clinging to every ledge it can hold, instead of the generic cliff's tight dark bands.
   const meridianRidge = R.limestoneRidge;
@@ -717,7 +718,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     noiseLow.g.mul(0.5).add(noiseMid.a.mul(0.32)).add(noiseFine.g.mul(0.18)).add(N.y.sub(0.5).mul(0.35)),
   ).mul(smoothstep(0.3, 0.62, N.y));
   const maquisTone = mix(color(0x2f4a25), color(0x5f773a), noiseFine.r.mul(0.6).add(noiseMid.g.mul(0.4)));
-  base = mix(base, mix(limestoneTone, maquisTone, maquis.mul(0.88)), meridianRidge);
+  const limestoneFace = meridianRidge.max(meridianBluffMask.mul(steepSlope).mul(0.68));
+  base = mix(base, mix(limestoneTone, maquisTone, maquis.mul(0.88)), limestoneFace);
   // Thousand-Bough's basalt: dark grey-green stone with the triplanar grain and wandering bedding of
   // the Meridian cliffs (no stretched texture), broad weathered patches, wet dark rock at the
   // waterline, and moss on every ledge and cap the rock offers (the island's regions say where).

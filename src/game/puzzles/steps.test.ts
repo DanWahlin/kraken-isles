@@ -215,6 +215,28 @@ describe('a course that renames every mechanic step', () => {
     expect(next()).toEqual(['crane:capstan']);
   });
 
+  it('holds the waiting station lamp steady when reduced motion is enabled', () => {
+    const name = 'gears-and-bells';
+    const lap = puzzleContentOf<CircuitFile>(name).laps[0]!;
+    const lamp = vi.fn();
+    let reduced = false;
+    const { h } = host(
+      { [lap.quest]: lap.step },
+      {},
+      {
+        stage: stub({ spot: (place: string) => ({ x: 0, y: 0, z: 0, lamp: `clock:${place}` }), lamp }),
+        reducedMotion: () => reduced,
+      },
+    );
+    const puzzle = createCircuit(h as never, name);
+    puzzle.update(0.7, 0.7);
+    expect(lamp).toHaveBeenLastCalledWith(expect.any(String), 'dark');
+    reduced = true;
+    puzzle.update(0.1, 0.8);
+    expect(lamp).toHaveBeenLastCalledWith(expect.any(String), 'blink');
+    puzzle.dispose();
+  });
+
   it('shows the selected hour and both destinations after a miss and across the clock wrap', async () => {
     const name = 'gears-and-bells';
     const lap = puzzleContentOf<CircuitFile>(name).laps[0]!;

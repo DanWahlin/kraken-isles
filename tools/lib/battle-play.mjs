@@ -88,7 +88,8 @@ export async function pickBonus(page, wave, hands = keyboardHands(page)) {
 /**
  * Fights one wave until it ends (or `ms`): R once for the helmsman and again whenever he lets go,
  * Space whenever a broadside bears. `step()` runs each poll and returns true while you hold the helm
- * yourself (no R); `hurry()` runs each poll (a test's shortcut); `onFire(first)`, `onHit(first)` and
+ * yourself (no R); `canFire()` can delay firing while the helm stays active;
+ * `hurry()` runs each poll (a test's shortcut); `onFire(first)`, `onHit(first)` and
  * `onStrike(first)` are told each broadside, hit and raider striking. With `holdFire` it never fires
  * and never asks for the helmsman (a captain losing on purpose). Returns what happened.
  */
@@ -109,7 +110,7 @@ export async function fightWave(page, S, opts = {}) {
     }
     if (!s.assist && !holding) await hands.press('KeyR');
     if (hurry) await hurry();
-    if (s.bears[0] || s.bears[1]) {
+    if ((s.bears[0] || s.bears[1]) && (!opts.canFire || opts.canFire())) {
       const before = await S('s.debug.battleRun().battle.raiders().map((r) => r.hull)');
       await hands.press('Space');
       await onFire?.(!out.fired);

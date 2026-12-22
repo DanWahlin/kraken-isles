@@ -43,6 +43,7 @@ export function fightWave(
   opts?: {
     ms?: number;
     step?: () => Promise<boolean>;
+    canFire?: () => boolean;
     hurry?: () => Promise<void>;
     onFire?: (first: boolean) => Promise<void>;
     onHit?: (first: boolean) => Promise<void>;

@@ -1,4 +1,5 @@
 import { rod, type Buckets } from '../village/pieces';
+import { signalFlag } from '../village/signal-flag';
 import { lineDeck, uvDeck } from '../village/walk-decks';
 import { COVE_QUAY } from './cove-harbour';
 import type { FrameBuilder, IslandOut } from './frame-build';
@@ -12,6 +13,7 @@ export interface QuayPaint {
   /** The fenders and the rubbing timber down the face. */
   fender: number;
   iron: number;
+  signal: readonly [number, number];
 }
 
 /**
@@ -28,8 +30,9 @@ export function buildCoveQuay<S extends string>(
     ubox,
     uvSpan,
     lampPost,
+    yawAlong,
     YAW_U,
-  }: Pick<FrameBuilder<S>, 'at' | 'ground' | 'ubox' | 'uvSpan' | 'lampPost' | 'YAW_U'>,
+  }: Pick<FrameBuilder<S>, 'at' | 'ground' | 'ubox' | 'uvSpan' | 'lampPost' | 'yawAlong' | 'YAW_U'>,
   b: Buckets,
   out: IslandOut<S>,
   paints: QuayPaint,
@@ -65,14 +68,19 @@ export function buildCoveQuay<S extends string>(
   const west = at(q.u0 - 1, 0, q.v + 2);
   out.shipObstacles.push({ x: west.x, z: west.z, r: 3 });
   // A rail along the face, but for the gangway's gap at the berth (u −204…−184).
-  for (const [u0, u1] of [
-    [q.u0 + 0.5, -205],
-    [-183, q.u1 - 9],
+  for (const [u0, u1, west] of [
+    [q.u0 + 0.5, -205, true],
+    [-183, q.u1 - 9, false],
   ] as const) {
     const y = q.top + 0.03;
     const p0 = at(u0, y + 0.95, q.v + 0.25);
     const p1 = at(u1, y + 0.95, q.v + 0.25);
     rod(b, 'metal', p0, p1, 0.03, 5, paints.iron);
+    // The two landward-flying standards mark the gangway opening without crossing it.
+    const post = west ? p1 : p0;
+    rod(b, 'wood', post, { ...post, y: y + 5 }, 0.09, 6, paints.fender, 0.055);
+    signalFlag(b, { ...post, y: y + 4.05 }, yawAlong(1, 0.8), 3.15, paints.signal);
+    out.cameraBoxes.push({ x: post.x, z: post.z, hx: 0.1, hz: 0.1, rot: 0, y0: post.y, y1: y + 5 });
     for (let u = u0; u <= u1 + 0.01; u += (u1 - u0) / Math.max(1, Math.round((u1 - u0) / 2.5))) {
       const pp = at(u, y, q.v + 0.25);
       rod(b, 'metal', pp, { x: pp.x, y: y + 0.95, z: pp.z }, 0.03, 4, paints.iron);

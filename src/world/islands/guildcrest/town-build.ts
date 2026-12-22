@@ -1,4 +1,5 @@
 import { buildCoveQuay } from '../cove-quay';
+import { pavingInlay } from '../paving-inlay';
 import { box, crowStepGable, pitchedRoof, rod, rope, type Buckets } from '../../village/pieces';
 import {
   B,
@@ -39,6 +40,7 @@ export function* buildTown(b: Buckets, out: GcOut, lite: boolean): Generator<voi
     paving: GC_PAINT.paving,
     fender: GC_PAINT.tar,
     iron: GC_PAINT.iron,
+    signal: [GC_PAINT.weavers, GC_PAINT.ochre],
   });
   yield;
   for (const h of HOUSES) {
@@ -379,6 +381,15 @@ function square(b: Buckets, out: GcOut, lite: boolean): void {
   // bronze plate at its foot (the pack's words on both).
   const cs = CHARTER_STONE;
   const y = SQUARE.y + 0.03;
+  pavingInlay(b, at(cs.u, y, cs.v), 6.2, 6, [GC_PAINT.ochre, GC_PAINT.weavers, GC_PAINT.masons], YAW_U);
+  // Each guild's colours continue from its door to the edge of the square.
+  for (const g of GUILDHALLS) {
+    for (const side of [-1, 1]) {
+      const u = cs.u - g.fu * (SQUARE.halfU - 3) + g.fv * side * 1.35;
+      const v = cs.v - g.fv * (SQUARE.halfV - 3) - g.fu * side * 1.35;
+      ubox(b, 'paving', u, y, v, g.fu ? 5.8 : 0.32, 0.04, g.fu ? 0.32 : 5.8, g.banner);
+    }
+  }
   ubox(b, 'stone', cs.u, y + 0.14, cs.v, 2.2, 0.32, 1.6, GC_PAINT.rubble);
   ubox(b, 'stone', cs.u, y + 0.3 + 1.1, cs.v, 0.55, 2.2, 1.1, GC_PAINT.granite);
   ubox(b, 'stone', cs.u, y + 0.3 + 2.2 + 0.35, cs.v, 0.48, 0.7, 0.9, GC_PAINT.granite, 0, 0.08);

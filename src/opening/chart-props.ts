@@ -33,12 +33,7 @@ import { MERIDIAN, meridianWater } from '../world/islands/meridian';
 import { meridianPlants } from '../world/islands/meridian-plants';
 import { meridianTownPlants } from '../world/meridian-town/plantings';
 import { COVE } from '../world/layout';
-import {
-  HARBOUR_FRONT_ROW,
-  TERRACE_ROWS,
-  terraceHasBackRow,
-  terraceRun,
-} from '../world/meridian-town/terraces';
+import { ALL_TERRACE_ROWS, roofColour, terraceHasBackRow, terraceRun } from '../world/meridian-town/terraces';
 import { buildHeadlandCliffGeometry, HEADLAND_CLIFF_DETAIL } from '../world/terrain/headland-cliff';
 import { loadRockAssets } from '../world/terrain/rock-assets';
 import { headlandCliffPlantSpots } from '../world/terrain/headland-cliff-shape';
@@ -610,7 +605,7 @@ export async function createIslandProps(o: IslandPropsOptions): Promise<IslandPr
     } else {
       // Port Meridian: the harbour front and the terraced streets, house by house as the town builds
       // them, the citadel's curtain wall on the hilltop, and the lighthouse on the mole.
-      for (const row of [HARBOUR_FRONT_ROW, ...TERRACE_ROWS])
+      for (const row of ALL_TERRACE_ROWS)
         for (const back of terraceHasBackRow(row, tier) ? [false, true] : [false])
           for (const h of terraceRun(row, back).houses) {
             await breathe();
@@ -624,7 +619,7 @@ export async function createIslandProps(o: IslandPropsOptions): Promise<IslandPr
               h.d,
               h.storeys * 3,
               h.tint,
-              h.roofTint,
+              roofColour(h.roofTint),
               h.roof,
               late + 0.12 + delayAt(h.x, h.z) * 0.3,
             );

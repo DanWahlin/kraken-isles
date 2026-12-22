@@ -14,7 +14,7 @@ import {
   windowPane,
   type IwOut,
 } from './build';
-import { DOME, TERRACE } from './layout';
+import { DOME, QUILL_PIVOT_Y, TERRACE } from './layout';
 
 /**
  * Builds the Dome head's set pieces (spec I5): the terrace (paving and the Seal's plinth) and the Surveyor's Dome: a round white tower on a chalk foot,
@@ -150,7 +150,7 @@ function tower(b: Buckets, out: IwOut): void {
     b,
     'metal',
     { x: c.x, y: d.top + 0.6, z: c.z },
-    { x: c.x, y: d.quill - 4.2, z: c.z },
+    { x: c.x, y: QUILL_PIVOT_Y, z: c.z },
     0.07,
     6,
     IW_PAINT.brass,

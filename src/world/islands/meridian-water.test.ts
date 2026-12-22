@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { meridianHeight, meridianWater } from './meridian';
 import { meridianPlants } from './meridian-plants';
+import { createMeridianWaterMesh } from './meridian-water-mesh';
 
 describe('Port Meridian fresh water', () => {
   const water = meridianWater();
@@ -33,6 +34,34 @@ describe('Port Meridian fresh water', () => {
         expect(meridianHeight(s.x[i]!, s.z[i]!)).toBeLessThan(s.surface[i]! + 0.05);
       }
     }
+  });
+
+  it('joins consecutive waterfall strips at the same position and animation phase', () => {
+    const strips = createMeridianWaterMesh(water, { natural: { ground: meridianHeight }, maxQuads: 2400 });
+    const g = strips.mesh.geometry;
+    const pos = g.getAttribute('position');
+    const flow = g.getAttribute('flow');
+    const uv = g.getAttribute('uv');
+    let joins = 0;
+    for (let i = 4; i < (g.drawRange.count / 6) * 4; i += 4) {
+      if (flow.getW(i) !== -1 || flow.getW(i - 1) !== -1) continue;
+      const gap = (read: (i: number) => number) =>
+        Math.abs(read(i) + read(i + 1) - read(i - 2) - read(i - 1)) / 2;
+      if (gap((k) => pos.getX(k)) > 0.01 || gap((k) => pos.getZ(k)) > 0.01) continue;
+      for (const j of [i, i + 1]) {
+        const prev = uv.getX(j) === uv.getX(i - 2) ? i - 2 : i - 1;
+        expect([pos.getX(j), pos.getY(j), pos.getZ(j)]).toEqual([
+          pos.getX(prev),
+          pos.getY(prev),
+          pos.getZ(prev),
+        ]);
+        expect(uv.getY(j)).toBe(uv.getY(prev));
+        expect(flow.getY(j)).toBe(flow.getY(prev));
+      }
+      joins++;
+    }
+    strips.dispose();
+    expect(joins).toBeGreaterThan(10);
   });
 
   it('leaves the town, harbour and sea alone', () => {

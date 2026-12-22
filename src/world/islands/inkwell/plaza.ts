@@ -1,4 +1,5 @@
 import { stairFlights } from '../terrace-town';
+import { pavingInlay } from '../paving-inlay';
 import type { BufferGeometry } from 'three/webgpu';
 import { box, cone, rod, rope, type Buckets } from '../../village/pieces';
 import {
@@ -239,27 +240,10 @@ function plaza(b: Buckets, out: IwOut, lite: boolean): void {
   balustrade(b, out, [u1 + 0.2, v0], [u1 + 0.2, PLAZA.v + 1], y);
   balustrade(b, out, [u0, v1 + 0.2], [PLAZA.u + 1, v1 + 0.2], y);
   balustrade(b, out, [PLAZA.u + 7, v1 + 0.2], [u1, v1 + 0.2], y);
-  // The compass rose: eight brass rays round the surveyors' armillary (a chalk pedestal, three brass
+  // The compass rose: eight inlaid rays round the surveyors' armillary (a chalk pedestal, three brass
   // hoops and a pointer through them).
   const c = at(PLAZA.u, 0, PLAZA.v);
-  for (let k = 0; k < 8; k++) {
-    const an = (k / 8) * Math.PI * 2;
-    const long = k % 2 === 0;
-    const r0 = 1.5;
-    const r1 = long ? 6.4 : 4;
-    box(
-      b,
-      'metal',
-      c.x + Math.cos(an) * ((r0 + r1) / 2),
-      y + 0.005,
-      c.z - Math.sin(an) * ((r0 + r1) / 2),
-      r1 - r0,
-      0.05,
-      long ? 0.18 : 0.11,
-      an,
-      IW_PAINT.brass,
-    );
-  }
+  pavingInlay(b, { ...c, y }, 7.25, 8, [IW_PAINT.brass, IW_PAINT.cobalt, IW_PAINT.teal]);
   rod(
     b,
     'stone',

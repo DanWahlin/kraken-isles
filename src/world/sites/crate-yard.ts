@@ -38,8 +38,8 @@ export interface CrateYardSite {
   readonly top: number;
   /** World centre of a cell. */
   cellCenter(x: number, z: number): { x: number; z: number };
-  /** The cell a world point is in, or null outside the yard. */
-  cellAt(x: number, z: number): [number, number] | null;
+  /** The cell a world point is in, or null outside the yard. Reuse `out` for per-frame queries. */
+  cellAt(x: number, z: number, out?: [number, number]): [number, number] | null;
   /** The yard's own axes: which grid direction a world heading faces most. */
   facing(heading: number): 'n' | 's' | 'e' | 'w';
   /** Moves crate `i` to a cell (slides unless `snap`). */
@@ -95,10 +95,13 @@ export function createCrateYardSite(o: {
   };
   const c = Math.cos(o.origin.heading),
     s = Math.sin(o.origin.heading);
+  const localPoint = { x: 0, z: 0 };
   const toLocal = (wx: number, wz: number) => {
     const dx = wx - o.origin.x,
       dz = wz - o.origin.z;
-    return { x: dx * c - dz * s, z: dx * s + dz * c };
+    localPoint.x = dx * c - dz * s;
+    localPoint.z = dx * s + dz * c;
+    return localPoint;
   };
 
   const atlas = createYardAtlas(layout);
@@ -310,11 +313,14 @@ export function createCrateYardSite(o: {
     },
     top,
     cellCenter,
-    cellAt(x, z) {
+    cellAt(x, z, out = [0, 0]) {
       const l = toLocal(x, z);
       const i = Math.round((SX * l.x) / YARD_CELL + (layout.cols - 1) / 2);
       const j = Math.round(l.z / YARD_CELL + (layout.rows - 1) / 2);
-      return i >= 0 && j >= 0 && i < layout.cols && j < layout.rows ? [i, j] : null;
+      if (!(i >= 0 && j >= 0 && i < layout.cols && j < layout.rows)) return null;
+      out[0] = i;
+      out[1] = j;
+      return out;
     },
     facing(heading) {
       // Local forward of a world heading: yard +x is east ('e'), −z is north ('n').
@@ -364,11 +370,7 @@ export function createCrateYardSite(o: {
       }
     },
     faceLabels(x, z) {
-      // The viewer in the yard's frame (as `toLocal`, without the object: this runs every frame).
-      const dx = x - o.origin.x,
-        dz = z - o.origin.z;
-      const lx = dx * c - dz * s,
-        lz = dx * s + dz * c;
+      const { x: lx, z: lz } = toLocal(x, z);
       for (const k of crates) {
         // The stencil's top edge points along (−sin a, −cos a) in the yard's frame: away from you.
         const a = Math.atan2(k.group.position.x - lx, k.group.position.z - lz) + Math.PI;

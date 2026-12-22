@@ -698,6 +698,36 @@ function boathouse(buckets: Buckets, out: StructureOut): void {
     g.rotateY(Math.PI / 4);
     g.scale(1, 1, 0.82);
   });
+  // A woven fascia and crossed knee braces frame the boathouse entrance.
+  for (const side of [-1, 1]) {
+    const z = cz + side * 2;
+    box(buckets, 'wood', cx, y + 2.64, z, 5.48, 0.34, 0.18, 0, PAINT.teak);
+    for (const dx of [-2.4, 2.4])
+      beam(
+        buckets,
+        'wood',
+        { x: cx + dx, y: y + 1.68, z },
+        { x: cx + dx * 0.62, y: y + 2.58, z },
+        0.12,
+        0.14,
+        PAINT.weathered,
+      );
+    for (let k = -5; k <= 5; k++)
+      box(
+        buckets,
+        'cloth',
+        cx + k * 0.46,
+        y + 2.64,
+        z + side * 0.11,
+        0.21,
+        0.21,
+        0.04,
+        0,
+        k % 2 ? PAINT.cream : PAINT.teal,
+        0,
+        Math.PI / 4,
+      );
+  }
   for (let k = 0; k < 3; k++)
     beam(
       buckets,

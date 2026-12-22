@@ -313,7 +313,7 @@ trim. Only one raider in a wave fires at a time (a 2.5 s token) so warnings neve
 
 **Draw calls added in battle (High)**: raider ships (measured per ship in the prototype; the target is ≤ 3
 ships × the brigantine's count at a low-detail tier), plus one instanced draw each for cannonballs (pool 64),
-splashes (pool 64), muzzle smoke (pool 72, plus 128 trail puffs in the same draw), splinters (pool 96), stores (pool 24), rowing boats (pool 4),
+splashes (pool 64), muzzle smoke (pool 72, plus 128 trail puffs in the same draw), splinters (pool 96), stores (pool 32), rowing boats (pool 4),
 the firing arcs (one mesh), and the warning arcs (one mesh): **≤ 8 + ships**.
 
 **Pipelines (§15.4)**: ≤ 6 new (ball, smoke, splinters, stores, arcs, rowing boat). The splash reuses its
@@ -328,8 +328,9 @@ Leaps pipeline. The island stays ≤ 150.
 | Medium | 3 | on | 64 | 48 | animated |
 | High / Ultra | 3 | on | 96 | 64 | animated |
 
-**Hot loops**: every ball, splash, puff, splinter, and store is pooled at load. Nothing is created in a
-frame. The hitch guard stays empty after warm-up, so battle pipelines **precompile when you accept the
+**Hot loops**: the battle allocates the effect pools at load. Each frame it packs live effects into
+the first slots and marks only those slots for upload. An empty pool sets the draw count to zero
+without marking any buffers for upload. The hitch guard stays empty after warm-up, so battle pipelines **precompile when you accept the
 battle** (behind the harbourmaster's line), not at island load. JS per frame for the battle: < 0.6 ms on
 High.
 

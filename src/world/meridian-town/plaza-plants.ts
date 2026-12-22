@@ -90,22 +90,32 @@ export function addFanFronds(
     const dz = Math.cos(yaw);
     const stalk = r * 0.35;
     const c: Point3 = { x: x + dx * stalk, y: y + stalk * tilt, z: z + dz * stalk };
-    const spikes = 5;
+    // Bridge the gap from the trunk to each fan with a tapered leaf stem.
+    f.tri(
+      { x: x - dz * 0.03, y, z: z + dx * 0.03 },
+      c,
+      { x: x + dz * 0.03, y, z: z - dx * 0.03 },
+      [0, 0],
+      [0.5, 1],
+      [1, 0],
+    );
+    const spikes = 8;
     let prev: Point3 | null = null;
     for (let k = 0; k <= spikes; k += 1) {
       const a = (k / spikes - 0.5) * 2.2;
       const ox = Math.sin(yaw + a);
       const oz = Math.cos(yaw + a);
+      const reach = r * (k % 2 ? 0.68 : 0.48);
       const pt: Point3 = {
-        x: c.x + ox * r * 0.65,
-        y: c.y + r * 0.65 * (tilt * 0.8 - Math.abs(a) * 0.12) + (k % 2) * 0.04,
-        z: c.z + oz * r * 0.65,
+        x: c.x + ox * reach,
+        y: c.y + reach * (tilt * 0.8 - Math.abs(a) * 0.12) + (k % 2) * 0.04,
+        z: c.z + oz * reach,
       };
       if (prev) f.tri(c, prev, pt, [0.5, 0], [0, 1], [1, 1]);
       prev = pt;
     }
   }
-  b.cloth.push(f.build(0x3f8a43));
+  b.cloth.push(f.build(0x79b95c));
 }
 
 /** A potted plant on y (a pot, then its plant). */

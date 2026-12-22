@@ -106,18 +106,18 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       addLute(root);
       break;
     case 'tobias':
-      addWideBrimFeltHat(root, 0x55341f, 0xc68b35);
-      addApron(root, 0xc18a4b, 0x4a2f1e);
+      addWideBrimFeltHat(root, 0x284a51, 0xf3b64c);
+      addApron(root, 0xe6aa57, 0x603122);
       addMoneyPouch(root, 0x8b5428, -1);
       addMerchantScales(root, 1);
       break;
     case 'mina':
-      addSunHat(root, 0xdeb85a, 0x1f8a93);
+      addSunHat(root, 0xf2cd83, 0xb74237);
       addSatchel(root, 0x8b4f24, -1);
       addRolledMapInHand(root, -1);
       break;
     case 'anders':
-      addFlatCap(root, 0x5d4a2f);
+      addFlatCap(root, 0x245462);
       addBeard(root, 0x9b3f1f);
       addApron(root, 0x5b351f, 0x2c1b12);
       addMalletInHand(root, -1);
@@ -207,8 +207,8 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       addSatchel(root, 0x6b5a45, -1);
       break;
     case 'saffi':
-      addHeadscarf(root, 0x5e8c3a, 0x6b5a45);
-      addAstronomerRobe(root, 0x4f6e3a, 0x8c8573);
+      addHeadscarf(root, 0x82a548, 0xf3c967);
+      addAstronomerRobe(root, 0x446940, 0xeac97e);
       addScroll(root, 1);
       break;
     case 'oak':
@@ -269,8 +269,8 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       break;
     // Keelhaven (spec §4.3).
     case 'hester':
-      addApron(root, 0x6b4a2c, 0x3e2c1a);
-      addRolledSleeves(root, 0xb85a3c);
+      addApron(root, 0x9d5731, 0x352a23);
+      addRolledSleeves(root, 0xe6b67a);
       addMalletInHand(root, 1);
       break;
     case 'dory':
@@ -279,8 +279,8 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       addMalletInHand(root, 1);
       break;
     case 'cass':
-      addFlatCap(root, 0x4a4038);
-      addApron(root, 0xc8b48a, 0x5e4c3e);
+      addFlatCap(root, 0x2a5857);
+      addApron(root, 0xe3cf9a, 0x6c3826);
       addLedgerInHand(root, 0x3a3f45, 1);
       break;
     case 'barty':
@@ -337,11 +337,11 @@ export function dressNpcCharacter(root: Group, body: CharacterBody): void {
       addLedgerInHand(root, 0x3a2a1d, 1);
       break;
     case 'aidan':
-      addAstronomerRobe(root, 0x6e6a64, 0x8c8573);
+      addAstronomerRobe(root, 0x556578, 0xd8b97a);
       addSash(root, 0xb8a27a, 1);
       break;
     case 'brigid':
-      addAstronomerRobe(root, 0x6e6a64, 0x2c2a30);
+      addAstronomerRobe(root, 0x70394b, 0xe1bb85);
       addQuillBehindEar(root, -1);
       break;
     case 'ewan':
@@ -691,13 +691,13 @@ function addWatchCap(root: Group, wool: ColorHex, slouch = false): void {
 }
 
 function addStrawHat(root: Group): void {
-  const brim = mesh(new CylinderGeometry(0.42, 0.42, 0.035, 16), mat(0xd6b85e), 'straw brim');
-  brim.position.set(0, 0.22, 0.01);
-  brim.scale.set(1, 0.35, 0.82);
+  const brim = mesh(new CylinderGeometry(0.49, 0.5, 0.018, 16), mat(0xd6b85e), 'straw brim');
+  brim.position.set(0, 0.273, -0.025);
+  brim.scale.z = 0.92;
   addHead(root, brim);
-  const crown = mesh(new CylinderGeometry(0.2, 0.24, 0.2, 12), mat(0xc69a45), 'straw crown');
-  crown.position.set(0, 0.31, 0.0);
-  crown.scale.set(1, 0.85, 0.92);
+  const crown = mesh(new CylinderGeometry(0.27, 0.36, 0.26, 14), mat(0xc69a45), 'straw crown');
+  crown.position.set(0, 0.4, -0.025);
+  addHatRibbon(root, crown, 0x336559, 'straw braid');
   addHead(root, crown);
 }
 
@@ -714,43 +714,47 @@ function addSunBleachedCap(root: Group): void {
 }
 
 function addWideBrimFeltHat(root: Group, felt: ColorHex, band: ColorHex): void {
-  const brim = mesh(new CylinderGeometry(0.43, 0.45, 0.036, 18), mat(felt), 'wide felt brim');
-  brim.position.set(0, 0.215, 0.01);
-  brim.scale.set(1.08, 0.34, 0.8);
+  const brim = mesh(new CylinderGeometry(0.49, 0.51, 0.022, 18), mat(felt), 'wide felt brim');
+  brim.position.set(0, 0.277, -0.025);
+  brim.scale.z = 0.93;
   addHead(root, brim);
 
-  const crown = mesh(new CylinderGeometry(0.22, 0.26, 0.2, 14), mat(felt), 'merchant hat crown');
-  crown.position.set(0, 0.31, 0);
-  crown.scale.set(1, 0.86, 0.88);
+  const crown = mesh(new CylinderGeometry(0.29, 0.36, 0.27, 16), mat(felt), 'merchant hat crown');
+  crown.position.set(0, 0.41, -0.025);
+  addHatRibbon(root, crown, band, 'merchant hat band');
   addHead(root, crown);
+}
 
-  const hatband = mesh(new TorusGeometry(0.235, 0.012, 5, 18), mat(band), 'merchant hat band');
-  hatband.position.set(0, 0.255, 0.005);
-  hatband.rotation.x = Math.PI / 2;
-  hatband.scale.set(1, 0.84, 1);
-  addHead(root, hatband);
+/** Follow the crown's taper and oval profile. A circular cord sinks into the felt at the sides. */
+function addHatRibbon(root: Group, crown: Mesh<CylinderGeometry>, colour: ColorHex, name: string): void {
+  const { radiusTop, radiusBottom, height, radialSegments } = crown.geometry.parameters;
+  const radiusAt = (t: number) => radiusBottom + (radiusTop - radiusBottom) * t + 0.005;
+  const ribbon = mesh(
+    new CylinderGeometry(radiusAt(0.42), radiusAt(0.08), height * 0.34, radialSegments, 1, true),
+    mat(colour),
+    name,
+  );
+  ribbon.scale.copy(crown.scale);
+  ribbon.position.copy(crown.position);
+  ribbon.position.y -= height * 0.25 * crown.scale.y;
+  addHead(root, ribbon);
 }
 
 function addSunHat(root: Group, straw: ColorHex, ribbon: ColorHex): void {
   const brim = mesh(new CylinderGeometry(0.48, 0.5, 0.028, 20), mat(straw), 'sun hat broad brim');
-  brim.position.set(0, 0.22, 0.018);
-  brim.scale.set(1.12, 0.28, 0.78);
+  brim.position.set(0, 0.278, -0.025);
+  brim.scale.set(1.12, 0.6, 0.96);
   brim.rotation.x = 0.05;
   addHead(root, brim);
 
-  const crown = mesh(new CylinderGeometry(0.18, 0.24, 0.2, 14), mat(0xc8973f), 'sun hat crown');
-  crown.position.set(0, 0.315, 0.0);
-  crown.scale.set(1, 0.82, 0.86);
+  const crown = mesh(new CylinderGeometry(0.27, 0.37, 0.27, 16), mat(straw), 'sun hat crown');
+  crown.position.set(0, 0.395, -0.025);
+  addHatRibbon(root, crown, ribbon, 'sun hat ribbon');
   addHead(root, crown);
 
-  const band = mesh(new TorusGeometry(0.22, 0.012, 5, 18), mat(ribbon), 'sun hat ribbon');
-  band.position.set(0, 0.255, 0.005);
-  band.rotation.x = Math.PI / 2;
-  band.scale.set(1, 0.82, 1);
-  addHead(root, band);
-
   const bow = mesh(new BoxGeometry(0.12, 0.045, 0.018), mat(ribbon), 'sun hat ribbon bow');
-  bow.position.set(-0.2, 0.255, 0.17);
+  bow.position.set(-0.212, 0.33, 0.257);
+  bow.rotation.y = -0.65;
   bow.rotation.z = -0.35;
   addHead(root, bow);
 }
@@ -1950,7 +1954,7 @@ function attachToBone(root: Group, child: Object3D, boneName: string): void {
   bone.attach(child);
 }
 
-function mesh(geometry: BufferGeometry, material: Material, name: string): Mesh {
+function mesh<G extends BufferGeometry>(geometry: G, material: Material, name: string): Mesh<G> {
   const out = new Mesh(geometry, material);
   out.name = name;
   out.castShadow = true;

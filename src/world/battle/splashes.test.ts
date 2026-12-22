@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { InstancedBufferAttribute } from 'three/webgpu';
 import { tierSettings } from '../../engine/quality';
 import type { WaveSampler } from '../contracts';
 import { createBrigantine } from '../ship';
 import { Battle } from './battle';
-import type { BallPool, SplashPool } from './fx';
+import { type BallPool, SplashPool } from './fx';
 
 /** A sea that moves, so a splash at the wrong time or place sits off the surface. */
 const sea: WaveSampler = {
@@ -29,6 +30,26 @@ interface Pools {
 }
 
 describe('battle splashes', () => {
+  it('uploads only active splash slots and stops updating the empty pool', () => {
+    const pool = new SplashPool(32);
+    const age = pool.mesh.geometry.getAttribute('splashAge');
+    if (!(age instanceof InstancedBufferAttribute)) throw new Error('Expected per-splash ages');
+    pool.spawn(1, 0, 0, 0, 1, 0, 0);
+    pool.spawn(2, 0, 0, 1, 1, 1, 0);
+    pool.sync(1.1);
+    expect(age.updateRanges).toEqual([{ start: 0, count: 2 }]);
+    pool.sync(1.6);
+    expect(age.updateRanges).toEqual([{ start: 0, count: 1 }]);
+    expect(age.getX(0)).toBeCloseTo(0.6 / 1.9);
+    const version = age.version;
+    pool.sync(3);
+    expect(pool.mesh.count).toBe(0);
+    expect(age.version).toBe(version);
+    pool.mesh.dispose();
+    pool.mesh.geometry.dispose();
+    if (!Array.isArray(pool.mesh.material)) pool.mesh.material.dispose();
+  });
+
   it('makes every splash where a ball goes into the sea or along a sinking hull (while she shows), and none on a hit', () => {
     const player = createBrigantine({ tier: 'medium', oceanInteraction: false });
     let hits = 0;

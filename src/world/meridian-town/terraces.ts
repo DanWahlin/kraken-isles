@@ -5,9 +5,10 @@ import { MERIDIAN } from '../islands/meridian';
  * Port Meridian's terraced streets and the houses along them (pure data and layout, shared by the
  * town and the opening chart's miniature, so the chart's houses stand where the town's do).
  */
-export const TERRACOTTA = 0xffa040;
-export const TERRACOTTA_DARK = 0xe58e42;
-export const TERRACOTTA_WARM = 0xffad48;
+// The red tile atlas supplies the clay colour. Tint toward fired umber and sun-bleached peach.
+export const TERRACOTTA = 0xe4ddae;
+export const TERRACOTTA_DARK = 0x9ab3ba;
+export const TERRACOTTA_WARM = 0xffefbf;
 export const LIMESTONE_LIGHT = 0xf0d7aa;
 export const OCHRE = 0xc07b35;
 export const CREAM = 0xe0bc7a;
@@ -134,6 +135,8 @@ export const TERRACE_ROWS: readonly TerraceRowSpec[] = [
   },
 ] as const;
 
+export const ALL_TERRACE_ROWS: readonly TerraceRowSpec[] = [HARBOUR_FRONT_ROW, ...TERRACE_ROWS];
+
 export const MEDITERRANEAN_TINTS = [
   WHITEWASH,
   LIMESTONE_LIGHT,
@@ -142,16 +145,24 @@ export const MEDITERRANEAN_TINTS = [
   SAFFRON,
   APRICOT,
   ROSE,
-  0xd7a66f,
+  0x98caba,
 ] as const;
 export const ROOF_TINTS = [
   TERRACOTTA_WARM,
   TERRACOTTA,
   TERRACOTTA_DARK,
-  0xf49a46,
-  0xffb24d,
-  0xef9650,
+  0xc8988b,
+  0xe8ffef,
+  0xaccecf,
 ] as const;
+
+/** The chart and the far town have no tile texture. Apply the kit's mean tile colour here. */
+export function roofColour(tint: number): number {
+  const red = Math.round(((tint >> 16) * 178) / 255);
+  const green = Math.round((((tint >> 8) & 255) * 84) / 255);
+  const blue = Math.round(((tint & 255) * 48) / 255);
+  return (red << 16) | (green << 8) | blue;
+}
 
 export function rowGapContaining(row: TerraceRowSpec, x: number): { x0: number; x1: number } | null {
   return row.gaps?.find((gap) => x >= gap.x0 && x < gap.x1) ?? null;
@@ -234,7 +245,7 @@ export function terraceRun(
       d: depth,
       storeys: seed % 5 === 0 || row.height < 12 ? 3 : 2,
       tint: MEDITERRANEAN_TINTS[seed % MEDITERRANEAN_TINTS.length]!,
-      roofTint: ROOF_TINTS[seed % ROOF_TINTS.length]!,
+      roofTint: ROOF_TINTS[(seed + Math.floor(seed / 7)) % ROOF_TINTS.length]!,
       roof: seed % 6 === 0 ? 'flat' : 'gable',
       seed,
     });

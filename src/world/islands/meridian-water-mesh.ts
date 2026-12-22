@@ -3,7 +3,13 @@ import { WaterStrips, type StripFlow } from '../sites/water';
 import { meridianWater } from './meridian';
 import type { FreshWater, WaterBasin } from './meridian-water';
 import { smoothstep } from '../../util/math';
-import { addNaturalFreshWater, FALLS, steepness, type NaturalWaterOptions } from './fresh-water-natural';
+import {
+  addNaturalFreshWater,
+  FALLS,
+  steepness,
+  tangentAt,
+  type NaturalWaterOptions,
+} from './fresh-water-natural';
 
 /** Segments round a basin's shore (the fan's rim). */
 const RIM = 40;
@@ -36,6 +42,8 @@ export function createMeridianWaterMesh(
   // White water where the cascade and the brook's rapids plunge in.
   for (const s of water.streams) {
     const n = s.count;
+    let along = 0;
+    let previousSteep = 0;
     for (let i = 0; i < n - 1; i++) {
       const x0 = s.x[i]!;
       const z0 = s.z[i]!;
@@ -45,27 +53,35 @@ export function createMeridianWaterMesh(
       const drop = s.surface[i]! - s.surface[i + 1]!;
       const slope = Math.max(0, drop / run);
       const steep = steepness(slope);
-      // Natural water draws all but the falls (and its pools foam under them).
-      if (natural && steep <= FALLS) continue;
-      // Falls spread a little wider than the channel, and run fast and foamy; the width breathes.
-      const w = s.spec.halfWidth * (1 + steep * 0.12) * (0.9 + 0.1 * Math.sin(s.along[i]! * 0.19 + 1));
-      const tx0 = tangent(s.x, s.z, n, i);
-      const tx1 = tangent(s.x, s.z, n, i + 1);
-      // Lifted a little more on steep runs, where the 2 m terrain pack can't follow the gully's bed.
-      const y0 = s.surface[i]! + 0.04 + steep * 0.35;
+      const fall = steep > FALLS;
+      const joining = fall && previousSteep > FALLS;
+      const startSteep = joining ? previousSteep : steep;
+      previousSteep = steep;
+      if (natural && !fall) continue;
+      // Adjacent strips share their full edge. Carry the phase down the sheet in travel time:
+      // changing the shader speed per strip would pull the seams apart as the clock advances.
+      const speed = 0.8 + steep * 2.6;
+      const rate = fall ? 3.4 : speed;
+      const v0 = joining ? along : s.along[i]!;
+      along = v0 + (Math.hypot(run, drop) * rate) / speed;
+      const w0 = s.spec.halfWidth * (1 + startSteep * 0.12) * (0.9 + 0.1 * Math.sin(s.along[i]! * 0.19 + 1));
+      const w1 = s.spec.halfWidth * (1 + steep * 0.12) * (0.9 + 0.1 * Math.sin(s.along[i + 1]! * 0.19 + 1));
+      const [dx0, dz0] = tangentAt(s, i);
+      const [dx1, dz1] = tangentAt(s, i + 1);
+      const y0 = s.surface[i]! + 0.04 + startSteep * 0.35;
       const y1 = s.surface[i + 1]! + 0.04 + steep * 0.35;
       strips.quad(
-        [x0 - tx0[1] * w, y0, z0 + tx0[0] * w],
-        [x0 + tx0[1] * w, y0, z0 - tx0[0] * w],
-        [x1 - tx1[1] * w, y1, z1 + tx1[0] * w],
-        [x1 + tx1[1] * w, y1, z1 - tx1[0] * w],
-        s.along[i]!,
-        s.along[i]! + Math.hypot(run, drop),
+        [x0 - dz0 * w0, y0, z0 + dx0 * w0],
+        [x0 + dz0 * w0, y0, z0 - dx0 * w0],
+        [x1 - dz1 * w1, y1, z1 + dx1 * w1],
+        [x1 + dz1 * w1, y1, z1 - dx1 * w1],
+        v0,
+        along,
         {
           fill: 1,
-          speed: 0.8 + steep * 2.6,
+          speed: rate,
           foam: smoothstep(0.12, 0.8, slope) * 0.7,
-          kind: steep > FALLS ? -1 : 0,
+          kind: fall ? -1 : 0,
         },
         0,
         1,
@@ -126,18 +142,4 @@ function foamRing(strips: WaterStrips, x: number, z: number, y: number, r: numbe
       0.5,
     );
   }
-}
-
-const TAN: [number, number] = [0, 0];
-
-/** Unit direction of travel at sample i (averaged with its neighbours, so strips join smoothly). */
-function tangent(xs: Float64Array, zs: Float64Array, n: number, i: number): [number, number] {
-  const a = Math.max(0, i - 1);
-  const b = Math.min(n - 1, i + 1);
-  const dx = xs[b]! - xs[a]!;
-  const dz = zs[b]! - zs[a]!;
-  const len = Math.hypot(dx, dz) || 1;
-  TAN[0] = dx / len;
-  TAN[1] = dz / len;
-  return [TAN[0], TAN[1]];
 }

@@ -12,8 +12,8 @@
 // and one with Copilot Fusion (Standard falls short, its Retry at High right-sized, with a Retry offered), all with real keys; then Meridian is freed and
 // rebuilt to check the market reads the save. At a helm order and at Pell's desk it also types in the
 // fork form over the overlay, to check the overlay leaves those keys (and J) alone.
-// Oren asks which model the player kept and Pell which computer they're on (Your setup): `--setup=skip`
-// skips both forms; by default the run enters them and checks the quiz and Logbook use them.
+// Oren asks which model the player kept (Your setup); `--setup=skip` skips the form.
+// Pell teaches prompt history with the arrow keys on every platform.
 // node tools/meridiantest.mjs [--base=http://localhost:5301] [--webgl] [--out=/tmp/shots/meridian]
 //                             [--from=admiral|oren|pell|market] [--setup=enter|skip]
 // (--from=market plays only Oren's practice at the market and its reload.)
@@ -103,7 +103,7 @@ async function drive(label, done, ms = 150000, every = null) {
     if (done(s)) return s;
     if (every) await every(s);
     if (s.subtitle) subtitles.add(s.subtitle);
-    if (s.subtitle.includes('Command R') && !seen.has('subtitle-shortcut')) {
+    if (s.subtitle.includes('Up Arrow') && !seen.has('subtitle-shortcut')) {
       seen.add('subtitle-shortcut');
       await page.waitForTimeout(400);
       await shot('subtitle-shortcut');
@@ -320,21 +320,14 @@ async function checkOrenSetup() {
   }
 }
 
-/** Pell's prompt history (moved from Oren): the computer question, the quiz, and the Logbook page. */
+/** Pell's prompt history: the subtitle, the quiz, and the Logbook page. */
 async function checkPellSetup() {
-  const setup = await S(() => window.__dev.learn.getState().setup);
-  const detected = await S(() => window.__dev.learn.getState().osDetected);
-  const os = setup.os ?? detected;
-  const keys = os === 'mac' ? 'Cmd+R' : 'Ctrl+R';
-  const other = os === 'mac' ? 'Ctrl+R' : 'Cmd+R';
-  const line = [...subtitles].find((t) => t.includes('Command R'));
-  if (!line?.includes('Control R'))
+  const line = [...subtitles].find((t) => t.includes('Up Arrow'));
+  if (!line?.includes('Down Arrow'))
     logs.push(`[meridiantest] Pell's prompt history line: ${JSON.stringify(line)}`);
-  if (plan.os !== 'skip' && setup.os !== plan.os) logs.push(`[meridiantest] computer not saved: ${setup.os}`);
-  if (plan.os === 'skip' && setup.os !== null) logs.push(`[meridiantest] a skipped computer was saved`);
   const prompts = await logbookPage(page, 'pg1.prompts', shot);
-  if (!prompts.includes(keys) || prompts.includes(`Press ${other}`))
-    logs.push(`[meridiantest] pg1.prompts doesn't use ${keys}`);
+  if (!prompts.includes('Up Arrow') || !prompts.includes('Down Arrow') || /(?:Cmd|Ctrl)\+R/.test(prompts))
+    logs.push('[meridiantest] pg1.prompts does not show the current prompt history keys');
   const quizzes = await S(() => window.__dev.learn.progress.data.quizzes);
   if (!quizzes['N1.5']?.passed) logs.push('[meridiantest] the prompt history quiz N1.5 wasn’t asked');
   // The Logbook's Your setup card, where each can be changed.
@@ -801,7 +794,7 @@ if (opt.from === 'market') {
   await marketRun();
   await browser.close();
   console.log(JSON.stringify({ url, shots: shots.length, logs: logs.slice(0, 30) }, null, 1));
-  process.exit(0);
+  process.exit(logs.length ? 1 : 0);
 }
 
 // --from=admiral skips to the exam with Chapter 01's other steps marked done; --from=oren to Oren;
@@ -850,7 +843,17 @@ if (opt.from === 'admiral') {
   await talk('anders');
   await drive('Anders', quest('Q1.4', 'crates'));
   const yard = await S(() => window.__dev.session().debug.puzzle('P1.1').spots());
-  await S((y) => window.__dev.session().debug.teleport(y.lever.x + 1.5, y.lever.z + 1.5, Math.PI), yard);
+  await S((y) => {
+    const { entry, cells } = y;
+    const target = cells[Math.floor(cells.length / 2)];
+    window.__dev.bench.teleport(
+      entry.x,
+      entry.z,
+      -Math.PI / 2,
+      Math.atan2(target.x - entry.x, target.z - entry.z),
+      0.92,
+    );
+  }, yard);
   await page.waitForTimeout(1200);
   await shot('crate-yard');
   // The trick crate (a read-only tour) refused at the tavern, with the course's reason; then Z.
@@ -882,7 +885,11 @@ if (opt.from === 'admiral') {
     compass: document.querySelector('.hud-compass-label')?.textContent ?? null,
   }));
   if (!aboard.compass?.includes('Blue Marks')) logs.push(`[meridiantest] compass at sea: ${aboard.compass}`);
-  await S(() => window.__dev.session().debug.sailTo(686, -600, 0));
+  await S(async () => {
+    const { MERIDIAN_HELMS } = await import('/src/world/sites/helms-logic.ts');
+    const { x, z } = MERIDIAN_HELMS.steer.buoy;
+    window.__dev.session().debug.sailTo(x, z, 0);
+  });
   await page.waitForTimeout(1500);
   const helmState = () => S(() => window.__dev.session().debug.puzzle('P1.2').state());
   const prompt = () => S(() => document.querySelector('.hud-prompt.show')?.textContent ?? null);
@@ -1043,3 +1050,4 @@ console.log(
     1,
   ),
 );
+if (logs.length) process.exitCode = 1;

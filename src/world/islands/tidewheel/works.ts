@@ -358,6 +358,24 @@ function clockCourt(b: Buckets, out: TwOut): void {
   const u1 = COURT.u + COURT.halfU;
   const v0 = COURT.v - COURT.halfV;
   const v1 = COURT.v + COURT.halfV;
+  // A dial in the paving echoes the clock above. Leave the moving hour markers to the puzzle.
+  for (let i = 0; i < 60; i++) {
+    const a = (Math.PI * 2 * i) / 60;
+    const hour = i % 5 === 0;
+    const r = hour ? 6.6 : 7.1;
+    ubox(
+      b,
+      'paving',
+      COURT.u + Math.cos(a) * r,
+      y,
+      COURT.v - Math.sin(a) * r,
+      hour ? 1.7 : 0.7,
+      0.04,
+      hour ? 0.44 : 0.16,
+      hour ? TW_PAINT.ochre : TW_PAINT.enamel,
+      a,
+    );
+  }
   // The east wall: dressed stone against the rock.
   uvSpan(b, 'stone', u1 - 0.5, u1 + 0.3, v0, v1, y - 0.8, y + 3.6, TW_PAINT.soot);
   uvSpan(b, 'metal', u1 - 0.6, u1 + 0.4, v0 - 0.1, v1 + 0.1, y + 3.6, y + 3.7, TW_PAINT.copper);
