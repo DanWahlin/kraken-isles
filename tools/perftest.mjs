@@ -41,6 +41,8 @@
 //   [--sea=calm|breeze|fresh|gale] (the Sea state setting from the first frame; Gale's foam and spray
 //   are in the sea's own shader and its waves are taller, so the gate must hold in every state)
 //   [--profile=<dir>] (a CPU profile of each CPU view after its sample, top functions printed)
+//   --views=m-market-walk --tiers=low --backends=webgl --skip=gpu,fly (opt-in CPU walk:
+//   sample the entire 13 m approach instead of a fixed frame count; repeat from the same start)
 //   [--json=<file>]
 // It exits 0 only when every gated reading of every tier is within its gate; 1 when any is over, a view
 // doesn't settle, the hitch guard records anything, or a page logs an error. PLAN targets a reading
@@ -79,7 +81,14 @@ if (profileDir) mkdirSync(profileDir, { recursive: true });
 const VIEWS = Object.fromEntries(
   ISLANDS.flatMap((i) => Object.entries(i.perf).map(([id, v]) => [id, { island: i.id, ...v }])),
 );
-const viewIds = list(opt.views, Object.keys(VIEWS).join(','));
+const viewIds = list(
+  opt.views,
+  Object.keys(VIEWS)
+    .filter((id) => !VIEWS[id].walkTo)
+    .join(','),
+);
+if (skip.has('cpu') && viewIds.some((id) => VIEWS[id]?.walkTo))
+  throw new Error('Walking views require CPU sampling. Use --skip=gpu,fly.');
 
 const fmt = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : '-');
 const fmtK = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : `${Math.round(n / 1000)}k`);
@@ -136,6 +145,14 @@ function installRecorder() {
   requestAnimationFrame(loop);
   const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
   const take = (a) => Array.from(a.subarray(0, rec.n));
+  const takeSample = () => ({
+    cpu: take(rec.cpu),
+    gpu: take(rec.gpu),
+    raw: take(rec.raw),
+    dt: take(rec.dt),
+    tris: take(rec.tris),
+    draws: take(rec.draws),
+  });
   window.__perf = {
     frames: () => frames,
     /** Resolves true once `n` frames in a row are settled with no static shadow redraw (false at `ms`). */
@@ -153,8 +170,9 @@ function installRecorder() {
       return false;
     },
     /** Keep a slow readback from deciding the GPU gate on just one or two samples. */
-    async sample(warmup, n, minReadings = 0) {
+    async sample(warmup, n, minReadings = 0, walkTo) {
       for (let i = 0; i < warmup; i++) await nextFrame();
+      if (walkTo) return this.walk(walkTo);
       rec.n = 0;
       rec.on = true;
       let readings = 0;
@@ -164,14 +182,28 @@ function installRecorder() {
         if (rec.gpu[rec.n - 1] > 0) readings++;
       }
       rec.on = false;
-      return {
-        cpu: take(rec.cpu),
-        gpu: take(rec.gpu),
-        raw: take(rec.raw),
-        dt: take(rec.dt),
-        tris: take(rec.tris),
-        draws: take(rec.draws),
-      };
+      return takeSample();
+    },
+    async walk([x, z]) {
+      const player = dev.session().player;
+      const start = performance.now();
+      rec.n = 0;
+      rec.on = true;
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW' }));
+      try {
+        while (Math.hypot(player.x - x, player.z - z) > 0.1) {
+          if (performance.now() - start > 15_000 || rec.n >= N)
+            throw new Error(`Walk stopped at (${player.x}, ${player.z}) before (${x}, ${z})`);
+          await nextFrame();
+          if (rec.n && !rec.settled[rec.n - 1])
+            throw new Error(`Unsettled walk at frame ${rec.n}: ${JSON.stringify(dev.settled())}`);
+        }
+      } finally {
+        rec.on = false;
+        window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW' }));
+      }
+      if (!rec.n) throw new Error('Walk started at its endpoint');
+      return takeSample();
     },
     start() {
       rec.n = 0;
@@ -236,8 +268,10 @@ async function openPlay(tier, backend, uncapped = false) {
   const logs = collectLogs(page, { types: ['error'] });
   const cdp = await page.context().newCDPSession(page);
   const sea = opt.sea ? `&sea=${opt.sea}` : '';
+  // Load the Kraken with the other ambient life, not a minute later in the middle of a timed walk.
+  const sightings = !uncapped && viewIds.some((id) => VIEWS[id].walkTo) ? '&sightings' : '';
   await page.goto(
-    `${base}/devpages/play.html?auto&quiet&shot&tier=${tier}${backend === 'webgl' ? '&webgl' : ''}${sea}`,
+    `${base}/devpages/play.html?auto&quiet&shot&tier=${tier}${backend === 'webgl' ? '&webgl' : ''}${sea}${sightings}`,
     {
       waitUntil: 'load',
       timeout: 180_000,
@@ -314,6 +348,7 @@ async function measureView(ctx, tier, backend, view, mode) {
   const b = budgets.tiers[tier];
   const gate = b.gate;
   const sailing = !!VIEWS[view].sail;
+  const walkTo = VIEWS[view].walkTo;
   await place(page, view);
   if (!(await page.evaluate(([n, ms]) => window.__perf.settle(n, ms), [20, SETTLE_MS]))) {
     const s = await page.evaluate(() => window.__dev.settled());
@@ -325,11 +360,12 @@ async function measureView(ctx, tier, backend, view, mode) {
   const minReadings = mode === 'gpu' && backend === 'webgpu' ? Math.min(12, FRAMES) : 0;
   const samples = [];
   for (let r = 0; r < REPEATS; r++) {
+    if (walkTo && r > 0) await place(page, view);
     if (sailing) await helm(page, true);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const got = await page.evaluate(
-      ([w, n, min]) => window.__perf.sample(w, n, min),
-      [WARMUP, FRAMES, minReadings],
+      ([w, n, min, end]) => window.__perf.sample(w, n, min, end),
+      [WARMUP, FRAMES, minReadings, walkTo],
     );
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     if (sailing) await helm(page, false);
@@ -382,6 +418,8 @@ async function measureView(ctx, tier, backend, view, mode) {
 
 async function profileView(ctx, tier, backend, view, throttle, sailing) {
   const { page, cdp } = ctx;
+  const walkTo = VIEWS[view].walkTo;
+  if (walkTo) await place(page, view);
   if (sailing) await helm(page, true);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
   await page.evaluate((w) => window.__perf.sample(w, 1), WARMUP);
@@ -389,7 +427,8 @@ async function profileView(ctx, tier, backend, view, throttle, sailing) {
   await cdp.send('Profiler.setSamplingInterval', { interval: 200 });
   const f0 = await page.evaluate(() => window.__perf.frames());
   await cdp.send('Profiler.start');
-  await page.waitForTimeout(4000);
+  if (walkTo) await page.evaluate((end) => window.__perf.walk(end), walkTo);
+  else await page.waitForTimeout(4000);
   const { profile } = await cdp.send('Profiler.stop');
   const frames = (await page.evaluate(() => window.__perf.frames())) - f0;
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
@@ -475,6 +514,7 @@ async function runViews(tier, backend, mode) {
   try {
     for (const view of viewIds) {
       const v = VIEWS[view];
+      if (v.walkTo && mode !== 'cpu') continue;
       if (v.island !== island) {
         await goToIsland(ctx.page, v.island);
         island = v.island;
