@@ -104,6 +104,7 @@ export function blockHouseBuilder<H extends BlockHouse, S extends string>(
   }: Pick<FrameBuilder<S>, 'at' | 'groundSpan' | 'uvSpan' | 'door' | 'solid'>,
   awning: (
     b: Buckets,
+    out: IslandOut<S>,
     u: number,
     v: number,
     y: number,
@@ -161,7 +162,7 @@ export function blockHouseBuilder<H extends BlockHouse, S extends string>(
     }
     top = style.crown?.(b, parts) ?? top;
     if (h.awning !== undefined)
-      awning(b, du + h.fu * 1.1, dv + h.fv * 1.1, base + 2.55, h.fu, h.fv, 2.6, 2, h.awning);
+      awning(b, out, du + h.fu * 1.1, dv + h.fv * 1.1, base + 2.55, h.fu, h.fv, 2.6, 2, h.awning);
     style.dress?.(b, out, parts);
     solid(out, h.u, h.v, su + 0.3, sv + 0.3, lo - 0.5, top);
     const perch = style.perchOnTop ? parts.top : h;

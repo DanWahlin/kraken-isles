@@ -53,7 +53,7 @@ import {
 } from './machines';
 import { addTidewheelMarket } from './market';
 import { createTidewheelMist } from './mist';
-import { buildSights } from './sights';
+import { buildSights, WHEEL_SHAPE } from './sights';
 import { BAND, SQUARE_PROPS } from './town';
 import { buildTown } from './town-build';
 import { tidewheelPlantsSliced } from './vegetation';
@@ -226,10 +226,16 @@ export async function createTidewheelWorldAsync(
     return Math.atan2(-(p.z - origin.z), p.x - origin.x);
   };
 
+  // The camera must clear the whole sweep of a turning wheel, including the gaps between teeth.
+  const wheelBlocker = (p: { x: number; y: number; z: number }, r: number, width: number) => {
+    out.cameraBoxes.push({ x: p.x, z: p.z, hx: r, hz: width / 2, rot: YAW_U, y0: p.y - r, y1: p.y + r });
+  };
+
   // ---- The Tide Wheel in the breach ----
   const wheel = piece('tidewheel-wheel', wheelGeometry(), 'wood');
   const wp = at(WHEEL.u, WHEEL.y, WHEEL.v);
   wheel.position.set(wp.x, wp.y, wp.z);
+  wheelBlocker(wp, WHEEL.r, WHEEL_SHAPE.width);
   wheel.rotation.order = 'YXZ';
   wheel.rotation.y = yawZ(0, 1);
   await breathe();
@@ -237,17 +243,19 @@ export async function createTidewheelWorldAsync(
   // ---- Gear Square's four gears: each turns against its neighbour ----
   const squareY = SQUARE.y + 0.03;
   const squareGears = SQUARE_PROPS.gears.map((g, i) => {
+    const thickness = 0.16;
     const m = piece(
       `tidewheel-square-gear-${i}`,
       paintedGear(
         g.r,
-        0.16,
+        thickness,
         Math.round(g.r * 9),
         [TW_PAINT.brass, TW_PAINT.bronze, TW_PAINT.copper, TW_PAINT.brass][i]!,
       ),
     );
     const p = at(g.u, squareY + g.y, SQUARE_PROPS.wall - 0.55 - (i % 2) * 0.2);
     m.position.set(p.x, p.y, p.z);
+    wheelBlocker(p, g.r, thickness);
     m.rotation.order = 'YXZ';
     m.rotation.y = yawZ(0, 1);
     return { m, rate: (i % 2 ? -1 : 1) * (0.5 / g.r) };
@@ -290,12 +298,14 @@ export async function createTidewheelWorldAsync(
       [1.82, 2.75, 0.5],
     ] as const
   ).map(([du, dy, r], i) => {
+    const thickness = 0.14;
     const m = piece(
       `tidewheel-train-${i}`,
-      paintedGear(r, 0.14, Math.round(r * 11), [TW_PAINT.brass, TW_PAINT.copper, TW_PAINT.bronze][i]!),
+      paintedGear(r, thickness, Math.round(r * 11), [TW_PAINT.brass, TW_PAINT.copper, TW_PAINT.bronze][i]!),
     );
     const p = at(WORKS_PIECES.lever.u + du, worksY + dy, trainV);
     m.position.set(p.x, p.y, p.z);
+    wheelBlocker(p, r, thickness);
     m.rotation.order = 'YXZ';
     m.rotation.y = yawZ(0, 1);
     return { m, rate: (i % 2 ? -1 : 1) / r };

@@ -173,7 +173,7 @@ describe('CollisionWorld.groundUnder', () => {
     };
     const w = new CollisionWorld({
       ground: hills,
-      surfaces: [pier, stacked],
+      surfaces: [{ ...pier, singleLevel: true }, stacked],
       inland: (x, _z, g, out) => {
         if (x < 12 || x > 20) return false;
         out.level = g + 0.5;
@@ -198,6 +198,7 @@ describe('walk surface boxes (issue 314)', () => {
       },
       kind: 'wood' as const,
       box: { minX: 0, maxX: 10, minZ: -5, maxZ: 5 },
+      singleLevel: true,
     };
     const w = new CollisionWorld({ ground: seabed, surfaces: [deck] });
     expect(w.groundAt(500, 0)).toBe(-3);
@@ -207,6 +208,6 @@ describe('walk surface boxes (issue 314)', () => {
     expect(w.groundAt(5, 0)).toBe(5);
     expect(w.groundUnder(5, 0, 12)).toBe(5);
     expect(w.surfaceAt(5, 0)).toBe('wood');
-    expect(calls).toBeGreaterThan(0);
+    expect(calls).toBe(3);
   });
 });

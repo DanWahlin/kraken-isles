@@ -47,7 +47,8 @@ export function paveTerraces<S extends string>(
         ]
       : [[o.u0, o.u1, v0, v1]];
     for (const [a0, a1, c0, c1] of slabs) {
-      uvSpan(b, 'paving', a0, a1, c0, c1, t.y - 1.6, t.y + 0.03, o.paving);
+      // The exposed slab edges beside the stairwell can be above the camera on the flight.
+      uvSpan(b, 'paving', a0, a1, c0, c1, t.y - 1.6, t.y + 0.03, o.paving, out);
       out.decks.push(uvDeck(a0, a1, c0, c1, t.y + 0.03, false));
     }
   }

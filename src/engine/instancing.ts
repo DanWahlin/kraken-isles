@@ -131,6 +131,15 @@ export function sharedInstancedMesh<G extends BufferGeometry, M extends Material
 }
 
 /**
+ * For batches that already select their own instances. A zero count skips the draw, but three
+ * still updates the material and bindings unless culled. Warm-up bypasses this test as usual.
+ */
+export function cullEmptyInstances(mesh: InstancedMesh): void {
+  mesh.frustumCulled = true;
+  mesh.intersectsFrustum = () => mesh.count > 0;
+}
+
+/**
  * Gives an instanced mesh's material a change of shape in its geometry's own space: `shape` reads
  * `positionGeometry` (or `positionLocal`, the same here) and three then moves the result by the
  * instance matrix. Use it in place of `positionNode` for a shape that must stay about each instance.

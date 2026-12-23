@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BoxCollider } from '../../../game/collision';
+import { CollisionWorld, type BoxCollider } from '../../../game/collision';
 import type { CircleObstacle } from '../../contracts';
 import { makeBuckets } from '../../village/pieces';
 import { DeckIndex } from '../../village/walk-decks';
@@ -13,6 +13,7 @@ import { guildcrestHeight } from './height';
 import { toFrame, toWorld } from './layout';
 import { buildRidge } from './ridge';
 import { GUILDCREST_STARFISH } from './starfish';
+import { GUILDCREST_HEIGHT_FIELD } from './vegetation';
 import { buildTown } from './town-build';
 import { GUILDCREST_WAYS } from './waypoints';
 
@@ -59,6 +60,15 @@ function clearance(out: GcOut, x: number, z: number, y: number): number {
 }
 
 describe('Guildcrest’s places', () => {
+  it('keeps the camera out of the stone above the east gate without closing the passage', () => {
+    const world = new CollisionWorld({ ground: GUILDCREST_HEIGHT_FIELD, boxes: built.colliders });
+    for (const box of built.cameraBoxes) world.addCameraBox(box);
+    const gate = toWorld(40.6, 139.1);
+    expect(world.cameraBlockedAt(gate.x, 43.25, gate.z, 0.1)).toBe(true);
+    expect(world.cameraBlockedAt(gate.x, 38, gate.z, 0.1)).toBe(false);
+    expect(world.pushOut(gate, 0.3, 36)).toBe(false);
+  });
+
   it('stands every anchor on its walk surface, clear of every collider', () => {
     for (const [name, a] of Object.entries(GUILDCREST_ANCHORS)) {
       // Cameras, and the set pieces the cast look at (the stone, the rack, the bell rope, the stand).

@@ -29,6 +29,8 @@ export type SurfaceKind = 'sand' | 'grass' | 'rock' | 'stone' | 'wood' | 'water'
 export interface WalkSurface {
   heightAt(x: number, z: number, y?: number): number | null;
   kind: SurfaceKind | ((x: number, z: number) => SurfaceKind);
+  /** At each (x, z) the result is independent of y, so the camera needs only one sample. */
+  singleLevel?: boolean;
   /**
    * Where it can return a height (an island's surfaces: its bake). A query outside skips it without
    * a call: the follow camera asks ~1000 a frame, mostly far from every island but the one you're at.
@@ -231,7 +233,7 @@ export class CollisionWorld {
       if (outsideBox(s.box, x, z)) continue;
       const a = s.heightAt(x, z);
       if (a !== null && a >= floor && (low === null || a > low)) low = a;
-      const b = s.heightAt(x, z, y);
+      const b = s.singleLevel ? a : s.heightAt(x, z, y);
       if (b !== null && b >= floor && (at === null || b > at)) at = b;
     }
     if (low !== null && at !== null) return Math.min(low, at);

@@ -192,7 +192,7 @@ export function frameBuilder<S extends string = string>(
     return g;
   }
 
-  /** A box from frame (u0, v0) to (u1, v1), from y0 to y1. */
+  /** A box from frame (u0, v0) to (u1, v1), optionally blocking only the camera. */
   function uvSpan(
     b: Buckets,
     key: MaterialKey,
@@ -203,8 +203,20 @@ export function frameBuilder<S extends string = string>(
     y0: number,
     y1: number,
     colour: number,
+    camera?: IslandOut<S>,
   ): BufferGeometry {
-    return ubox(b, key, (u0 + u1) / 2, (y0 + y1) / 2, (v0 + v1) / 2, u1 - u0, y1 - y0, v1 - v0, colour);
+    const u = (u0 + u1) / 2;
+    const v = (v0 + v1) / 2;
+    if (camera)
+      camera.cameraBoxes.push({
+        ...toWorld(u, v),
+        hx: (u1 - u0) / 2,
+        hz: (v1 - v0) / 2,
+        rot: YAW_U,
+        y0,
+        y1,
+      });
+    return ubox(b, key, u, (y0 + y1) / 2, v, u1 - u0, y1 - y0, v1 - v0, colour);
   }
 
   /** A box collider over a frame box from y0 to y1 (and the camera keeps out of it too, `camera`). */

@@ -54,10 +54,10 @@ island on the shared cove harbour writes its own layout, art and words, and none
 | `cove-harbour.ts` | The cove harbour's fixed numbers (quay, berth, landing, lane, turning room) and `coveHarbor(frame, look)` for the registry entry. An island may give its own cove stations (Tidewheel's breach and bay). |
 | `height-kit.ts` | The pieces of a height function: `coastDistance`, `coastProfile`, `table`, `pad`, `pathPads`, `coveCarver` (its `hold` lets high ground stand at the water), `quayPad`, `edgeApron`, `heightNormal`, `normalizeMasks`. |
 | `anchor-kit.ts` | `anchorKit(frame, heightAt)` (`anchor`, `seated`, `camera`, `spotAnchor`) and `stationSpot` for a circuit's stations. |
-| `frame-props.ts` | `frameProps(B, paints, cloths)`: awnings, pennants, jars, baskets, barrels, crates, a hand cart, `pave` (a paved place with its walk deck) and `stationLamps` (a lamp post at every station). |
+| `frame-props.ts` | `frameProps(B, paints, cloths)`: `awning(b, out, …)` includes camera blockers for the cloth and poles. Also pennants, jars, baskets, barrels, crates, a hand cart, `pave` (a paved place with its walk deck) and `stationLamps` (a lamp post at every station). |
 | `block-house.ts` | `blockHouseBuilder(B, awning, style)`: the island supplies the paint, windows and roof. `style.roof` receives the house on the highest roof only. Return the ridge height for a pitched roof or use the default parapet height. Use `upperRoom` for the matching distant model. |
 | `cove-quay.ts`, `quay-booth.ts` | `buildCoveQuay` (the stone quay with fenders, rail, lamp and water steps) and the Model Market's booth on it (`quayBooth`, `addQuayBooth`, `reedRoof`). |
-| `terrace-town.ts` | `paveTerraces` (a town's terraces with stair wells) and `stairFlights` (railed steps along a path). |
+| `terrace-town.ts` | `paveTerraces` (a town's terraces with stair wells) and `stairFlights` (railed steps along a path). Pass `out` last to `uvSpan` for camera-only blockers that match exposed slab edges or overhead stonework. |
 | `island-works.ts` | `raiseIslandWorks`: the course board, the lettering, the town's chunks and LODs, the lamp set, `show`/`showing`/`update`/`frame`/`dispose`. Also `runSliced`, `flatPaint`, `repaint` and `moveBright`. |
 | `src/game/frame-island-content.ts` | `createFrameIslandContent(host, plan)`: the cast, chests, bottles, walk surfaces, the choice card and the test hooks. `playBandSong` is Lyra's ceremony; `lookCue` is a camera cue. |
 | `src/game/island-circuits.ts` | `createIslandCircuits(host, card, set)`: the stations' spots and shots, the puzzles' hosting, the cue, what the save shows, and the Seal's bookkeeping. The island gives `station`, `dial`, `shows` and `playSeal`. |
@@ -160,7 +160,7 @@ shows each table that still needs a row for the new island (section 6).
 | --- | --- |
 | `stream(ctx)` | Makes the island's stream (`IslandStream`, `src/world/islands/island-stream.ts`). `ctx.island` is the registry entry: read the ranges, the outline and the centre from it. |
 | `quests` | The quest line as the session reads it: `log`, `tracker`, `target`, `current`, `optionalTargets`, `hintTask`, and `sailHere` (the compass sends you here once the island before is done). |
-| `walk(ctx)` | The walk surfaces, the colliders that stand from the start, and the water that you can wade (`inland`). Read the streamed world through `ctx.stream` or the content through `ctx.content()`: both are live only after the island streams in. |
+| `walk(ctx)` | The walk surfaces, the colliders that stand from the start, and the water that you can wade (`inland`). Set `box` to the island's bounds. Mark a surface `singleLevel: true` only if its height at each `(x, z)` is independent of the walker's `y`. Read the streamed world through `ctx.stream` or the content through `ctx.content()`: both are live only after the island streams in. |
 | `content(host)` | Makes the island's content (section 5). |
 | `ways` | Its walk graph ashore and its sea lanes, for the compass, the crew and Unstuck. |
 | `chests` | The ids of the chests and message bottles that the island places. The course pack fills them. |
@@ -181,7 +181,10 @@ not write the lifecycle again. The spec holds only what is the island's own:
 
 - `silhouette`: the far shape. The world waits for it before its warm-up.
 - `terrain`: the island's terrain options (fresh water, prefilter, a pin or a skin). It can make
-  something first, a slice a breath (Keelhaven's apron).
+  something first, a slice a breath (Keelhaven's apron). If distant ground costs too many draws
+  on Medium or higher, `mergeFarSquares` groups up to four adjacent chunks at their coarsest
+  level. Set `maxMergedTriangles` to fit that level, including skirts (Meridian on High).
+  Check memory and triangle counts: each group stores a copy and draws as a unit.
 - `afterTerrain`: work on the built terrain before anything draws it (Thousand-Bough's Lite rocks).
 - `foam` and `seaFloor`: the coast foam's options, and a sea floor that the bake does not hold.
 - `world`: builds the town or village on the terrain. It must have `group`, `shipObstacles()`,

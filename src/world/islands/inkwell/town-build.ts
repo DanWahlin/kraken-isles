@@ -346,6 +346,7 @@ function gossipStair(b: Buckets, out: IwOut, lite: boolean): void {
     const nv = (e.u - a.u) / len;
     for (const t of [0.25, 0.5, 0.75]) {
       const [cu, cv, cy] = p(t);
+      const lineY = cy + 4.6;
       const ends = [-1, 1].map((s) => [cu + nu * s * 3.1, cv + nv * s * 3.1] as const);
       for (const [pu, pv] of ends) {
         const q = at(pu, 0, pv);
@@ -354,14 +355,14 @@ function gossipStair(b: Buckets, out: IwOut, lite: boolean): void {
           b,
           'wood',
           { x: q.x, y: g - 0.3, z: q.z },
-          { x: q.x, y: cy + 3.5, z: q.z },
+          { x: q.x, y: lineY + 0.1, z: q.z },
           0.06,
           5,
           IW_PAINT.timber,
         );
-        out.circles.push({ x: q.x, z: q.z, r: 0.14, y0: g - 0.4, y1: cy + 3.5, height: cy + 3.5 - g });
+        out.circles.push({ x: q.x, z: q.z, r: 0.14, y0: g - 0.4, y1: lineY + 0.1, height: lineY + 0.1 - g });
       }
-      chartLine(b, [ends[0]![0], ends[0]![1], cy + 3.4], [ends[1]![0], ends[1]![1], cy + 3.4], 0.3);
+      chartLine(b, [ends[0]![0], ends[0]![1], lineY], [ends[1]![0], ends[1]![1], lineY], 0.3);
     }
   });
 }
@@ -374,8 +375,9 @@ function washing(b: Buckets): void {
     [-80, 60.5, -68.5, 61],
   ] as const;
   for (const [u0, v0, u1, v1] of lines) {
-    const y0 = ground(u0, v0) + 2.7;
-    const y1 = ground(u1, v1) + 2.7;
+    const height = 3.9;
+    const y0 = ground(u0, v0) + height;
+    const y1 = ground(u1, v1) + height;
     for (const [u, v, y] of [
       [u0, v0, y0],
       [u1, v1, y1],
@@ -384,7 +386,7 @@ function washing(b: Buckets): void {
       rod(
         b,
         'wood',
-        { x: p.x, y: y - 2.9, z: p.z },
+        { x: p.x, y: y - height - 0.2, z: p.z },
         { x: p.x, y: y + 0.1, z: p.z },
         0.05,
         5,

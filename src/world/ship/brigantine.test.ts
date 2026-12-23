@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BufferAttribute, Mesh, Object3D } from 'three/webgpu';
+import { Group, Vector3, type BufferAttribute, type Mesh, type Object3D } from 'three/webgpu';
 import { addLiteShipLods, createBrigantine, fitShipNameFontSize } from './brigantine';
 import { TIERS } from '../../engine/quality';
 import {
@@ -338,6 +338,29 @@ describe('createBrigantine', () => {
     expect(COVE.mooring.z - ship.pipes.tube.z).toBeLessThan(-103.8);
     expect(COVE.mooring.z - ship.pipes.hatch.z).toBeGreaterThan(-106.6);
     expect(COVE.mooring.z - ship.pipes.hatch.z).toBeLessThan(-103.8);
+    ship.dispose();
+  });
+
+  it('tracks the rail and pier between renders without updating unrelated ship parts', () => {
+    const ship = createBrigantine({ tier: 'low' });
+    const other = new Group();
+    ship.group.add(other);
+    other.position.x = 1;
+    const rail = ship.gangwayTopWorld(new Vector3());
+    ship.group.position.set(6, 1, -8);
+    ship.group.rotation.y = Math.PI / 2;
+    const foot = new Vector3(12, 2, -10);
+    ship.setGangway(foot);
+    const top = ship.gangwayTopWorld(new Vector3());
+    expect(top.distanceTo(rail.applyQuaternion(ship.group.quaternion).add(ship.group.position))).toBeLessThan(
+      1e-6,
+    );
+    const plank = ship.group.getObjectByName('gangway')!;
+    const axis = new Vector3(1, 0, 0)
+      .applyQuaternion(plank.quaternion)
+      .applyQuaternion(ship.group.quaternion);
+    expect(axis.distanceTo(foot.sub(top).normalize())).toBeLessThan(1e-6);
+    expect(other.matrixWorld.elements[12]).toBe(0);
     ship.dispose();
   });
 

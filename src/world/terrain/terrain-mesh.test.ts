@@ -418,7 +418,7 @@ describe('merged far blocks', () => {
       const data = roughData({ minX: 0, maxX: C * 4, minZ: 0, maxZ: C * 4, cell: 4 }, 5);
       const terrain = createTerrain({ tier, data, createRocks: () => null });
       const camera = new PerspectiveCamera();
-      // Far out at sea: the whole island is one draw on Lite; High doesn't merge (it has the draws).
+      // Far out at sea: the whole island is one draw on Lite; High doesn't merge by default.
       camera.position.set(5000, 10, 5000);
       terrain.update(camera);
       let d = drawn(terrain.group);
@@ -443,6 +443,36 @@ describe('merged far blocks', () => {
       terrain.dispose();
     });
   }
+
+  it('batches distant High squares without changing the triangles or covering a nearer level', () => {
+    const data = roughData({ minX: 0, maxX: C * 4, minZ: 0, maxZ: C * 4, cell: 4 });
+    const terrain = createTerrain({
+      tier: 'high',
+      data,
+      createRocks: () => null,
+      mergeFarSquares: true,
+      maxMergedTriangles: 18_000,
+    });
+    const camera = new PerspectiveCamera();
+    const indices = () => drawn(terrain.group).meshes.reduce((n, m) => n + m.geometry.index!.count, 0);
+    terrain.setLod(2);
+    const separate = indices();
+    terrain.setLod(terrain.lodCount - 1);
+    const warm = drawn(terrain.group).meshes;
+    expect(warm).toHaveLength(4);
+    expect(indices()).toBe(separate);
+    terrain.setLod(null);
+    camera.position.set(0, 10, 0);
+    terrain.update(camera);
+    const near = drawn(terrain.group);
+    expect(near.cover.every((n) => n === 1)).toBe(true);
+    expect(near.meshes.filter((m) => warm.includes(m))).toHaveLength(3);
+    expect(near.meshes).toHaveLength(7);
+    camera.position.set(5000, 10, 5000);
+    terrain.update(camera);
+    expect(drawn(terrain.group).meshes).toEqual(warm);
+    terrain.dispose();
+  });
 });
 
 describe('terrain skins', () => {
