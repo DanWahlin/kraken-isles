@@ -250,6 +250,10 @@ add the registry line.
   names, and the tools' data for it (`budget`: budgettest's box and heavy spots; `decks`: cameratest's
   walk surfaces above the ground; `perf`: perftest's views; `flicker`: flickertest's views).
   `src/islands/registry.test.ts` fails until it matches the registry.
+- For an optional CPU walk, set `at` to `[x, z, yaw]` facing a clear route and `walkTo` to its
+  `[x, z]` endpoint. The runner holds W until the player is within 0.1 m, starting each sample
+  and profile at `at`. It fails if the player gets stuck. For example, on a no-HMR server:
+  `npm run check:perf -- --base=http://127.0.0.1:5353 --views=m-market-walk --tiers=low --backends=webgl --skip=gpu,fly --profile=tmp/market`.
 - The tools read that list: `budgettest`, `memorytest`, `perftest`, `cameratest`, `wayfindtest`,
   `flickertest`, `starfishtest` and `audiotest`.
 - Give the island four `flicker` views from the air at its tour's distance, one from each side

@@ -78,6 +78,8 @@ interface PlantBatch {
   seen: Float64Array;
   /** Each instance's matrix (`setPlantMatrix`), worked out once: the plants never move. */
   matrices: Float32Array;
+  /** Index of the plant occupying each visible slot in the last fill. */
+  slots: Uint32Array;
 }
 
 const TREE_LIKE = new Set<PlantSpecies>(['palmTall', 'palmCluster', 'palmYoung', 'broadleafTree']);
@@ -266,6 +268,7 @@ function createBatch(
     visible: 0,
     seen: new Float64Array(FILL_KEY).fill(NaN),
     matrices: plantMatrices(instances),
+    slots: new Uint32Array(instances.length),
   };
 }
 
@@ -339,37 +342,50 @@ function sameFill(batch: PlantBatch, camera: PerspectiveCamera): boolean {
 /** Fills the batch with the plants in range and in view (the frustum from `setPlantFrustum`). */
 function updateBatch(batch: PlantBatch, camera: PerspectiveCamera): void {
   if (sameFill(batch, camera)) return;
+  const previous = batch.visible;
   batch.visible = 0;
+  let selectionChanged = false;
+  let fadeChanged = false;
   const handoff = batch.handoff;
   const tints = batch.tints;
+  // A near-only plant has dissolved into its impostor by handoff + 6.
+  const maxD = batch.nearOnly ? handoff + 6 : batch.farDistance;
+  const maxDistanceSq = maxD * maxD;
   for (let i = 0; i < batch.instances.length; i++) {
     const instance = batch.instances[i]!;
-    const d = Math.hypot(instance.x - camera.position.x, instance.z - camera.position.z);
-    // A near-only plant has dissolved into its impostor by `handoff + 6` (its fade is 0 there, and the
-    // material draws none of it): past that it isn't drawn at all.
-    const maxD = batch.nearOnly ? handoff + 6 : batch.farDistance;
-    if (d > maxD) continue;
+    const dx = instance.x - camera.position.x;
+    const dz = instance.z - camera.position.z;
+    if (dx * dx + dz * dz > maxDistanceSq) continue;
     if (batch.mesh.frustumCulled) {
       const lean = 1 + Math.abs(instance.leanX) + Math.abs(instance.leanZ);
       plantSphere.center.set(instance.x, instance.y, instance.z);
       plantSphere.radius = batch.reach * instance.scale * lean + PLANT_FRUSTUM_PAD;
       if (!frustum.intersectsSphere(plantSphere)) continue;
     }
-    const slot = batch.visible;
-    const to = batch.mesh.instanceMatrix.array as Float32Array;
-    for (let k = 0; k < 16; k++) to[slot * 16 + k] = batch.matrices[i * 16 + k]!;
-    batch.tint.setXYZ(slot, tints[i * 3]!, tints[i * 3 + 1]!, tints[i * 3 + 2]!);
+    const slot = batch.visible++;
+    if (slot >= previous || batch.slots[slot] !== i) {
+      selectionChanged = true;
+      batch.slots[slot] = i;
+      const to = batch.mesh.instanceMatrix.array;
+      for (let k = 0; k < 16; k++) to[slot * 16 + k] = batch.matrices[i * 16 + k]!;
+      batch.tint.setXYZ(slot, tints[i * 3]!, tints[i * 3 + 1]!, tints[i * 3 + 2]!);
+    }
+    const d = Math.hypot(dx, dz);
     const fadeNear = batch.nearOnly
       ? 1 - smoothstep(handoff - 10, handoff + 6, d)
       : 1 - smoothstep(maxD - 18, maxD, d);
-    batch.fade.setX(slot, clamp01(fadeNear - instance.lodSeed * 0.03));
-    batch.visible += 1;
+    const fade = Math.fround(clamp01(fadeNear - instance.lodSeed * 0.03));
+    if (slot >= previous || batch.fade.getX(slot) !== fade) {
+      batch.fade.setX(slot, fade);
+      fadeChanged = true;
+    }
   }
   batch.mesh.count = batch.visible;
-  if (!batch.visible) return;
-  markInstancesChanged(batch.mesh);
-  markAttributeChanged(batch.tint, batch.visible * batch.tint.itemSize);
-  markAttributeChanged(batch.fade, batch.visible * batch.fade.itemSize);
+  if (selectionChanged) {
+    markInstancesChanged(batch.mesh);
+    markAttributeChanged(batch.tint, batch.visible * batch.tint.itemSize);
+  }
+  if (fadeChanged) markAttributeChanged(batch.fade, batch.visible);
 }
 
 function collectTreeLike(scatter: Record<PlantSpecies, PlantInstance[]>): PlantInstance[] {
