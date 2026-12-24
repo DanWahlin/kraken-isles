@@ -447,7 +447,7 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "settings",
-        "hash": "4c5198f8635b",
+        "hash": "3cd29c58c9f3",
         "image": {
           "src": "course/ch01/app-settings.webp",
           "hash": "6f0d9480979b"
@@ -1367,17 +1367,17 @@
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "settings",
-        "hash": "4c5198f8635b"
+        "hash": "3cd29c58c9f3"
       }
     },
     {
       "id": "pg1.voice",
       "title": "Voice dictation (optional)",
-      "caption": "Voice dictation turns speech into editable prompt text, and it’s on by default. In **Settings**, select **Voice dictation** to set up your input device, and change the microphone or transcription model if you need to. Under **Microphone privacy**, select **Open preferences** to allow the microphone in your operating system, then select **Test mic** and note the shortcut. Then start a new chat (**+** next to **Sessions**, then **Chat**) and try the shortcut.",
+      "caption": "Voice dictation turns speech into editable prompt text, and it’s on by default. In **Settings**, select **Voice dictation** to set up your input device, and change the microphone or transcription model if you need to. Under **Microphone privacy**, select **Open preferences** to allow the microphone in your operating system, then select **Test mic** and note the shortcut. Then start a new chat (**+** next to **Sessions**, then **Chat**) and try the shortcut. Select **Stop** to end recording and keep what you said in the prompt. On macOS and Windows, you can also turn on **Pause media during voice dictation** in the same settings, so music or video pauses while you speak.",
       "source": {
         "chapter": "01-tour-the-app",
         "anchor": "settings",
-        "hash": "4c5198f8635b"
+        "hash": "3cd29c58c9f3"
       }
     },
     {
@@ -1840,12 +1840,12 @@
     "mer.pell.01": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.04": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.prompts": {
       "chapter": "01-tour-the-app",
@@ -1855,22 +1855,22 @@
     "mer.pell.05": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.letters": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.letters.02": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.letter.customize": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.letter.decoy": {
       "chapter": "01-tour-the-app",
@@ -1880,12 +1880,12 @@
     "mer.pell.letters.solved": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.letters.debrief": {
       "chapter": "01-tour-the-app",
       "anchor": "settings",
-      "hash": "4c5198f8635b"
+      "hash": "3cd29c58c9f3"
     },
     "mer.pell.done": {
       "chapter": "01-tour-the-app",

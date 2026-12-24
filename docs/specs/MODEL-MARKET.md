@@ -172,10 +172,9 @@ Each signboard shows **4** models of its category (`boardFor` in `src/game/marke
 4. The board lists them in the step-1 order. The overlay shows every other model in the category behind
    **"+N more"**.
 
-Today (github/docs `02c25d1`, which retired GPT-5 mini, GPT-5.4 mini, GPT-5.4 and GPT-5.5): Lightweight
-GPT-6 Luna, GPT-5.6 Luna, Claude Haiku 5.5, MAI-Code-1.1-Flash (+1); Versatile GPT-5.6 Terra, Claude Sonnet
-5.5, Claude Sonnet 5, Claude Sonnet 4.6 (+2); Powerful GPT-6.1 Sol, GPT-6 Astra, Claude Opus 5.5, Claude
-Fable 5.1 (+7).
+Today (github/docs `4810584`, which has no MAI models): Lightweight GPT-6 Luna, GPT-5.6 Luna, Claude Haiku
+5.5, GPT-5.4 nano (+0); Versatile GPT-6.1 Terra, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5 (+3);
+Powerful GPT-6.3 Astra, GPT-6.2 Astra, Claude Opus 5.6, Claude Opus 5.5 (+9).
 
 ### 4.3 A model that leaves the list
 

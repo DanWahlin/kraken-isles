@@ -2,8 +2,8 @@
   "$comment": "Written by tools/course/sync.mjs (PLAN §8.2). Section hashes are the first 12 hex digits of the SHA-256 of normalizeForCompare(markdown); images keep the full SHA-256. Do not edit by hand.",
   "repo": "github/copilot-app-for-beginners",
   "ref": "main",
-  "sha": "b625a5997ae106efa00d79dbff11065dabb176fb",
-  "syncedAt": "2026-12-09",
+  "sha": "933a5cd4bef90e2645e64ab6f7c21fce4d04bc6c",
+  "syncedAt": "2026-12-21",
   "catalog": [
     {
       "id": "00-setup",
@@ -190,7 +190,7 @@
     "01-tour-the-app": {
       "short": "ch01",
       "title": "Tour the App",
-      "hash": "5c2290c6032a",
+      "hash": "53f6be659ebb",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -530,7 +530,7 @@
         "settings": {
           "title": "Settings",
           "level": 2,
-          "hash": "4c5198f8635b",
+          "hash": "3cd29c58c9f3",
           "images": ["01-tour-the-app/assets/app-settings.webp"],
           "terms": [
             "Settings",
@@ -544,7 +544,9 @@
             "Test mic",
             "+",
             "Sessions",
-            "Chat"
+            "Chat",
+            "Stop",
+            "Pause media during voice dictation"
           ]
         },
         "troubleshooting": {
@@ -1489,7 +1491,7 @@
     "06-canvases": {
       "short": "ch06",
       "title": "Canvases",
-      "hash": "91e625c17ea2",
+      "hash": "144213370f58",
       "sections": {
         "learning-objectives": {
           "title": "Learning Objectives",
@@ -1541,7 +1543,7 @@
         "exercise-1-try-your-first-canvas": {
           "title": "Exercise 1: Try Your First Canvas",
           "level": 2,
-          "hash": "7b4a40e7f280",
+          "hash": "97d55c66ab2f",
           "images": [
             "06-canvases/assets/app-repo-issues-kanban.webp",
             "06-canvases/assets/app-open-repo-issues-canvas.webp"
@@ -1561,6 +1563,8 @@
             "Repository Issues Kanban",
             "View",
             "Toggle Panel",
+            "Create a canvas",
+            "Discover more canvases",
             "Plan",
             "Ready"
           ]

@@ -472,7 +472,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "7b4a40e7f280",
+        "hash": "97d55c66ab2f",
         "image": {
           "src": "course/ch06/app-open-repo-issues-canvas.webp",
           "hash": "6950e6ca88bb"
@@ -768,7 +768,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "7b4a40e7f280"
+        "hash": "97d55c66ab2f"
       }
     },
     {
@@ -954,11 +954,11 @@
       "id": "pg6.community",
       "title": "Try a community canvas",
       "image": "ch06/app-repo-issues-kanban",
-      "caption": "Awesome GitHub Copilot is a curated collection of agents, instructions, skills, and canvas extensions. Its Repository Issues Kanban pulls repository issues into a board that you can triage and track inside a session. Select **Open in Copilot app**, confirm the name `accessibility-kanban@awesome-copilot`, and select **Install**. Submit the prompt `Restart canvas extensions`, then select **+** (**Add tab**), **Canvas**, and **Repository Issues Kanban**. Move only one card to **Plan**: each one starts a new agent run.",
+      "caption": "Awesome GitHub Copilot is a curated collection of agents, instructions, skills, and canvas extensions. Its Repository Issues Kanban pulls repository issues into a board that you can triage and track inside a session. Select **Open in Copilot app**, confirm the name `accessibility-kanban@awesome-copilot`, and select **Install**. Submit the prompt `Restart canvas extensions`, then select **+** (**Add tab**), **Canvas**, and **Repository Issues Kanban**. The **Canvas** menu also offers **Create a canvas** and **Discover more canvases**. Move only one card to **Plan**: each one starts a new agent run.",
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "7b4a40e7f280"
+        "hash": "97d55c66ab2f"
       }
     },
     {
@@ -1052,7 +1052,7 @@
       "source": {
         "chapter": "06-canvases",
         "anchor": "exercise-1-try-your-first-canvas",
-        "hash": "7b4a40e7f280"
+        "hash": "97d55c66ab2f"
       }
     },
     {
@@ -1254,42 +1254,42 @@
     "iw.calla.01": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.02": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.03": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.notice": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.bell": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.frame": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.card": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.calla.04": {
       "chapter": "06-canvases",
       "anchor": "exercise-1-try-your-first-canvas",
-      "hash": "7b4a40e7f280"
+      "hash": "97d55c66ab2f"
     },
     "iw.petra.01": {
       "chapter": "06-canvases",

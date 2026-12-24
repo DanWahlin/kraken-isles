@@ -2,8 +2,8 @@
   "source": {
     "repo": "github/docs",
     "path": "data/tables/copilot",
-    "commit": "aa63ff5b39f345f56e80e018bbae6b6e668db174",
-    "fetchedAt": "2026-12-08T02:54:06.837Z"
+    "commit": "4810584fb4e8cbac9a162cda0bdcad0b35de0dea",
+    "fetchedAt": "2026-12-24T04:06:18.211Z"
   },
   "models": [
     {
@@ -40,15 +40,6 @@
       "category": "Lightweight",
       "taskArea": "Fast help with simple or repetitive tasks",
       "excelsAt": "Quick, cost-efficient responses for smaller, faster tasks",
-      "ga": true
-    },
-    {
-      "name": "MAI-Code-1.1-Flash",
-      "provider": "microsoft",
-      "family": "MAI",
-      "category": "Lightweight",
-      "taskArea": "General-purpose coding and writing, image understanding",
-      "excelsAt": "Fast code completions and explanations, instruction following, tool use",
       "ga": true
     },
     {
@@ -97,21 +88,21 @@
       "ga": true
     },
     {
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "family": "Claude",
+      "category": "Versatile",
+      "taskArea": "Everyday coding, agentic work, and knowledge work",
+      "excelsAt": "Terminal and multistep coding tasks in fewer steps than Claude Sonnet 5.5",
+      "ga": true
+    },
+    {
       "name": "GPT-6.1 Terra",
       "provider": "openai",
       "family": "GPT",
       "category": "Versatile",
       "taskArea": "General-purpose coding and agent tasks",
       "excelsAt": "Everyday agentic coding and terminal work",
-      "ga": true
-    },
-    {
-      "name": "Claude Fable 5",
-      "provider": "anthropic",
-      "family": "Claude",
-      "category": "Powerful",
-      "taskArea": "Long-horizon, autonomous coding and knowledge-work",
-      "excelsAt": "First-attempt correctness through upfront reasoning, aggressive parallel tool batching, and proactive verification of pre-existing test state before debugging",
       "ga": true
     },
     {
@@ -148,6 +139,15 @@
       "category": "Powerful",
       "taskArea": "Long-running agentic coding and knowledge work",
       "excelsAt": "Efficient multistep tasks, error recovery, and collaboration",
+      "ga": true
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "family": "Claude",
+      "category": "Powerful",
+      "taskArea": "Agentic coding, long-running tasks, and complex knowledge work",
+      "excelsAt": "Terminal and multistep coding tasks in fewer steps than Claude Opus 5.5",
       "ga": true
     },
     {
@@ -211,6 +211,15 @@
       "category": "Powerful",
       "taskArea": "Complex coding tasks",
       "excelsAt": "Advanced, efficient reasoning for complex coding tasks",
+      "ga": true
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "family": "GPT",
+      "category": "Powerful",
+      "taskArea": "Agentic coding, long-running tasks, and terminal work",
+      "excelsAt": "Terminal tasks at the same level as or better than GPT-6.2 Astra",
       "ga": true
     }
   ]
