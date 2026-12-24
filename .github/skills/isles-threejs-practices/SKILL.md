@@ -675,6 +675,18 @@ hook (release it when the site is freed).
   Thousand-Bough's booths 10.2 → 4.8 ms. Prove an early-out exact: fingerprint the queries over a
   dense grid in both trees (2.5 M queries hashed the same). Measure on a quiet machine: under a load
   average of ~9 the same tree read 8-9 ms at the quay that read 6.0 ms at ~6.
+- **A mask that's zero isn't free:** the ground's one shader held every island's regions and looks, each
+  multiplied by a mask that's 0 off its own island, so a pixel of Sunspire's sand paid for Keelhaven's
+  canopy (six texture reads). It grew with each island, until Thousand-Bough's booths read 2.0 ms on Low and
+  7.0 ms on High. Now an island's ground is built with its own regions and palette only
+  (`TerrainMaterialOptions.island`), and a look it doesn't have is never added to the graph
+  (`R.has('paliWall')`): 0.67 and 3.9 ms, the same picture. Leaving the masks out alone gave a third of it;
+  leaving out the looks and their reads gave the rest, so don't count on the driver to fold `mix(a, b, 0)`.
+  The cost is +2 programs for each island in memory. Prove such a change in one frozen frame: build both
+  materials, swap them on the same meshes, and compare with a repeat of the first.
+- **An unbounded mask paints another island:** Anchorage's headland (`grassHill`) had no eastern edge, so its
+  band crossed Guildcrest, 6 km off, and Guildcrest's hill came to depend on it. Bound every region to its
+  island; the opening's chart still draws them all together.
 - **Triangles a camera can't see:** the ocean's polar grid draws only the wedges in the camera's
   frustum (`cullPolarSectors`; the disc round the camera stays whole because every wedge meets
   there), sector by sector so a run of wedges is one draw range, with the rings in order along each

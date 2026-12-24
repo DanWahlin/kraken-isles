@@ -21,7 +21,7 @@ import {
 } from 'three/tsl';
 import { ISLAND_FLORA_PALETTES } from '../islands/flora-palettes';
 import { DRIFT_BINS, driftLeads, driftNodes, pickSpecies } from './drift';
-import type { FloraSpecies } from './types';
+import type { FloraPalette, FloraSpecies } from './types';
 
 // TSL's fluent typings don't cover every mixed scalar/vector graph here.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -130,9 +130,10 @@ export interface FloraSward {
 
 /**
  * The islands' sward as the terrain sees it at the world point `P` (vec3): each palette's sward and
- * moss tones, faded in by its rectangle, and its drifts' constants. One graph, no uniforms.
+ * moss tones, faded in by its rectangle, and its drifts' constants. One graph, no uniforms. Ground that
+ * belongs to one island passes its palette (`only`), and the others stay out of its shader.
  */
-export function floraSward(P: AnyNode): FloraSward {
+export function floraSward(P: AnyNode, only?: FloraPalette): FloraSward {
   let inside: AnyNode = float(0);
   let lush: AnyNode = vec3(0, 0, 0);
   let dry: AnyNode = vec3(0, 0, 0);
@@ -148,6 +149,7 @@ export function floraSward(P: AnyNode): FloraSward {
     return vec3(c.r, c.g, c.b);
   };
   ISLAND_FLORA_PALETTES.forEach((p, index) => {
+    if (only && p !== only) return;
     const b = p.bounds;
     const w = smoothstep(b.minX - EDGE, b.minX, P.x)
       .mul(float(1).sub(smoothstep(b.maxX, b.maxX + EDGE, P.x)))

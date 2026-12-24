@@ -31,9 +31,10 @@ import {
 import { packs } from '../../engine/packs';
 import { plainShadowColor } from '../../engine/shadow-color';
 import { world } from '../../engine/uniforms';
+import type { IslandEntry } from '../../islands/types';
 import type { Tier } from '../contracts';
 import { ISLAND_TERRAIN_REGIONS } from '../islands/terrain-regions';
-import { combineTerrainRegions, type TerrainRegions } from './terrain-regions';
+import { combineTerrainRegions } from './terrain-regions';
 import { terrainNoiseTexture } from './noise-texture';
 import { floraDrifts, floraSward } from '../flora/ground-nodes';
 import { FLOWER_REACH } from '../flora/nodes';
@@ -105,9 +106,15 @@ export interface TerrainMaterialOptions {
   miniature?: boolean;
   /** Use the cheaper color graph on Low. Opt in only after checking the island's terrain palette. */
   simplifyOnLow?: boolean;
-  /** The islands' own ground regions (default: every island's, `ISLAND_TERRAIN_REGIONS`). */
-  regions?: readonly TerrainRegions[];
+  /**
+   * The one island this ground belongs to: only its regions and meadow go in the shader. Default: every
+   * island's (the opening's chart, the dev pages).
+   */
+  island?: TerrainIsland | null;
 }
+
+/** What the ground's shader reads of an island's registry entry. */
+export type TerrainIsland = Pick<IslandEntry, 'terrainRegions' | 'floraPalette'>;
 
 /**
  * Shared node material for Test Cove terrain. It uses only vertex attributes and TSL nodes so it
@@ -159,7 +166,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .add(broadNoise.mul(faceWeight.y))
     .div(faceWeight.x.add(faceWeight.y).add(faceWeight.z).max(0.001));
   // Where each island paints its ground differently (its village, hills, bluffs...): data, not code here.
-  const R = combineTerrainRegions(options.regions ?? ISLAND_TERRAIN_REGIONS, {
+  // A look no island here has (`R.has`) is left out, with its texture reads, not multiplied by zero.
+  const R = combineTerrainRegions(options.island ? [options.island.terrainRegions] : ISLAND_TERRAIN_REGIONS, {
     P,
     y,
     grassMask: masks.y,
@@ -398,7 +406,11 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .mul(float(1).sub(crevices.mul(0.28)))
     .mul(float(1).sub(joints.mul(0.34)))
     .mul(float(1).sub(bluffFractures.mul(0.48)));
-  base = mix(base, mix(cliffColor, meridianBluffCliff, meridianBluffMask), cliffInfluence);
+  base = mix(
+    base,
+    R.has('bluff') ? mix(cliffColor, meridianBluffCliff, meridianBluffMask) : cliffColor,
+    cliffInfluence,
+  );
   base = mix(base, reefRock, underwater.mul(rockMask.add(cliffMask).mul(0.7)));
   base = mix(base, seabed, underwater.mul(0.72));
   base = mix(base, color(0x315545), seagrassPatch.mul(0.36));
@@ -459,7 +471,6 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   const fringeNoise = saturate(noiseFine.g.mul(0.46).add(noiseMid.a.mul(0.34)).add(noiseLow.g.mul(0.2)));
   const sandFinger = pow(saturate(float(0.48).sub(fringeNoise).mul(2.8)), 1.35).mul(beachGrassFringe);
   const grassFinger = pow(saturate(fringeNoise.sub(0.38).mul(2.2)), 1.2).mul(beachGrassFringe);
-  const bardCampSand = R.campSand;
   const rootGreen = mix(color(0x5d7432), color(0x7d9a45), noiseLow.g.mul(0.62).add(noiseMid.g.mul(0.38)));
   let closeLayer = mix(closeEarth, closeGrass, grassMask);
   closeLayer = mix(closeLayer, closeRock, saturate(rockMask.add(cliffMask)));
@@ -503,7 +514,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   base = mix(base, closeEarth, wornSoil.mul(0.56).add(soilFlecks.mul(0.34)));
   base = mix(base, closeSand, sandFinger.mul(0.62));
   base = mix(base, rootGreen, grassFinger.mul(0.5));
-  base = mix(base, color(0xe7d39b), bardCampSand.mul(0.86));
+  if (R.has('campSand')) base = mix(base, color(0xe7d39b), R.campSand.mul(0.86));
   // A desert's open floor (`desertSand`): golden sand in broad drifts of tone (paler flats, redder
   // where the tables' dust blows down), with wind ripples square to the south-west wind: long ones
   // out to the middle distance, fine ones at your feet. Each ripple set fades to its mean as its
@@ -534,7 +545,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .sub(duneRipple.mul(0.1))
     .sub(fineRipple.mul(0.13))
     .mul(float(0.95).add(sandGrain.mul(0.1)));
-  base = mix(base, desertTone.mul(desertShade), desert.mul(0.95));
+  if (R.has('desertSand')) base = mix(base, desertTone.mul(desertShade), desert.mul(0.95));
   base = mix(base, color(0xf4daa4), beachRipples.mul(0.13));
   base = mix(
     base,
@@ -572,7 +583,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   base = mix(base, color(0xc7e076), meadowFleckLight.mul(0.5).mul(fleckKeep));
   base = mix(base, color(0x102f16), lowClump.mul(0.58).mul(fleckKeep));
   base = mix(base, color(0xd6cf7a), lowDryTip.mul(0.42).mul(fleckKeep));
-  if (detail >= 1) {
+  if (detail >= 1 && R.has('villageGround')) {
     // Village lawns: a fine turf (clumps a hand or two across, light tips and dark roots) and a
     // dry, trodden fringe where the lawn meets the worn earth.
     const turfUv = vec2(P.x.mul(1.13).add(P.z.mul(0.41)), P.z.mul(1.13).sub(P.x.mul(0.41)));
@@ -594,7 +605,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     base = mix(base, color(0xa39a58), trodden.mul(0.45));
   }
   const villageSoil = mix(color(0x4a2f1c), color(0x92683c), pathCloseLum.mul(0.55).add(fineNoise.mul(0.45)));
-  base = mix(base, villageSoil, villageEarth.mul(0.9));
+  if (R.has('villageGround')) base = mix(base, villageSoil, villageEarth.mul(0.9));
   base = mix(base, closeGrass, slopeGrass.mul(0.36));
   base = mix(
     base,
@@ -648,7 +659,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     mix(color(0x7a5532), color(0x9a7448), noiseFine.r),
     dirtSpots.mul(0.9),
   );
-  base = mix(base, scrubTone, headlandScrub.mul(0.8));
+  if (R.has('grassHill')) base = mix(base, scrubTone, headlandScrub.mul(0.8));
   const sunnyHeadland = smoothstep(6, 18, y)
     .mul(float(1).sub(smoothstep(52, 88, detailDistance)))
     .mul(saturate(grassMask.mul(0.9).add(rockMask.mul(0.45))))
@@ -657,17 +668,20 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   base = mix(base, warmHeadland, sunnyHeadland.mul(0.24).mul(notPali));
   // The town's bare ground: warm, trodden earth between the gardens, not pale beach sand.
   const townEarth = mix(color(0x6b4a2e), color(0xa07848), fineNoise.mul(0.5).add(sandDetail.mul(0.3)));
-  base = mix(
-    base,
-    townEarth,
-    saturate(sandMask.add(rockMask.mul(0.6)))
-      .mul(R.town)
-      .mul(float(1).sub(underwater))
-      .mul(0.9),
-  );
+  if (R.has('town'))
+    base = mix(
+      base,
+      townEarth,
+      saturate(sandMask.add(rockMask.mul(0.6)))
+        .mul(R.town)
+        .mul(float(1).sub(underwater))
+        .mul(0.9),
+    );
   // Keep the town's earth off the bluff. Paint scrub last so the rock doesn't cover it.
-  base = mix(base, meridianBluffCliff, meridianBluffMask);
-  base = mix(base, color(0x55633a), bluffScrub.mul(0.42));
+  if (R.has('bluff')) {
+    base = mix(base, meridianBluffCliff, meridianBluffMask);
+    base = mix(base, color(0x55633a), bluffScrub.mul(0.42));
+  }
   // Port Meridian's ridge: pale, sunlit limestone with soft, broad bedding and dark-green maquis
   // clinging to every ledge it can hold, instead of the generic cliff's tight dark bands.
   const meridianRidge = R.limestoneRidge;
@@ -719,7 +733,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   ).mul(smoothstep(0.3, 0.62, N.y));
   const maquisTone = mix(color(0x2f4a25), color(0x5f773a), noiseFine.r.mul(0.6).add(noiseMid.g.mul(0.4)));
   const limestoneFace = meridianRidge.max(meridianBluffMask.mul(steepSlope).mul(0.68));
-  base = mix(base, mix(limestoneTone, maquisTone, maquis.mul(0.88)), limestoneFace);
+  if (R.has('limestoneRidge', 'bluff'))
+    base = mix(base, mix(limestoneTone, maquisTone, maquis.mul(0.88)), limestoneFace);
   // Thousand-Bough's basalt: dark grey-green stone with the triplanar grain and wandering bedding of
   // the Meridian cliffs (no stretched texture), broad weathered patches, wet dark rock at the
   // waterline, and moss on every ledge and cap the rock offers (the island's regions say where).
@@ -733,7 +748,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     N.y.add(noiseLow.g.sub(0.5).mul(0.5)).add(noiseFine.r.sub(0.5).mul(0.25)),
   );
   const basaltMossTone = mix(color(0x34502a), color(0x6b8a3c), noiseFine.g.mul(0.6).add(noiseMid.r.mul(0.4)));
-  base = mix(base, mix(basaltTone, basaltMossTone, basaltMoss.mul(0.92)), R.basalt);
+  if (R.has('basalt')) base = mix(base, mix(basaltTone, basaltMossTone, basaltMoss.mul(0.92)), R.basalt);
   // Sunspire's red sandstone: warm stone with the triplanar grain, darker bedding planes, and one pale
   // bed in each (the same wandering phase as the cliff beds, with its screen-space width, so the
   // bands don't shimmer far off); the island's regions say where.
@@ -750,18 +765,20 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .mul(float(1).sub(cliffBeds.mul(0.26)))
     .mul(float(1).sub(smoothstep(0.62, 0.8, faceNoise).mul(0.16)));
   // On the bake's own cliff and rock (not the drawn slope: a far level's faces are gentler).
-  base = mix(base, redRockTone, R.redRock.mul(saturate(cliffMask.add(rockMask.mul(0.85)))));
+  if (R.has('redRock'))
+    base = mix(base, redRockTone, R.redRock.mul(saturate(cliffMask.add(rockMask.mul(0.85)))));
   // Inkwell's white chalk: pale stone with the triplanar grain, soft grey beds, and a darker, greener
   // band where the sea wets its foot; on the bake's own cliff and rock, as the red rock is.
   const chalkTone = mix(color(0xc0b392), color(0xf0e7d2), faceNoise.mul(0.55).add(faceGrain.mul(0.45)))
     .mul(float(1).sub(cliffBeds.mul(0.22)))
     .mul(float(1).sub(smoothstep(0.64, 0.82, faceNoise).mul(0.1)));
   const chalkWet = smoothstep(3.2, 0.4, y.add(faceNoise.sub(0.5).mul(2.4)));
-  base = mix(
-    base,
-    mix(chalkTone, color(0x7f8672), chalkWet.mul(0.55)),
-    R.chalk.mul(saturate(cliffMask.add(rockMask.mul(0.85)))),
-  );
+  if (R.has('chalk'))
+    base = mix(
+      base,
+      mix(chalkTone, color(0x7f8672), chalkWet.mul(0.55)),
+      R.chalk.mul(saturate(cliffMask.add(rockMask.mul(0.85)))),
+    );
   // Tidewheel's young volcanic rock: near-black stone with the triplanar grain and faint bedding,
   // streaked with rust and (in patches, high on the faces) pale sulphur, wet and darker at the sea's
   // foot; on the bake's own cliff and rock, as the red rock is.
@@ -772,11 +789,12 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   const lavaSulphur = smoothstep(0.7, 0.84, noiseLow.b.mul(0.6).add(noiseMid.a.mul(0.4))).mul(
     smoothstep(18, 44, y),
   );
-  base = mix(
-    base,
-    mix(mix(lavaTone, color(0x5e3a28), lavaRust.mul(0.3)), color(0xa8924e), lavaSulphur.mul(0.34)),
-    R.lavaRock.mul(saturate(cliffMask.add(rockMask.mul(0.85)))),
-  );
+  if (R.has('lavaRock'))
+    base = mix(
+      base,
+      mix(mix(lavaTone, color(0x5e3a28), lavaRust.mul(0.3)), color(0xa8924e), lavaSulphur.mul(0.34)),
+      R.lavaRock.mul(saturate(cliffMask.add(rockMask.mul(0.85)))),
+    );
   // Tidewheel's black sand and cinder ground: dark grey grains in broad drifts of tone with a faint
   // sparkle of paler grit at your feet, on the bake's sand and (thinly, so a little green shows
   // through) its turf; not on rock, cliff or the sea's floor.
@@ -789,7 +807,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     color(0x6a645c),
     closeDetail.mul(smoothstep(0.62, 0.8, noiseFine.g)).mul(0.5),
   );
-  base = mix(base, cinderTone, cinder.mul(0.92));
+  if (R.has('blackSand')) base = mix(base, cinderTone, cinder.mul(0.92));
 
   // Fluted green walls (`paliWall`): a forest canopy over the whole region (walls up to near-sheer,
   // crests, valley floors), yellow-green on the open ribs and crests and dark wet green in the gullies
@@ -914,13 +932,13 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   // Out of the water only (the reefs and the sea floor keep their own look), but the sea cliff's foot
   // goes on down a little way.
   const paliDry = smoothstep(-0.9, 0.1, y).max(seaBand.mul(float(1).sub(underwater)));
-  base = mix(base, paliColor, R.paliWall.mul(paliDry));
+  if (R.has('paliWall')) base = mix(base, paliColor, R.paliWall.mul(paliDry));
 
   // The islands' flora carried on in the ground, from the feet to the horizon (0 draws, so Lite's
   // meadows get it too): open grassy ground takes its island's sward (the blades' mean tone, with
   // tussock grain), forest floors a moss carpet, and both the flower drifts past the plants' reach
   // (`floraDrifts`). A passing gust shows as a sheen over the meadow, and it glows toward a low sun.
-  const flora = floraSward(P);
+  const flora = floraSward(P, options.island?.floraPalette);
   const meadow = grassMask
     .mul(smoothstep(0.55, 0.85, N.y))
     .mul(float(1).sub(villageGround))
@@ -941,7 +959,8 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     .mul(float(0.9).add(meadowMacro.mul(0.2)));
   const sward = mix(flora.lush, flora.dry, R.dryGrass).mul(swardGrain);
   base = mix(base, sward, meadow.mul(flora.cover));
-  base = mix(base, flora.moss.mul(float(0.8).add(tussock.mul(0.4))), forest.mul(0.82));
+  if (R.has('forestFloor'))
+    base = mix(base, flora.moss.mul(float(0.8).add(tussock.mul(0.4))), forest.mul(0.82));
   if (!options.miniature) {
     const drifts = floraDrifts({
       sward: flora,
@@ -965,7 +984,7 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     float(1).sub(world.night.mul(0.42)),
   );
   const bluffLight = float(0.72).add(broadNoise.mul(0.12)).add(fineNoise.mul(0.08));
-  const terrainLight = mix(bakedLight, bluffLight, meridianBluffMask.mul(0.96));
+  const terrainLight = R.has('bluff') ? mix(bakedLight, bluffLight, meridianBluffMask.mul(0.96)) : bakedLight;
   const causticLayerA = sin(P.x.mul(0.18).add(P.z.mul(0.26)).add(world.time.mul(1.35)))
     .mul(sin(P.x.mul(-0.23).add(P.z.mul(0.16)).sub(world.time.mul(1.1))))
     .mul(0.5)
@@ -988,11 +1007,13 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   // read paler and bluer: the scene's haze grows too slowly over the few hundred metres between them.
   // Not for a view from high above (looking down, there's little air between).
   const lookingDown = positionWorld.sub(cameraPosition).normalize().y.negate();
-  const paliHaze = R.paliWall
-    .mul(smoothstep(520, 1700, detailDistance))
-    .mul(0.45)
-    .mul(smoothstep(0.45, 0.2, lookingDown))
-    .mul(float(1).sub(world.night));
+  const paliHaze = !R.has('paliWall')
+    ? float(0)
+    : R.paliWall
+        .mul(smoothstep(520, 1700, detailDistance))
+        .mul(0.45)
+        .mul(smoothstep(0.45, 0.2, lookingDown))
+        .mul(float(1).sub(world.night));
   material.colorNode = base
     .mul(float(0.62).add(terrainLight.mul(0.58)))
     .mul(float(1).sub(paliHaze))
@@ -1008,14 +1029,17 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
   );
   material.aoNode = light.x;
   // On fluted walls (`paliWall`) the near detail's own relief takes over from the meadow's.
-  const paliBump = paliNear.mul(paliDry);
+  const paliBump = R.has('paliWall') ? paliNear.mul(paliDry) : float(0);
   const bumpStrength = closeDetail
     .mul(grassMask.mul(0.22).add(pathSandMask.mul(0.13)).add(beachSandMask.mul(0.09)))
     .mul(float(1).sub(underwater.mul(0.85)))
     .mul(float(1).sub(paliBump))
     .add(paliBump.mul(0.5));
   if (!options.miniature)
-    material.normalNode = bumpMap(mix(detailHeight, paliDetail, paliBump), bumpStrength);
+    material.normalNode = bumpMap(
+      R.has('paliWall') ? mix(detailHeight, paliDetail, paliBump) : detailHeight,
+      bumpStrength,
+    );
 
   const viewDir = cameraPosition.sub(positionWorld).normalize();
   const fresnelRim = pow(float(1).sub(saturate(dot(normalWorld, viewDir))), 2.2);

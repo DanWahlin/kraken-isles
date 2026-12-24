@@ -14,7 +14,7 @@ import { tierSettings, type TierSettings } from '../../engine/quality';
 import type { HeightGridData } from './cove-height';
 import type { TerrainBakeData } from './bake';
 import { TerrainWaterCaps, type TerrainFreshWater } from './water-caps';
-import { createTerrainMaterial } from './terrain-material';
+import { createTerrainMaterial, type TerrainIsland } from './terrain-material';
 import { plainShadowColor } from '../../engine/shadow-color';
 import { buildTerrainRocks } from './terrain-rocks';
 import { clamp, lerp } from '../../util/math';
@@ -92,6 +92,11 @@ export interface CreatedTerrain {
    * merged blocks and the skin. A dormant island frees their GPU copies (`releaseGpuCopies`).
    */
   geometries(): BufferGeometry[];
+  /**
+   * Frees its ground's shaders (each island has its own). A dormant island gives them back; its next
+   * warm-up builds them again.
+   */
+  releaseShaders(): void;
   dispose(): void;
   heightGrid: TerrainHeightGrid;
 }
@@ -102,6 +107,8 @@ export interface CreateTerrainOptions {
   name?: string;
   createRocks?: ((heightField: HeightField, data: TerrainBakeData, tier: Tier) => Group | null) | null;
   cloudShadowNode?: Node<'float'> | null;
+  /** The island it is, so its shader holds only that island's ground (default: every island's). */
+  island?: TerrainIsland;
   /** Use the cheaper terrain material on Low. */
   simplifyOnLow?: boolean;
   /**
@@ -1242,6 +1249,7 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
     createTerrainMaterial({
       tier: tier.tier,
       cloudShadowNode: options.cloudShadowNode,
+      island: options.island,
       simplifyOnLow: options.simplifyOnLow,
     }),
   );
@@ -1569,6 +1577,7 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
       if (skin) all.add(skin);
       return [...all];
     },
+    releaseShaders: () => material.dispose(),
     dispose() {
       const seen = new Set<BufferGeometry>();
       distant?.mesh.geometry.dispose();

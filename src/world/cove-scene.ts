@@ -182,7 +182,14 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
   ]);
   await breathe();
   const terrain = await createTerrainAsync(
-    { tier, data, cloudShadowNode, recessSteep: HEADLAND_CLIFF_AREA, simplifyOnLow: true },
+    {
+      tier,
+      data,
+      island: ISLAND_REGISTRY[HOME_ISLAND],
+      cloudShadowNode,
+      recessSteep: HEADLAND_CLIFF_AREA,
+      simplifyOnLow: true,
+    },
     breathe,
   );
   await breathe();

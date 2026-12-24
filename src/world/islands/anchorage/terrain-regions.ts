@@ -17,11 +17,14 @@ export const anchorageTerrainRegions: TerrainRegions = ({ P, y, grassMask }) => 
     .mul(smoothstep(1.0, 6.5, y));
   // The east headland and its inland slope: one smooth grassy hill, without the island's height bands
   // and strata (on a big even slope they read as farm terraces).
+  // (`home` keeps these west of Port Meridian's waters.)
+  const home = float(1).sub(smoothstep(380, 460, P.x));
   const grassHill = smoothstep(COVE.headland.x0 - 50, COVE.headland.x0 - 15, P.x)
+    .mul(home)
     .mul(smoothstep(COVE.headland.z0 - 40, COVE.headland.z0 - 10, P.z))
     .mul(float(1).sub(smoothstep(COVE.headland.z1 + 10, COVE.headland.z1 + 40, P.z)));
-  // The inland hills the masks call grass (kept west of Port Meridian's waters).
-  const grassySlopes = smoothstep(0.2, 0.6, grassMask).mul(float(1).sub(smoothstep(380, 460, P.x)));
+  // The inland hills the masks call grass.
+  const grassySlopes = smoothstep(0.2, 0.6, grassMask).mul(home);
   // The sea cave in the headland cliff.
   const cave = float(1)
     .sub(smoothstep(0.0, 1.0, vec2(P.x.sub(198).div(11), P.z.add(5).div(7)).length()))

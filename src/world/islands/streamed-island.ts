@@ -106,8 +106,8 @@ export interface StreamedIslandSpec<W extends StreamedWorld> {
   onFlock?(world: W, flock: IslandFlock, birds: BirdsSystem): void;
 }
 
-/** An island's own terrain options: the stream gives the tier, the bake, the name and the cloud shadow. */
-export type TerrainPart = Omit<CreateTerrainOptions, 'tier' | 'data' | 'name' | 'cloudShadowNode'>;
+/** An island's own terrain options: the stream gives the tier, the bake, the name, the island and the cloud shadow. */
+export type TerrainPart = Omit<CreateTerrainOptions, 'tier' | 'data' | 'name' | 'island' | 'cloudShadowNode'>;
 
 /** A streamed island's stream; `system` is its world (the same as `world`), null until it's in. */
 export interface StreamedIsland<W extends StreamedWorld> extends IslandStream<W> {
@@ -155,7 +155,14 @@ export function createStreamedIsland<W extends StreamedWorld>(
     const part = await spec.terrain(ctx.breathe);
     if (disposed) return null;
     const terrain = await createTerrainAsync(
-      { ...part, tier, data, name: `${id}-terrain`, cloudShadowNode: ctx.cloudShadowNode },
+      {
+        ...part,
+        tier,
+        data,
+        name: `${id}-terrain`,
+        island: ctx.island,
+        cloudShadowNode: ctx.cloudShadowNode,
+      },
       ctx.breathe,
     );
     // Owned from here: a failure later takes it back (teardown).

@@ -50,7 +50,7 @@
       "flag": "meridian",
       "name": "Port Meridian",
       "home": false,
-      "terrain": "port-meridian-terrain",
+      "terrain": "meridian-terrain",
       "silhouette": "meridian-silhouette",
       "budget": {
         "box": [430, -1000, 940, -560],

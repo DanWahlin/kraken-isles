@@ -43,6 +43,8 @@ export const guildcrestTerrainRegions: TerrainRegions = (ctx) => {
   const villageGround = max(max(town, square), max(abbey, yard)).mul(island);
   // The moor and the hills: every slope above the shore, except where it's built on.
   const grassySlopes = island.mul(smoothstep(2, 6, y)).mul(float(1).sub(villageGround));
+  // The big slope behind the town: green hill with a little scrub, no height bands or bare tan rock.
+  const grassHill = island.mul(smoothstep(-110, -80, P.z)).mul(float(1).sub(smoothstep(65, 95, P.z)));
   // The pine stands' floor (their trees, vegetation.ts), on the gentle ground.
   // Ragged edges (the broad noise) and patchy inside: a stand's floor, not a painted ellipse.
   const ragged = ctx.noise.sub(0.5).mul(0.7);
@@ -71,5 +73,5 @@ export const guildcrestTerrainRegions: TerrainRegions = (ctx) => {
     }),
   );
   const paths = lines.reduce((a, b) => a.max(b)).mul(island);
-  return { villageGround, paths, grassySlopes, forestFloor, campSand };
+  return { villageGround, paths, grassHill, grassySlopes, forestFloor, campSand };
 };
