@@ -1,9 +1,88 @@
-import { AnimationClip, Bone, Group, Quaternion, QuaternionKeyframeTrack, Vector3 } from 'three/webgpu';
-import { describe, expect, it } from 'vitest';
+import {
+  AnimationClip,
+  Bone,
+  Group,
+  Quaternion,
+  QuaternionKeyframeTrack,
+  Vector3,
+  type Object3D,
+} from 'three/webgpu';
+import { describe, expect, it, vi } from 'vitest';
 import { RuntimeCharacter } from './runtime-character';
 import type { BodyConfig, CharacterClip } from './types';
 
 describe('RuntimeCharacter procedural pose layers', () => {
+  it('reuses a held NPC pose but follows a moving parent and the next animation step', () => {
+    const { group, torso, upperLegL } = testRig();
+    const prop = new Group();
+    prop.visible = false;
+    torso.add(prop);
+    const npc = new RuntimeCharacter(
+      group,
+      new Map([['idle', hipsOnlyClip('idle')]]),
+      'mina',
+      { source: 'anne_npc', scale: 1, radius: 0.3, height: 1.7, tint: 0xffffff },
+      { body: 'mina', tier: { tier: 'low', npcAnimRate: 0.5 } },
+    );
+    const deck = new Group().add(group);
+    prop.visible = true;
+    const visible = new Set<Object3D>();
+    deck.traverseVisible((o) => visible.add(o));
+    expect(visible.has(prop)).toBe(true);
+    expect(visible.has(upperLegL)).toBe(false);
+    deck.updateMatrixWorld(true);
+    const before = upperLegL.matrixWorld.clone();
+    const update = vi.spyOn(upperLegL, 'updateMatrixWorld');
+    npc.update(1 / 60);
+    deck.updateMatrixWorld(true);
+    expect(update).not.toHaveBeenCalled();
+
+    deck.position.x = 3;
+    torso.getWorldPosition(new Vector3());
+    deck.updateMatrixWorld(true);
+    expect(upperLegL.matrixWorld.elements[12]).toBeCloseTo(before.elements[12] + 3);
+    deck.position.x = 0;
+    deck.updateMatrixWorld(true);
+    expect(upperLegL.matrixWorld).toEqual(before);
+
+    update.mockClear();
+    npc.update(1 / 60);
+    deck.updateMatrixWorld(true);
+    expect(update).toHaveBeenCalled();
+    npc.dispose();
+  });
+
+  it('updates the head between mixer steps when an NPC turns to look at someone', () => {
+    const { group } = testRig();
+    const npc = new RuntimeCharacter(
+      group,
+      new Map(),
+      'mina',
+      { source: 'anne_npc', scale: 1, radius: 0.3, height: 1.7, tint: 0xffffff },
+      { body: 'mina', tier: { tier: 'low', npcAnimRate: 0.5 } },
+    );
+    group.updateMatrixWorld(true);
+    const head = group.getObjectByName('Head')!;
+    const before = head.quaternion.clone();
+    npc.lookAt(new Vector3(4, 1, 1));
+    npc.update(1 / 120);
+    group.updateMatrixWorld(true);
+    const turn = head.quaternion.angleTo(before);
+    expect(turn).toBeGreaterThan(0);
+    npc.update(1 / 120);
+    group.updateMatrixWorld(true);
+    expect(head.quaternion.angleTo(before)).toBeGreaterThan(turn);
+    expect(head.quaternion.angleTo(before)).toBeLessThan(2 * turn);
+    const drawn = head.matrixWorld.clone();
+    head.updateWorldMatrix(true, false);
+    expect(head.matrixWorld).toEqual(drawn);
+    npc.lookAt(null);
+    const looking = head.quaternion.angleTo(before);
+    npc.update(1 / 120);
+    expect(head.quaternion.angleTo(before)).toBeLessThan(looking);
+    npc.dispose();
+  });
+
   it('does not accumulate offsets on bones missing mixer tracks', () => {
     const { group, body, torso } = testRig();
     const character = new RuntimeCharacter(

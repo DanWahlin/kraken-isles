@@ -7,6 +7,7 @@ import {
   AnimationMixer,
   Bone,
   Frustum,
+  Group,
   LoopRepeat,
   MathUtils,
   Matrix4,
@@ -17,7 +18,6 @@ import {
   Vector3,
   type EventDispatcher,
   type PerspectiveCamera,
-  type Group,
   type Material,
 } from 'three/webgpu';
 import { smoothstep, wrapAngle } from '../../util/math';
@@ -145,6 +145,37 @@ interface BoneRest {
 }
 
 /**
+ * The scene updates every bone even between NPC animation steps. Keep the last complete
+ * pose while the rig and its parent are still. This group is always an identity transform.
+ */
+class NpcPose extends Group {
+  dirty = true;
+
+  override updateMatrixWorld(force?: boolean): void {
+    if (!this.dirty && this.parent && this.matrixWorld.equals(this.parent.matrixWorld)) return;
+    super.updateMatrixWorld(force);
+    this.dirty = false;
+  }
+
+  override updateWorldMatrix(updateParents: boolean, updateChildren: boolean, force?: boolean): void {
+    // A head or hand query can update just one chain, not the whole rig.
+    this.dirty = true;
+    super.updateWorldMatrix(updateParents, updateChildren, force);
+  }
+}
+
+/** After dressing, skip bone-only branches in the render pass. Skinning still reads their matrices. */
+function hideBareBones(bone: Bone): boolean {
+  let bare = true;
+  for (const child of bone.children) {
+    // Even a hidden attachment may be shown later.
+    if (!(child instanceof Bone) || !hideBareBones(child)) bare = false;
+  }
+  if (bare) bone.visible = false;
+  return bare;
+}
+
+/**
  * One animated character: an AnimationMixer blending idle, walk, jog, run, jump, and wade by speed
  * and grounding, plus a cheap procedural layer on top (lean and bank, hip sway, breathing, idle
  * fidgets, a calm arm carry, landing squash) and, for the player, foot planting with two-bone leg IK.
@@ -186,6 +217,8 @@ export class RuntimeCharacter implements Character {
   private readonly proceduralRests: readonly BoneRest[];
   private readonly head: Bone | null;
   private readonly neck: Bone | null;
+  private readonly headBeforeAim = new Quaternion();
+  private readonly neckBeforeAim = new Quaternion();
   private readonly face: CharacterFace | null;
   private readonly targetWorld = new Vector3();
   private readonly lookWorld = new Vector3();
@@ -209,6 +242,7 @@ export class RuntimeCharacter implements Character {
   private readonly legIk = new LegIk();
   private lookTarget: LookTarget = null;
   private readonly npc: boolean;
+  private readonly pose: NpcPose | null;
   private readonly characterBody: CharacterBody;
   private readonly npcAnimRate: number;
   private readonly updateTarget: Object3D | null;
@@ -384,6 +418,12 @@ export class RuntimeCharacter implements Character {
     this.rigMeters = 1 / Math.max(1, root?.getWorldScale(new Vector3()).x ?? 100);
     this.mixer.update(0.001);
     this.captureArmCarry();
+    if (this.npc && root instanceof Bone && root.parent === group) {
+      this.pose = new NpcPose();
+      hideBareBones(root);
+      this.pose.add(root);
+      group.add(this.pose);
+    } else this.pose = null;
     this.lod = new CharacterLod(group, !this.npc);
     attachCharacterLod(group, this.lod);
   }
@@ -529,6 +569,7 @@ export class RuntimeCharacter implements Character {
     this.hiddenFor = 0;
     const step = this.animationStep(dt);
     if (step > 0) {
+      if (this.pose) this.pose.dirty = true;
       this.restoreProceduralBones();
       this.gesture = this.standing() ? this.gestures.update(step) : null;
       this.nodPitch = 0;
@@ -548,8 +589,7 @@ export class RuntimeCharacter implements Character {
     // Back in view: the head's spring catches up on the time it missed before it aims.
     for (let t = Math.min(late, LOOK_CATCH_UP); t > 0; t -= LOOK_STEP)
       this.advanceAim(Math.min(LOOK_STEP, t));
-    this.applyLookAt(dt + late);
-    this.applyLookNod();
+    this.applyLookAt(dt + late, step > 0);
     this.updateFace(dt + late, step);
     const ks = 1 - Math.exp(-(dt + late) * 2.5);
     const night = world.night.value;
@@ -592,8 +632,11 @@ export class RuntimeCharacter implements Character {
     face.setVisible(visible);
     if (!visible) return;
     // Low tiers throttle NPC animation (npcAnimRate < 1); the face follows that rate there.
-    if (this.viewDistSq < FACE_FULL_RATE_SQ && this.npcAnimRate >= 1) face.update(dt, this.lookTarget);
-    else if (step > 0) face.update(step, this.lookTarget);
+    const fullRate = this.viewDistSq < FACE_FULL_RATE_SQ && this.npcAnimRate >= 1;
+    if (fullRate || step > 0) {
+      if (this.pose) this.pose.dirty = true;
+      face.update(fullRate ? dt : step, this.lookTarget);
+    }
   }
 
   /** Standing still on the idle clip, where overlays and gestures can play. */
@@ -658,8 +701,17 @@ export class RuntimeCharacter implements Character {
    * point trails the target on a critically damped spring, look-at fades in and out instead of
    * snapping, and a big swing to a new target starts with a blink.
    */
-  private applyLookAt(dt: number): void {
-    if (!this.head && !this.neck) return;
+  private applyLookAt(dt: number, stepped: boolean): void {
+    if ((!this.head && !this.neck) || (!this.lookTarget && !this.aimReady)) return;
+    // Aim and nod every frame, but never layer them over a held frame's previous turn.
+    if (this.pose) this.pose.dirty = true;
+    if (stepped || !this.aimReady) {
+      if (this.neck) this.neckBeforeAim.copy(this.neck.quaternion);
+      if (this.head) this.headBeforeAim.copy(this.head.quaternion);
+    } else {
+      this.neck?.quaternion.copy(this.neckBeforeAim);
+      this.head?.quaternion.copy(this.headBeforeAim);
+    }
     const want = this.lookTarget ? 1 : 0;
     this.lookWeight += (want - this.lookWeight) * (1 - Math.exp(-dt * 5));
     if (this.lookTarget) {
@@ -671,8 +723,9 @@ export class RuntimeCharacter implements Character {
         this.aimReady = true;
       }
     }
-    if (!this.aimReady || this.lookWeight < 0.002) {
-      if (!this.lookTarget) this.aimReady = false;
+    if (!this.lookTarget && this.lookWeight < 0.002) {
+      this.aimReady = false;
+      this.lookWeight = 0;
       return;
     }
     if (this.lookTarget) {
@@ -688,8 +741,9 @@ export class RuntimeCharacter implements Character {
         }
       }
     }
-    this.aimBone(this.neck);
-    this.aimBone(this.head);
+    this.aimBone(this.neck, this.neckBeforeAim);
+    this.aimBone(this.head, this.headBeforeAim);
+    this.applyLookNod();
   }
 
   /** Moves the head's aim toward the look target on its spring (critical damping), `step` seconds. */
@@ -721,11 +775,11 @@ export class RuntimeCharacter implements Character {
     return !frustum.intersectsSphere(OFFSCREEN_SPHERE);
   }
 
-  private aimBone(bone: Bone | null): void {
+  private aimBone(bone: Bone | null, beforeAim: Quaternion): void {
     if (!bone) return;
-    LOOK_Q.copy(bone.quaternion);
     bone.lookAt(this.aimWorld);
-    if (this.lookWeight < 0.999) bone.quaternion.slerpQuaternions(LOOK_Q, bone.quaternion, this.lookWeight);
+    // Blend back toward the animated pose without overwriting the new look direction first.
+    if (this.lookWeight < 0.999) bone.quaternion.slerp(beforeAim, 1 - this.lookWeight);
   }
 
   /** The nod on top of look-at, which re-aims the head and neck every frame. */
@@ -1276,7 +1330,6 @@ const LOOK_D = new Vector3();
 const LOOK_H = new Vector3();
 const LOOK_A = new Vector3();
 const LOOK_B = new Vector3();
-const LOOK_Q = new Quaternion();
 const AXIS_Y = new Vector3(0, 1, 0);
 const REST_POSE: Readonly<ArmPose> = Object.freeze(newPose());
 const CHAIN: Object3D[] = new Array(32);

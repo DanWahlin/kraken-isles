@@ -19,6 +19,7 @@ import { plainShadowColor } from '../../engine/shadow-color';
 import { buildTerrainRocks } from './terrain-rocks';
 import { clamp, lerp } from '../../util/math';
 import { keepIndexUint16 } from '../../engine/index-format';
+import { markAttributeChanged } from '../../engine/instancing';
 
 interface ChunkGeometrySet {
   step: number;
@@ -143,6 +144,8 @@ export interface CreateTerrainOptions {
   seabed?: { below: number; level: number } | null;
   /** Also batch the coarsest level on denser tiers, in disjoint 2 × 2 blocks only. */
   mergeFarSquares?: boolean;
+  /** Low only, without morphs or shared seabed levels: batch all but the finest level in one draw. */
+  batchDistantLevels?: boolean;
   /** A merged far block's triangle cap (default `MAX_MERGED_TRIANGLES`). */
   maxMergedTriangles?: number;
   /**
@@ -1184,6 +1187,51 @@ export async function createTerrainAsync(
   }
 }
 
+/**
+ * Low's small, static distant levels fit in one mesh. Keep their vertices in place and copy
+ * only the selected index spans when a chunk crosses a distance threshold. Nearby chunks
+ * stay separate so the camera can still cull the most expensive geometry.
+ */
+function batchDistantLevels(chunks: TerrainChunk[]) {
+  const parts = chunks.flatMap((chunk) => chunk.geometries.slice(1).map((set) => set.geometry));
+  const geometry = mergeGeometries(parts, false);
+  if (!geometry?.index) throw new Error('Could not batch distant terrain levels');
+  keepIndexUint16(geometry);
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  const mesh = new Mesh(geometry, chunks[0]!.mesh.material);
+  mesh.name = 'terrain-chunks-distant';
+  mesh.receiveShadow = true;
+  const index = geometry.index;
+  const source = index.array.slice();
+  let offset = 0;
+  const spans = chunks.map((chunk) => {
+    chunk.mesh.geometry = chunk.geometries[0]!.geometry;
+    return chunk.geometries.splice(1).map((set) => {
+      const start = offset;
+      offset += set.geometry.index!.count;
+      set.geometry.dispose();
+      return source.subarray(start, offset);
+    });
+  });
+  const update = () => {
+    let count = 0;
+    for (let i = 0; i < chunks.length; i++) {
+      const chunk = chunks[i]!;
+      chunk.mesh.visible = chunk.current === 0;
+      if (chunk.mesh.visible) continue;
+      const span = spans[i]![chunk.current - 1]!;
+      index.array.set(span, count);
+      count += span.length;
+    }
+    mesh.visible = count > 0;
+    geometry.setDrawRange(0, count);
+    if (count) markAttributeChanged(index, count);
+  };
+  update();
+  return { mesh, update };
+}
+
 /** Builds the terrain, yielding after each chunk. */
 function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTerrain, void> {
   const tier = resolveTier(options.tier);
@@ -1269,9 +1317,17 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
   const blocks: { meshes: (Mesh | null)[]; members: number[] }[] = [];
   const coarsestLod = steps.length - 1;
   const mergedLod = steps.length;
+  const distant =
+    options.batchDistantLevels && tier.tier === 'low' && !morphFrames && !options.seabed && chunks.length
+      ? batchDistantLevels(chunks)
+      : null;
+  if (distant) {
+    group.add(distant.mesh);
+    yield;
+  }
   const blockSizes =
     tier.tier === 'lite' || tier.tier === 'low' ? MERGED_BLOCKS : options.mergeFarSquares ? FAR_SQUARES : [];
-  for (const [sx, sz] of blockSizes) {
+  for (const [sx, sz] of distant ? [] : blockSizes) {
     const bySpot = new Map<string, number[]>();
     chunks.forEach((c, i) => {
       const ix = Math.floor(Math.round((c.minX - data.minX) / TERRAIN_CHUNK_SIZE) / sx);
@@ -1327,7 +1383,13 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
   // Which chunks a shown block covers, refilled each frame.
   const covered = new Uint8Array(chunks.length);
   let pinned: number | null = null;
+  let levelsChanged = false;
   const placeBlocks = () => {
+    if (distant) {
+      if (levelsChanged) distant.update();
+      levelsChanged = false;
+      return;
+    }
     covered.fill(0);
     for (const block of blocks) {
       // A block draws at its finest chunk's level, if that level is merged and no bigger block covers it.
@@ -1356,8 +1418,13 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
     for (let i = 0; i < chunks.length; i++) chunks[i]!.mesh.visible = pinned !== mergedLod && !covered[i];
   };
   const showLod = (chunk: (typeof chunks)[number], lod: number) => {
-    const next = Math.min(chunk.geometries.length - 1, lod);
+    const next = Math.min(coarsestLod, lod);
     if (next === chunk.current) return;
+    if (distant) {
+      chunk.current = next;
+      levelsChanged = true;
+      return;
+    }
     const from = chunk.geometries[chunk.current]!;
     chunk.current = next;
     const set = chunk.geometries[next]!;
@@ -1496,6 +1563,7 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
     lodCount: blocks.length ? mergedLod + 1 : steps.length,
     geometries() {
       const all = new Set<BufferGeometry>();
+      if (distant) all.add(distant.mesh.geometry);
       for (const chunk of chunks) for (const set of chunk.geometries) all.add(set.geometry);
       for (const block of blocks) for (const mesh of block.meshes) if (mesh) all.add(mesh.geometry);
       if (skin) all.add(skin);
@@ -1503,6 +1571,7 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
     },
     dispose() {
       const seen = new Set<BufferGeometry>();
+      distant?.mesh.geometry.dispose();
       for (const chunk of chunks) {
         for (const geometry of chunk.geometries) {
           if (!seen.has(geometry.geometry)) {

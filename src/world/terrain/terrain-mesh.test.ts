@@ -444,6 +444,57 @@ describe('merged far blocks', () => {
     });
   }
 
+  it('draws the same Low triangles in one distant batch across warm-up and level changes', () => {
+    const data = roughData({ minX: 0, maxX: C * 3.5, minZ: 0, maxZ: C, cell: 2 });
+    const options = { tier: 'low' as const, data, createRocks: () => null };
+    const plain = createTerrain({ ...options, maxMergedTriangles: 0 });
+    const batched = createTerrain({ ...options, batchDistantLevels: true });
+    const camera = new PerspectiveCamera();
+    const batch = drawn(batched.group).meshes[0]!;
+    const index = batch.geometry.index!;
+    expect(index).toBeInstanceOf(Index16Attribute);
+    expect(batched.geometries()).toContain(batch.geometry);
+    const check = () => {
+      const expected = drawn(plain.group).meshes;
+      const actual = drawn(batched.group).meshes;
+      const near = actual.filter((m) => m !== batch);
+      const far = expected.filter((m) => !near.some((n) => n.name === m.name));
+      expect(batch.visible).toBe(far.length > 0);
+      expect(batch.geometry.index).toBe(index);
+      const positions = (m: Mesh) => {
+        const g = m.geometry;
+        const p = g.getAttribute('position');
+        const values = [];
+        const end = Math.min(g.index!.count, g.drawRange.count);
+        for (let i = 0; i < end; i++) {
+          const v = g.index!.getX(i);
+          values.push(p.getX(v), p.getY(v), p.getZ(v));
+        }
+        return values;
+      };
+      expect(positions(batch)).toEqual(far.flatMap(positions));
+      for (const m of near) expect(positions(m)).toEqual(positions(expected.find((n) => n.name === m.name)!));
+    };
+    for (const level of [0, 1, 2, null]) {
+      plain.setLod(level);
+      batched.setLod(level);
+      check();
+    }
+    for (const x of [0, C, C + 42, C + 54, C * 3.4, 1000, 0]) {
+      camera.position.set(x, 10, C / 2);
+      plain.update(camera);
+      batched.update(camera);
+      check();
+      const version = index.version;
+      batched.update(camera);
+      expect(index.version).toBe(version);
+    }
+    const dispose = vi.spyOn(batch.geometry, 'dispose');
+    plain.dispose();
+    batched.dispose();
+    expect(dispose).toHaveBeenCalledOnce();
+  });
+
   it('batches distant High squares without changing the triangles or covering a nearer level', () => {
     const data = roughData({ minX: 0, maxX: C * 4, minZ: 0, maxZ: C * 4, cell: 4 });
     const terrain = createTerrain({
