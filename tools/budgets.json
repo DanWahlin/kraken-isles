@@ -105,10 +105,10 @@
         },
         "gate": {
           "cpuMs": 7.7,
-          "gpuMs": 1.25,
+          "gpuMs": 1.0,
           "flyTris": 500000
         },
-        "$gate": "cpuMs: 7.0 ms worst (WebGL2, sailing; WebGPU 6.0 at the quay and sailing). gpuMs: 1.12 ms worst (Thousand-Bough's booths)."
+        "$gate": "cpuMs: 7.0 ms worst (WebGL2, sailing; WebGPU 6.0 at the quay and sailing). gpuMs: 0.78 ms worst (2026-12-24, Keelhaven's quay): the target."
       },
       "high": {
         "throttle": 1,
@@ -119,10 +119,10 @@
         },
         "gate": {
           "cpuMs": 5.2,
-          "gpuMs": 4.6,
+          "gpuMs": 4.2,
           "flyTris": 2000000
         },
-        "$gate": "cpuMs: 4.7 ms worst (WebGPU, sailing). gpuMs: 4.15 ms worst (Thousand-Bough's booths)."
+        "$gate": "cpuMs: 4.7 ms worst (WebGPU, sailing). gpuMs: 3.81-3.94 ms worst (2026-12-24, Thousand-Bough's booths), under the target, with a little room for noise."
       }
     }
   }

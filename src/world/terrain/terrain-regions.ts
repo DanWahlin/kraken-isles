@@ -108,21 +108,29 @@ const REGION_KEYS: readonly TerrainRegionKey[] = [
   'blackSand',
 ];
 
+/** The merged masks, and which of them any island has: a look nobody has stays out of the shader. */
+export interface CombinedTerrainRegions extends Required<TerrainRegionMasks> {
+  has(...keys: readonly TerrainRegionKey[]): boolean;
+}
+
 /**
- * Every island's masks merged into one set: each region is the max of the islands that have it (the
- * islands lie apart, so they don't overlap), a lone island's own node as is, or 0 where none has it.
+ * The islands' masks merged into one set: each region is the max of the islands that have it (the
+ * islands lie apart, so they don't overlap), a lone island's own node as is, or 0 where none has it
+ * (`has` is false there).
  */
 export function combineTerrainRegions(
   regions: readonly TerrainRegions[],
   ctx: TerrainRegionContext,
-): Required<TerrainRegionMasks> {
+): CombinedTerrainRegions {
   const built = regions.map((region) => region(ctx));
   const out = {} as Record<TerrainRegionKey, AnyNode>;
+  const present = new Set<TerrainRegionKey>();
   for (const key of REGION_KEYS) {
     const nodes = built.map((masks) => masks[key]).filter((node) => node !== undefined);
+    if (nodes.length > 0) present.add(key);
     out[key] = nodes.length === 0 ? float(0) : nodes.reduce((a, b) => a.max(b));
   }
-  return out;
+  return { ...out, has: (...keys) => keys.some((key) => present.has(key)) };
 }
 
 /** 1 within `inner` metres of the segment a → b (in XZ), easing to 0 by `outer`. */
