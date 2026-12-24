@@ -2,8 +2,8 @@
   "source": {
     "repo": "github/docs",
     "path": "data/tables/copilot",
-    "commit": "a4eab8f4f44f37d2371411a7e9abd835d00086e5",
-    "fetchedAt": "2026-12-21T21:37:46.514Z"
+    "commit": "4810584fb4e8cbac9a162cda0bdcad0b35de0dea",
+    "fetchedAt": "2026-12-24T04:06:18.211Z"
   },
   "models": [
     {
@@ -88,6 +88,15 @@
       "ga": true
     },
     {
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "family": "Claude",
+      "category": "Versatile",
+      "taskArea": "Everyday coding, agentic work, and knowledge work",
+      "excelsAt": "Terminal and multistep coding tasks in fewer steps than Claude Sonnet 5.5",
+      "ga": true
+    },
+    {
       "name": "GPT-6.1 Terra",
       "provider": "openai",
       "family": "GPT",
@@ -130,6 +139,15 @@
       "category": "Powerful",
       "taskArea": "Long-running agentic coding and knowledge work",
       "excelsAt": "Efficient multistep tasks, error recovery, and collaboration",
+      "ga": true
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "family": "Claude",
+      "category": "Powerful",
+      "taskArea": "Agentic coding, long-running tasks, and complex knowledge work",
+      "excelsAt": "Terminal and multistep coding tasks in fewer steps than Claude Opus 5.5",
       "ga": true
     },
     {
