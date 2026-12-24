@@ -185,6 +185,9 @@ not write the lifecycle again. The spec holds only what is the island's own:
   on Medium or higher, `mergeFarSquares` groups up to four adjacent chunks at their coarsest
   level. Set `maxMergedTriangles` to fit that level, including skirts (Meridian on High).
   Check memory and triangle counts: each group stores a copy and draws as a unit.
+  On Low, `batchDistantLevels` draws the middle and far levels together. Each chunk keeps
+  its own detail level, but the camera culls the batch as a unit. Use it on small grids
+  without morphs or shared seabed levels, and check the cost of off-screen triangles.
 - `afterTerrain`: work on the built terrain before anything draws it (Thousand-Bough's Lite rocks).
 - `foam` and `seaFloor`: the coast foam's options, and a sea floor that the bake does not hold.
 - `world`: builds the town or village on the terrain. It must have `group`, `shipObstacles()`,

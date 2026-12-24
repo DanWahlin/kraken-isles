@@ -47,6 +47,7 @@ export function createMeridianStream(ctx: IslandStreamCreateContext): MeridianSt
     silhouetteFromAbove: true,
     terrain: () => ({
       createRocks: createMeridianRocks,
+      batchDistantLevels: true,
       // The plaza looks across most of the ridge. Four High chunks at 3 m spacing, including skirts.
       ...(ctx.tier.tier === 'high' ? { mergeFarSquares: true, maxMergedTriangles: 18_000 } : {}),
       // Its far levels keep under the brook, the lake and the pools (no stream hidden in the distance).
