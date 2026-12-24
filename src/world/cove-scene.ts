@@ -188,7 +188,6 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
       island: ISLAND_REGISTRY[HOME_ISLAND],
       cloudShadowNode,
       recessSteep: HEADLAND_CLIFF_AREA,
-      simplifyOnLow: true,
     },
     breathe,
   );

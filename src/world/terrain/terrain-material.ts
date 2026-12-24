@@ -104,8 +104,6 @@ export interface TerrainMaterialOptions {
   worldNormal?: Node<'vec3'>;
   /** Drawn small and seen from afar (the opening's chart): far detail only, no close bump. */
   miniature?: boolean;
-  /** Use the cheaper color graph on Low. Opt in only after checking the island's terrain palette. */
-  simplifyOnLow?: boolean;
   /**
    * The one island this ground belongs to: only its regions and meadow go in the shader. Default: every
    * island's (the opening's chart, the dev pages).
@@ -175,61 +173,6 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     noise: faceNoise,
     miniature: !!options.miniature,
   });
-  // Low keeps broad island palettes and baked masks while dropping sub-pixel surface layers.
-  if (detail === 1 && options.simplifyOnLow && !options.miniature) {
-    const broad = saturate(noiseLow.g.mul(0.62).add(noiseMid.a.mul(0.38)));
-    const sand = mix(color(0xc5a76f), color(0xe3ce98), broad);
-    const grass = mix(color(0x315b34), color(0x789c48), broad);
-    const dryGrass = mix(color(0x6b6132), color(0xc4a85d), broad);
-    const soil = mix(color(0x68492e), color(0xa47c4a), broad);
-    let rock = mix(color(0x514f49), rockTexel, broad.mul(0.72));
-    rock = mix(rock, color(0x8c7552), R.bluff.max(R.limestoneRidge));
-    rock = mix(rock, color(0x484d48), R.basalt);
-    rock = mix(rock, color(0x98543a), R.redRock);
-    rock = mix(rock, color(0xc8bda5), R.chalk);
-    rock = mix(rock, color(0x383431), R.lavaRock);
-
-    const underwater = smoothstep(0.04, 12, y.negate());
-    const pathMask = masks.x.mul(R.paths.max(R.villageGround));
-    let lowBase = mix(sand, grass, masks.y);
-    lowBase = mix(lowBase, soil, pathMask.mul(0.84));
-    lowBase = mix(
-      lowBase,
-      soil,
-      saturate(masks.x.add(masks.z.mul(0.6)))
-        .mul(R.town)
-        .mul(0.9),
-    );
-    lowBase = mix(lowBase, mix(color(0xb66b42), color(0xe2b772), broad), R.desertSand);
-    lowBase = mix(lowBase, color(0x343231), R.blackSand);
-    lowBase = mix(lowBase, rock, saturate(masks.z.add(masks.w)));
-    lowBase = mix(lowBase, mix(grass, dryGrass, R.dryGrass), masks.y);
-    lowBase = mix(lowBase, color(0x405238), R.forestFloor);
-    lowBase = mix(lowBase, color(0x46632c), R.paliWall.mul(masks.y));
-    lowBase = mix(lowBase, color(0x312d28), R.cave);
-    lowBase = mix(lowBase, mix(color(0x789b8b), color(0xb8a979), broad), underwater);
-    const lowDetailDistance = cameraPosition.sub(P).length();
-    const lowNearDetail = float(1).sub(smoothstep(18, 64, lowDetailDistance));
-    const lowGrain = saturate(noiseFine.r.mul(0.5).add(noiseFine.g.mul(0.3)).add(noiseFine.b.mul(0.2)));
-    const lowSandGrain = mix(color(0x9d8054), color(0xf2ddb0), lowGrain);
-    const lowBeachSand = saturate(masks.x.sub(pathMask).sub(R.town));
-    lowBase = mix(
-      lowBase,
-      lowSandGrain,
-      lowBeachSand.mul(float(1).sub(underwater)).mul(lowNearDetail).mul(0.2),
-    );
-    lowBase = lowBase.mul(float(1).add(lowGrain.sub(0.5).mul(0.36).mul(lowNearDetail)));
-
-    const lowSunVis = mix(light.y, light.z, uSunBlend);
-    const lowCloud = options.cloudShadowNode ?? float(1);
-    const lowLight = saturate(light.x.mul(0.64).add(lowSunVis.mul(lowCloud).mul(0.36))).mul(
-      float(1).sub(world.night.mul(0.42)),
-    );
-    material.colorNode = lowBase.mul(float(0.62).add(lowLight.mul(0.58)));
-    material.roughnessNode = float(0.9);
-    material.aoNode = light.x;
-    return material;
-  }
   const fineNoise = noiseMid.g.mul(0.48).add(noiseFine.r.mul(0.34)).add(noiseLow.b.mul(0.18));
   const rippleNoise = noiseMid.b.mul(0.66).add(noiseFine.g.mul(0.34));
   const sandGrain = noiseFine.b.mul(0.62).add(noiseFine.a.mul(0.38));
@@ -589,12 +532,17 @@ export function createTerrainMaterial(options: TerrainMaterialOptions = {}): Mes
     const turfUv = vec2(P.x.mul(1.13).add(P.z.mul(0.41)), P.z.mul(1.13).sub(P.x.mul(0.41)));
     const turfTexel = textureNode(noiseTexture, turfUv) as AnyNode;
     // The fine noise (a 3.4 m period against the turf's 0.88 m) keeps the turf from tiling in a grid.
-    const turf = saturate(turfTexel.r.sub(turfTexel.b).mul(4.5).add(noiseFine.a.sub(0.5).mul(2.6)).add(0.5));
+    // Low draws few blades over it, so there the tufts are soft: bare, their hard edges read as camouflage.
+    const tufts =
+      detail >= 2 ? { contrast: 4.5, breakup: 2.6, show: 0.66 } : { contrast: 1.8, breakup: 1.1, show: 0.42 };
+    const turf = saturate(
+      turfTexel.r.sub(turfTexel.b).mul(tufts.contrast).add(noiseFine.a.sub(0.5).mul(tufts.breakup)).add(0.5),
+    );
     // Faded out by 26 m: farther off, the 0.9 m turf aliases into a grid.
     const turfNear = float(1).sub(smoothstep(8, 26, detailDistance));
     const lawn = villageGround.mul(grassMask).mul(fleckKeep).mul(turfNear);
     const lawnColor = mix(color(0x23431a), color(0xa9c44c), turf).mul(float(0.85).add(meadowMacro.mul(0.3)));
-    base = mix(base, lawnColor, lawn.mul(0.66));
+    base = mix(base, lawnColor, lawn.mul(tufts.show));
     const daisies = smoothstep(0.7, 0.73, turfTexel.g.mul(0.7).add(fineNoise.mul(0.3)))
       .mul(lawn)
       .mul(closeDetail);
