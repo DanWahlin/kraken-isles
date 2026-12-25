@@ -14,7 +14,7 @@ export interface AnchorageWorld {
 /**
  * Anchorage (the first island, built with the world) as a stream like the others (PLAN §13.3):
  * resident at first; once you've left it, it goes dormant. Its parts leave the scene and their GPU
- * copies (geometry buffers, textures nothing else samples) are freed, but everything else stays as it
+ * copies (geometry buffers, textures and shaders nothing else uses) are freed, but everything else stays as it
  * is (the village, the puzzles' state, the colliders), so waking it is putting them back and warming
  * them through the flow. Meanwhile its silhouette stands on the horizon.
  */
@@ -142,7 +142,6 @@ export function createAnchorageStream(ctx: {
     // Only what nothing in the scene still draws (the village kit, terrain textures and shared
     // models stay for the island you're on).
     await releaseGpuCopies(objects, scene, ctx.breathe, ctx.terrain.geometries());
-    ctx.terrain.releaseShaders();
     // The session's parts come back with its own setup.
     parked = parked.filter((p) => !self.extra.includes(p.object));
     self.extra = [];

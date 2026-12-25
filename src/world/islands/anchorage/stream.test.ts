@@ -1,5 +1,5 @@
 import { BoxGeometry, Group, Mesh, MeshBasicNodeMaterial, PerspectiveCamera, Scene } from 'three/webgpu';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { releaseRemovedObjects } from '../../../util/dispose-three';
 import type { CreatedTerrain } from '../../terrain/terrain-mesh';
 import { ANCHORAGE } from '../../../islands/anchorage';
@@ -15,18 +15,17 @@ function world(warm?: (roots: unknown[]) => Promise<void>, breathe: () => Promis
   const shrub = new Mesh(new BoxGeometry(), new MeshBasicNodeMaterial());
   scene.add(terrain, gulls);
   plants.add(shrub);
-  const releaseShaders = vi.fn();
   const stream = createAnchorageStream({
     scene,
     island: ANCHORAGE,
-    terrain: { group: terrain, geometries: () => [], releaseShaders } as unknown as CreatedTerrain,
+    terrain: { group: terrain, geometries: () => [] } as unknown as CreatedTerrain,
     silhouette: new Group(),
     parts: () => [terrain, gulls, shrub],
     plantsAwake: () => {},
     breathe,
     warm,
   });
-  return { scene, plants, terrain, gulls, shrub, stream, releaseShaders };
+  return { scene, plants, terrain, gulls, shrub, stream };
 }
 
 const terrains = (scene: Scene) => {
@@ -37,11 +36,9 @@ const terrains = (scene: Scene) => {
 
 describe('Anchorage stream', () => {
   it('parks its parts out of the scene while dormant, and puts them back on waking', async () => {
-    const { scene, plants, terrain, shrub, stream, releaseShaders } = world();
-    expect(releaseShaders).not.toHaveBeenCalled();
+    const { scene, plants, terrain, shrub, stream } = world();
     await stream.unload();
     expect(stream.state).toBe('absent');
-    expect(releaseShaders).toHaveBeenCalledOnce();
     expect(terrain.parent).toBeNull();
     expect(stream.parkedRoots()).toHaveLength(3);
     expect(stream.silhouette.visible).toBe(true);

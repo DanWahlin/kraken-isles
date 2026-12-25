@@ -292,6 +292,9 @@ hook (release it when the site is freed).
   `releaseGpuCopies` frees the GPU copies only it uses (CPU data stays). Only plain meshes give their
   geometry back: three frees an instanced or skinned mesh's instance and bone buffers with its
   geometry, and the next draw submits the destroyed buffer (11 000 validation errors, like issue 251).
+  It frees the shaders of the materials only its plain meshes draw with too (a material's `dispose`;
+  battle 3 went from 148 programs to 128), under the same rule: a rebuilt shader gives an instanced or
+  skinned mesh new buffers.
   Waking puts the parts back hidden and warms them; `reveal` shows them. Its `dispose` never puts
   parked parts back: their owners free them, and the world's dispose sends them `dispose`
   (`parkedRoots`). Put back, a quit while it was dormant left a ghost Anchorage on the title, drawn
