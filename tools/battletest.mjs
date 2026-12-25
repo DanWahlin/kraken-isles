@@ -312,11 +312,14 @@ const ARM_CLEAR = 0.45;
 /**
  * After wave 1: the cut to the evidence, the flagship close and sailing into it, seized and taken
  * quick and hard (about 10 s), then the battle carries on (wave 2). Its arms never touch her sails.
+ * Timed by the battle's own clock: a loaded machine (and each screenshot here) slows the game's time
+ * against the wall's.
  */
 async function krakenBeat(page, res) {
   const s = await waitPhase(page, ['event'], 10_000);
   if (s?.phase !== 'event') return fail(`no kraken beat after wave 1 (${s?.phase})`);
   const t0 = Date.now();
+  const from = await S(page, 's.debug.battleRun().battle.phaseAt');
   const beat = { tips: 0, grip: 0, under: 0, end: 0, sail: Infinity, rig: Infinity, at: '' };
   const shots = new Set();
   const take = async (name, ok) => {
@@ -325,16 +328,16 @@ async function krakenBeat(page, res) {
     await shot(page, name);
   };
   for (;;) {
-    const age = Date.now() - t0;
     const st = await S(
       page,
-      `(() => { const r = s.debug.battleRun(); return { phase: r.battle.phase, wrap: r.kraken?.encounter.phase(), stage: r.kraken?.stage }; })()`,
+      `(() => { const r = s.debug.battleRun(); return { phase: r.battle.phase, at: r.battle.phaseAt, now: r.battle.now, wrap: r.kraken?.encounter.phase(), stage: r.kraken?.stage }; })()`,
     );
+    const age = (st.now - from) * 1000;
     if (st.phase !== 'event') {
-      beat.end = age;
+      beat.end = (st.at - from) * 1000;
       break;
     }
-    if (age > 40_000) {
+    if (Date.now() - t0 > 60_000) {
       fail(`the kraken's beat never ended (${JSON.stringify(st)})`);
       break;
     }
@@ -355,7 +358,12 @@ async function krakenBeat(page, res) {
   const s2 = (ms) => Math.round(ms / 100) / 10;
   res.kraken = {
     beat: await krakenLog(page),
-    seconds: { total: s2(beat.end), seized: s2(beat.grip - beat.tips), fromTips: s2(beat.end - beat.tips) },
+    seconds: {
+      total: s2(beat.end),
+      seized: s2(beat.grip - beat.tips),
+      fromTips: s2(beat.end - beat.tips),
+      wall: s2(Date.now() - t0),
+    },
     clearance: { sail: beat.sail, rig: beat.rig, at: beat.at },
   };
   if (!res.kraken.beat?.flagshipTaken) fail('the flagship was never taken');

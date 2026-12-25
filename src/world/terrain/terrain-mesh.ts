@@ -92,11 +92,6 @@ export interface CreatedTerrain {
    * merged blocks and the skin. A dormant island frees their GPU copies (`releaseGpuCopies`).
    */
   geometries(): BufferGeometry[];
-  /**
-   * Frees its ground's shaders (each island has its own). A dormant island gives them back; its next
-   * warm-up builds them again.
-   */
-  releaseShaders(): void;
   dispose(): void;
   heightGrid: TerrainHeightGrid;
 }
@@ -1574,7 +1569,6 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
       if (skin) all.add(skin);
       return [...all];
     },
-    releaseShaders: () => material.dispose(),
     dispose() {
       const seen = new Set<BufferGeometry>();
       distant?.mesh.geometry.dispose();

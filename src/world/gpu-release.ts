@@ -42,11 +42,13 @@ const interleaved = (g: BufferGeometry) =>
 
 /**
  * Frees the GPU copies of what only `roots` draw (they've left the scene, and come back later):
- * their geometries' buffers and the textures nothing still in `scene` samples. The CPU data stays
- * (arrays, images, canvases), so the next draw uploads them again; three's render objects drop their
+ * their geometries' buffers, the textures nothing still in `scene` samples, and the shaders of the
+ * materials nothing still in `scene` draws with (each look only a sleeping island has counts toward
+ * PLAN §15.4's programs). The CPU data stays (arrays, images, canvases, node graphs), so the next draw
+ * uploads them again and the warm-up before it builds the shaders; three's render objects drop their
  * attribute cache on a geometry's `dispose` (skill §4). Interleaved geometries keep their buffers
- * (issue 251), as do instanced and skinned meshes' (see `plain`) and anything an object still in the
- * scene shares. `extra` are plain geometries the roots draw at other times but don't hold now (a
+ * (issue 251), as do instanced and skinned meshes' (see `plain`, their materials too: a rebuilt shader
+ * would make new instance buffers) and anything an object still in the scene shares. `extra` are plain geometries the roots draw at other times but don't hold now (a
  * terrain's other levels of detail: Anchorage's kept 37 MB on High while dormant, issue 316).
  * Returns what it freed.
  */
@@ -55,7 +57,7 @@ export async function releaseGpuCopies(
   scene: Object3D,
   breathe: () => Promise<void> = () => Promise.resolve(),
   extra: readonly BufferGeometry[] = [],
-): Promise<{ geometries: number; textures: number }> {
+): Promise<{ geometries: number; textures: number; materials: number }> {
   const keepGeometry = new Set<BufferGeometry>();
   const keepTexture = new Set<Texture>();
   const seenMaterials = new Set<Material>();
@@ -72,12 +74,18 @@ export async function releaseGpuCopies(
   const geometries = new Set<BufferGeometry>();
   const textures = new Set<Texture>();
   const ownMaterials = new Set<Material>();
+  /** Drawn by something other than a plain mesh: their shaders stay. */
+  const heldMaterials = new Set<Material>();
   for (const root of roots)
     root.traverse((o) => {
       const m = o as WithGeometry;
       if (m.geometry && !keepGeometry.has(m.geometry) && !interleaved(m.geometry) && plain(m))
         geometries.add(m.geometry);
-      for (const mat of materialsOf(m)) ownMaterials.add(mat);
+      const releasable = (o as { isMesh?: boolean }).isMesh && plain(m);
+      for (const mat of materialsOf(m)) {
+        ownMaterials.add(mat);
+        if (!releasable) heldMaterials.add(mat);
+      }
     });
   for (const g of extra) if (!keepGeometry.has(g) && !interleaved(g)) geometries.add(g);
   for (const mat of ownMaterials) materialTextures(mat, textures);
@@ -95,5 +103,11 @@ export async function releaseGpuCopies(
     t.dispose();
     freedTextures++;
   }
-  return { geometries: geometries.size, textures: freedTextures };
+  let freedMaterials = 0;
+  for (const mat of ownMaterials) {
+    if (seenMaterials.has(mat) || heldMaterials.has(mat)) continue;
+    mat.dispose();
+    if (++freedMaterials % 48 === 0) await breathe();
+  }
+  return { geometries: geometries.size, textures: freedTextures, materials: freedMaterials };
 }
