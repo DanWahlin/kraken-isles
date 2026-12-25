@@ -84,7 +84,3 @@ export function rectOverlap(a: Rect, b: Rect): number {
   const h = Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]);
   return w > 0 && h > 0 ? w * h : 0;
 }
-
-export function inRect(r: Rect, x: number, y: number): boolean {
-  return x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3];
-}

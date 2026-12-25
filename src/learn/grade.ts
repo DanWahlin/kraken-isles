@@ -1,5 +1,4 @@
 import type { ChoiceQuiz, HotspotQuiz, MatchingQuiz, MultiQuiz, OrderingQuiz, Quiz } from './types';
-import { inRect } from './content/index';
 import { numericCorrect } from './numeric';
 
 /** A player's answer, shaped by quiz type. */
@@ -86,7 +85,7 @@ function gradeHotspot(q: HotspotQuiz, a: Answer): Grade {
   if (a.type === 'hotspot') {
     // Smallest target containing the point wins (rows can nest inside larger panels).
     target = q.targets
-      .filter((t) => inRect(t.rect, a.x, a.y))
+      .filter(({ rect: [x, y, w, h] }) => a.x >= x && a.x <= x + w && a.y >= y && a.y <= y + h)
       .sort((p, r) => p.rect[2] * p.rect[3] - r.rect[2] * r.rect[3])[0];
   } else if (a.type === 'hotspot-target') {
     target = q.targets.find((t) => t.id === a.target);
