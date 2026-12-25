@@ -109,8 +109,6 @@ export interface CreateTerrainOptions {
   cloudShadowNode?: Node<'float'> | null;
   /** The island it is, so its shader holds only that island's ground (default: every island's). */
   island?: TerrainIsland;
-  /** Use the cheaper terrain material on Low. */
-  simplifyOnLow?: boolean;
   /**
    * Where a mesh covers the steep faces (the headland's cliff): there, every level of detail lowers its
    * vertices on the steep faces (see `meshVertexHeight`), so its triangles stay behind that mesh
@@ -1250,7 +1248,6 @@ function* buildTerrain(options: CreateTerrainOptions): Generator<void, CreatedTe
       tier: tier.tier,
       cloudShadowNode: options.cloudShadowNode,
       island: options.island,
-      simplifyOnLow: options.simplifyOnLow,
     }),
   );
   const chunks: TerrainChunk[] = [];
