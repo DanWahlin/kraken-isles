@@ -9,36 +9,76 @@ local preview in a new checkout.
 
 ### Use the Course Studio
 
-The Course Studio is a local page that does the steps in this section in order: brief, draft,
-review, build and play. You can use it instead of the commands that follow.
+The Course Studio runs locally. You can plan, write, review and play a course without a terminal
+after you start the server. You do not need an AI service for manual editing or the example.
 
 ```bash
 npm run topic -- studio              # workspace tmp/studio, http://127.0.0.1:5310/
 npm run topic -- studio my-course --port=5320
 ```
 
-1. **Brief.** Start a new brief or start from the trigonometry example. Select the route's islands,
-   then add the objectives for each island: the instructor, the place and, at a station, the
-   puzzle and its question type. The form only shows the choices that the island permits. Select
-   **Save the brief**. The studio shows the problems in a saved brief.
-2. **Draft.** Select **Write the draft with Copilot**. The Copilot CLI writes the lessons from the brief. This can
-   take some minutes. The old draft goes to `draft.previous.json`. When you change the brief after
-   a draft, the studio tells you that the draft is out of date.
-3. **Review.** Select **Open the review editor**. Edit the lessons, then select **Save to studio**.
-   Your edits to goals and guidance also go into the brief.
-4. **Approve and build.** Read the review, select **I reviewed revision … and approve it**, then select
-   **Build the package**. The studio
-   builds only the revision that you approved. To add voices, select the speech option.
-5. **Play.** Select **Play** for a package. The game opens it on `http://127.0.0.1:5311/`.
+Select **Continue editing** for a saved project. To create a separate project, choose **Start with
+an idea**, **Trigonometry at Sea** (a complete editable copy) or **Build It Yourself** → **Start from scratch**.
 
-The workspace folder keeps `brief.json`, `draft.json`, `draft.previous.json`, `draft.approved.json`
-and the built packages in `packages/`. You can edit these files by hand. The studio reads them again
-each time you come back to its page.
+1. **Course.** Describe the subject and audience. The course card updates as you type. Use the
+   information buttons for examples. **Advanced settings** contains the ID, version, language and rights.
+2. **Islands.** Choose an island from the gallery. Each island is one chapter. Add a learning
+   objective for each skill, select an instructor and decide how the player practices. Each
+   objective has its own practice question and a separate final question (the Trial).
+   Use the route list or the mobile selector to change islands. **Island options** lets you copy goals
+   to an unused island. Choose new locations and puzzles there.
+3. **Draft.** Select **Write lessons myself** or **Generate lessons**. Review a suggestion before
+   you apply it. If the plan changes later, **Update existing lessons** keeps compatible work
+   and creates blank questions where needed. Alternatively, generate a new draft.
+4. **Review.** Edit one island at a time. Add at least five lesson pages and a glossary entry,
+   edit dialogue and choose the supporting page for each objective. Edit the practice and Trial
+   answers and feedback. **Player preview** lets you try the questions and diagrams without a build.
+5. **Build & Play.** Confirm the current content and rights, then select **Build course**.
+   Choose **Start preview** for the version you want, then **Play this course**. The game uses
+   `http://127.0.0.1:5311/`. Building does not publish anything.
+
+The Studio saves changes after a short pause. Wait for **Saved** before closing the tab.
+**Undo** reverses recent edits. Under **Project options** (•••), duplicate a course, restore
+one of the last 50 saves or import/export JSON. If another tab changed the project, download
+your edits or save a separate copy before reloading.
+
+Existing courses stay at the workspace root. New courses live in `projects/<project-id>/`.
+Each course keeps `brief.json`, `draft.json`, `draft.previous.json`, `draft.approved.json`,
+earlier saves in `history/` and built versions in `packages/`. Back up this folder separately.
+
+#### Start with an idea (optional)
+
+1. Select **AI settings** (the gear on a small screen). Enter an OpenAI-compatible API base URL
+   (for example, `https://api.openai.com/v1`) or a full `/chat/completions` URL, the API key
+   and the model ID. Use HTTPS except for a local server on the loopback address. Select **Save settings**.
+2. In **Start with an idea**, describe the topic, audience and objectives. Select **Generate course plan**.
+   The local server sends the idea and the course format and island guide to the selected provider.
+   It uses Bearer authentication. The provider can charge for the request. This initial step does not
+   send an existing course.
+3. Check the route, instructors, puzzles, copyright and license. Select **Use suggestion** to create
+   a project. You can edit every field before you generate lessons.
+
+Optional AI actions in an existing project send the plan to the provider. On **Islands**, ask
+for an improved objective, an activity, a difficulty adjustment or another island. On **Draft**,
+check for gaps or generate lessons. On **Review**, regenerate one island from its plan.
+Generation uses your configured model or the signed-in Copilot CLI. Check generated material for
+accuracy. A suggestion does not replace your work until you accept it.
+
+With **Remember on this device** selected, the browser stores only the endpoint and model ID in
+`localStorage`. The local Studio server stores the key for that endpoint in macOS Keychain,
+Windows Credential Manager or Linux Secret Service (for example, GNOME Keyring). Use the same
+browser profile, Studio URL and workspace to reconnect after a restart. A different endpoint
+requires a new key. You can change the model without entering the key again.
+
+All tabs on the same server share the active connection. Select **Clear settings** to remove
+the stored key and browser preferences. For session-only use, clear **Remember on this device**
+before saving. This also works on systems without a persistent credential store, such as headless
+Linux. You can edit courses without a key.
 
 Limits:
 
-- A draft needs the Copilot CLI (`copilot`), signed in.
-- Speech needs `ffmpeg` and the ElevenLabs CLI, signed in. Without speech, the course shows captions.
+- To use Copilot CLI (`copilot`), install it and sign in first.
+- Speech needs `ffmpeg`, `ffprobe`, Rhubarb and access to the configured voices. Without speech, the course shows captions.
 - The studio only answers pages on this computer (`127.0.0.1`). Each start makes a new session
   token, so reload the page after you restart the studio.
 - It builds and plays a package. To publish one, follow [Build, preview and publish](#build-preview-and-publish).
@@ -146,7 +186,7 @@ a camera position or a new world effect. These require a game adapter.
 npm run topic -- review examples/trigonometry/topic.json review.html
 ```
 
-Open `review.html` locally. Compare the coverage summary with your objectives. Edit the lesson text,
+Open `review.html` locally. Select each island and check the lesson against its objectives. Edit the lesson text,
 spoken lines, questions, hints and answer keys. Select **Download edited draft**. This saves a new
 JSON file, not changes to the original. To change the route, edit the JSON. Run `review` on that file
 again. Omit the HTML filename for a terminal review.

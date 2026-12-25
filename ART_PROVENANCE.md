@@ -91,8 +91,15 @@ and certificate. SVG and Canvas draw the artwork from code. No external artwork 
 
 ## First-party generated images (not AI)
 
-Images the repo's own tools draw from our own HTML/CSS. No AI model and no third-party art.
+Images from the project's own UI and game renderer. No AI image model.
+
+Course Studio uses two WebP contact sheets captured in Chrome on 2026-12-25 with Playwright
+and assembled with `sharp`. `tools/topic/islands.webp` contains eight High-quality island viewer
+shots in voyage order (stop 3, stop 5, stop 3, stop 4, stop 3, stop 3, harbour, harbour).
+`tools/topic/instructors.webp` contains 53 portraits from the character viewer's studio mode
+in the order in `tools/topic/editor/controls.tsx`. The underlying models retain their credits in `ASSETS.md`.
 
 | File                                                                | Made by                                                                            | Source                                                                                                                                                                                    | Date       | Use                                                                           |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------- |
 | `src/game/chart-label/paper.webp`, `src/game/chart-label/seal.webp` | `node tools/ui/bake-chart-label.mjs` (Chrome via Playwright, then `sharp` to WebP) | Our CSS gradients, inset shadows and SVG `feTurbulence`/`feDisplacementMap` filters with fixed seeds (the highlight reel's lower-third look, style A); paper 1575×403 px, seal 188×188 px | 2026-10-14 | The in-game chart label's parchment and wax seal (docs/specs/LOWER-THIRDS.md) |
+| `tools/topic/brigantine.webp`                                       | Chrome via Playwright, resized with `sharp`                                        | Game title scene (`src/title/title-scene.ts`), High, 2560×768, UI hidden, Course Studio pennant, hour 17.88, orbit yaw 1.15, radius 58, height 6; WebP width 2048, quality 88             | 2026-12-25 | Course Studio and offline review header                                       |

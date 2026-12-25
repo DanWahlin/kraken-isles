@@ -1,52 +1,68 @@
 import { spawn } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isDeepStrictEqual } from 'node:util';
+import { buildSync } from 'esbuild';
 import example from '../../examples/trigonometry/topic.json';
-import { CHALLENGE_TYPES } from '../../src/course/challenges';
 import { revision } from './build';
-import { generateDraft } from './draft';
+import { draftPrompt, generateDraft } from './draft';
+import { askModel, proposeBrief, suggest } from './idea';
+import { createConnection, type CredentialStore } from './credentials';
 import { startPreview } from './preview';
-import { activities, atlas, checkBrief, checkDraft, review, type Brief, type Draft } from './topic';
+import { assembleDraft, atlas, checkBrief, checkDraft, type Brief, type Draft } from './topic';
+import { project, problem, Refusal, save, packageName, type Document } from './projects';
 
 const TOOL = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-const page = (name: string) => readFileSync(TOOL(`./${name}`), 'utf8');
+// The CLI's review page must also work as a single file, without the studio server.
+let client: string;
+function page(studio: { token: string } | null, draft: Draft | null = null) {
+  const icon = readFileSync(TOOL('../../public/favicon.svg'), 'base64');
+  const css = readFileSync(TOOL('./studio.css'), 'utf8').replace(
+    /(?:brigantine|instructors|islands)\.webp/g,
+    (name) => `data:image/webp;base64,${readFileSync(TOOL(`./${name}`), 'base64')}`,
+  );
+  client ??= buildSync({
+    entryPoints: [TOOL('./editor/main.tsx')],
+    bundle: true,
+    minify: true,
+    write: false,
+    jsx: 'automatic',
+    define: { 'process.env.NODE_ENV': '"production"' },
+  }).outputFiles[0].text;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kraken Isles | ${draft ? 'Course review' : 'Course Studio'}</title>
+    <link rel="icon" href="data:image/svg+xml;base64,${icon}"><style>${css}</style></head>
+    <body><div id="app"></div><script>const studio = ${script(studio)}; const courseData = ${script({ draft, atlas })};</script>
+    <script>${client}</script></body></html>`;
+}
 const script = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 /** The review page with the draft in it. With a studio token, its edits save back to the studio. */
 export function reviewPage(draft: Draft, studio?: { token: string }) {
-  return page('review.html')
-    .replace('/*TOPIC*/null', () => script({ draft, atlas, activities }))
-    .replace('/*STUDIO*/null', () => script(studio ?? null));
+  return page(studio ?? null, draft);
 }
 
 export interface StudioOptions {
   workspace: string;
-  /** Writes a draft. It is checked after it's saved, so a bad draft can be fixed by hand. */
+  credentials?: CredentialStore;
+  /** Proposes a draft. Only a checked result is offered for acceptance. */
   generate?: (brief: Brief) => Promise<unknown>;
   /** Builds the draft saved in `draftFile`. The default runs the topic CLI, so a long voice build doesn't stop the studio. */
   build?: (draftFile: string, destination: string, approval: string, speech: boolean) => Promise<void>;
   preview?: (directory: string) => Promise<{ url: string; close: () => Promise<void> | void }>;
 }
 
-interface Job {
+export interface Job {
   kind: 'draft' | 'build';
+  project: string;
   started: number;
   running: boolean;
   error?: string;
   result?: string;
-}
-
-class Refusal extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-  }
+  proposal?: Draft;
+  base?: string;
 }
 
 /** Runs `npm run topic -- build` in a child process. Its output goes to the studio's terminal. */
@@ -79,8 +95,6 @@ export function buildInProcess(draftFile: string, destination: string, approval:
   });
 }
 
-const PACKAGE = /^[a-z][a-z0-9-]{0,49}-v\d+-[0-9a-f]{16}$/;
-const packageName = (draft: Draft) => `${draft.brief.id}-v${draft.brief.version}-${revision(draft)}`;
 /** The game for a built package. The trigonometry example's own preview keeps 5301. */
 const PREVIEW_PORT = 5311;
 const MAX_BODY = 8 * 1024 * 1024;
@@ -94,111 +108,36 @@ const HEADERS = {
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 
-/** Writes through a temporary file, so a stopped studio never leaves half a file. */
-function save(path: string, value: unknown) {
-  const temp = `${path}.${process.pid}.tmp`;
-  writeFileSync(temp, JSON.stringify(value, null, 2) + '\n');
-  renameSync(temp, path);
-}
-
-function load(path: string): { value?: unknown; error?: string } {
-  if (!existsSync(path)) return {};
-  try {
-    return { value: JSON.parse(readFileSync(path, 'utf8')) };
-  } catch (error) {
-    return { error: `${path}: ${message(error)}` };
-  }
-}
-
-function check<T>(checker: (input: unknown) => asserts input is T, value: unknown) {
-  try {
-    checker(value);
-    return undefined;
-  } catch (error) {
-    return message(error);
-  }
-}
-
 /**
  * The Course Studio's request handler: brief → draft → review → build → preview, saved in one
  * workspace folder. Only pages on this machine's loopback address, with the session token, may call it.
  */
 export function createStudio(options: StudioOptions) {
   const workspace = resolve(options.workspace);
-  const packages = join(workspace, 'packages');
-  mkdirSync(packages, { recursive: true });
-  const files = {
-    brief: join(workspace, 'brief.json'),
-    draft: join(workspace, 'draft.json'),
-    previous: join(workspace, 'draft.previous.json'),
-    approved: join(workspace, 'draft.approved.json'),
-  };
+  mkdirSync(join(workspace, 'packages'), { recursive: true });
   const generate = options.generate ?? ((brief) => generateDraft(brief));
   const build = options.build ?? buildInProcess;
   const preview = options.preview ?? ((directory) => startPreview(directory, PREVIEW_PORT));
   const token = randomBytes(24).toString('hex');
+  const connection = createConnection(workspace, options.credentials);
+  let generating = false;
   let job: Job | null = null;
   let running: Promise<void> = Promise.resolve();
-  let shown: { name: string; url: string; close: () => Promise<void> | void } | null = null;
+  let shown: { project: string; name: string; url: string; close: () => Promise<void> | void } | null = null;
 
-  function start(kind: Job['kind'], work: () => Promise<string | undefined>) {
+  function start(id: string, kind: Job['kind'], work: (job: Job) => Promise<string | undefined>) {
     if (job?.running) throw new Refusal(409, `Wait for the ${job.kind} to finish.`);
-    const current: Job = { kind, started: Date.now(), running: true };
+    const current: Job = { project: id, kind, started: Date.now(), running: true };
     job = current;
     running = (async () => {
       try {
-        current.result = await work();
+        current.result = await work(current);
       } catch (error) {
         current.error = message(error);
       } finally {
         current.running = false;
       }
     })();
-  }
-
-  function validBrief() {
-    const { value, error } = load(files.brief);
-    if (error || value === undefined) throw new Refusal(400, error ?? 'Save a brief first.');
-    const issue = check(checkBrief, value);
-    if (issue) throw new Refusal(400, `Fix the brief first: ${issue}`);
-    return value as Brief;
-  }
-
-  function validDraft() {
-    const { value, error } = load(files.draft);
-    if (error || value === undefined) throw new Refusal(400, error ?? 'Write a draft first.');
-    const issue = check(checkDraft, value);
-    if (issue) throw new Refusal(400, `Fix the draft first: ${issue}`);
-    return value as Draft;
-  }
-
-  function state() {
-    const brief = load(files.brief);
-    const draft = load(files.draft);
-    const briefError =
-      brief.error ?? (brief.value === undefined ? undefined : check(checkBrief, brief.value));
-    const draftError =
-      draft.error ?? (draft.value === undefined ? undefined : check(checkDraft, draft.value));
-    const valid = draft.value !== undefined && !draftError ? (draft.value as Draft) : null;
-    return {
-      workspace,
-      map: { activities, mechanics: CHALLENGE_TYPES, islands: atlas },
-      example: example.brief,
-      brief: brief.value ?? null,
-      briefError: briefError ?? null,
-      draft: draft.value !== undefined,
-      draftError: draftError ?? null,
-      // The review page's edits to the brief go back to brief.json, so only a newer brief differs.
-      stale: !!valid && brief.value !== undefined && !isDeepStrictEqual(valid.brief, brief.value),
-      review: valid ? review(valid) : null,
-      revision: valid ? revision(valid) : null,
-      package: valid ? packageName(valid) : null,
-      packages: readdirSync(packages)
-        .filter((name) => PACKAGE.test(name))
-        .sort(),
-      job,
-      preview: shown && { name: shown.name, url: shown.url },
-    };
   }
 
   async function body(req: IncomingMessage) {
@@ -213,11 +152,15 @@ export function createStudio(options: StudioOptions) {
       if (size > MAX_BODY) throw new Refusal(413, 'The request is too large.');
       chunks.push(chunk);
     }
+    let value: unknown;
     try {
-      return JSON.parse(Buffer.concat(chunks).toString('utf8')) as Record<string, unknown>;
+      value = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     } catch {
       throw new Refusal(400, 'The request is not valid JSON.');
     }
+    if (!value || typeof value !== 'object' || Array.isArray(value))
+      throw new Refusal(400, 'Send a JSON object.');
+    return value as Record<string, unknown>;
   }
 
   function allowed(req: IncomingMessage) {
@@ -236,56 +179,147 @@ export function createStudio(options: StudioOptions) {
     return sent.length === expected.length && timingSafeEqual(sent, expected);
   }
 
-  async function api(method: string, path: string, req: IncomingMessage) {
+  async function api(method: string, path: string, req: IncomingMessage, id: string) {
+    const course = project(workspace, id);
+    const { packages } = course;
+    const state = () => ({
+      ...course.state(),
+      ai: connection.info(),
+      remembered: connection.remembered,
+      scope: connection.scope,
+      job: job?.project === id ? job : null,
+      preview: shown?.project === id ? { name: shown.name, url: shown.url } : null,
+    });
     if (method === 'GET' && path === '/api/state') return state();
-    if (method === 'PUT' && path === '/api/brief') {
-      const { brief } = await body(req);
-      if (!brief || typeof brief !== 'object') throw new Refusal(400, 'Send a brief object.');
-      save(files.brief, brief);
-      return { error: check(checkBrief, brief) ?? null };
+    if (method === 'POST' && path === '/api/projects') {
+      const { kind, document } = await body(req);
+      const doc = kind === 'example' ? { brief: example.brief, draft: example } : document;
+      if (
+        !doc ||
+        typeof doc !== 'object' ||
+        !('brief' in doc) ||
+        !doc.brief ||
+        typeof doc.brief !== 'object' ||
+        !('route' in doc.brief) ||
+        !Array.isArray(doc.brief.route)
+      )
+        throw new Refusal(400, 'Choose a course to copy.');
+      return { id: course.create(doc as Document) };
     }
-    if (method === 'PUT' && path === '/api/draft') {
-      const { draft } = await body(req);
-      if (!draft || typeof draft !== 'object' || !('brief' in draft))
-        throw new Refusal(400, 'Send a draft object.');
-      save(files.draft, draft);
-      // The review page edits goals and guidance, which the next AI draft should use.
-      save(files.brief, draft.brief);
-      return { error: check(checkDraft, draft) ?? null };
+    if (method === 'POST' && path === '/api/restore') {
+      const { base, name } = await body(req);
+      course.restore(base, name);
+      return state();
+    }
+    if (method === 'POST' && path === '/api/validate') {
+      const { brief, draft } = await body(req);
+      const issue = problem(checkBrief, brief) ?? (draft ? problem(checkDraft, draft) : null);
+      if (issue) throw new Refusal(400, issue);
+      return { valid: true };
+    }
+    if (path === '/api/ai' && ['PUT', 'POST', 'DELETE'].includes(method))
+      return connection.update(
+        method,
+        method === 'DELETE' && !req.headers['content-type'] ? {} : await body(req),
+      );
+    if (method === 'POST' && (path === '/api/idea' || path === '/api/assist')) {
+      const { prompt, endpoint, model, action, base, island, goal } = await body(req);
+      const ai = connection.active;
+      if (!ai) throw new Refusal(409, 'Set the endpoint, model and key in AI settings first.');
+      if (endpoint !== ai.endpoint || model !== ai.model)
+        throw new Refusal(409, 'AI settings changed. Check them before sending your idea.');
+      if (path === '/api/idea' && (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 8000))
+        throw new Refusal(400, 'Enter a course idea of up to 8,000 characters.');
+      if (generating) throw new Refusal(409, 'Wait for the current idea to finish.');
+      generating = true;
+      try {
+        if (path === '/api/assist') {
+          const { brief } = course.guard(base);
+          if (!brief) throw new Refusal(400, 'Save a course first.');
+          return await suggest(ai, brief, String(action), Number(island), Number(goal));
+        }
+        return { brief: await proposeBrief(ai, String(prompt).trim()) };
+      } catch (error) {
+        if (error instanceof Refusal) throw error;
+        throw new Refusal(502, message(error));
+      } finally {
+        generating = false;
+      }
+    }
+    if (method === 'PUT' && path === '/api/document') {
+      const { brief, draft, base } = await body(req);
+      if (
+        draft !== null &&
+        (!draft ||
+          typeof draft !== 'object' ||
+          !('brief' in draft) ||
+          !('lessons' in draft) ||
+          !Array.isArray(draft.lessons))
+      )
+        throw new Refusal(400, 'Send a course draft.');
+      course.write(base, { brief: brief as Brief, draft: draft as Draft | null });
+      return state();
     }
     if (method === 'POST' && path === '/api/draft') {
-      const brief = validBrief();
-      start('draft', async () => {
-        const draft = await generate(brief);
-        if (existsSync(files.draft)) renameSync(files.draft, files.previous);
-        save(files.draft, draft);
-        return check(checkDraft, draft);
+      const { base, index, endpoint, model } = await body(req);
+      const { brief, draft, stamp } = course.guard(base);
+      if (!brief) throw new Refusal(400, 'Save a course first.');
+      const issue = problem(checkBrief, brief);
+      if (issue) throw new Refusal(400, issue);
+      const service = endpoint ? connection.active : null;
+      if (endpoint && (!service || endpoint !== service.endpoint || model !== service.model))
+        throw new Refusal(409, 'Check your AI settings before sending.');
+      const single = typeof index === 'number';
+      if (single && (!draft || !brief.route[index] || course.state().stale))
+        throw new Refusal(409, 'Update the draft before regenerating a lesson.');
+      const plan = single ? { ...brief, route: [brief.route[index]] } : brief;
+      start(id, 'draft', async (job) => {
+        const result = service
+          ? assembleDraft(
+              plan,
+              await askModel(
+                service,
+                'Return the requested course JSON. Do not call tools.',
+                draftPrompt(plan),
+              ),
+            )
+          : await generate(plan);
+        checkDraft(result);
+        if (single && draft) {
+          draft.lessons[index] = result.lessons[0];
+          checkDraft(draft);
+        }
+        job.proposal = single && draft ? draft : result;
+        job.base = stamp;
+        return undefined;
       });
       return { started: true };
     }
     if (method === 'POST' && path === '/api/build') {
       const { approve, speech } = await body(req);
-      const draft = validDraft();
+      const { document: draft, stale, draftError } = course.state();
+      if (!draft || draftError) throw new Refusal(400, draftError ?? 'Review a draft first.');
+      if (stale) throw new Refusal(409, 'The plan changed. Update the draft before building.');
       const current = revision(draft);
       if (approve !== current) throw new Refusal(409, 'The draft changed. Review the current revision.');
       const name = packageName(draft);
       if (existsSync(join(packages, name))) throw new Refusal(409, `${name} is already built.`);
-      start('build', async () => {
+      start(id, 'build', async () => {
         // The build reads this copy, so a save during the build can't change what you approved.
-        save(files.approved, draft);
-        await build(files.approved, join(packages, name), current, speech === true);
+        save(course.file('draft.approved'), draft);
+        await build(course.file('draft.approved'), join(packages, name), current, speech === true);
         return name;
       });
       return { started: true, name };
     }
     if (method === 'POST' && path === '/api/preview') {
       const { name } = await body(req);
-      if (typeof name !== 'string' || !PACKAGE.test(name) || !existsSync(join(packages, name)))
+      if (typeof name !== 'string' || !course.state().packages.includes(name))
         throw new Refusal(404, 'Build the package first.');
       await shown?.close();
       shown = null;
       const server = await preview(join(packages, name));
-      shown = { name, ...server };
+      shown = { project: id, name, ...server };
       return { url: server.url };
     }
     throw new Refusal(404, 'Not found.');
@@ -300,18 +334,14 @@ export function createStudio(options: StudioOptions) {
     try {
       if (!allowed(req)) throw new Refusal(403, 'Open the studio at its 127.0.0.1 address.');
       const method = req.method ?? 'GET';
-      const path = new URL(req.url ?? '/', 'http://studio').pathname;
+      const url = new URL(req.url ?? '/', 'http://studio');
+      const path = url.pathname;
+      const id = url.searchParams.get('project') ?? 'home';
       if (path.startsWith('/api/')) {
         if (!authorised(req)) throw new Refusal(403, 'Reload the studio page.');
-        json(200, await api(method, path, req));
-      } else if (method === 'GET' && path === '/')
-        send(
-          200,
-          'text/html; charset=utf-8',
-          page('studio.html').replace('/*STUDIO*/null', () => script({ token })),
-        );
-      else if (method === 'GET' && path === '/review')
-        send(200, 'text/html; charset=utf-8', reviewPage(validDraft(), { token }));
+        json(200, await api(method, path, req, id));
+      } else if (method === 'GET' && (path === '/' || path === '/review'))
+        send(200, 'text/html; charset=utf-8', page({ token }));
       else throw new Refusal(404, 'Not found.');
     } catch (error) {
       if (error instanceof Refusal) json(error.status, { error: error.message });

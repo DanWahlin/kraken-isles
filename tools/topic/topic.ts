@@ -139,6 +139,15 @@ export interface Draft {
   lessons: Lesson[];
 }
 
+export function readModelJson(message: string): unknown {
+  return JSON.parse(
+    message
+      .trim()
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/, ''),
+  );
+}
+
 /** Use the final message, not terminal output, which can wrap a line inside a JSON string. */
 export function readDraftResponse(brief: Brief, jsonl: string): unknown {
   let message = '';
@@ -149,13 +158,18 @@ export function readDraftResponse(brief: Brief, jsonl: string): unknown {
       message = event.data.content;
   }
   if (!message) throw new Error('Copilot CLI returned no course draft.');
-  const answer = JSON.parse(
-    message
-      .trim()
-      .replace(/^```(?:json)?\s*/i, '')
-      .replace(/\s*```$/, ''),
-  );
-  if (!answer || typeof answer.briefing !== 'string' || !Array.isArray(answer.lessons))
+  return assembleDraft(brief, readModelJson(message));
+}
+
+export function assembleDraft(brief: Brief, answer: unknown): unknown {
+  if (
+    !answer ||
+    typeof answer !== 'object' ||
+    !('briefing' in answer) ||
+    typeof answer.briefing !== 'string' ||
+    !('lessons' in answer) ||
+    !Array.isArray(answer.lessons)
+  )
     throw new Error('Copilot did not return a briefing and lessons.');
   // The model can echo the brief's extra readings on the practice question. Only discard exact
   // duplicates. Conflicting readings must remain visible to the author and fail validation.
@@ -178,7 +192,7 @@ const record = (properties: Record<string, JsonSchema>, optional: string[] = [])
   required: Object.keys(properties).filter((k) => !optional.includes(k)),
   additionalProperties: false,
 });
-const briefSchema = record(
+export const briefSchema = record(
   {
     id,
     version: { type: 'integer', minimum: 1 },
