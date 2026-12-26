@@ -113,7 +113,9 @@ export const letters: Solver = async (ctx) => {
     g.report.fail(isle.id, `${puzzle.name}: the letters aren't all filed`);
     return force(ctx);
   }
-  await g.tap('Escape');
+  // The desk closes itself after the last letter: an Escape then would open the pause menu.
+  const shut = `!window.__dev.session().debug.puzzle(${JSON.stringify(id)})?.state()?.open`;
+  if (!(await g.waitFor(shut, 5000))) await g.tap('Escape');
   await followThrough(ctx);
   return 'played';
 };

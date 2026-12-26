@@ -23,8 +23,8 @@ export const ANCHORAGE_WAYS: IslandWays = {
       { id: 'quay.stalls', x: -92.3, y: 2.4, z: -73.3 },
       { id: 'quay.market', x: -80.3, y: 2.4, z: -73 },
       { id: 'quay.e', x: -78, y: 2.4, z: -71.5 },
-      { id: 'mill.gate', x: -66.4, y: 1.9, z: -62.9 },
-      { id: 'mill', x: -64, y: 2.6, z: -61 },
+      { id: 'mill.gate', x: -68.6, y: 1.9, z: -63 },
+      { id: 'mill', x: -64, y: 2.6, z: -63 },
       { id: 'quay.w', x: -148, y: 2.4, z: -70 },
       // Down off the quay's west end onto the strand (the first message bottle).
       { id: 'strand.w', x: -155, y: 0.6, z: -50 },

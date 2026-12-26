@@ -441,8 +441,9 @@ export function createMill(o: MillOptions): MillSite {
   const glowParts: BufferGeometry[] = [];
   for (const [lx, lz] of lanterns) millLantern({ stone, wood, iron, glow: glowParts }, lx, lz, top);
 
-  // Signpost at the foot of the stairs.
-  const post = { x: stairX0 - 0.7, z: M.z + 1.9 };
+  // Signpost at the foot of the stairs, on the harbour side: the way in from the village is on the
+  // other, and nearer the cheek wall the captain would wedge between the two.
+  const post = { x: stairX0 - 0.7, z: M.z - 2.4 };
   const postY = hf.heightAt(post.x, post.z);
   wood.push(plank(0.14, 1.9, 0.14, { x: post.x, y: postY - 0.2, z: post.z }, WOOD_DARK, TRIM.dark));
 

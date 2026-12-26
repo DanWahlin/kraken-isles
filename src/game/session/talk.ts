@@ -61,6 +61,8 @@ export interface Talk {
   anyTalking(): boolean;
   /** Plays a scripted beat (a puzzle's). False when one's already playing, or it was cancelled. */
   beat(steps: readonly ScriptStep[], speaker: string): Promise<boolean>;
+  /** Ends the conversation that's on (a chart trip from the pause menu): it can be had again later. */
+  leave(): void;
   talkTo(n: Npc): Promise<void>;
   /** Gives an islander their "Talk to" (those with something to say). */
   addNpcTalk(n: Npc): void;
@@ -150,6 +152,8 @@ export function createTalk(host: TalkHost): Talk {
   hud.onNext = () => dialogue.next();
 
   let scriptRunning = false;
+  /** Counts the times you've left a conversation for another place: a script from before ends. */
+  let left = 0;
   // World beats a script can wait on (`{ cue }` steps), registered by the puzzles below.
   const cues = new Map<string, () => Promise<void>>();
   const scriptExtras = {
@@ -162,15 +166,17 @@ export function createTalk(host: TalkHost): Talk {
       return l ? fillSetup(named, l.setup, l.osDetected) : named;
     },
   };
-  const play = (steps: readonly ScriptStep[], speaker: string) =>
-    runScript(steps, {
+  const play = (steps: readonly ScriptStep[], speaker: string) => {
+    const from = left;
+    return runScript(steps, {
       dialogue,
       learn,
       speaker,
       onQuest: setQuest,
-      cancelled: () => status.disposed,
+      cancelled: () => status.disposed || from !== left,
       ...scriptExtras,
     });
+  };
   async function beat(steps: readonly ScriptStep[], speaker: string): Promise<boolean> {
     if (scriptRunning) return false;
     scriptRunning = true;
@@ -299,6 +305,10 @@ export function createTalk(host: TalkHost): Talk {
     everyone,
     anyTalking,
     beat,
+    leave(): void {
+      left++;
+      dialogue.cancel();
+    },
     talkTo,
     addNpcTalk,
     backToTalk: () => cam.frame(talkShot),

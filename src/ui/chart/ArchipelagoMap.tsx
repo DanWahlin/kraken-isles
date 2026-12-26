@@ -13,12 +13,16 @@ export function ArchipelagoMap({
   seals,
   selected,
   onSelect,
+  onPreview,
   onOpen,
 }: {
   islands: readonly ChartIsland[];
   seals: readonly string[];
   selected: ChartIsland | null;
   onSelect: (island: ChartIsland) => void;
+  /** The pointer's over an island (null once it leaves): shown until then, but not selected. */
+  onPreview: (island: ChartIsland | null) => void;
+  /** A click, a tap or Enter on an island you can reach. */
   onOpen: (island: ChartIsland) => void;
 }) {
   const pts = islands.map((i) => [i.x * ARCH_W, i.y * ARCH_H] as [number, number]);
@@ -39,7 +43,7 @@ export function ArchipelagoMap({
         const { num, title } = chapterParts(island.chapter);
         const locked = island.status === 'locked';
         const earned = island.seal && seals.includes(island.seal);
-        const act = () => (onSelect(island), !locked && selected?.id === island.id && onOpen(island));
+        const act = () => (onSelect(island), !locked && onOpen(island));
         return (
           <g
             key={island.id}
@@ -51,7 +55,8 @@ export function ArchipelagoMap({
             aria-label={`Chapter ${num}, ${island.name}: ${title}. ${statusLabel(island.status)}.${earned ? ` ${island.seal} earned.` : ''}`}
             onClick={act}
             onFocus={() => onSelect(island)}
-            onMouseEnter={() => onSelect(island)}
+            onMouseEnter={() => onPreview(island)}
+            onMouseLeave={() => onPreview(null)}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), act())}
           >
             {island.status === 'current' && (
