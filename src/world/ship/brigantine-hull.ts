@@ -12,12 +12,19 @@ import {
   waterlineHalfBeamAt,
 } from './lines';
 import { detailForTier, type Detail } from './brigantine-detail';
+import {
+  BELL_Z,
+  BINNACLE,
+  CAPSTAN,
+  DECK_BARRELS,
+  DECK_CRATES,
+  DECK_PLATFORMS,
+  DECK_STEPS,
+  deckGunStations,
+  gunX,
+  WHEEL,
+} from './deck-plan';
 import { MeshBuilder, type P3 } from './mesh-builder';
-
-/** The quarterdeck platform's centre; its flat top is 0.18 above the deck line here. */
-export const QUARTERDECK_Z = -8.0;
-/** The ship's wheel stands athwartships on the quarterdeck, its hub this high above the deck line. */
-export const WHEEL = { z: -8.95, hub: 0.78 } as const;
 
 /** The hull's aft end: the sternpost stands here and the counter springs from it. */
 const STERN_Z = -BRIGANTINE_HALF_LENGTH;
@@ -188,7 +195,7 @@ function addCoiledLine(builder: MeshBuilder, x: number, z: number, radius: numbe
 
 function addDeckCannon(builder: MeshBuilder, side: -1 | 1, z: number, detail: Detail, rich: boolean): void {
   const y = deckHeightAt(z);
-  const x = side * halfBeamAt(z, y) * 0.56;
+  const x = side * gunX(z);
   builder.setRegion(2);
   builder.setColor(0x842015);
   builder.addBox(x - side * 0.18, y + 0.2, z - 0.22, 0.55, 0.24, 0.1);
@@ -581,28 +588,29 @@ export function createDeckGeometry(tier: Tier): BufferGeometry {
       6,
     );
   }
-  // Raised platforms, hatches, capstan, helm, companionway, bits, and grates.
-  builder.addBox(0, deckHeightAt(QUARTERDECK_Z) + 0.09, QUARTERDECK_Z, 4.3, 0.18, 5.8);
-  builder.addBox(0, deckHeightAt(8.7) + 0.08, 8.7, 3.5, 0.16, 3.7);
-  builder.addBox(0, deckHeightAt(-2.45) + 0.16, -2.45, 1.45, 0.22, 2.05);
-  builder.addBox(0, deckHeightAt(3.15) + 0.16, 3.15, 1.25, 0.22, 1.65);
-  builder.addBox(0, deckHeightAt(-7.25) + 0.18, -7.25, 1.55, 0.24, 1.12);
+  // Raised platforms, hatches, the steps between decks, capstan, helm, companionway, bits, and grates.
+  for (const b of [...DECK_PLATFORMS, ...DECK_STEPS])
+    builder.addBox(b.x, b.top - b.thick / 2, b.z, b.sx, b.thick, b.sz);
   addGrating(builder, 0, -2.45, 1.14, 1.58, detail);
   addGrating(builder, 0, 3.15, 0.95, 1.24, detail);
   for (const z of [-1.8, 2.8, 6.5]) {
     for (const x of [-0.35, 0.35]) builder.addBox(x, deckHeightAt(z) + 0.12, z, 0.18, 0.12, 1.05);
   }
   builder.addCylinderBetween(
-    { x: 0, y: deckHeightAt(-0.15), z: -0.15 },
-    { x: 0, y: deckHeightAt(-0.15) + 0.85, z: -0.15 },
+    { x: 0, y: deckHeightAt(CAPSTAN.z), z: CAPSTAN.z },
+    { x: 0, y: deckHeightAt(CAPSTAN.z) + 0.85, z: CAPSTAN.z },
     0.26,
     detail.cyl,
   );
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
     builder.addCylinderBetween(
-      { x: Math.cos(a) * 0.22, y: deckHeightAt(-0.15) + 0.78, z: -0.15 + Math.sin(a) * 0.22 },
-      { x: Math.cos(a) * 0.82, y: deckHeightAt(-0.15) + 0.78, z: -0.15 + Math.sin(a) * 0.82 },
+      { x: Math.cos(a) * 0.22, y: deckHeightAt(CAPSTAN.z) + 0.78, z: CAPSTAN.z + Math.sin(a) * 0.22 },
+      {
+        x: Math.cos(a) * CAPSTAN.bars,
+        y: deckHeightAt(CAPSTAN.z) + 0.78,
+        z: CAPSTAN.z + Math.sin(a) * CAPSTAN.bars,
+      },
       0.022,
       6,
     );
@@ -631,10 +639,10 @@ export function createDeckGeometry(tier: Tier): BufferGeometry {
   }
   builder.setRegion(3);
   builder.setColor(0xd2a352);
-  builder.addBox(0, deckHeightAt(-8.15) + 0.36, -8.15, 0.46, 0.62, 0.38);
+  builder.addBox(0, deckHeightAt(BINNACLE.z) + 0.36, BINNACLE.z, BINNACLE.sx, 0.62, BINNACLE.sz);
   builder.setRegion(4);
   builder.setColor(0x181410);
-  builder.addBox(0, deckHeightAt(-8.15) + 0.72, -8.15, 0.35, 0.12, 0.28);
+  builder.addBox(0, deckHeightAt(BINNACLE.z) + 0.72, BINNACLE.z, 0.35, 0.12, 0.28);
   builder.addCylinderBetween(
     { x: -0.32, y: deckHeightAt(0.8) + 0.06, z: 0.8 },
     { x: 0.32, y: deckHeightAt(0.8) + 0.06, z: 0.8 },
@@ -643,17 +651,8 @@ export function createDeckGeometry(tier: Tier): BufferGeometry {
   );
   builder.setRegion(1);
   builder.setColor(0x7b4a27);
-  for (const z of [-4.9, -2.65, 1.65, 4.15]) {
-    builder.addBox(-1.0, deckHeightAt(z) + 0.13, z, 0.48, 0.26, 0.56);
-    builder.addBox(1.0, deckHeightAt(z + 0.18) + 0.16, z + 0.18, 0.6, 0.32, 0.46);
-  }
-  for (const [x, z] of [
-    [-1.32, -5.9],
-    [1.42, -6.15],
-    [-1.1, 2.05],
-    [1.08, 3.85],
-  ] as const)
-    addBarrel(builder, x, z, detail);
+  for (const c of DECK_CRATES) builder.addBox(c.x, deckHeightAt(c.z) + c.sy / 2, c.z, c.sx, c.sy, c.sz);
+  for (const [x, z] of DECK_BARRELS) addBarrel(builder, x, z, detail);
   if (tier !== 'lite') {
     for (const [x, z] of [
       [-1.55, -1.1],
@@ -666,7 +665,7 @@ export function createDeckGeometry(tier: Tier): BufferGeometry {
     addLadder(builder, -1, -5.2, -7.35);
     addLadder(builder, 1, 6.9, 8.45);
   }
-  addShipBell(builder, 0, 7.85, detail);
+  addShipBell(builder, 0, BELL_Z, detail);
   for (const side of [-1, 1] as const) {
     addCurvedRail(builder, side, -11.0, 10.4, 0.18, 0.07, detail);
     addCurvedRail(builder, side, -11.0, 10.4, -0.42, 0.045, detail);
@@ -680,12 +679,6 @@ export function createDeckGeometry(tier: Tier): BufferGeometry {
     }
   }
   return builder.build();
-}
-
-/** Deck guns a side, stern to bow (the battle's batteries use the same stations; see battle/gunnery.ts). */
-export function deckGunStations(tier: Tier): readonly number[] {
-  if (tier === 'lite') return [];
-  return tier === 'low' ? [-5.8, -1.3, 3.25] : [-5.8, -3.55, -1.3, 1.0, 3.25, 5.55];
 }
 
 /**

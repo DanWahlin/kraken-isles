@@ -27,7 +27,6 @@ import { HOME_ISLAND, ISLAND_LIST, STREAMED_ISLANDS, isIslandId } from '../islan
 import { islandOpen, noteIslandStory, routeDestination, VOYAGE } from '../islands/open';
 import type { IslandContent, IslandContentHost, IslandCode, IslandWalk } from './island-code';
 import { terrainRockCameraBlockersSliced } from '../world/terrain/terrain-rocks';
-import { DEFAULT_TERRAIN_BOUNDS } from '../world/terrain/cove-height';
 import { world as worldUniforms } from '../engine/uniforms';
 import { Helm } from './helm';
 import { Hud } from './hud';
@@ -58,6 +57,7 @@ import { createLighthouseStair } from './session/lighthouse';
 import { createMarkets } from './session/markets';
 import { createPassageSky } from './session/passage-sky';
 import { createSightingGate, HARBOUR_REACH } from './session/sightings';
+import { createDeck } from './session/deck';
 import { createStarfishHunt } from './session/starfish';
 import { createStrides } from './session/strides';
 import { createTalk } from './session/talk';
@@ -74,7 +74,7 @@ const WALK_HELP =
   'drag <kbd>mouse</kbd> look · wheel zoom · <kbd>E</kbd> interact';
 const SAIL_HELP =
   '<kbd>W</kbd>/<kbd>S</kbd> raise / lower sails · <kbd>A</kbd>/<kbd>D</kbd> helm<br>' +
-  'drag <kbd>mouse</kbd> look · wheel zoom · <kbd>E</kbd> dock when you’re near a berth';
+  'drag <kbd>mouse</kbd> look · wheel zoom · <kbd>E</kbd> dock near a berth, or walk the deck out at sea';
 
 /** How often (s) the session looks for a puzzle that's ready for its chart label. */
 const LABEL_CHECK_EVERY = 0.25;
@@ -86,6 +86,8 @@ const TACK_TIP =
   'the sails fill, then turn through the wind and zig-zag up to where you’re going.';
 
 const DOCK_RANGE = 38;
+/** You don't leave the wheel this near a berth (m): E there is for docking. */
+const DECK_OFFING = 180;
 /** Seconds of visible assisted approach before the fade tidies the ship into the berth. */
 const DOCK_ASSIST_MAX = 6;
 
@@ -866,20 +868,12 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     const dep = berth.departure;
     if (dep && Math.hypot(dyn.pose.x - berth.mooring.x, dyn.pose.z - berth.mooring.z) < 25)
       dyn.reset(dep.x, dep.z, dep.heading);
-    const a = ship.anchors.helm;
-    hero.group.visible = true;
     ship.group.add(hero.group);
-    hero.group.position.set(a.x, a.y, a.z);
-    hero.group.rotation.set(0, a.heading, 0);
-    hero.setSpeed(0);
-    hero.play('helm');
-    hero.setGrip(a.grip);
     dyn.clearDockAssist();
     helm.reset();
-    cam.setRig(SAIL_RIG, true);
+    atWheel(true);
     cam.snapBehind(dyn.pose.heading);
     hud.setSailing(true);
-    hud.setHelp(SAIL_HELP);
     mode = 'sail';
     input.enabled = true;
     await hud.fade(false);
@@ -890,6 +884,20 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     storyEvent('anchorage', 'setSail', quests(), setQuest);
     contents.get(island)?.onBoard?.();
     audio?.music.setIsland('harbour');
+  }
+
+  /** The captain (aboard already) at the helm, with its camera and help. */
+  function atWheel(snap: boolean): void {
+    const a = ship.anchors.helm;
+    hero.group.visible = true;
+    hero.group.position.set(a.x, a.y, a.z);
+    hero.group.rotation.set(0, a.heading, 0);
+    hero.setGrounding({ mode: 'ground' });
+    hero.setSpeed(0);
+    hero.play('helm');
+    hero.setGrip(a.grip);
+    cam.setRig(SAIL_RIG, snap);
+    hud.setHelp(SAIL_HELP);
   }
 
   /** The island whose waters the ship was last in (its theme's been prefetched). */
@@ -923,12 +931,30 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   }
   // The kraken's distant sightings keep out of harbours, conversations and framed shots.
   const sightings = createSightingGate({ status, gates: cove.sightingGates, ground, dyn, player });
-  const nearHarbour = () =>
-    openIslands().some((b) => Math.hypot(dyn.pose.x - b.mooring.x, dyn.pose.z - b.mooring.z) < HARBOUR_REACH);
+  const nearHarbour = (reach = HARBOUR_REACH) =>
+    openIslands().some((b) => Math.hypot(dyn.pose.x - b.mooring.x, dyn.pose.z - b.mooring.z) < reach);
+
+  // Walking her deck under way: E out at sea, with nothing else for it to do there.
+  const deck = createDeck({
+    hud,
+    hero,
+    cam,
+    helm,
+    ship,
+    tier: tier.tier,
+    audio,
+    world,
+    nearHarbour: () => nearHarbour(DECK_OFFING),
+    atWheel: (snap) => {
+      atWheel(snap);
+      if (snap) cam.snapBehind(dyn.pose.heading);
+    },
+  });
 
   function dock(): void {
     if (mode !== 'sail' || crewAtHelm) return;
     const to = berthInRange();
+    if (!to && !nearHarbour(DECK_OFFING) && !puzzles.some((p) => p.engaged())) return deck.leaveWheel();
     if (!to) {
       hud.toast(`Sail to ${sailTarget().berthLabel} to go ashore.`, 3);
       return;
@@ -952,6 +978,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
    */
   async function disembark(to: IslandBerth = dockTo): Promise<void> {
     mode = 'transition';
+    deck.end();
     sky.end();
     input.enabled = false;
     await hud.fade(true);
@@ -1182,7 +1209,9 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         const canInteract = inputReady && cooldown <= 0 && !dialogue.active;
         if (s.interact && inputReady) {
           if (dialogue.active) dialogue.next();
-          else if (canInteract && mode === 'sail' && !battles.ownsKeys) {
+          else if (canInteract && deck.on) {
+            if (deck.prompt) deck.takeWheel();
+          } else if (canInteract && mode === 'sail' && !battles.ownsKeys) {
             const act = sailAction();
             if (act) act.fire();
             else if (unstuck.offered && !berthInRange()) void unstuck.run();
@@ -1259,8 +1288,11 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         } else if (mode === 'sail' || mode === 'docking') {
           // A sea battle runs here (it may take the helm: your helmsman, or a question waiting).
           const battleHelm = mode === 'sail' && battles.frame(dt, s, helm, dyn, cam, camera);
+          // A battle, or the crew at the helm (a puzzle's course), calls you back from the deck.
+          if (deck.on && (battles.active || crewAtHelm)) deck.takeWheel(true);
           if (mode === 'sail' && !crewAtHelm) {
-            if (!battleHelm) helm.update(dt, s.moveX, s.moveY, dyn);
+            if (deck.on) deck.update(dt, s);
+            else if (!battleHelm) helm.update(dt, s.moveX, s.moveY, dyn);
           } else if (mode === 'docking' && (dyn.dockComplete || (dockTime += dt) > DOCK_ASSIST_MAX))
             void disembark();
           const pose = dyn.pose;
@@ -1275,7 +1307,9 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           hud.setPrompt(
             !canInteract || battles.ownsKeys
               ? null
-              : (act?.label ??
+              : deck.on
+                ? deck.prompt
+                : (act?.label ??
                   near?.dockLabel ??
                   (unstuck.offered && mode === 'sail' ? 'Unstuck: warp her off' : null)),
           );
@@ -1297,7 +1331,10 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
               );
           }
           tmp.set(pose.x, ship.group.position.y, pose.z);
-          cam.update(dt, camera, s, tmp, pose.heading, Math.abs(dyn.forwardSpeed) > 0.5, world, t);
+          if (deck.on) {
+            cam.update(dt, camera, s, deck.feet, deck.heading, deck.walking, deck.cameraWorld, t);
+            hero.group.visible = cam.showWalker(hero.group.visible);
+          } else cam.update(dt, camera, s, tmp, pose.heading, Math.abs(dyn.forwardSpeed) > 0.5, world, t);
           // The light shifts with the passage (the sky only refreshes once the sun has really moved).
           sky.update(dt, pose);
           if (Math.abs(dyn.forwardSpeed) > 0.8 && (slapIn -= dt) <= 0) {
@@ -1306,7 +1343,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           }
         }
 
-        unstuck.watch(dt, s);
+        if (!deck.on) unstuck.watch(dt, s);
         for (const c of contentList) c.ride?.(dt, s, t);
         setups.update(dt, t);
         for (const c of contentList) c.update(dt, t);
@@ -1602,6 +1639,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
           docked: dyn.dockComplete,
         },
         trim: helm.trim,
+        deck: deck.on ? { x: +deck.walker.x.toFixed(2), z: +deck.walker.z.toFixed(2) } : null,
       }),
     },
     dispose() {

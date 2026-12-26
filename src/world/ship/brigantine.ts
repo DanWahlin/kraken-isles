@@ -41,9 +41,8 @@ import {
   createSternGoldGeometry,
   createTrimGeometry,
   createWindowGeometry,
-  QUARTERDECK_Z,
-  WHEEL,
 } from './brigantine-hull';
+import { QUARTERDECK_Z, WHEEL } from './deck-plan';
 import {
   CUTTER_FLAG,
   createBundledCanvasGeometry,
