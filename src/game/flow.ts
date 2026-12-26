@@ -1104,6 +1104,7 @@ export class GameFlow implements GameBridge {
   }
 
   private endVoyage(): void {
+    this.o.audio.music.playSong(null);
     this.islandMusicDue = null;
     this.unwatchIslands?.();
     this.unwatchIslands = null;

@@ -102,7 +102,7 @@ export const ANCHORAGE: IslandEntry = {
     terrain: () => import('../world/islands/anchorage/chart').then((m) => m.ANCHORAGE_CHART_TERRAIN),
   },
   // "Medieval: The Bard's Tale" by RandomMind (OpenGameArt, CC0).
-  theme: { file: 'music_bards_tale', lufs: -17.6 },
+  theme: { title: 'Medieval: The Bard’s Tale', by: 'RandomMind', file: 'music_bards_tale', lufs: -17.6 },
   terrainRegions: anchorageTerrainRegions,
   floraPalette: ANCHORAGE_FLORA_PALETTE,
   puzzles: {

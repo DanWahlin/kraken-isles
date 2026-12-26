@@ -105,7 +105,12 @@ export const THOUSAND_BOUGH_ISLAND: IslandEntry = {
       import('../world/islands/thousand-bough/chart').then((m) => m.THOUSAND_BOUGH_CHART_TERRAIN),
   },
   // "Misty Jungle Dusk", made for Thousand-Bough Isle by Dan with Suno.
-  theme: { file: 'music_thousand_boughs', lufs: -15.5 },
+  theme: {
+    title: 'Misty Jungle Dusk',
+    by: 'Dan Wahlin, with Suno',
+    file: 'music_thousand_boughs',
+    lufs: -15.5,
+  },
   terrainRegions: thousandBoughTerrainRegions,
   floraPalette: THOUSAND_BOUGH_FLORA_PALETTE,
   puzzles: {

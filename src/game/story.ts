@@ -67,6 +67,12 @@ export const STORY_CONDITIONS = {
 } as const;
 
 /**
+ * Conditions a story may leave out, as courses made before them do. `songLearned`: Lyra's scene there
+ * is over, so the island's song is in the Songbook (without it, the song joins when you land).
+ */
+export const STORY_OPTIONAL_CONDITIONS = ['songLearned'] as const;
+
+/**
  * The events the game tells each island's story about:
  * - `landed` (Anchorage): a session starts (the voyage's first step).
  * - `setSail` (Anchorage): you take the helm.

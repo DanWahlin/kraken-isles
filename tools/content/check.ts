@@ -45,6 +45,7 @@ import { GAME_PUZZLES, PUZZLE_ISLANDS, PUZZLE_STEPS } from '../../src/course/puz
 import type { Beat } from '../../src/game/beats';
 import {
   STORY_CONDITIONS,
+  STORY_OPTIONAL_CONDITIONS,
   STORY_EVENTS,
   type QuestCond,
   type StoryIsland,
@@ -654,15 +655,20 @@ export function checkContent(
       issue(rel, 'story', `is missing: the game asks ${q.island} for ${STORY_CONDITIONS[asks].join(', ')}`);
     else {
       const { conditions, events } = q.story;
-      const names = (kind: string, asked: readonly string[], given: object) => {
+      const names = (
+        kind: string,
+        asked: readonly string[],
+        given: object,
+        optional: readonly string[] = [],
+      ) => {
         for (const n of asked)
           if (!Object.hasOwn(given, n))
             issue(rel, `story.${kind}`, `needs "${n}": the game asks ${q.island} for it`);
         for (const n of Object.keys(given))
-          if (!asked.includes(n))
+          if (!asked.includes(n) && !optional.includes(n))
             issue(rel, at(`story.${kind}`, n), `the game doesn't ask ${q.island} for "${n}"`);
       };
-      names('conditions', STORY_CONDITIONS[asks], conditions);
+      names('conditions', STORY_CONDITIONS[asks], conditions, STORY_OPTIONAL_CONDITIONS);
       names('events', STORY_EVENTS[asks], events);
       for (const [n, when] of Object.entries(conditions)) checkWhen(rel, at('story.conditions', n), when);
       for (const [n, rules] of Object.entries(events)) checkRules(rel, at('story.events', n), rules, true);

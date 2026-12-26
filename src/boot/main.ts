@@ -276,6 +276,11 @@ async function boot(): Promise<void> {
       muted: () => flow.getState().settings.muted,
       toggle: () => flow.updateSettings({ muted: !flow.getState().settings.muted }),
     },
+    {
+      playing: audio.music.songPlaying,
+      play: audio.music.playSong,
+      silent: () => audio.volumes.muted || audio.volumes.master === 0 || audio.volumes.music === 0,
+    },
   );
   engine.start();
   flow.resumeAfterApply();

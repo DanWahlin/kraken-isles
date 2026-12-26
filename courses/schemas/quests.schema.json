@@ -185,7 +185,7 @@
     },
     "story": {
       "type": "object",
-      "description": "The game's quest skeleton on this island, in this course's quests (src/game/story.ts): the conditions and events the game asks for by name (STORY_CONDITIONS, STORY_EVENTS). A course that uses the island defines every name the game asks for there.",
+      "description": "The game's quest skeleton on this island, in this course's quests (src/game/story.ts): the conditions and events the game asks for by name (STORY_CONDITIONS, STORY_EVENTS). A course that uses the island defines every name the game asks for there; \"songLearned\" (the island's song is in the Logbook's Songbook) is optional.",
       "additionalProperties": false,
       "required": ["conditions", "events"],
       "properties": {
