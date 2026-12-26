@@ -1,5 +1,6 @@
 import { Group, Matrix4, Vector3 } from 'three/webgpu';
 import type { TierSettings } from '../../engine/quality';
+import { stageInstances } from '../../engine/warm';
 import type { CircleObstacle, HeightField, WaveSampler } from '../contracts';
 import { createBrigantine, type Brigantine, type BrigantineEnv } from '../ship';
 import { BRIGANTINE_HALF_LENGTH, sheerHeightAt } from '../ship/lines';
@@ -517,8 +518,6 @@ export class Battle {
       this.stores.mesh,
       this.boats.mesh,
     );
-    if (budget.smoke === 0) this.smoke.mesh.visible = false;
-    if (budget.splinters === 0) this.splinters.mesh.visible = false;
 
     this.combatants.push(this.makeCombatant(0, o.player, true));
     const most = Math.max(...this.plan.map((w) => w.raiders.length));
@@ -650,11 +649,6 @@ export class Battle {
         restore.push(() => (o.visible = false));
       });
     }
-    for (const m of [this.fog.mesh, this.smoke.mesh, this.splinters.mesh]) {
-      const visible = m.visible;
-      m.visible = true;
-      restore.push(() => (m.visible = visible));
-    }
     for (const m of [
       this.fog.mesh,
       this.arcs.mesh,
@@ -664,11 +658,8 @@ export class Battle {
       this.splinters.mesh,
       this.stores.mesh,
       this.boats.mesh,
-    ]) {
-      const count = m.count;
-      m.count = Math.max(1, count);
-      restore.push(() => (m.count = count));
-    }
+    ])
+      restore.push(stageInstances(m));
     return () => {
       for (const r of restore) r();
     };

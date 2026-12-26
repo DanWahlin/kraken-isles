@@ -29,7 +29,12 @@ import {
   vec3,
 } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { markAttributeChanged, markInstancesChanged, sharedInstancedMesh } from '../../engine/instancing';
+import {
+  markAttributeChanged,
+  markInstancesChanged,
+  setInstanceCount,
+  sharedInstancedMesh,
+} from '../../engine/instancing';
 import { releaseInstanceAttributes } from '../../engine/instance-buffers';
 import { releaseSpriteQuad, useSpriteQuad } from '../../engine/sprite-quad';
 import type { TierSettings } from '../../engine/quality';
@@ -90,7 +95,7 @@ const AXIS_Z = new Vector3(0, 0, 1);
 
 function pooled(mesh: InstancedMesh, name: string): InstancedMesh {
   mesh.name = name;
-  mesh.count = 0;
+  setInstanceCount(mesh, 0);
   mesh.frustumCulled = false;
   return mesh;
 }
@@ -239,13 +244,13 @@ export class BallPool {
       tmpM.compose(tmpP, tmpQ, tmpS.set(1, 1, 1 + streak / (2 * BALL_RADIUS)));
       this.mesh.setMatrixAt(n++, tmpM);
     }
-    this.mesh.count = n;
+    setInstanceCount(this.mesh, n);
     if (n) markInstancesChanged(this.mesh);
   }
 
   clear(): void {
     this.owner.fill(-1);
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
   }
 }
 
@@ -323,7 +328,7 @@ export class SplashPool {
       this.kindAttr.setX(n, this.kind[i]!);
       n++;
     }
-    this.mesh.count = n;
+    setInstanceCount(this.mesh, n);
     if (!n) return;
     markInstancesChanged(this.mesh);
     markAttributeChanged(this.ageAttr, n);
@@ -333,7 +338,7 @@ export class SplashPool {
 
   clear(): void {
     this.start.fill(-1e9);
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
   }
 }
 
@@ -380,7 +385,7 @@ export class SmokePool {
     this.dataAttr = new InstancedBufferAttribute(new Float32Array(n * 3), 3);
     this.mesh = useSpriteQuad(new Sprite(createPuffMaterial(this.posAttr, this.dataAttr, false)));
     this.mesh.name = 'battle-smoke';
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 2;
   }
@@ -463,8 +468,7 @@ export class SmokePool {
       data[n * 3 + 2] = (i * 0.618) % 1;
       n++;
     }
-    this.mesh.count = n;
-    this.mesh.visible = n > 0;
+    setInstanceCount(this.mesh, n);
     if (!n) return;
     markAttributeChanged(this.posAttr, n * 3);
     markAttributeChanged(this.dataAttr, n * 3);
@@ -472,7 +476,7 @@ export class SmokePool {
 
   clear(): void {
     this.start.fill(-1e9);
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
   }
 }
 
@@ -591,13 +595,13 @@ export class SplinterPool {
       c[n * 3 + 2] = this.rgb[i * 3 + 2]!;
       n++;
     }
-    this.mesh.count = n;
+    setInstanceCount(this.mesh, n);
     if (n) markInstancesChanged(this.mesh, true);
   }
 
   clear(): void {
     this.live.fill(0);
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
   }
 }
 
@@ -700,7 +704,7 @@ export class StorePool {
       this.show.setX(n, kind);
       n++;
     }
-    this.mesh.count = n;
+    setInstanceCount(this.mesh, n);
     if (!n) return;
     markInstancesChanged(this.mesh, true);
     markAttributeChanged(this.show, n * 4);
@@ -708,7 +712,7 @@ export class StorePool {
 
   clear(): void {
     this.live.fill(0);
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
   }
 }
 
@@ -781,7 +785,7 @@ export class BoatPool {
       );
       this.mesh.setMatrixAt(n++, tmpM);
     }
-    this.mesh.count = n;
+    setInstanceCount(this.mesh, n);
     if (!n) return;
     markAttributeChanged(this.row, n * 4);
     markInstancesChanged(this.mesh);
@@ -789,7 +793,7 @@ export class BoatPool {
 
   clear(): void {
     this.live.fill(0);
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
   }
 }
 

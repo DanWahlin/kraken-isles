@@ -115,7 +115,7 @@ export const KEELHAVEN_ISLAND: IslandEntry = {
     terrain: () => import('../world/islands/keelhaven/chart').then((m) => m.KEELHAVEN_CHART_TERRAIN),
   },
   // "Salty Sway", made for the game by Dan with Suno: maritime folk.
-  theme: { file: 'music_salty_sway', lufs: -15.3 },
+  theme: { title: 'Salty Sway', by: 'Dan Wahlin, with Suno', file: 'music_salty_sway', lufs: -15.3 },
   terrainRegions: keelhavenTerrainRegions,
   floraPalette: KEELHAVEN_FLORA_PALETTE,
   puzzles: { 'drydock-ring': 'circuit', 'lock-flight': 'circuit', retake: 'rounds' },

@@ -25,6 +25,10 @@ export interface IslesAudio {
      * cue); null fades to silence. `at` starts it from that many seconds in; `fade` sets the fade.
      */
     setIsland(island: MusicCue | null, opts?: { at?: number; fade?: number }): void;
+    /** The Songbook: plays a song over the place's music until you change place; null stops it. */
+    playSong(cue: MusicCue | null): void;
+    /** The song `playSong` started, while it's on. */
+    songPlaying(): MusicCue | null;
     /** Seconds into `island`'s track while it's playing, or null (not playing, or it has ended). */
     position(island: IslandMusic): number | null;
     /**
@@ -177,6 +181,8 @@ class IslesAudioImpl implements IslesAudio {
   readonly music = {
     setIsland: (island: MusicCue | null, opts?: { at?: number; fade?: number }) =>
       this.musicPlayer.setIsland(island, opts),
+    playSong: (cue: MusicCue | null) => this.musicPlayer.playSong(cue),
+    songPlaying: () => this.musicPlayer.songPlaying,
     position: (island: IslandMusic) => this.musicPlayer.position(island),
     prefetch: (cue: MusicCue) => this.musicPlayer.prefetch(cue),
     whenBuffered: (cue: MusicCue, timeoutMs: number) => this.musicPlayer.whenBuffered(cue, timeoutMs),

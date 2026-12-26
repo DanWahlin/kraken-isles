@@ -157,7 +157,8 @@ so VS Code and other editors check your edit as you type and show each field's d
   "set": { quest: step } }`, applied in order (each sees what the ones before it set): `"setSail":
   [{ "when": { "Q0.11": "sail" }, "set": { "Q0.11": "done" } }]`. Anchorage needs `firstVisit` (the
   first welcome), `trialStarted` (Nell waits at the pier head), `sealed`, `gangwayDown`, and the events
-  `landed` (a session starts) and `setSail` (you take the helm); Port Meridian `firstVisit` and `sealed`;
+  `landed` (a session starts) and `setSail` (you take the helm). Any island may also name `songLearned`
+  (its song is in the Logbook's Songbook; without it, the song joins when you land); Port Meridian `firstVisit` and `sealed`;
   Thousand-Bough `firstVisit`, `gondolaOpen`, `secondBridge`, `basketOpen`,
   `skipCrownView` and `sealed`; Keelhaven `firstVisit`, `dockKitted`, `searchHullDown`, `prHullsDown` and
   `sealed`; Guildcrest `firstVisit`, `bookCopied` (the copied book's page), `journeymanHired` (Rory's

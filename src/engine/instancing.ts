@@ -26,6 +26,16 @@ import { InstanceMatrices, releaseInstanceBuffers } from './instance-buffers';
  */
 export const SHARED_INSTANCE_CAPACITY = 1025;
 
+/**
+ * Sets how many of a pool's instances are drawn, and hides it while there are none: three prepares even
+ * an empty mesh every frame (its material and bindings, ~45 µs at Low's CPU throttle). A warm shows it
+ * with `stageInstances` (warm.ts), or its first draw builds its shader.
+ */
+export function setInstanceCount(mesh: { count: number; visible: boolean }, n: number): void {
+  mesh.count = n;
+  mesh.visible = n > 0;
+}
+
 /** WebGPU's default vertex limits; the attribute path needs room for two matrices (now and last frame). */
 const MAX_VERTEX_BUFFERS = 8;
 const MAX_VERTEX_ATTRIBUTES = 16;

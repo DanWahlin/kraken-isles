@@ -86,7 +86,12 @@ export const SUNSPIRE_ISLAND: IslandEntry = {
   },
   // "Sunspire Crossing", made for Sunspire Sands by Dan with Suno: desert caravan folk in D Phrygian
   // dominant (docs/specs/PHASE-3-islands-05-07.md §8).
-  theme: { file: 'music_sunspire_crossing', lufs: -15.5 },
+  theme: {
+    title: 'Sunspire Crossing',
+    by: 'Dan Wahlin, with Suno',
+    file: 'music_sunspire_crossing',
+    lufs: -15.5,
+  },
   terrainRegions: sunspireTerrainRegions,
   floraPalette: SUNSPIRE_FLORA_PALETTE,
   puzzles: { 'mirror-beams': 'circuit', 'sealed-crate': 'circuit', 'gear-song': 'ceremony' },

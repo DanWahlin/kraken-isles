@@ -950,6 +950,49 @@
   font-size: 0.8rem;
 }
 
+.ci-songbook {
+  display: grid;
+  gap: 0.9rem;
+}
+.ci-songbook-intro {
+  margin: 0;
+  color: var(--ci-muted);
+}
+.ci-songbook ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ci-songbook li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 64px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.ci-songbook li.locked {
+  color: var(--ci-muted);
+}
+.ci-songbook li span {
+  display: grid;
+  gap: 0.2rem;
+}
+.ci-songbook li small {
+  color: var(--ci-muted);
+  font-size: 0.8rem;
+}
+.ci-songbook li button {
+  flex: none;
+  min-width: 6.2rem;
+  min-height: 44px;
+}
+
 /* ---- Task tracker (top left) ---- */
 .ci-tracker {
   position: absolute;

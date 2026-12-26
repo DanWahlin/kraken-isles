@@ -1562,7 +1562,7 @@ bank; `ISLAND_SIGNS.guildcrest`; battle 4 (`GUILDCREST_BATTLE`, `BATTLE_PLANS[3]
 - **The song chart ceremony** uses the pack's text keys as B proposed (`playFree`, `handOut`,
   `playChart`, `apart`, `together`, `unlocked`, `hint1`, `hint2`), played as a choice card with
   `lute_strum` (out of step, then together) like Keelhaven's re-take. There is no song unlock in the
-  game (no Songbook mechanic exists yet): the `unlocked` line is the card's message.
+  game (and in the Songbook, by the story's `songLearned`): the `unlocked` line is the card's message.
 - **The Pattern Book's camera** stands along the cloister walk under its roof (the arcade's piers came
   between a camera behind you and the station's wall); the yard's stays behind you to your right.
 - **The Seal** (`gc-seal`): a cut to the belfry from east of the tower as the bell rings three times
@@ -1682,4 +1682,4 @@ Isla), shows one station of each circuit and does the rest off camera. The `batt
 where battle 1's script expects a pick card after a wrong answer (battle 4 offers repairs), so the
 tour has no battle (open, issue 375).
 
-**Open:** 374 (no Songbook, Phase 3); 375 (the recorder's battle 4 take).
+**Open:** 375 (the recorder's battle 4 take).

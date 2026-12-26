@@ -41,7 +41,7 @@ import { badgeData, courseComplete, type BadgeData } from './badge';
 import { resumeSummary, type ResumeSummary } from './resume';
 import { setVoyageSeed } from './option-order';
 
-export type LogbookTab = 'pages' | 'glossary' | 'quests' | 'map' | 'app' | 'starfish';
+export type LogbookTab = 'pages' | 'glossary' | 'quests' | 'map' | 'app' | 'starfish' | 'songs';
 
 /** A GitHub check's state for a task: not run, running, or its last result. */
 export type CheckState = { status: 'running' } | CheckResult;

@@ -2,13 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { Group, Vector3, type BufferAttribute, type Mesh, type Object3D } from 'three/webgpu';
 import { addLiteShipLods, createBrigantine, fitShipNameFontSize } from './brigantine';
 import { TIERS } from '../../engine/quality';
-import {
-  QUARTERDECK_Z,
-  STERNPOST_HALF,
-  WHEEL,
-  createHullGeometry,
-  createTrimGeometry,
-} from './brigantine-hull';
+import { STERNPOST_HALF, createHullGeometry, createTrimGeometry } from './brigantine-hull';
+import { QUARTERDECK_Z, WHEEL } from './deck-plan';
 import { SCORCH_SLOTS, shipScorch } from './brigantine-materials';
 import { CUTTER_FLAG, createCutterSailGeometry, createRiggingGeometry } from './brigantine-rig';
 import { COVE } from '../layout';
@@ -34,11 +29,11 @@ const HIGH_TIER_MESH_SIGNATURES: MeshSignature[] = [
   },
   {
     name: 'deck planking rails and fittings',
-    vertices: 13994,
-    indices: 73308,
-    position: '2eff9695',
-    uv: 'a305d463',
-    color: 'dd141b31',
+    vertices: 14114,
+    indices: 73488,
+    position: 'ad0f4ba5',
+    uv: '975f47e3',
+    color: '89cc1be1',
   },
   {
     name: 'wales strakes gunports galleries anchors',
@@ -85,7 +80,7 @@ const HIGH_TIER_MESH_SIGNATURES: MeshSignature[] = [
     name: 'masts yards boom bowsprit jibboom',
     vertices: 3343,
     indices: 18078,
-    position: '5713dda6',
+    position: '031f5e06',
     uv: 'f7de7d45',
     color: '016fcd69',
   },
@@ -101,7 +96,7 @@ const HIGH_TIER_MESH_SIGNATURES: MeshSignature[] = [
     name: 'billowed procedural sails',
     vertices: 11949,
     indices: 67035,
-    position: 'cd825833',
+    position: 'dc3ec13a',
     uv: '00000000',
     color: '00000000',
   },

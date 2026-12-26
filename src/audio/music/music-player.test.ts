@@ -132,6 +132,35 @@ describe('MusicPlayer', () => {
     expect(island!.paused).toBe(false);
   });
 
+  it('plays a Songbook song from its start over the place’s music, until it’s stopped', () => {
+    const { player, elements, bind } = setup();
+    bind();
+    player.setIsland('anchorage');
+    player.setIsland('harbour');
+    elements[0]!.currentTime = 40;
+    player.playSong('anchorage');
+    expect(player.songPlaying).toBe('anchorage');
+    expect(player.position('anchorage')).toBe(0);
+    // The same place again (a quay you've come back to) leaves the song on.
+    player.setIsland('harbour');
+    expect(player.position('anchorage')).toBe(0);
+    player.playSong(null);
+    expect(player.songPlaying).toBeNull();
+    expect(player.position('harbour')).not.toBeNull();
+  });
+
+  it('ends a Songbook song when the place’s music changes', () => {
+    const { player, bind } = setup();
+    bind();
+    player.setIsland('harbour');
+    player.playSong('anchorage');
+    player.setIsland('battle');
+    expect(player.songPlaying).toBeNull();
+    expect(player.position('anchorage')).toBeNull();
+    player.setIsland('harbour');
+    expect(player.position('harbour')).not.toBeNull();
+  });
+
   it('resumes the same element when you sail back, and cancels a pending pause', () => {
     const { player, ctx, elements, bind } = setup();
     bind();

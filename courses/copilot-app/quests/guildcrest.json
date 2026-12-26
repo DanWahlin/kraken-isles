@@ -373,6 +373,7 @@
   ],
   "story": {
     "conditions": {
+      "songLearned": { "Q4.1": "done" },
       "firstVisit": {
         "Q4.1": {
           "not": "done"

@@ -12,6 +12,7 @@ import {
 } from 'three/webgpu';
 import { color, float, mix, positionWorld, sin, uniform } from 'three/tsl';
 import type { TierSettings } from '../../engine/quality';
+import type { WalkBox } from '../../game/collision';
 import type { CircleObstacle, HeightField } from '../contracts';
 import { COVE } from '../layout';
 import { rockAssets } from '../terrain/rock-assets';
@@ -61,6 +62,8 @@ export interface MillSite {
   readonly tile: number;
   /** Walkable deck and stairs (null elsewhere). */
   heightAt(x: number, z: number): number | null;
+  /** Where `heightAt` can answer. */
+  readonly walkBox: WalkBox;
   /** `camera`: camera-only blockers (CollisionWorld.addCameraBox). */
   readonly colliders: {
     circles: CircleObstacle[];
@@ -607,7 +610,13 @@ export function createMill(o: MillOptions): MillSite {
   const water = new WaterStrips(320);
   group.add(water.mesh);
 
-  // Walkable surface.
+  // Walkable surface (the terrace and its stairs).
+  const walkBox: WalkBox = {
+    minX: stairX0,
+    maxX: tx1,
+    minZ: Math.min(tz0, stairs.z0),
+    maxZ: Math.max(tz1, stairs.z1),
+  };
   const heightAt = (x: number, z: number): number | null => {
     if (x >= tx0 && x <= tx1 && z >= tz0 && z <= tz1) {
       if (x > basin.x0 - 0.3 && x < basin.x1 + 0.3 && z > basin.z0 && z <= basin.z1 + 0.3) return null;
@@ -848,6 +857,7 @@ export function createMill(o: MillOptions): MillSite {
     cols,
     tile: T,
     heightAt,
+    walkBox,
     colliders: { circles, boxes, camera },
     anchors,
     excludes,

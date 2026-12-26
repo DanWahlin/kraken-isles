@@ -7,6 +7,9 @@ import type { IslandEntry } from './types';
 
 const TB = THOUSAND_BOUGH;
 
+/** On a tall screen the arc holds the tree: Great Falls beside it doesn't fit. */
+const TREE = { tx: TB.tree.x, ty: 52, tz: TB.tree.z };
+
 /**
  * Thousand-Bough Isle (spec §9.5): the whole island from the south-west with the banyan in the
  * ridge's saddle, into the cove mouth over the ship, up over the jungle to the great tree, a slow arc
@@ -22,10 +25,10 @@ export const THOUSAND_BOUGH_ARRIVAL: IslandArrival = {
     { x: 1838, y: 20, z: -1190, tx: 2000, ty: 42, tz: -1560, pace: 1.05 },
     { x: 1890, y: 40, z: -1320, tx: 2010, ty: 50, tz: -1560, pace: 0.9 },
     { x: 1930, y: 62, z: -1440, tx: 2020, ty: 58, tz: -1570, pace: 0.75 },
-    { x: 1998, y: 77, z: -1474, tx: 2034, ty: 57, tz: -1588, pace: 0.6 },
-    { x: 2064, y: 78, z: -1470, tx: 2072, ty: 52, tz: -1606, pace: 0.5 },
-    { x: 2092, y: 72, z: -1432, tx: 2072, ty: 49, tz: -1602, pace: 0.55 },
-    { x: 2066, y: 64, z: -1392, tx: 2040, ty: 50, tz: -1590, pace: 0.75 },
+    { x: 1998, y: 77, z: -1474, tx: 2034, ty: 57, tz: -1588, pace: 0.6, tall: TREE },
+    { x: 2064, y: 78, z: -1470, tx: 2072, ty: 52, tz: -1606, pace: 0.5, tall: TREE },
+    { x: 2092, y: 72, z: -1432, tx: 2072, ty: 49, tz: -1602, pace: 0.55, tall: TREE },
+    { x: 2066, y: 64, z: -1392, tx: 2040, ty: 50, tz: -1590, pace: 0.75, tall: TREE },
     { x: 2006, y: 44, z: -1334, tx: 2012, ty: 48, tz: -1560, pace: 0.8 },
     { x: 1955, y: 17, z: -1338, tx: 1996, ty: 40, tz: -1540, pace: 0.6 },
   ],
@@ -102,7 +105,12 @@ export const THOUSAND_BOUGH_ISLAND: IslandEntry = {
       import('../world/islands/thousand-bough/chart').then((m) => m.THOUSAND_BOUGH_CHART_TERRAIN),
   },
   // "Misty Jungle Dusk", made for Thousand-Bough Isle by Dan with Suno.
-  theme: { file: 'music_thousand_boughs', lufs: -15.5 },
+  theme: {
+    title: 'Misty Jungle Dusk',
+    by: 'Dan Wahlin, with Suno',
+    file: 'music_thousand_boughs',
+    lufs: -15.5,
+  },
   terrainRegions: thousandBoughTerrainRegions,
   floraPalette: THOUSAND_BOUGH_FLORA_PALETTE,
   puzzles: {

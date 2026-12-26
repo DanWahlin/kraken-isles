@@ -9,6 +9,8 @@ import {
 } from 'react';
 import { COURSE } from '../../course/catalog';
 import { courseStarfish, StarfishLog } from './Starfish';
+import { SongbookView, type SongSource } from './Songbook';
+import { songbook } from '../../learn/songbook';
 import { SightTriangle } from './SightTriangle';
 import {
   CHAPTERS,
@@ -450,6 +452,7 @@ const TABS: { id: LogbookTab; label: string }[] = [
   { id: 'map', label: 'Course map' },
   { id: 'app', label: 'App checklist' },
   { id: 'starfish', label: 'Starfish' },
+  { id: 'songs', label: 'Songbook' },
 ];
 
 /** The tabs this course has: the Course map needs objectives, a reflection or a Seal; the checklist app tasks. */
@@ -500,9 +503,20 @@ function PageLoading({ id }: { id: string }) {
   );
 }
 
-export function Logbook({ store, state }: { store: LearnStore; state: LearnState }) {
+export function Logbook({
+  store,
+  state,
+  songs,
+}: {
+  store: LearnStore;
+  state: LearnState;
+  /** Without one (the dev pages) there's no Songbook tab. */
+  songs?: SongSource;
+}) {
   const { tab, page } = state.logbook;
   const starfish = courseStarfish();
+  const tabs = logbookTabs().filter((t) => t.id !== 'songs' || songs);
+  const songList = songbook(store.progress);
   const root = useRef<HTMLElement>(null);
   const covered = !!(
     state.spyglass?.full ||
@@ -556,7 +570,7 @@ export function Logbook({ store, state }: { store: LearnStore; state: LearnState
           </button>
         </header>
         <nav className="ci-logbook-tabs" role="tablist">
-          {logbookTabs().map((t) => (
+          {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -579,6 +593,11 @@ export function Logbook({ store, state }: { store: LearnStore; state: LearnState
               {t.id === 'starfish' && (
                 <small>
                   {starfish.filter((f) => state.starfish.includes(f.id)).length}/{starfish.length}
+                </small>
+              )}
+              {t.id === 'songs' && (
+                <small>
+                  {songList.filter((s) => s.learned).length}/{songList.length}
                 </small>
               )}
               {t.id === 'app' && (
@@ -654,6 +673,7 @@ export function Logbook({ store, state }: { store: LearnStore; state: LearnState
           {tab === 'starfish' && (
             <StarfishLog found={state.starfish} here={state.starfishIsland?.id ?? null} />
           )}
+          {tab === 'songs' && songs && <SongbookView store={store} songs={songs} />}
           {tab === 'map' && <CourseMapView store={store} state={state} />}
           {tab === 'app' && <AppChecklistView store={store} state={state} />}
           {tab === 'quests' && <SetupCard store={store} />}

@@ -7,6 +7,8 @@ import type { CameraShot } from './follow-camera';
  */
 export interface FlyKey extends CameraShot {
   pace?: number;
+  /** What it looks at on a tall screen, where two landmarks side by side don't both fit. */
+  tall?: { tx: number; ty: number; tz: number };
 }
 
 /** Steps of the spline used to measure it, and the baked flight's samples per second. */

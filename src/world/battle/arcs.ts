@@ -27,7 +27,7 @@ import {
   vec2,
   vec3,
 } from 'three/tsl';
-import { markInstancesChanged, sharedInstancedMesh } from '../../engine/instancing';
+import { markInstancesChanged, setInstanceCount, sharedInstancedMesh } from '../../engine/instancing';
 import type { TierSettings } from '../../engine/quality';
 import { FADE_DISTANCE, wavesForTier } from '../ocean/waves';
 import { world } from '../../engine/uniforms';
@@ -183,7 +183,7 @@ export class ArcSet {
     // Its shader reads the matrices by slot, so the warm's precompile matches the real draw.
     this.mesh = sharedInstancedMesh(g, createArcMaterial(tier), size, { count: 0 });
     this.mesh.name = 'battle-arcs';
-    this.mesh.count = 0;
+    setInstanceCount(this.mesh, 0);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 1;
   }
@@ -205,7 +205,7 @@ export class ArcSet {
   }
 
   end(): void {
-    this.mesh.count = this.n;
+    setInstanceCount(this.mesh, this.n);
     markInstancesChanged(this.mesh);
     this.fill.needsUpdate = true;
     this.kind.needsUpdate = true;

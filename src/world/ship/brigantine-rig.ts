@@ -57,6 +57,13 @@ const MIZZEN: MastSpec = {
 const MASTS: readonly MastSpec[] = [FORE, MAIN, MIZZEN];
 /** The masts' stations and heights, for builders that rig a hull of their own (the Anchorage wreck). */
 export const BRIGANTINE_MASTS = { fore: FORE, main: MAIN, mizzen: MIZZEN } as const;
+/** The gaff sail's boom, from its jaws at the mizzen to its end: over the helmsman's hat. */
+const BOOM: { jaws: P3; end: P3 } = {
+  jaws: { x: 0, y: 4.75, z: MIZZEN.z - 0.12 },
+  end: { x: 0, y: 4.6, z: -11.55 },
+};
+/** Where the gaff sail hangs (ship-local), for the follow camera on deck: it bellies to port. */
+export const GAFF_SAIL = { foot: BOOM.end.y, z0: BOOM.end.z, z1: MIZZEN.z } as const;
 const YARD_BRACE = 0.18;
 
 const YARDS: readonly YardSpec[] = [
@@ -106,7 +113,7 @@ export function gullPerches(): GullPerch[] {
   };
   out.push(along({ x: 0, y: 2.92, z: 17.85 }, { x: 0, y: 3.04, z: 22.45 }, 21.4, 0.08));
   out.push(along({ x: 0, y: 2.35, z: 10.72 }, { x: 0, y: 3.05, z: 18.75 }, 15.6, 0.15));
-  out.push(along({ x: 0, y: 3.24, z: MIZZEN.z - 0.12 }, { x: 0, y: 3.04, z: -11.55 }, -11.3, 0.09));
+  out.push(along(BOOM.jaws, BOOM.end, -11.3, 0.09));
   out.push({
     ...along({ x: 0, y: 8.1, z: MIZZEN.z - 0.06 }, { x: 0, y: 9.8, z: -10.85 }, -10.6, 0.07),
     weight: 2,
@@ -383,9 +390,7 @@ export function createSparGeometry(tier: Tier): BufferGeometry {
   b.addCylinderBetween({ x: 0, y: 2.92, z: 17.85 }, { x: 0, y: 3.04, z: 22.45 }, 0.11, seg, {
     endRadius: 0.06,
   });
-  b.addCylinderBetween({ x: 0, y: 3.24, z: MIZZEN.z - 0.12 }, { x: 0, y: 3.04, z: -11.55 }, 0.13, seg, {
-    endRadius: 0.085,
-  });
+  b.addCylinderBetween(BOOM.jaws, BOOM.end, 0.13, seg, { endRadius: 0.085 });
   b.addCylinderBetween({ x: 0, y: 8.1, z: MIZZEN.z - 0.06 }, { x: 0, y: 9.8, z: -10.85 }, 0.095, seg, {
     endRadius: 0.06,
   });
@@ -464,8 +469,8 @@ export function createSailGeometry(tier: Tier): BufferGeometry {
   addSquareSail(s, MIZZEN.z, 10.0, 12.78, 2.55, 2.9, { x: 0, y: 0, z: -1 }, detail);
 
   s.addQuad(
-    { x: 0, y: 3.05, z: -11.35 },
-    { x: 0, y: 3.3, z: MIZZEN.z - 0.08 },
+    { x: 0, y: BOOM.end.y + 0.01, z: -11.35 },
+    { x: 0, y: BOOM.jaws.y + 0.06, z: MIZZEN.z - 0.08 },
     { x: 0, y: 9.05, z: -10.65 },
     { x: 0, y: 8.05, z: MIZZEN.z - 0.08 },
     { x: 1, y: 0, z: 0 },
@@ -474,14 +479,15 @@ export function createSailGeometry(tier: Tier): BufferGeometry {
   );
   s.addTriangle(
     { x: 0, y: 2.92, z: 12.2 },
-    { x: 0, y: 2.9, z: 7.2 },
+    // Its clew, and the next one's, clear your hat on the forecastle.
+    { x: 0, y: 4.0, z: 7.2 },
     { x: 0, y: 8.15, z: FORE.z },
     { x: -1, y: 0, z: 0 },
     detail,
   );
   s.addTriangle(
     { x: 0, y: 2.98, z: 17.2 },
-    { x: 0, y: 2.86, z: 10.65 },
+    { x: 0, y: 3.9, z: 10.65 },
     { x: 0, y: 10.25, z: FORE.z },
     { x: -1, y: 0, z: 0 },
     detail,
@@ -600,7 +606,7 @@ export function createRiggingGeometry(tier: Tier): BufferGeometry {
   }
 
   line({ x: 0, y: 8.05, z: MIZZEN.z }, { x: 0, y: 9.8, z: -10.85 });
-  line({ x: 0, y: 3.28, z: MIZZEN.z }, { x: 0, y: 3.05, z: -11.55 });
+  line({ x: 0, y: BOOM.jaws.y + 0.04, z: MIZZEN.z }, BOOM.end);
   for (const side of [-1, 1] as const) {
     line({ x: side * 0.28, y: 8.4, z: MIZZEN.z }, { x: side * 1.25, y: 3.1, z: -11.15 });
     line({ x: side * 1.3, y: 3.25, z: -11.2 }, { x: side * 0.05, y: 9.2, z: -10.5 });

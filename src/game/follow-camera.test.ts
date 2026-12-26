@@ -64,6 +64,28 @@ describe('FollowCamera.frame', () => {
     expect(most, 'm a frame').toBeLessThan(1.5);
   });
 
+  it('widens the lens for a flight on a phone, and eases it back with no jump', () => {
+    const cam = new FollowCamera();
+    const phone = new PerspectiveCamera(55, 390 / 844);
+    run(cam, phone, 0.1);
+    cam.setFilmLens(true, phone);
+    const across = 2 * Math.atan(Math.tan((phone.fov * Math.PI) / 360) * phone.aspect);
+    expect((across * 180) / Math.PI).toBeCloseTo(40, 3);
+    cam.setFilmLens(false);
+    let last = phone.fov;
+    let most = 0;
+    for (let i = 0; i < 240; i++) {
+      run(cam, phone, 1 / 60);
+      most = Math.max(most, Math.abs(phone.fov - last));
+      last = phone.fov;
+    }
+    expect(most, 'degrees a frame').toBeLessThan(0.35);
+    expect(phone.fov).toBeCloseTo(55, 1);
+    const wide = new PerspectiveCamera(55, 16 / 9);
+    cam.setFilmLens(true, wide);
+    expect(wide.fov).toBeCloseTo(55, 5);
+  });
+
   it('keeps a speaker above tall captions when the screen rotates during a conversation', () => {
     const cam = new FollowCamera();
     const three = new PerspectiveCamera(55, 16 / 9);
