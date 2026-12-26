@@ -5,37 +5,29 @@ import { meridianTerrainRegions } from '../world/islands/meridian-terrain-region
 import { arrivalCard, type IslandArrival } from './arrival';
 import type { IslandEntry } from './types';
 
-const M = MERIDIAN;
-
 /**
- * Port Meridian: in from the south-west over open water, past the lighthouse and into the walled
- * basin, over your ship on the east arm, up across the town to the citadel for the view over the
- * bay, and round and down to the captain on the arm.
+ * Port Meridian: in from the south-west over open water with the town and the citadel ahead, up past the
+ * lighthouse and over the walled harbour, a slow arc before the citadel, then down over the bay to the
+ * captain on the east arm, the town held in view.
  */
 export const MERIDIAN_ARRIVAL: IslandArrival = {
   id: 'meridian',
   card: arrivalCard('meridian', 'Port Meridian'),
   label: 'arrival:meridian',
   keys: [
-    // A slow glide in over the wide view while the title card's up, then on past the lighthouse.
-    { x: 550, y: 8, z: -500, tx: M.mole.lighthouse.x, ty: 9, tz: M.mole.lighthouse.z, pace: 0.45 },
-    { x: 674, y: 14, z: -590, tx: M.harbor.berth.x, ty: 5, tz: M.harbor.berth.z, pace: 1.15 },
-    { x: 746, y: 24, z: -668, tx: M.harbor.berth.x, ty: 4, tz: M.harbor.berth.z, pace: 0.7 },
-    { x: 704, y: 34, z: -724, tx: 668, ty: 9, tz: -796, pace: 0.8 },
-    { x: 615, y: 58, z: -680, tx: 720, ty: 22, tz: -842, pace: 0.85 },
-    {
-      x: 848,
-      y: 70,
-      z: -720,
-      tx: M.pads.citadel.x,
-      ty: M.pads.citadel.height + 2,
-      tz: M.pads.citadel.z,
-      pace: 1,
-    },
-    { x: 835, y: 52, z: -742, tx: 690, ty: 8, tz: -700, pace: 0.9 },
-    { x: 790, y: 34, z: -718, tx: M.harbor.landing.x, ty: 4, tz: M.harbor.landing.z, pace: 0.75 },
+    // A slow glide in over the wide view while the title card's up, then up outside the lighthouse.
+    { x: 550, y: 9, z: -500, tx: 735, ty: 26, tz: -800, pace: 0.5 },
+    { x: 638, y: 24, z: -585, tx: 735, ty: 26, tz: -810, pace: 1.1 },
+    { x: 668, y: 40, z: -668, tx: 740, ty: 28, tz: -830, pace: 0.8 },
+    // Over the harbour, a slow arc before the citadel, and down to the berth.
+    { x: 700, y: 58, z: -738, tx: 806, ty: 42, tz: -792, pace: 0.75 },
+    { x: 748, y: 72, z: -742, tx: 816, ty: 44, tz: -790, pace: 0.55 },
+    { x: 784, y: 66, z: -706, tx: 792, ty: 38, tz: -800, pace: 0.55 },
+    { x: 790, y: 40, z: -668, tx: 740, ty: 20, tz: -800, pace: 0.75 },
+    { x: 772, y: 17, z: -668, tx: 735, ty: 14, tz: -800, pace: 0.6 },
+    { x: 760.5, y: 7.4, z: -691, tx: 728, ty: 10, tz: -800, pace: 0.3 },
   ],
-  seconds: 19,
+  seconds: 22,
   // The chart label comes up over the wide opening (the whole harbour, the town and the citadel
   // behind) and, in its corner, stays to be read while the camera drops past the lighthouse.
   cardAt: 0.6,

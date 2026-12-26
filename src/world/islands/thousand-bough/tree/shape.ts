@@ -13,7 +13,6 @@ import {
   type Rect,
 } from '../village/surfaces';
 import { WalkClearance } from '../village/clearance';
-import { THOUSAND_BOUGH_ARRIVAL } from '../../../../islands/thousand-bough';
 
 /**
  * The great banyan's shape as numbers (spec §3.5): the fluted core, its 7 fused pillars, the limbs and
@@ -497,13 +496,27 @@ function woodClear(
   if (clearance.conflict(p.x, p.y, p.z, rad, { beside: 0.8, above, below: 1.2 })) return false;
   if (inKeepout(keep, p.x, p.y, p.z, rad + 0.3)) return false;
   if (cableDistance(p.x, p.y, p.z) < 2.5 + rad) return false;
-  if (flightDistance(p.x, p.y, p.z) < 2 + rad) return false;
+  if (skyWindowDistance(p.x, p.y, p.z) < 2 + rad) return false;
   return !CAMERA_SPOTS.some((c) => Math.hypot(c.x - p.x, c.y - p.y, c.z - p.z) - rad < 4);
 }
 
-/** How far a point is from the arrival flyover's path (straight between its keys): it climbs through the cathedral. */
-function flightDistance(x: number, y: number, z: number): number {
-  const k = THOUSAND_BOUGH_ARRIVAL.keys;
+/**
+ * The clear line the crown grows round: in from the cove, up through the Sky Window over the deck, and
+ * back out over the canopy. The arrival once flew it; it stays, so the tree keeps its shape.
+ */
+const SKY_WINDOW: readonly P3[] = [
+  { x: 1700, y: 12, z: -1020 },
+  { x: 1890, y: 16, z: -1215 },
+  { x: 1925, y: 26, z: -1345 },
+  { x: 2010, y: 24, z: -1536 },
+  { x: 2010, y: 64, z: -1534 },
+  { x: 2070, y: 58, z: -1500 },
+  { x: 1975, y: 22, z: -1330 },
+];
+
+/** How far a point is from the Sky Window's line (straight between its points). */
+function skyWindowDistance(x: number, y: number, z: number): number {
+  const k = SKY_WINDOW;
   let best = Infinity;
   for (let i = 0; i < k.length - 1; i++) best = Math.min(best, segmentDistance3(x, y, z, k[i]!, k[i + 1]!));
   return best;
@@ -789,7 +802,7 @@ export function* canopyClusterSteps(
     if (rr < c.openR + r && y - r < c.openBelow) return false;
     if (inKeepout(keep, x, y, z, r)) return false;
     if (cableDistance(x, y, z) < 4 + r) return false;
-    if (flightDistance(x, y, z) < 3.5 + r) return false;
+    if (skyWindowDistance(x, y, z) < 3.5 + r) return false;
     return !clearance.conflict(x, y, z, r, { beside: c.clearBeside, above: c.clearAbove, below: 1 });
   };
   /** A clump of `layer` at (x, z) in a leaf layer, if it fits and has wood within a twig's reach. */

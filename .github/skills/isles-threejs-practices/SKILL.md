@@ -643,6 +643,18 @@ hook (release it when the site is freed).
   with `positionGeometry`; for colour in the geometry's space, read `positionGeometry`. An offset that
   you want in the mesh's space (the battle's props, the wake arcs on the swell) can stay a `positionNode`.
 
+- **Jerky arrival flights (issue 379):** the view turned at up to 896°/s. A look-at point on a spline of
+  its own swept past the lens; the eye doubled back at a key at full speed; a per-frame clamp over the
+  ground lifted the camera 13 m and let it drop. `FlyoverPath` now bakes a flight: the gaze turns between
+  the keys' subjects as a direction, never through a point, the floor is a smooth lift worked out ahead,
+  and both tracks are low-passed. Ease any camera between two views by direction: the follow camera
+  draws a far look-at point in (`drawIn`) before it eases to one at arm's length, or nearly all the turn
+  comes in the last frames. Test the curve that plays (`flightShots`), not the lines between its keys.
+- **An island streaming in under a flight (issue 379):** a flight's camera starts far out, inside a
+  neighbour's load range, so Port Meridian built during Thousand-Bough's flight (a 60-118 ms gap and 4
+  unwarmed programs). Nothing new joins the world while `cove.filming()`: neighbours, the leaps and the
+  kraken's sightings wait for the landing. Look for hitches in a live flight, not a held one.
+
 ### CPU and GPU time (issues 11 and 29)
 
 - **Read GPU time as the union of the passes, never their sum.** On Apple GPUs a pass's start

@@ -8,18 +8,21 @@ function key(u: number, y: number, v: number, tu: number, ty: number, tv: number
 }
 
 /**
- * Inkwell's arrival flyover keys (spec §2.1, H1): in low toward the cove's mouth with the white town,
- * the cliff and the Dome ahead (the card holds here), into the cove past the ship, up over the
- * terraces and the Gossip Stair to the Plaza, along the Kite Walk over the cliff's edge, round the
- * Great Chart and the Dome, and down to the captain on the quay. Plain data: the registry entry's
+ * Inkwell's arrival flyover keys (spec §2.1, H1): in low toward the cove's mouth with the white town and the
+ * cliff ahead (the card holds here), past the ship and up over the terraces and the Plaza, a slow arc before
+ * the Dome, then back down to the quay with it held in view. Plain data: the registry entry's
  * `INKWELL_ARRIVAL` takes these with its card.
  */
 export const INKWELL_ARRIVAL_KEYS = [
-  key(-760, 24, -40, 40, 30, 110, 0.45),
-  key(-430, 16, -30, -196, 6, 8, 1.1),
-  key(-236, 22, -4, -110, 14, 62, 0.8),
-  key(-128, 40, 52, -46, 28, 124, 0.75),
-  key(-30, 52, 196, 70, 36, 148, 0.8),
-  key(96, 74, 168, 226, 80, 94, 0.8),
-  key(-170, 12, 20, -190, 3, 16, 0.75),
+  key(-720, 24, -70, 40, 40, 100, 0.55),
+  key(-400, 26, -60, -80, 26, 80, 1),
+  key(-225, 42, -40, -80, 26, 90, 0.95),
+  key(-110, 66, 66, -10, 40, 130, 0.8),
+  key(-4, 82, 134, 226, 78, 94, 0.7),
+  key(74, 88, 140, 226, 80, 94, 0.5),
+  key(98, 88, 88, 226, 80, 94, 0.45),
+  key(48, 80, 44, 226, 80, 94, 0.6),
+  key(-60, 58, 34, 226, 76, 94, 0.85),
+  key(-150, 32, 40, 100, 50, 100, 0.8),
+  key(-206, 16, 35, 40, 36, 108, 0.6),
 ] as const;

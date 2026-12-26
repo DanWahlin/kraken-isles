@@ -8,5 +8,5 @@ import { FRAME_KIT, LANDING, QUAY_LANE } from './layout';
  */
 export const INKWELL_HARBOR = coveHarbor(FRAME_KIT, {
   landingLook: QUAY_LANE[2],
-  landingShot: [LANDING.u - 9, 6.4, LANDING.v - 5, 40, 34, 110],
+  landingShot: [LANDING.u - 9.5, 6.2, LANDING.v + 4, 40, 11, 74],
 });

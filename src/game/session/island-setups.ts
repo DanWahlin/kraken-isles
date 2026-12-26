@@ -29,6 +29,8 @@ export interface IslandSetupsHost {
   addCourseBoard(id: IslandId): void;
   /** Something has the player (a talk, a puzzle, a flight, a ride): nothing's freed under it. */
   busy(): boolean;
+  /** An arrival flight's on: no neighbour streams in under it. */
+  flying(): boolean;
   /** Where you are for residency: your feet ashore, the ship at sea (not the camera, which roams). */
   focus(): { x: number; z: number };
   /** The island the compass sends the ship to while you're aboard (null ashore). */
@@ -210,6 +212,7 @@ export function createIslandSetups(host: IslandSetupsHost) {
         on: status.island,
         target: host.target(),
         busy,
+        flying: host.flying(),
         state: (id) => streams[id].state,
         held: (id) => streams[id].held || settingUp.has(id) || unloading.has(id),
       },

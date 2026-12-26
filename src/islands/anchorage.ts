@@ -6,22 +6,23 @@ import { arrivalCard, type IslandArrival } from './arrival';
 import type { IslandEntry } from './types';
 
 /**
- * Anchorage Cay: in from the north over open water and past the brigantine, then a slow circle round
- * the harbour (the lighthouse, the quay and the village with the palm hills behind), and down to the
- * captain on the quay.
+ * Anchorage Cay: in from the north over open water and up past the brigantine, then a slow arc round the
+ * village over the palm hills, the quay, the pier and the ship held in view, and down to the captain on
+ * the quay.
  */
 export const ANCHORAGE_ARRIVAL: IslandArrival = {
   id: 'anchorage',
   card: arrivalCard('anchorage', 'Anchorage Cay'),
   label: 'arrival:anchorage',
   keys: [
-    { x: -15, y: 8, z: -400, tx: -95, ty: 10, tz: -105, pace: 1.3 },
-    { x: -70, y: 17, z: -250, tx: -103, ty: 8, tz: -100, pace: 1.1 },
-    { x: -90, y: 36, z: -155, tx: -106, ty: 5, tz: -85, pace: 0.7 },
-    { x: -46, y: 30, z: -118, tx: -104, ty: 7, tz: -58, pace: 0.85 },
-    { x: -34, y: 34, z: -52, tx: -118, ty: 6, tz: -62, pace: 0.9 },
-    { x: -150, y: 34, z: -128, tx: -100, ty: 6, tz: -62, pace: 1 },
-    { x: -138, y: 40, z: -24, tx: COVE.mooring.x, ty: 4, tz: COVE.mooring.z + 10, pace: 0.85 },
+    { x: -15, y: 8, z: -400, tx: -95, ty: 10, tz: -105, pace: 0.8 },
+    { x: -52, y: 20, z: -250, tx: -100, ty: 8, tz: -95, pace: 1.1 },
+    { x: -42, y: 34, z: -150, tx: -106, ty: 6, tz: -80, pace: 0.85 },
+    { x: -24, y: 44, z: -84, tx: -108, ty: 5, tz: -78, pace: 0.8 },
+    { x: -46, y: 50, z: -26, tx: -108, ty: 5, tz: -80, pace: 0.8 },
+    { x: -92, y: 38, z: -4, tx: -106, ty: 5, tz: -86, pace: 0.75 },
+    { x: -113, y: 18, z: -28, tx: -104, ty: 5, tz: -96, pace: 0.6 },
+    { x: -112, y: 8.4, z: -51, tx: -104, ty: 6, tz: -104, pace: 0.3 },
   ],
   seconds: 19,
   cardAt: 2.2,
@@ -30,14 +31,16 @@ export const ANCHORAGE_ARRIVAL: IslandArrival = {
   fromChart: {
     keys: [
       // Out of the chart's sea: low over the water north of the harbour, the ship ahead.
-      { x: -48, y: 9, z: -330, tx: COVE.mooring.x, ty: 7, tz: COVE.mooring.z, pace: 1.2 },
-      { x: -78, y: 18, z: -215, tx: COVE.mooring.x, ty: 6, tz: COVE.mooring.z, pace: 1 },
-      // Over the ship's masts…
-      { x: -112, y: 26, z: -150, tx: COVE.mooring.x, ty: 4, tz: COVE.mooring.z + 12, pace: 0.7 },
-      // …and swinging out west of the quay, so the camera arcs round behind the captain (not over).
-      { x: -152, y: 19, z: -96, tx: COVE.spawn.x, ty: 3, tz: COVE.spawn.z, pace: 0.8 },
+      { x: -48, y: 9, z: -330, tx: COVE.mooring.x, ty: 7, tz: COVE.mooring.z, pace: 0.7 },
+      // Up east of the masts and round over the village, so the camera comes down behind the captain.
+      { x: -54, y: 22, z: -215, tx: -102, ty: 6, tz: -100, pace: 1.1 },
+      { x: -34, y: 36, z: -125, tx: -106, ty: 5, tz: -82, pace: 0.9 },
+      { x: -34, y: 44, z: -56, tx: -108, ty: 5, tz: -80, pace: 0.85 },
+      { x: -80, y: 38, z: -10, tx: -106, ty: 5, tz: -84, pace: 0.75 },
+      { x: -113, y: 18, z: -28, tx: -104, ty: 5, tz: -96, pace: 0.6 },
+      { x: -112, y: 8.4, z: -51, tx: -104, ty: 6, tz: -104, pace: 0.3 },
     ],
-    seconds: 12,
+    seconds: 14,
     cardAt: 1.2,
     cardFor: 6.4,
   },

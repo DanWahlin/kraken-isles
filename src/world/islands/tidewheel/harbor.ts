@@ -8,5 +8,5 @@ import { FRAME_KIT, LANDING, LIGHTHOUSE, QUAY_LANE } from './layout';
  */
 export const TIDEWHEEL_HARBOR = coveHarbor(FRAME_KIT, {
   landingLook: QUAY_LANE[2],
-  landingShot: [LANDING.u - 10, 6.2, LANDING.v - 4, LIGHTHOUSE.u, 44, LIGHTHOUSE.v + 20],
+  landingShot: [LANDING.u - 9.5, 6.2, LANDING.v + 4, LIGHTHOUSE.u, 13, LIGHTHOUSE.v + 29],
 });

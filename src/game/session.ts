@@ -791,6 +791,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       cam.framing ||
       !!learn?.busy ||
       puzzles.some((p) => p.engaged()),
+    flying: () => arrival.active,
     focus: () => (aboard() ? dyn.pose : player),
     target: () => (aboard() ? sailTarget().id : null),
     reachable,
@@ -1076,6 +1077,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     wing,
     welcome,
   });
+  cove.filming = () => !status.disposed && arrival.active;
   // A fresh voyage flies in; a Continue (quiet) is already ashore, so this island counts as seen.
   if (o.quiet) learn?.progress.add('arrivals', berth.id);
   else if (firstLandfall()) arrival.start(arrivalFlight(berth.arrival, !!o.fromChart), true);
@@ -1165,7 +1167,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         }
         // An arrival flyover owns the keys (any of them skips it) until it lands.
         const arriving = arrival.active;
-        if (arriving) arrival.update(dt, t, s);
+        if (arriving) arrival.update(dt, s);
         // Menu keys: ignore the edge from the same key press that closed the menu.
         if (performance.now() - resumedAt > 200) {
           // The Gate Board and the Flag Hoist keep Esc and the pad for themselves.
@@ -1371,7 +1373,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     if (routeVoyage() && !islandOpen(to.id)) return;
     sky.end();
     if (arrival.active) await arrival.end('cut');
-    dialogue.cancel();
+    talk.leave();
     wingman?.landNow();
     // Its theme buffers while the island streams in, so it starts at once on arrival.
     audio?.music.prefetch(to.music);
@@ -1406,6 +1408,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     setPaused(on) {
       paused = on;
       hud.setMenuOpen(on);
+      dialogue.hold(on);
       input.enabled = !on && !dialogue.active && !arrival.active;
       if (!on) resumedAt = performance.now();
       if (on) hero.setSpeed(0);

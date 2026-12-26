@@ -17,39 +17,13 @@ export const ARRIVALS: Readonly<Record<IslandId, IslandArrival>> = Object.fromEn
 ) as Record<IslandId, IslandArrival>;
 
 /**
- * The whole flight for a captain standing at `captain`: the island's keys, then a descent from
- * above and behind the captain onto `rest` (where the follow camera sits), so control hands over
- * without a bump.
+ * The whole flight: the island's keys, then down to `rest` (where the follow camera sits), so control
+ * hands over without a bump. An island with a landing shot goes by it; when the welcome opens on that
+ * shot (`holdsLanding`: its landing line), the flight ends there and the welcome holds it.
  */
-export function arrivalKeys(
-  arrival: IslandArrival,
-  captain: { x: number; y: number; z: number; heading: number },
-  rest: CameraShot,
-): FlyKey[] {
-  const fx = Math.sin(captain.heading);
-  const fz = Math.cos(captain.heading);
-  const lookY = captain.y + 1.3;
+export function arrivalKeys(arrival: IslandArrival, rest: CameraShot, holdsLanding = false): FlyKey[] {
   const l = arrival.landingShot;
-  if (l)
-    return [
-      ...arrival.keys,
-      { ...l, x: l.x - fx * 6, y: l.y + 5, z: l.z - fz * 6, pace: 0.6 },
-      // A slow drift in toward the captain with the landmark held in frame (about three seconds).
-      { ...l, pace: 0.12 },
-      { ...l, x: l.x + fx * 1.2, y: l.y - 0.4, z: l.z + fz * 1.2, pace: 0.12 },
-      { ...rest, pace: 0.35 },
-    ];
-  return [
-    ...arrival.keys,
-    {
-      x: captain.x - fx * 18,
-      y: captain.y + 14,
-      z: captain.z - fz * 18,
-      tx: captain.x + fx * 6,
-      ty: lookY,
-      tz: captain.z + fz * 6,
-      pace: 0.6,
-    },
-    { ...rest, pace: 0.35 },
-  ];
+  if (l && holdsLanding) return [...arrival.keys, { ...l, pace: 0.28 }];
+  if (l) return [...arrival.keys, { ...l, pace: 0.3 }, { ...rest, pace: 0.28 }];
+  return [...arrival.keys, { ...rest, pace: 0.28 }];
 }

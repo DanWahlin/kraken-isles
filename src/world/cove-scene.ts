@@ -95,6 +95,8 @@ export interface CoveScene {
    * `player` (her course is kept clear).
    */
   sightingGates: SightingsGates;
+  /** Whether an arrival flight's on (the session sets it): late additions wait for it to land. */
+  filming(): boolean;
   /**
    * How objects that join after the island's warm-up get warmed (the game's flow sets one that
    * matches the post's scene pass); without one they're precompiled with `compileAsync`.
@@ -226,10 +228,12 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
       skipShadows: skipIslandShadows,
       disabled: params.has(`no${island.flag}`),
       island,
+      // Not under an arrival flight: its camera starts far out, near the neighbours.
       nearLoads: () =>
-        routeVoyage()
+        !result?.filming() &&
+        (routeVoyage()
           ? islandOpen(island.id)
-          : island.stream!.nearLoads === 'always' || !!courseIsland(island.id, COURSE),
+          : island.stream!.nearLoads === 'always' || !!courseIsland(island.id, COURSE)),
       // Its chapter's part of the course pack loads with its terrain (src/course/load.ts).
       courseData:
         island.stream!.courseData === 'chapter-part'
@@ -481,18 +485,25 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
     sightings = created;
     if (result) result.sightings = created;
   };
+  /** Loads and warms `load` after `ms`, or once an arrival flight then on has landed (its frames show). */
+  const joinLate = (load: () => Promise<void>, ms: number) => {
+    const timer = { id: 0 };
+    const join = () => {
+      if (result?.filming()) timer.id = window.setTimeout(join, 1000);
+      else void engine.counters.excuse(load());
+    };
+    timer.id = window.setTimeout(join, ms);
+    return timer;
+  };
   // `?sightings` (tests, the video) loads them 5 s in rather than a minute.
   const soonSightings =
     typeof location !== 'undefined' && new URLSearchParams(location.search).has('sightings');
   // Lite has no ambient sea life (no leaps either): its JS heap has no room for a second kraken.
   const sightingsTimer =
     typeof window !== 'undefined' && tier.leaps > 0
-      ? window.setTimeout(() => void engine.counters.excuse(loadSightings()), soonSightings ? 5000 : 60000)
-      : 0;
-  const leapsTimer =
-    !immediateLeaps && typeof window !== 'undefined'
-      ? window.setTimeout(() => void engine.counters.excuse(loadLeaps()), 90000)
-      : 0;
+      ? joinLate(loadSightings, soonSightings ? 5000 : 60000)
+      : null;
+  const leapsTimer = !immediateLeaps && typeof window !== 'undefined' ? joinLate(loadLeaps, 90000) : null;
 
   const home = ISLAND_REGISTRY[HOME_ISLAND];
   const homeDetail = new FarCull(home.center.x, home.center.z, home.ranges.detail, tier.detailCullRatio);
@@ -611,6 +622,7 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
     sightingGates,
     starfish,
     detail,
+    filming: () => false,
     setLateWarm(warm) {
       lateWarm = warm;
     },
@@ -632,8 +644,8 @@ export async function createCove(engine: Engine, o: CoveOptions = {}): Promise<C
     },
     dispose() {
       disposed = true;
-      if (leapsTimer) window.clearTimeout(leapsTimer);
-      if (sightingsTimer) window.clearTimeout(sightingsTimer);
+      if (leapsTimer) window.clearTimeout(leapsTimer.id);
+      if (sightingsTimer) window.clearTimeout(sightingsTimer.id);
       removeSystem();
       // A dormant Anchorage's parts are out of the scene, so the voyage's end doesn't see them: they
       // stay out, and are told they're disposed here once their owners have freed them.

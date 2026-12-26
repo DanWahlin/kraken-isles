@@ -22,6 +22,9 @@ const ARRIVAL_LABEL_ONLY = 7;
 const cardOnlySeconds = (plan: IslandArrival) => (plan.label ? ARRIVAL_LABEL_ONLY : ARRIVAL_CARD_ONLY);
 /** Seconds into a flyover before a key press can skip it (so a held key from the menu doesn't). */
 const ARRIVAL_SKIP_AFTER = 0.6;
+/** The lowest the camera flies (m): over the ground, and over the sea's level (clear of its waves). */
+const FLOOR_GROUND = 2.2;
+const FLOOR_SEA = 4;
 /** Seconds of flight between the views warmed up while loading. */
 const ARRIVAL_WARM_STEP = 0.5;
 
@@ -68,8 +71,10 @@ export function createArrival(host: ArrivalHost) {
     if (!reduced) {
       cam.restPose(player, player.heading, restShot);
       path = new FlyoverPath(
-        arrivalKeys(plan, { x: player.x, y: player.y, z: player.z, heading: player.heading }, restShot),
+        arrivalKeys(plan, restShot, welcome.opensOnLanding()),
         plan.seconds,
+        // Never through the ground or the sea, whatever the keys say.
+        (x, z) => Math.max(world.groundAt(x, z) + FLOOR_GROUND, FLOOR_SEA),
       );
       path.sample(0, flyShot);
       cam.cut(flyShot);
@@ -114,7 +119,6 @@ export function createArrival(host: ArrivalHost) {
   }
   function updateArrival(
     dt: number,
-    t: number,
     s: { interact: boolean; stirring: boolean; jump: boolean; map: boolean },
   ): void {
     const a = arrival;
@@ -137,12 +141,6 @@ export function createArrival(host: ArrivalHost) {
       return;
     }
     const landed = a.path.sample(a.time, flyShot);
-    // Never through the ground or the sea, whatever the keys say.
-    const floor = Math.max(
-      world.groundAt(flyShot.x, flyShot.z) + 2.2,
-      world.waterAt(flyShot.x, flyShot.z, t) + 1.8,
-    );
-    if (!landed && flyShot.y < floor) flyShot.y = floor;
     cam.frame(flyShot);
     if (landed) void endArrival('landed');
   }

@@ -47,7 +47,7 @@ export const GUILDCREST_HARBOR = {
    * The first look ashore: over the captain's shoulder up the quay lane to the inn, the town and the
    * abbey's tower on its knoll (the arrival holds here before the follow camera).
    */
-  landingShot: camAt(LANDING.u - 9, 6.4, LANDING.v - 3, -60, 30, 90),
+  landingShot: camAt(LANDING.u - 9.5, 6.2, LANDING.v + 4, -60, 9, 52),
   lane: LANE_UV.map((p) => toWorld(p.u, p.v)),
   /** Half the lane's width (m), and no ground above `laneFloor` in it (to the turning room). */
   laneHalfWidth: LANE.halfWidth,

@@ -37,6 +37,14 @@ describe('Residency', () => {
     expect(r.update(input({})).load).toEqual([]);
   });
 
+  it('waits for an arrival flight to land before a neighbour in range streams in', () => {
+    const { input } = world();
+    const landing = { x: 1850, z: -1400, on: 'thousand-bough' as const };
+    const r = new Residency([{ ...RULES[0]!, load: 1300 }, RULES[1]!]);
+    expect(r.update(input({ ...landing, flying: true })).load.map((l) => l.id)).toEqual(['thousand-bough']);
+    expect(r.update(input(landing)).load.map((l) => l.id)).toEqual(['meridian', 'thousand-bough']);
+  });
+
   it("frees an island you've left once you're past its range for long enough", () => {
     const r = new Residency(RULES, 20);
     const { input } = world({ meridian: 'resident' });

@@ -8,19 +8,19 @@ function key(u: number, y: number, v: number, tu: number, ty: number, tv: number
 }
 
 /**
- * Tidewheel's arrival flyover keys (spec T3, T5): in low toward the breach with the ring's wall
- * across the view and the Lighthouse in the gap (the card holds here), through the breach under the
- * Tide Wheel, across the bay to the quay, up over the lamp-lit terraces to the Wheel Works, along the
- * Clock Walk to the court, round the Lighthouse's clock, and down to the captain on the quay. Plain
- * data: the registry entry's `TIDEWHEEL_ARRIVAL` takes these with its card.
+ * Tidewheel's arrival flyover keys (spec T3, T5): in low toward the breach with the ring's wall across the view
+ * and the Lighthouse in the gap (the card holds here), through the breach and up over the bay, a slow arc
+ * round the Lighthouse's clock, then down to the quay with it held in view. Plain data: the registry entry's
+ * `TIDEWHEEL_ARRIVAL` takes these with its card.
  */
 export const TIDEWHEEL_ARRIVAL_KEYS = [
-  key(-790, 20, -44, -34, 56, -31, 0.45),
-  key(-548, 14, -34, -300, 22, -24, 1.0),
-  key(-430, 18, -6, -150, 12, 44, 0.9),
-  key(-212, 20, -8, -122, 20, 96, 0.8),
-  key(-150, 44, 86, -90, 34, 96, 0.75),
-  key(-98, 56, 84, -34, 62, -31, 0.8),
-  key(-96, 70, -52, -34, 64, -31, 0.8),
-  key(-170, 12, 20, -190, 3, 16, 0.75),
+  key(-790, 20, -44, -34, 56, -31, 0.5),
+  key(-548, 17, -34, -60, 40, 0, 1),
+  key(-400, 26, -50, -110, 26, 50, 1),
+  key(-240, 46, -62, -90, 30, 60, 0.85),
+  key(-140, 68, -50, -34, 64, -31, 0.65),
+  key(-112, 76, 4, -34, 64, -31, 0.55),
+  key(-140, 62, 52, -34, 62, -31, 0.65),
+  key(-186, 32, 60, -34, 56, -26, 0.7),
+  key(-207, 16, 36, -34, 46, -14, 0.6),
 ] as const;

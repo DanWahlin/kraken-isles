@@ -259,29 +259,19 @@ describe('Guildcrest’s berth, sailed', () => {
 });
 
 describe('Guildcrest arrival flyover', () => {
-  it('clears the ground by 3 m, and the tower and the mills’ sails by 3 m, along its keys', async () => {
-    const { GUILDCREST_ARRIVAL_KEYS } = await import('./arrival');
+  it('clears the bell tower and the mills’ sails by 3 m', async () => {
+    const { GUILDCREST_ARRIVAL, GUILDCREST_ISLAND } = await import('../../../islands/guildcrest');
+    const { FLIGHT_HZ, flightShots } = await import('../../../game/flight-test-support');
     const { MILL, MILLS, TOWER } = await import('./layout');
-    const keys = [...GUILDCREST_ARRIVAL_KEYS, { ...H.landingShot, pace: 1 }];
     const tower = toWorld(TOWER.u, TOWER.v);
-    for (let i = 0; i < keys.length - 1; i++) {
-      const a = keys[i]!;
-      const b = keys[i + 1]!;
-      const len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
-      for (let s = 0; s <= len; s += 0.5) {
-        const t = s / len;
-        const x = a.x + (b.x - a.x) * t;
-        const y = a.y + (b.y - a.y) * t;
-        const z = a.z + (b.z - a.z) * t;
-        const at = `key ${i} at ${x.toFixed(0)},${z.toFixed(0)}`;
-        expect(y - guildcrestHeight(x, z), at).toBeGreaterThan(3);
-        if (y < TOWER.top + 3)
-          expect(Math.hypot(x - tower.x, z - tower.z), at).toBeGreaterThan(TOWER.side / 2 + 4);
-        for (const m of MILLS) {
-          const p = toWorld(m.u, m.v);
-          if (y < m.y + MILL.tower + MILL.sail + 4)
-            expect(Math.hypot(x - p.x, z - p.z), at).toBeGreaterThan(MILL.sail + 4);
-        }
+    for (const [i, { x, y, z }] of flightShots(GUILDCREST_ARRIVAL, GUILDCREST_ISLAND.quay).entries()) {
+      const at = `${(i / FLIGHT_HZ).toFixed(1)} s`;
+      if (y < TOWER.top + 3)
+        expect(Math.hypot(x - tower.x, z - tower.z), at).toBeGreaterThan(TOWER.side / 2 + 4);
+      for (const m of MILLS) {
+        const p = toWorld(m.u, m.v);
+        if (y < m.y + MILL.tower + MILL.sail + 4)
+          expect(Math.hypot(x - p.x, z - p.z), at).toBeGreaterThan(MILL.sail + 4);
       }
     }
   });
