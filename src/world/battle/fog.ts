@@ -37,7 +37,7 @@ export class FogBank {
   private readonly size0: Float32Array;
   private readonly seed: Float32Array;
   private readonly count: number;
-  private formedAt = -1e9;
+  private formedAt = Infinity;
   private thinAt = 1e9;
   private driftX = 0;
   private driftZ = 0;
@@ -108,7 +108,7 @@ export class FogBank {
   }
 
   clear(): void {
-    this.formedAt = -1e9;
+    this.formedAt = Infinity;
     setInstanceCount(this.mesh, 0);
   }
 
