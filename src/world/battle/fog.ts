@@ -12,6 +12,7 @@ import {
   uv,
 } from 'three/tsl';
 import type { TierSettings } from '../../engine/quality';
+import { setInstanceCount } from '../../engine/instancing';
 import { releaseInstanceAttributes } from '../../engine/instance-buffers';
 import { releaseSpriteQuad, useSpriteQuad } from '../../engine/sprite-quad';
 import { world } from '../../engine/uniforms';
@@ -55,8 +56,7 @@ export class FogBank {
     this.dataAttr = new InstancedBufferAttribute(new Float32Array(n * 3), 3);
     this.mesh = useSpriteQuad(new Sprite(createPuffMaterial(this.posAttr, this.dataAttr, true)));
     this.mesh.name = 'battle-fog';
-    this.mesh.count = 0;
-    this.mesh.visible = false;
+    setInstanceCount(this.mesh, 0);
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 3;
   }
@@ -109,8 +109,7 @@ export class FogBank {
 
   clear(): void {
     this.formedAt = -1e9;
-    this.mesh.count = 0;
-    this.mesh.visible = false;
+    setInstanceCount(this.mesh, 0);
   }
 
   /** 0…1: how thick the bank is now. */
@@ -123,11 +122,9 @@ export class FogBank {
   update(dt: number, t: number, windX: number, windZ: number): void {
     const d = this.density(t);
     if (d <= 0.001) {
-      this.mesh.count = 0;
-      this.mesh.visible = false;
+      setInstanceCount(this.mesh, 0);
       return;
     }
-    this.mesh.visible = true;
     this.driftX += windX * 0.12 * dt;
     this.driftZ += windZ * 0.12 * dt;
     const pos = this.posAttr.array as Float32Array;
@@ -142,7 +139,7 @@ export class FogBank {
       data[i * 3 + 1] = this.size0[i]! * (0.8 + 0.2 * d) * (1 + 0.04 * Math.sin(t * 0.2 + s * 9));
       data[i * 3 + 2] = s;
     }
-    this.mesh.count = this.count;
+    setInstanceCount(this.mesh, this.count);
     this.posAttr.needsUpdate = true;
     this.dataAttr.needsUpdate = true;
   }

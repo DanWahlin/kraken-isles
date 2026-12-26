@@ -1,5 +1,6 @@
 import { Group, Vector3, type PerspectiveCamera } from 'three/webgpu';
 import type { TierSettings } from '../../engine/quality';
+import { stageInstances } from '../../engine/warm';
 import { seededRandom, segmentDistance } from '../../util/math';
 import { SplashPool } from '../battle/fx';
 import type { HeightField, WaveSampler } from '../contracts';
@@ -367,17 +368,16 @@ export class KrakenSightings {
     const k = this.kraken;
     const was = k.group.visible;
     const body = k.body.drawn.visible;
-    const sc = this.splashes.mesh.count;
     k.group.visible = true;
     k.body.drawn.visible = true;
     const arms = k.arms.map((a) => a.root.visible);
     for (const a of k.arms) a.root.visible = true;
-    this.splashes.mesh.count = Math.max(1, sc);
+    const unstage = stageInstances(this.splashes.mesh);
     return () => {
       k.group.visible = was;
       k.body.drawn.visible = body;
       k.arms.forEach((a, i) => (a.root.visible = arms[i]!));
-      this.splashes.mesh.count = sc;
+      unstage();
     };
   }
 

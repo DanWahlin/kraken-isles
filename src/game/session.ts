@@ -1,4 +1,4 @@
-import { onPierDeck } from '../world/islands/anchorage/village';
+import { VILLAGE_WALK_BOX, onPierDeck } from '../world/islands/anchorage/village';
 import { spyglassSpeakerPan } from '../learn/spyglass-layout';
 import { chartLabel, firstShowing } from '../learn/content/labels';
 import { courseVoiceBase, routeVoyage } from '../course/catalog';
@@ -116,13 +116,13 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
   const villageSurface: WalkSurface = {
     heightAt: village.walkable,
     kind: pierKind,
-    box: DEFAULT_TERRAIN_BOUNDS,
+    box: VILLAGE_WALK_BOX,
   };
   const sites = cove.sites;
   const sitesSurface: WalkSurface = {
     heightAt: sites.heightAt,
     kind: 'stone',
-    box: DEFAULT_TERRAIN_BOUNDS,
+    box: sites.walkBox,
     singleLevel: true,
   };
   // Which island you start on (a save can be on any), and so where the ship lies.

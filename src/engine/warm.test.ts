@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { BoxGeometry, Group, LOD, Mesh, MeshBasicMaterial, type Object3D } from 'three/webgpu';
-import { compileProgressively, revealPrewarm, warmProgressively } from './warm';
+import {
+  BoxGeometry,
+  BufferGeometry,
+  Group,
+  InstancedMesh,
+  LOD,
+  Mesh,
+  MeshBasicMaterial,
+  type Object3D,
+} from 'three/webgpu';
+import { setInstanceCount } from './instancing';
+import { compileProgressively, revealPrewarm, stageInstances, warmProgressively } from './warm';
 
 /** A root with a part that's shown only later (like Meridian's mooring lines or the ship's gangplank). */
 function world(): { root: Group; late: Group; lateMesh: Mesh; hidden: Group } {
@@ -156,5 +166,21 @@ describe('compileProgressively', () => {
     const out = await compileProgressively(root, compile, () => Promise.resolve(), 6, 3);
     expect(out.objects).toBe(12);
     expect(most).toBe(3);
+  });
+});
+
+describe('stageInstances', () => {
+  it('draws one of an empty pool through the warm, though its owner empties it, then hides it', () => {
+    const pool = new InstancedMesh(new BufferGeometry(), new MeshBasicMaterial(), 4);
+    setInstanceCount(pool, 0);
+    expect(pool.visible).toBe(false);
+    const undo = stageInstances(pool);
+    expect([pool.visible, pool.count]).toEqual([true, 1]);
+    setInstanceCount(pool, 0);
+    expect(pool.visible).toBe(true);
+    undo();
+    expect([pool.visible, pool.count]).toEqual([false, 0]);
+    setInstanceCount(pool, 2);
+    expect(pool.visible).toBe(true);
   });
 });

@@ -1320,7 +1320,8 @@ body.ci-battle .hud-prompt {
   .hud-chart-body {
     padding-left: calc(44 * var(--lt-px));
   }
-  .hud-chart-k {
+  .hud-chart-k,
+  .hud-chart-t {
     padding-right: 30px;
   }
   /* A seal big enough to read: just the number on the wax. */

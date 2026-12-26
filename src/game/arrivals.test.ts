@@ -8,9 +8,9 @@ import { meridianHeight } from '../world/islands/meridian';
 import { sunspireHeight } from '../world/islands/sunspire/height';
 import { thousandBoughHeight } from '../world/islands/thousand-bough/height';
 import { tidewheelHeight } from '../world/islands/tidewheel/height';
-import { arrivalFlight } from './arrivals';
+import { arrivalFlight, landingShotFor } from './arrivals';
 import { FLIGHT_HZ, flightShots } from './flight-test-support';
-import type { CameraShot } from './follow-camera';
+import { filmFov, type CameraShot } from './follow-camera';
 
 const GROUND: Record<IslandId, (x: number, z: number) => number> = {
   anchorage: coveHeight,
@@ -64,15 +64,19 @@ function motion(shots: readonly CameraShot[]) {
   };
 }
 
+const SCREENS = { 'on a wide screen': 16 / 9, 'on a phone': 390 / 844 };
+
 const FLIGHTS = ISLAND_LIST.flatMap((e) => {
   const ends = e.arrival.landingShot ? [true, false] : [false];
   const flights = e.arrival.fromChart ? [false, true] : [false];
   return flights.flatMap((chart) =>
-    ends.map((holds) => ({
-      name: `${e.id}${chart ? ' from the chart' : ''}${holds ? ' to its landing shot' : ''}`,
-      id: e.id,
-      shots: flightShots(arrivalFlight(e.arrival, chart), e.quay, holds),
-    })),
+    ends.flatMap((holds) =>
+      Object.entries(SCREENS).map(([screen, aspect]) => ({
+        name: `${e.id}${chart ? ' from the chart' : ''}${holds ? ' to its landing shot' : ''}, ${screen}`,
+        id: e.id,
+        shots: flightShots(arrivalFlight(e.arrival, chart), e.quay, holds, aspect),
+      })),
+    ),
   );
 });
 
@@ -91,5 +95,22 @@ describe.each(FLIGHTS)('the arrival flight: $name', ({ id, shots }) => {
     // The last four seconds come down to the captain on the quay.
     for (const [i, s] of shots.slice(0, -4 * FLIGHT_HZ).entries())
       expect(s.y - Math.max(0, GROUND[id](s.x, s.z)), `${(i / FLIGHT_HZ).toFixed(1)} s`).toBeGreaterThan(3.5);
+  });
+});
+
+describe.each(ISLAND_LIST.filter((e) => e.arrival.landingShot))('the landing shot on a phone: $id', (e) => {
+  it('has the captain and the landmark in the picture', () => {
+    const aspect = 390 / 844;
+    const l = landingShotFor(e.arrival, e.quay, aspect)!;
+    const across = Math.atan(Math.tan((filmFov(55, aspect) * Math.PI) / 360) * aspect) * DEG;
+    const look = Math.atan2(l.tx - l.x, l.tz - l.z);
+    const captain = Math.atan2(e.quay.x - l.x, e.quay.z - l.z);
+    const off = Math.abs(Math.atan2(Math.sin(captain - look), Math.cos(captain - look))) * DEG;
+    // His hat's half-width is about 3 degrees here.
+    expect(off).toBeLessThan(across - 3);
+  });
+
+  it('is the wide shot unchanged on a wide screen', () => {
+    expect(landingShotFor(e.arrival, e.quay, 16 / 9)).toBe(e.arrival.landingShot);
   });
 });

@@ -1,3 +1,4 @@
+import type { WalkBox } from '../../../game/collision';
 import { bakeInstances, sharedInstancedMesh } from '../../../engine/instancing';
 import {
   BoxGeometry,
@@ -390,6 +391,13 @@ export function onPierDeck(x: number, z: number): boolean {
   if (Math.abs(x - p.x) <= p.width * 0.5 + 0.4 && z <= Math.max(p.z0, p.z1) + 0.8) return true;
   return Math.abs(x - BOATHOUSE.x) <= BOATHOUSE.hx && Math.abs(z - BOATHOUSE.z) <= BOATHOUSE.hz;
 }
+
+/**
+ * Where the village has walk surfaces at all (the pier, the quay, the streets, the stairs, the batteries,
+ * the lighthouse and its path), with a metre to spare. The follow camera asks for the ground ~600 times
+ * a frame, at sea mostly outside it.
+ */
+export const VILLAGE_WALK_BOX: WalkBox = { minX: -172, maxX: -68, minZ: -123, maxZ: -10 };
 
 export function walkable(x: number, z: number, y?: number): number | null {
   const tower = lighthouseWalkable(x, z, y);

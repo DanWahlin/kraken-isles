@@ -1,10 +1,11 @@
-import type { Camera, Vector3 } from 'three/webgpu';
+import type { PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { COURSE, islandHooks, welcomeLines as courseWelcome } from '../../course/catalog';
 import type { Input } from '../../engine/input';
 import { HOME_ISLAND } from '../../islands/registry';
 import type { LearnStore } from '../../learn/store';
 import type { Character } from '../../world/characters';
 import type { FlightView } from '../../world/characters/parrot-flight';
+import { landingShotFor } from '../arrivals';
 import type { Dialogue } from '../dialogue';
 import type { CameraShot, FollowCamera } from '../follow-camera';
 import type { Hud } from '../hud';
@@ -26,7 +27,7 @@ export interface WelcomeHost {
   learn: LearnStore | null;
   hero: Character;
   cam: FollowCamera;
-  camera: Camera;
+  camera: PerspectiveCamera;
   player: PlayerController;
   dialogue: Dialogue;
   wing: Wingman;
@@ -131,9 +132,10 @@ export function createWelcome(host: WelcomeHost) {
     if (opensOnLanding(lines) && status.mode === 'walk') {
       input.enabled = false;
       hero.setSpeed(0);
-      cam.frame(status.berth.arrival.landingShot ?? null);
+      cam.frame(landingShotFor(status.berth.arrival, player, host.camera.aspect));
       await dialogue.play([lines[0]!]);
       cam.frame(null);
+      cam.setFilmLens(false);
       input.enabled = !status.paused;
       if (status.disposed) return;
       lines = lines.slice(1);

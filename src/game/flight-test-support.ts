@@ -1,5 +1,4 @@
-import type { IslandArrival } from './arrivals';
-import { arrivalKeys } from './arrivals';
+import { arrivalKeys, landingShotFor, type IslandArrival } from './arrivals';
 import { FlyoverPath } from './flyover';
 import { FollowCamera, type CameraShot } from './follow-camera';
 
@@ -16,10 +15,14 @@ export function flightShots(
   arrival: IslandArrival,
   quay: { x: number; z: number; heading: number },
   holdsLanding = !!arrival.landingShot,
+  aspect = 16 / 9,
 ): CameraShot[] {
   const blank = (): CameraShot => ({ x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 });
   const rest = new FollowCamera().restPose({ ...quay, y: QUAY_Y }, quay.heading, blank());
-  const path = new FlyoverPath(arrivalKeys(arrival, rest, holdsLanding), arrival.seconds);
+  const path = new FlyoverPath(
+    arrivalKeys(arrival, rest, { landing: landingShotFor(arrival, quay, aspect), holdsLanding, aspect }),
+    arrival.seconds,
+  );
   return Array.from({ length: arrival.seconds * FLIGHT_HZ + 1 }, (_, i) => {
     const shot = blank();
     path.sample(i / FLIGHT_HZ, shot);
