@@ -8,5 +8,5 @@ import { FRAME_KIT, LANDING, CARAVANSERAI } from './layout';
  */
 export const SUNSPIRE_HARBOR = coveHarbor(FRAME_KIT, {
   landingLook: CARAVANSERAI,
-  landingShot: [LANDING.u - 9, 6.4, LANDING.v - 3, 60, 40, 70],
+  landingShot: [LANDING.u - 9.5, 6.2, LANDING.v + 4, 60, 11, 66],
 });

@@ -17,7 +17,7 @@ export interface IslandArrival {
    * the island teaches and its course chapter. Islands without one keep the plain title card.
    */
   label?: ChartLabelId;
-  /** From the open sea across the island; the descent to the captain is added at landing. */
+  /** From the open sea across the island; the last stretch down to the captain is added at landing. */
   keys: readonly FlyKey[];
   /** Seconds for the whole flight, landing included. */
   seconds: number;
@@ -30,8 +30,8 @@ export interface IslandArrival {
    */
   fromChart?: { keys: readonly FlyKey[]; seconds: number; cardAt: number; cardFor: number };
   /**
-   * Where the flight lingers just before handing over (over the captain's shoulder on the island's
-   * landmark), instead of looking straight ahead; the flight then eases down to the follow camera.
+   * Over the captain's shoulder on the island's landmark: the flight ends on it when the welcome's
+   * landing line plays there, else it goes by it down to the follow camera.
    */
   landingShot?: CameraShot;
 }

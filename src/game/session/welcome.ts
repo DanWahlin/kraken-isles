@@ -67,6 +67,9 @@ export function createWelcome(host: WelcomeHost) {
       : status.island === HOME_ISLAND
         ? [...(islandHooks(status.island).welcomeBack ?? [])]
         : [];
+  /** Whether a welcome opens with the island's landing line, which plays over its landing shot. */
+  const opensOnLanding = (lines: readonly string[]): boolean =>
+    lines.length > 0 && lines[0] === islandHooks(status.island).landing?.[0];
   /** Wingman's welcome is on: the task list and compass stay up so he can point them out. */
   let welcoming = false;
   const spotlightTip = (id: string | null) => {
@@ -125,12 +128,11 @@ export function createWelcome(host: WelcomeHost) {
   async function playWelcome(lines: string[]): Promise<void> {
     // An island's landing lines (Juno's first look at Thousand-Bough's great tree) play over its
     // landmark, framed from over the captain's shoulder (the arrival's last hold), before Wingman flies up.
-    const landing = islandHooks(status.island).landing ?? [];
-    if (landing.length && lines[0] === landing[0] && status.mode === 'walk') {
+    if (opensOnLanding(lines) && status.mode === 'walk') {
       input.enabled = false;
       hero.setSpeed(0);
       cam.frame(status.berth.arrival.landingShot ?? null);
-      await dialogue.play([lines[0]]);
+      await dialogue.play([lines[0]!]);
       cam.frame(null);
       input.enabled = !status.paused;
       if (status.disposed) return;
@@ -234,6 +236,8 @@ export function createWelcome(host: WelcomeHost) {
   return {
     /** The lines Wingman has for the island you're on now (none on a later visit away from home). */
     lines: welcomeLines,
+    /** Whether they open over the island's landing shot (an arrival flight then ends on it). */
+    opensOnLanding: () => opensOnLanding(welcomeLines()),
     /** Plays the welcome (the flight and his lines). */
     run: welcome,
     /** The whole welcome is on (Juno's look at the tree, the pause while Wingman takes off, his lines). */

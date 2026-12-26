@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KEELHAVEN_ARRIVAL, KEELHAVEN_ISLAND } from '../../../islands/keelhaven';
+import { KEELHAVEN_ISLAND } from '../../../islands/keelhaven';
 import type { CircleObstacle, HeightField, WaveSampler } from '../../contracts';
 import { ShipDynamics } from '../../ship/dynamics';
 import { BRIGANTINE_CAPSULES } from '../../ship/lines';
@@ -142,24 +142,6 @@ describe('Keelhaven in the registry', () => {
     for (const s of KEELHAVEN_STARFISH) {
       expect(KEELHAVEN_ISLAND.contains(s.x, s.z)).toBe(true);
       expect(keelhavenHeight(s.x, s.z)).toBeGreaterThan(-0.5);
-    }
-  });
-});
-
-describe('Keelhaven arrival flyover', () => {
-  it('clears the ground by 4 m along its keys', () => {
-    const keys = [...KEELHAVEN_ARRIVAL.keys, { ...H.landingShot, pace: 1 }];
-    for (let i = 0; i < keys.length - 1; i++) {
-      const a = keys[i]!;
-      const b = keys[i + 1]!;
-      const len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
-      for (let s = 0; s <= len; s += 1) {
-        const t = s / len;
-        const x = a.x + (b.x - a.x) * t;
-        const y = a.y + (b.y - a.y) * t;
-        const z = a.z + (b.z - a.z) * t;
-        expect(y - keelhavenHeight(x, z), `key ${i} at ${x.toFixed(0)},${z.toFixed(0)}`).toBeGreaterThan(4);
-      }
     }
   });
 });

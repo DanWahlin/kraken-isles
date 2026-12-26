@@ -24,6 +24,9 @@ export class Dialogue {
   /** A held line's last word ends then (performance.now() ms); a skip before it waits for it. */
   private holdUntil = 0;
   private skipped = false;
+  /** The game's paused: the line on now ends, and no other starts. */
+  private held = false;
+  private release: (() => void) | null = null;
 
   constructor(
     private readonly hud: Hud,
@@ -37,6 +40,7 @@ export class Dialogue {
    */
   async play(ids: readonly string[], onLine?: (id: string) => void, hold = false): Promise<void> {
     const token = ++this.token;
+    this.release?.();
     this.active = true;
     this.preload(ids);
     for (const id of ids) {
@@ -44,6 +48,7 @@ export class Dialogue {
       const line = this.hud.line(id);
       if (!line) continue;
       const voiced = await this.voiceFor(id, token);
+      await this.resumed();
       if (token !== this.token) return;
       onLine?.(id);
       this.onLine?.(line);
@@ -73,6 +78,7 @@ export class Dialogue {
       this.onLine?.(null);
       this.audio?.stopVoice();
     }
+    await this.resumed();
     if (token !== this.token) return;
     this.active = false;
     this.hud.hideSubtitle();
@@ -110,7 +116,10 @@ export class Dialogue {
   /** Shows an unvoiced line with a reading-pace duration; interact skips it. */
   async say(speaker: string, text: string): Promise<void> {
     const token = ++this.token;
+    this.release?.();
     this.active = true;
+    await this.resumed();
+    if (token !== this.token) return;
     const seconds = Math.min(9, 1.4 + text.split(/\s+/).length * 0.3);
     this.hud.showText(speaker, text, seconds + 1);
     await new Promise<void>((resolve) => {
@@ -120,8 +129,27 @@ export class Dialogue {
     if (token !== this.token) return;
     this.clearTimers();
     this.onLine?.(null);
+    await this.resumed();
+    if (token !== this.token) return;
     this.active = false;
     this.hud.hideSubtitle();
+  }
+
+  /** The pause menu: holds the talk after its current line, so no card opens over the menu. */
+  hold(on: boolean): void {
+    this.held = on;
+    if (!on) this.release?.();
+  }
+
+  /** Waits out a pause (or a cancel, or a newer run: the caller checks its token). */
+  private async resumed(): Promise<void> {
+    if (!this.held) return;
+    await new Promise<void>((resolve) => {
+      this.release = () => {
+        this.release = null;
+        resolve();
+      };
+    });
   }
 
   cancel(): void {
@@ -132,6 +160,7 @@ export class Dialogue {
     const wake = this.wake;
     this.clearTimers();
     wake?.();
+    this.release?.();
     this.onLine?.(null);
     if (speaking) this.audio?.stopVoice();
     this.active = false;

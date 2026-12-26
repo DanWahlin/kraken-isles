@@ -54,7 +54,7 @@ export const KEELHAVEN_HARBOR = {
    * valley, with the head wall's falls far behind (the arrival holds here before the follow camera).
    * It stands off the quay's south side, clear of the ship's rigging.
    */
-  landingShot: camAt(LANDING_UV.u - 5, 6.8, QUAY.v + 5.5, 150, 18, 40),
+  landingShot: camAt(LANDING_UV.u - 10, 6.4, QUAY.v + 6.5, 150, 11, 34),
   lane: LANE_UV.map((p) => toWorld(p.u, p.v)),
   /**
    * Half the lane's width (m), and no rock or ground above `laneFloor` in it (to the turning room):

@@ -92,6 +92,48 @@ describe('WalkGraph', () => {
     expect(r.length).toBeGreaterThan(250);
     expect(r.y).toBeLessThan(25);
   });
+
+  /** The gap (m) the straight line from (fx, fz) to the route's aim leaves round a thing at (x, z). */
+  const clearance = (r: WalkRoute, fx: number, fz: number, x: number, z: number) => {
+    const dx = r.x - fx;
+    const dz = r.z - fz;
+    const t = Math.min(1, Math.max(0, ((x - fx) * dx + (z - fz) * dz) / (dx * dx + dz * dz)));
+    return Math.hypot(fx + dx * t - x, fz + dz * t - z);
+  };
+
+  it('leads round the end of the Hall of Records from Pell’s desk, not through its cabinets', () => {
+    const r = route();
+    // To the harbour below: by the lift, past the cabinets' west end (x 803.1).
+    new WalkGraph(ISLAND_WAYS.meridian.walk).route(806, 40.6, -784, 757, 2.4, -702, r);
+    expect(r.x).toBeLessThan(802.5);
+    expect(r.z).toBeLessThan(-784);
+  });
+
+  it('leads out of the Root Hall by its arch to the Great Stair, not into the stair’s inner rail', () => {
+    const g = new WalkGraph(ISLAND_WAYS['thousand-bough'].walk);
+    for (const [x, z] of [
+      [2006, -1546],
+      [2010, -1544],
+      [2012, -1547],
+    ] as const) {
+      const r = route();
+      g.route(x, 18.5, z, 2040, 26.8, -1556, r);
+      expect(r.z, `from ${x}, ${z}`).toBeGreaterThan(-1542);
+    }
+  });
+
+  it('leads to the foot of the mill’s stairs from the village side, clear of the stairs’ wall', () => {
+    const g = new WalkGraph(ISLAND_WAYS.anchorage.walk);
+    for (const [x, z] of [
+      [-70, -56],
+      [-69, -57],
+      [-68, -59],
+    ] as const) {
+      const r = route();
+      g.route(x, 1.7, z, -107, 1.8, -104, r);
+      expect(clearance(r, x, z, -66.64, -61.75), `from ${x}, ${z}`).toBeGreaterThan(0.55);
+    }
+  });
 });
 
 describe('SeaChart', () => {

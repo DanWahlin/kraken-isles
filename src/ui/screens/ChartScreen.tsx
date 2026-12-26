@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChartData, ChartIsland, ChartPoint, GameBridge, UiState } from '../bridge';
 import { ARCH_H, ARCH_W, ARCHIPELAGO } from '../chart/archipelago';
 import { ArchipelagoMap, CompassRose, Parchment } from '../chart/ArchipelagoMap';
@@ -54,6 +54,15 @@ const FALLBACK_CHART: ChartData = {
   player: { x: 0.29, y: 0.55, heading: Math.PI * 0.82, onShip: false },
 };
 
+/**
+ * Whether choosing an island on the archipelago opens its detail chart: only one that has it, and
+ * where you are (or from the title, where there's nowhere to travel yet). An island you've left keeps
+ * its card, which has its Travel button.
+ */
+export function opensDetail(island: ChartIsland, detailId: string, fromTitle: boolean): boolean {
+  return island.id === detailId && (fromTitle || island.status === 'current');
+}
+
 export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBridge }) {
   const chart = state.chart ?? FALLBACK_CHART;
   const islands = chart.islands.length ? chart.islands : ARCHIPELAGO;
@@ -64,8 +73,21 @@ export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBri
   const [selectedIsland, setSelectedIsland] = useState<ChartIsland | null>(
     islands.find((island) => island.status === 'current') ?? islands[0] ?? null,
   );
+  // Pointing at an island only previews it: on the way to the card the pointer crosses others.
+  const [previewed, setPreviewed] = useState<ChartIsland | null>(null);
+  const shownIsland = previewed ?? selectedIsland;
+  const selectIsland = (island: ChartIsland) => {
+    setSelectedIsland(island);
+    setPreviewed(null);
+  };
+  // Choosing an island goes on to its card's button: Tab from the island would pick the ones after it.
+  const [chosen, setChosen] = useState(0);
+  const side = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (chosen) side.current?.querySelector('button')?.focus();
+  }, [chosen]);
   // The island you point at is a likely jump: it starts streaming while you read its card.
-  const selectedId = selectedIsland?.id ?? null;
+  const selectedId = shownIsland?.id ?? null;
   useEffect(() => {
     if (selectedId && state.returnTo !== 'title') bridge.chartSelect?.(selectedId);
   }, [selectedId, bridge, state.returnTo]);
@@ -123,10 +145,13 @@ export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBri
               <ArchipelagoMap
                 islands={islands}
                 seals={state.learn.seals}
-                selected={selectedIsland}
-                onSelect={setSelectedIsland}
-                // Only an island with a detail chart opens one; the others keep their card (and Travel).
-                onOpen={(island) => island.id === chart.island.id && setMode('island')}
+                selected={shownIsland}
+                onSelect={selectIsland}
+                onPreview={setPreviewed}
+                onOpen={(island) => {
+                  if (opensDetail(island, chart.island.id, state.returnTo === 'title')) setMode('island');
+                  else setChosen((n) => n + 1);
+                }}
               />
             ) : (
               <IslandSvg chart={chart} selectedPoint={selectedPoint} onSelectPoint={setSelectedPoint} />
@@ -134,16 +159,14 @@ export function ChartScreen({ state, bridge }: { state: UiState; bridge: GameBri
             {mode === 'archipelago' && <UnchartedFog chapters={uncharted} />}
           </svg>
         </div>
-        <div className="ci-chart-side" aria-live="polite">
-          {mode === 'archipelago' && selectedIsland && (
+        <div className="ci-chart-side" aria-live="polite" ref={side}>
+          {mode === 'archipelago' && shownIsland && (
             <IslandCard
-              island={selectedIsland}
+              island={shownIsland}
               islands={islands}
               seals={state.learn.seals}
               onOpen={() => setMode('island')}
-              onTravel={
-                state.returnTo === 'title' ? null : () => bridge.travelTo(`island:${selectedIsland.id}`)
-              }
+              onTravel={state.returnTo === 'title' ? null : () => bridge.travelTo(`island:${shownIsland.id}`)}
             />
           )}
           {mode === 'island' && (

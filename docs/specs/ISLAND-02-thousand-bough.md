@@ -1239,19 +1239,21 @@ bigger clumps), and it has fewer triangles than the round two-lobe clumps it rep
 
 ### 9.5 Arrival flyover (`THOUSAND_BOUGH_ARRIVAL` in `arrivals.ts`, A)
 
-| Key | Camera (x, y, z) | Target (tx, ty, tz) | Pace | Beat |
-|---|---|---|---|---|
-| 1 | (1700, 12, −1020) | (2010, 48, −1560) | 0.45 | H1: the whole island; the card holds here |
-| 2 | (1890, 16, −1215) | berth (1931, 6, −1372) | 1.1 | into the cove mouth, the ship ahead |
-| 3 | (1925, 26, −1345) | Root Gate (1992, 18, −1538) | 0.75 | over the masts, up the Fern Walk |
-| 4 | (2010, 24, −1536) | (2010, 45, −1560) | 0.7 | under the canopy: trunk, decks, lanterns |
-| 5 | (2010, 64, −1534) | (1931, 6, −1372) | 0.6 | straight up through the Sky Window, turning to the sea: above the mist |
-| 6 | (2070, 58, −1500) | Great Falls (2140, 40, −1640) | 0.8 | out over the east canopy toward the falls |
-| 7 | (1975, 22, −1330) | landing (1939, 4, −1376) | 0.75 | down to the captain on the wharf |
+The keys are in `src/islands/thousand-bough.ts` (redesigned 2026-12-26, issue 379; the first flight climbed
+through the Sky Window and turned right round there, inside the crown). `seconds: 28`, `cardAt: 0.6`,
+`cardFor: 6.4`.
 
-`seconds: 24`, `cardAt: 0.6`, `cardFor: 3.6`. Key 4 → 5 rises at r 24 from T, outside the stair band and
-inside the cathedral's open radius; every segment clears terrain, decks and leaves by ≥ 3 m (A's test
-samples the spline every 0.5 m against the walk surfaces, colliders and the canopy envelope).
+| Keys | Beat |
+|---|---|
+| 1-2 | H1: the whole island low over the sea, the banyan in the ridge's saddle; the card holds here |
+| 3-4 | into the cove mouth past the ship, up over the jungle to the great tree |
+| 5-7 | a slow arc 85 m from the trunk, above the crown: the village's decks, then Great Falls beside the tree |
+| 8-10 | back down over the palms with the tree held in view |
+| landing shot | over the captain's shoulder on the wharf; Juno's "no ordinary tree" plays on it |
+
+The flight stays 25 m or more from every leaf cluster (`layout.test.ts`) and inside the limits for turning,
+jerk and ground clearance (`src/game/arrivals.test.ts`). The crown still grows round the old climb
+(`SKY_WINDOW`, `tree/shape.ts`), so the Sky Window stays open over the decks.
 
 ### 9.6 Frame budgets (PLAN §12.1; every tier must pass `tools/budgettest.mjs`)
 

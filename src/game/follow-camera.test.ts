@@ -25,6 +25,45 @@ describe('FollowCamera.frame', () => {
     expect(dial.y).toBeLessThan(0.8);
   });
 
+  it('turns evenly from a far landmark to someone close by, instead of whipping round at the end', () => {
+    const cam = new FollowCamera();
+    const three = new PerspectiveCamera(55, 16 / 9);
+    // Thousand-Bough's landing: the great tree 180 m off, then Wingman at the captain's shoulder.
+    cam.cut({ x: 1942, y: 6.8, z: -1362.5, tx: 1990, ty: 14, tz: -1536 });
+    run(cam, three, 0.5);
+    cam.frame({ x: 1936.5, y: 4.4, z: -1372.4, tx: 1938, ty: 4.1, tz: -1374.4 });
+    const view = new Vector3();
+    const before = three.getWorldDirection(new Vector3());
+    let most = 0;
+    for (let i = 0; i < 180; i++) {
+      run(cam, three, 1 / 60);
+      three.getWorldDirection(view);
+      most = Math.max(most, before.angleTo(view) * 60 * (180 / Math.PI));
+      before.copy(view);
+    }
+    expect(most, 'deg/s').toBeLessThan(45);
+    expect(three.position.x).toBeCloseTo(1936.5, 5);
+    expect(view.x).toBeCloseTo(1.5 / Math.hypot(1.5, 0.3, 2), 5);
+  });
+
+  it('ends a blend from a far landmark without a jump while a course picture shifts the view', () => {
+    const cam = new FollowCamera();
+    const three = new PerspectiveCamera(55, 16 / 9);
+    cam.cut({ x: 0, y: 2, z: 4, tx: 0, ty: 1.5, tz: 0 });
+    cam.setScreenPan(0.3, 0);
+    run(cam, three, 2);
+    cam.frame({ x: 1, y: 3, z: 5, tx: 0, ty: 20, tz: -120 });
+    let last = three.position.clone();
+    let most = 0;
+    for (let i = 0; i < 150; i++) {
+      run(cam, three, 1 / 60);
+      most = Math.max(most, three.position.distanceTo(last));
+      last = three.position.clone();
+    }
+    // The pan moves the camera by a share of the subject's distance (about 33 m here), eased over 1.1 s.
+    expect(most, 'm a frame').toBeLessThan(1.5);
+  });
+
   it('keeps a speaker above tall captions when the screen rotates during a conversation', () => {
     const cam = new FollowCamera();
     const three = new PerspectiveCamera(55, 16 / 9);
@@ -82,7 +121,7 @@ describe('FollowCamera shot changes', () => {
     run(cam, three, 0.5);
     expect(three.position.x).toBeLessThan(29);
     expect(three.position.x).toBeGreaterThan(-29);
-    run(cam, three, 1);
+    run(cam, three, 2);
     expect(three.position.x).toBeCloseTo(-30, 5);
   });
 

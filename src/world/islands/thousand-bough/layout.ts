@@ -317,7 +317,7 @@ export const THOUSAND_BOUGH = {
      * The first look ashore: over the captain's shoulder up the cove to the great tree (the arrival
      * holds here before the follow camera; Juno's "no ordinary tree" plays on it).
      */
-    landingShot: { x: 1937.6, y: 8.6, z: -1367.5, tx: 1990, ty: 37, tz: -1536 },
+    landingShot: { x: 1942, y: 6.8, z: -1362.5, tx: 1990, ty: 14, tz: -1536 },
     /** The timber deck at the wharf's land end, with the boathouse. */
     boughLanding: { x: 1947, z: -1434, sx: 22, sz: 14, y: 2.6 },
   },

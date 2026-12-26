@@ -1,6 +1,6 @@
 import type { PerspectiveCamera } from 'three/webgpu';
 import type { CollisionWorld } from './collision';
-import { smoothstep, wrapAngle } from '../util/math';
+import { lerp, smoothstep, wrapAngle } from '../util/math';
 
 export interface CameraRig {
   /** Distance limits and the default. */
@@ -99,6 +99,37 @@ export interface CameraShot {
 
 /** Seconds to ease into a held shot and back out to the follow camera. */
 const SHOT_EASE = 1.1;
+/** Seconds to ease across from one held shot to another a long way off, and how fast (m/s) it goes by. */
+const SWITCH_EASE_MAX = 2.4;
+const SWITCH_SPEED = 4.5;
+
+const reachOf = (s: CameraShot) => Math.hypot(s.tx - s.x, s.ty - s.y, s.tz - s.z);
+
+/**
+ * Eases shot `a` into shot `b` (`k` 0..1), written to `out` (either of them, if you like). The view
+ * turns evenly: each look-at point is first drawn in along its line of sight to at most twice the
+ * other's distance. Eased from a far landmark to someone at arm's length, the point itself would
+ * sweep in past the lens, with nearly all of the turn in the last frames. The distance eases too.
+ */
+function mixShots(a: CameraShot, b: CameraShot, k: number, out: CameraShot): void {
+  const ra = reachOf(a);
+  const rb = reachOf(b);
+  const na = ra > rb * 2 ? (rb * 2) / ra : 1;
+  const nb = rb > ra * 2 ? (ra * 2) / rb : 1;
+  const dx = lerp(a.x + (a.tx - a.x) * na, b.x + (b.tx - b.x) * nb, k);
+  const dy = lerp(a.y + (a.ty - a.y) * na, b.y + (b.ty - b.y) * nb, k);
+  const dz = lerp(a.z + (a.tz - a.z) * na, b.z + (b.tz - b.z) * nb, k);
+  const x = lerp(a.x, b.x, k);
+  const y = lerp(a.y, b.y, k);
+  const z = lerp(a.z, b.z, k);
+  const reach = lerp(ra, rb, k) / (Math.hypot(dx - x, dy - y, dz - z) || 1);
+  out.x = x;
+  out.y = y;
+  out.z = z;
+  out.tx = x + (dx - x) * reach;
+  out.ty = y + (dy - y) * reach;
+  out.tz = z + (dz - z) * reach;
+}
 
 /**
  * Third-person orbit camera (Phase 0 S6): mouse-drag/right-stick orbit, wheel zoom, a gentle
@@ -126,8 +157,11 @@ export class FollowCamera {
   private shotMix = 0;
   /** A cut from one held shot to another eases from where the camera was (`switchFrom`). */
   private readonly switchFrom: CameraShot = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
-  private readonly switched: CameraShot = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
+  /** Scratch: the follow view, and the held shot as it's blended. */
+  private readonly follow: CameraShot = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
+  private readonly goal: CameraShot = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
   private switchMix = 1;
+  private switchEase = SHOT_EASE;
   private readonly lastLook = { x: 0, y: 0, z: 0 };
   private column: { x: number; z: number; r: number } | null = null;
   /** Where a held shot's subject sits on screen (see `setScreenPan`), wanted and eased. */
@@ -152,6 +186,8 @@ export class FollowCamera {
       this.switchFrom.ty = this.lastLook.y;
       this.switchFrom.tz = this.lastLook.z;
       this.switchMix = 0;
+      const far = Math.hypot(shot.x - this.last.x, shot.y - this.last.y, shot.z - this.last.z);
+      this.switchEase = Math.min(SWITCH_EASE_MAX, Math.max(SHOT_EASE, far / SWITCH_SPEED));
     }
     this.shot = shot;
     if (shot) this.held = shot;
@@ -359,29 +395,38 @@ export class FollowCamera {
       lz = aim.z;
     this.shotMix = Math.min(1, Math.max(0, this.shotMix + (this.shot ? dt : -dt) / SHOT_EASE));
     if (this.shotMix > 0 && this.held) {
-      let h = this.held;
-      let ty = h.ty;
-      if (h.portraitTy !== undefined) ty += (h.portraitTy - ty) * (1 - smoothstep(0.55, 1, cam.aspect));
+      const h = this.held;
+      const goal = this.goal;
+      goal.x = h.x;
+      goal.y = h.y;
+      goal.z = h.z;
+      goal.tx = h.tx;
+      goal.ty = h.ty;
+      goal.tz = h.tz;
+      if (h.portraitTy !== undefined)
+        goal.ty += (h.portraitTy - h.ty) * (1 - smoothstep(0.55, 1, cam.aspect));
       if (this.switchMix < 1) {
-        this.switchMix = Math.min(1, this.switchMix + dt / SHOT_EASE);
+        this.switchMix = Math.min(1, this.switchMix + dt / this.switchEase);
         const k = this.switchMix * this.switchMix * (3 - 2 * this.switchMix);
-        const f = this.switchFrom,
-          s = this.switched;
-        s.x = f.x + (h.x - f.x) * k;
-        s.y = f.y + (h.y - f.y) * k;
-        s.z = f.z + (h.z - f.z) * k;
-        s.tx = f.tx + (h.tx - f.tx) * k;
-        ty = f.ty + (ty - f.ty) * k;
-        s.tz = f.tz + (h.tz - f.tz) * k;
-        h = s;
+        mixShots(this.switchFrom, goal, k, goal);
       }
       const e = this.shotMix * this.shotMix * (3 - 2 * this.shotMix);
-      x += (h.x - x) * e;
-      y += (h.y - y) * e;
-      z += (h.z - z) * e;
-      lx += (h.tx - lx) * e;
-      ly += (ty - ly) * e;
-      lz += (h.tz - lz) * e;
+      if (e < 1) {
+        const view = this.follow;
+        view.x = x;
+        view.y = y;
+        view.z = z;
+        view.tx = lx;
+        view.ty = ly;
+        view.tz = lz;
+        mixShots(view, goal, e, goal);
+      }
+      x = goal.x;
+      y = goal.y;
+      z = goal.z;
+      lx = goal.tx;
+      ly = goal.ty;
+      lz = goal.tz;
     } else if (!this.shot) {
       this.held = null;
     }

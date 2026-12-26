@@ -9,22 +9,25 @@ const TB = THOUSAND_BOUGH;
 
 /**
  * Thousand-Bough Isle (spec §9.5): the whole island from the south-west with the banyan in the
- * ridge's saddle, into the cove mouth over the ship, up the Fern Walk, under the canopy, straight up
- * through the Sky Window above the mist, out over the east canopy toward Great Falls, and down to the
- * captain on the wharf.
+ * ridge's saddle, into the cove mouth over the ship, up over the jungle to the great tree, a slow arc
+ * outside its crown that brings Great Falls in beside it, and back down over the palms to the captain
+ * on the wharf, with the tree held in view.
  */
 export const THOUSAND_BOUGH_ARRIVAL: IslandArrival = {
   id: 'thousand-bough',
   card: arrivalCard('thousand-bough', 'Thousand-Bough Isle'),
   label: 'arrival:thousand-bough',
   keys: [
-    { x: 1700, y: 12, z: -1020, tx: TB.tree.x, ty: 48, tz: TB.tree.z, pace: 0.45 },
-    { x: 1890, y: 16, z: -1215, tx: TB.harbor.berth.x, ty: 6, tz: TB.harbor.berth.z, pace: 1.1 },
-    { x: 1925, y: 26, z: -1345, tx: TB.rootGate.x, ty: 18, tz: TB.rootGate.z, pace: 0.75 },
-    { x: 2010, y: 24, z: -1536, tx: TB.tree.x, ty: 45, tz: TB.tree.z, pace: 0.7 },
-    { x: 2010, y: 64, z: -1534, tx: TB.harbor.berth.x, ty: 6, tz: TB.harbor.berth.z, pace: 0.6 },
-    { x: 2070, y: 58, z: -1500, tx: 2140, ty: 40, tz: -1640, pace: 0.8 },
-    { x: 1975, y: 22, z: -1330, tx: TB.harbor.landing.x, ty: 4, tz: TB.harbor.landing.z, pace: 0.75 },
+    { x: 1700, y: 12, z: -1020, tx: 2010, ty: 48, tz: -1560, pace: 0.5 },
+    { x: 1838, y: 20, z: -1190, tx: 2000, ty: 42, tz: -1560, pace: 1.05 },
+    { x: 1890, y: 40, z: -1320, tx: 2010, ty: 50, tz: -1560, pace: 0.9 },
+    { x: 1930, y: 62, z: -1440, tx: 2020, ty: 58, tz: -1570, pace: 0.75 },
+    { x: 1998, y: 77, z: -1474, tx: 2034, ty: 57, tz: -1588, pace: 0.6 },
+    { x: 2064, y: 78, z: -1470, tx: 2072, ty: 52, tz: -1606, pace: 0.5 },
+    { x: 2092, y: 72, z: -1432, tx: 2072, ty: 49, tz: -1602, pace: 0.55 },
+    { x: 2066, y: 64, z: -1392, tx: 2040, ty: 50, tz: -1590, pace: 0.75 },
+    { x: 2006, y: 44, z: -1334, tx: 2012, ty: 48, tz: -1560, pace: 0.8 },
+    { x: 1955, y: 17, z: -1338, tx: 1996, ty: 40, tz: -1540, pace: 0.6 },
   ],
   landingShot: TB.harbor.landingShot,
   seconds: 28,

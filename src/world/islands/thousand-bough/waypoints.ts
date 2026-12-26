@@ -46,9 +46,12 @@ thetas.forEach((th, i) => {
   if (i > 0) join(`stair.${thetas[i - 1]}`, `stair.${th}`);
 });
 // Through the hall's arch, clear of the buttress roots, to the stair's foot.
-at('hall.arch', 2002.3, T.rootHall.y, -1541);
+at('hall.arch', 2003.8, T.rootHall.y, -1540.8);
 join(hallGate, 'hall.arch');
 join('hall.arch', 'stair.0');
+// The hall's floor: the way to the stair is out by the arch, round the end of its inner rail.
+at('hall', 2009, T.rootHall.y, -1545);
+join('hall', 'hall.arch');
 
 // The decks off the stair.
 for (const d of T.decks) {

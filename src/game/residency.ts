@@ -27,6 +27,8 @@ export interface ResidencyInput {
    * flyover, a chart jump, the lift or a puzzle in progress. Nothing unloads meanwhile.
    */
   busy: boolean;
+  /** An arrival flight's on: only the island you're on streams in (a neighbour's build drops its frames). */
+  flying?: boolean;
   /** Each streamed island's state, and whether a warm-up holds it. */
   state(id: IslandId): StreamState;
   held(id: IslandId): boolean;
@@ -44,7 +46,8 @@ export interface ResidencyDecision {
  * silhouettes. An island streams in when it's the one you're on or sailing to (a low-priority
  * prefetch) or within its `load` range, and is freed once it's none of those, you're past its `unload`
  * range, and you've been away `awaySeconds` in a row. Never while the world's busy, while it's still
- * streaming or warming, or for the island you're on or sailing to. Pure (no world), so it's tested.
+ * streaming or warming, or for the island you're on or sailing to. While an arrival flight's on, only
+ * the island you're on streams in. Pure (no world), so it's tested.
  */
 export class Residency {
   /** When each island was last wanted (on it, sailing to it, or in its load range). */
@@ -67,7 +70,7 @@ export class Residency {
       if (wanted) {
         this.wantedAt.set(r.id, input.now);
         // A failed stream is asked again: it only tries once its wait is over (StreamLifecycle).
-        if (state === 'absent' || state === 'unloading' || state === 'failed')
+        if ((here || !input.flying) && (state === 'absent' || state === 'unloading' || state === 'failed'))
           out.load.push({ id: r.id, priority: here || d < r.load ? 'auto' : 'low' });
         continue;
       }

@@ -34,6 +34,7 @@ import { flumeColliders } from './flume';
 import { makeBuckets } from './village/pieces';
 import { thousandBoughRockSpots, rockTop, STARFISH_STONE } from './rocks';
 import { mistCards } from './mist';
+import { FLIGHT_HZ, flightShots } from '../../../game/flight-test-support';
 import { THOUSAND_BOUGH_ARRIVAL } from '../../../islands/thousand-bough';
 import type { CircleObstacle, WaveSampler } from '../../contracts';
 import { ShipDynamics } from '../../ship/dynamics';
@@ -572,27 +573,15 @@ describe('Thousand-Bough berth and approach', () => {
 });
 
 describe('Thousand-Bough arrival flyover', () => {
-  it('clears the ground, the decks and the canopy by 3 m along its spline', () => {
-    const keys = THOUSAND_BOUGH_ARRIVAL.keys;
+  it('stays well outside the great tree’s crown, and clear of the ground and the decks', () => {
     const clusters = canopyClusters(1500, clearance);
-    for (let i = 0; i < keys.length - 1; i++) {
-      const a = keys[i]!;
-      const b = keys[i + 1]!;
-      const len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
-      for (let s = 0; s <= len; s += 0.5) {
-        const t = s / len;
-        const x = a.x + (b.x - a.x) * t;
-        const y = a.y + (b.y - a.y) * t;
-        const z = a.z + (b.z - a.z) * t;
-        expect(y - thousandBoughHeight(x, z), `key ${i} at ${x.toFixed(0)},${z.toFixed(0)}`).toBeGreaterThan(
-          3,
-        );
-        const walkY = villageWalkable(x, z, y);
-        if (walkY !== null) expect(Math.abs(y - walkY), `walk ${i}`).toBeGreaterThan(3);
-        for (const c of clusters)
-          if (Math.hypot(c.x - x, c.y - y, c.z - z) < c.r + 3)
-            throw new Error(`key ${i} through leaves at ${x.toFixed(0)},${y.toFixed(0)},${z.toFixed(0)}`);
-      }
+    for (const [i, { x, y, z }] of flightShots(THOUSAND_BOUGH_ARRIVAL, TB.harbor.landing).entries()) {
+      const at = `${(i / FLIGHT_HZ).toFixed(1)} s`;
+      expect(y - thousandBoughHeight(x, z), at).toBeGreaterThan(3);
+      const walkY = villageWalkable(x, z, y);
+      if (walkY !== null) expect(Math.abs(y - walkY), at).toBeGreaterThan(3);
+      for (const c of clusters)
+        if (Math.hypot(c.x - x, c.y - y, c.z - z) < c.r + 25) throw new Error(`by the leaves at ${at}`);
     }
   });
 });

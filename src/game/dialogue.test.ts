@@ -134,4 +134,40 @@ describe('Dialogue.cancel', () => {
     await free;
     expect(done).toBe(true);
   });
+
+  it('while the game is paused, ends the line on and goes no further until it resumes', async () => {
+    const { dialogue } = fakes();
+    let done = false;
+    const run = dialogue.play(['l']).then(() => (done = true));
+    await vi.advanceTimersByTimeAsync(500);
+    dialogue.hold(true);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(done).toBe(false);
+    dialogue.hold(false);
+    await run;
+    expect(done).toBe(true);
+  });
+
+  it('starts no line while the game is paused, even one asked for then', async () => {
+    const { dialogue } = fakes();
+    const hud = (dialogue as unknown as { hud: { showLine: ReturnType<typeof vi.fn> } }).hud;
+    dialogue.hold(true);
+    const run = dialogue.play(['l']);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(hud.showLine).not.toHaveBeenCalled();
+    dialogue.hold(false);
+    await vi.advanceTimersByTimeAsync(2000);
+    await run;
+    expect(hud.showLine).toHaveBeenCalledTimes(1);
+  });
+
+  it('a cancel ends a talk that was held by a pause (quitting from the menu)', async () => {
+    const { dialogue } = fakes();
+    const run = dialogue.play(['l', 'l']);
+    dialogue.hold(true);
+    await vi.advanceTimersByTimeAsync(5000);
+    dialogue.cancel();
+    await run;
+    expect(dialogue.active).toBe(false);
+  });
 });

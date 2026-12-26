@@ -24,27 +24,28 @@ function headingOf(du: number, dv: number): number {
 
 /**
  * Keelhaven (spec §10.6, in the as-built cove frame): in low from the open sea toward the cove's
- * mouth with the fluted walls either side, over the ship at the Old Town quay, up the town's street to
- * the Evidence Board's square, across the river to the shipyard's basin and docks, up the valley to
- * Ribbon Falls under the head wall, round to the Gate Light on the North Head, and down to the captain
- * on the quay.
+ * mouth with the fluted walls either side, up past the ship at the Old Town quay and over the town, up
+ * the valley to a slow arc before Ribbon Falls under the head wall, and back down over the roofs to the
+ * captain on the quay, the falls held in view.
  */
 export const KEELHAVEN_ARRIVAL: IslandArrival = {
   id: 'keelhaven',
   card: arrivalCard('keelhaven', 'Keelhaven'),
   label: 'arrival:keelhaven',
   keys: [
-    // A slow glide in toward the mouth while the card's up: the walls, the Gate Light and the cove.
-    key(-900, 14, 30, 120, 60, 0, 0.45),
-    key(-430, 18, 40, -66, 6, 51, 1.1),
-    key(-150, 22, 60, 60, 8, 50, 0.8),
-    key(-20, 26, 72, 112, 6, 25, 0.75),
-    key(80, 34, 40, 120, 6, -60, 0.8),
-    key(150, 60, -10, 380, 90, 15, 0.85),
-    // Round over the shipyard to the North Head (a look across the yard, so the turn stays level).
-    key(150, 62, -40, 40, 4, -70, 0.8),
-    key(120, 64, -70, -231, 48, -157, 0.85),
-    key(-30, 34, 20, -62, 3, 59, 0.75),
+    // A slow glide in toward the mouth while the card's up: the walls and the cove.
+    key(-770, 16, 10, 120, 60, 0, 0.45),
+    key(-430, 24, 2, 60, 30, 20, 1),
+    key(-190, 36, -4, 90, 16, 20, 0.95),
+    key(-30, 50, 0, 170, 34, 20, 0.75),
+    // Up the valley to a slow arc before Ribbon Falls, then back over the town with the falls in view.
+    key(100, 78, -6, 380, 84, 15, 0.75),
+    key(170, 92, 8, 380, 86, 15, 0.45),
+    key(160, 92, 58, 380, 85, 15, 0.45),
+    key(104, 80, 82, 380, 82, 15, 0.65),
+    key(30, 58, 80, 320, 60, 20, 0.85),
+    key(-60, 26, 84, 180, 30, 36, 0.8),
+    key(-90, 14, 74, 150, 20, 40, 0.55),
   ],
   landingShot: H.landingShot,
   seconds: 32,
