@@ -34,6 +34,18 @@ export function ControlsScreen({ bridge }: { bridge: GameBridge }) {
           ]}
         />
         <ControlColumn
+          title="Touch screen"
+          className="touch-first"
+          rows={[
+            [['Left thumb'], 'Walk (push past the ring to run)'],
+            [['Right thumb'], 'Look around'],
+            [['Pinch'], 'Zoom'],
+            [['E'], 'Interact, or the next line'],
+            [['Hop'], 'Hop'],
+            [['Q'], 'Wingman’s hint'],
+          ]}
+        />
+        <ControlColumn
           title="Gamepad"
           rows={[
             [['Left stick'], 'Move / helm'],
@@ -52,9 +64,17 @@ export function ControlsScreen({ bridge }: { bridge: GameBridge }) {
   );
 }
 
-function ControlColumn({ title, rows }: { title: string; rows: readonly [readonly string[], string][] }) {
+function ControlColumn({
+  title,
+  rows,
+  className = '',
+}: {
+  title: string;
+  rows: readonly [readonly string[], string][];
+  className?: string;
+}) {
   return (
-    <section className="ci-control-column ci-settings-group">
+    <section className={`ci-control-column ci-settings-group ${className}`}>
       <h3 className="ci-settings-title">{title}</h3>
       <div className="ci-settings-body">
         {rows.map(([keys, action]) => (

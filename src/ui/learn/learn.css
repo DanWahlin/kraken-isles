@@ -618,6 +618,7 @@
 }
 .ci-hotspot-lens {
   position: absolute;
+  overflow: hidden;
   width: 176px;
   height: 176px;
   margin: -88px 0 0 -88px;
@@ -629,6 +630,32 @@
     0 8px 30px rgba(0, 0, 0, 0.5),
     inset 0 0 0 2px rgba(0, 0, 0, 0.2);
   pointer-events: none;
+}
+/* Under a finger the picture doesn't scroll the card, and the lens stands over the fingertip. */
+.ci-hotspot {
+  position: relative;
+}
+.ci-hotspot-frame {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.ci-hotspot-lens.finger {
+  z-index: 2;
+  width: 150px;
+  height: 150px;
+  margin: -184px 0 0 -78px;
+}
+.ci-hotspot-lens.finger::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  box-sizing: border-box;
+  border: 2px solid #d1242f;
+  border-radius: 50%;
 }
 .ci-hotspot-help {
   margin: 0.6rem 0 0;
@@ -810,9 +837,20 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.45rem -0.4rem;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
   color: var(--ci-muted);
+  font: inherit;
   font-size: 0.8rem;
+  cursor: pointer;
   transition: color 300ms;
+}
+.ci-purse-hint:hover {
+  color: var(--ci-cream);
 }
 .ci-purse-hint.nudge {
   color: #ffd98a;

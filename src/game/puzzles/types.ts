@@ -4,6 +4,7 @@ import type { Dialogue } from '../dialogue';
 import type { Hud, TerminalLine } from '../hud';
 import type { Interactions } from '../interaction';
 import type { ScriptStep } from '../script';
+import type { TouchAction } from '../touch-controls';
 
 /** What a puzzle needs from the play session (POC §3.7 toolkit). */
 export interface PuzzleHost {
@@ -52,6 +53,8 @@ export interface Puzzle {
   update(dt: number, t: number): void;
   /** The terminal readout to show while you're at this puzzle (the session shows the first one). */
   terminal?(): PuzzleTerminal | null;
+  /** On a touch screen: a button for what one of this puzzle's own keys does (the crate yard's undo). */
+  touchAction?(): TouchAction | null;
   /** At sea: what E does here (taking a helm, the next leg), shown as the prompt. */
   sailAction?(): SailAction | null;
   /** At sea: where the compass points instead of the berth, if this puzzle has somewhere to be. */

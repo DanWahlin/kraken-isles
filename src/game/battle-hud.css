@@ -19,6 +19,13 @@
 .bh.show {
   opacity: 1;
 }
+/* Built while you board, long before the fight: until it shows it mustn't take a tap or a click. */
+.bh:not(.show, .briefing) {
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
+}
 /* While the briefing is open, nothing else of the HUD shows. */
 .bh.briefing > :not(.bh-brief) {
   visibility: hidden;

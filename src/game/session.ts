@@ -58,6 +58,8 @@ import { createMarkets } from './session/markets';
 import { createPassageSky } from './session/passage-sky';
 import { createSightingGate, HARBOUR_REACH } from './session/sightings';
 import { createDeck } from './session/deck';
+import { TouchControls, type TouchView } from './touch-controls';
+import { byTouch, isTouch } from '../util/touch-mode';
 import { createStarfishHunt } from './session/starfish';
 import { createStrides } from './session/strides';
 import { createTalk } from './session/talk';
@@ -81,8 +83,8 @@ const LABEL_CHECK_EVERY = 0.25;
 
 /** Wingman's tacking tip, the first time in a voyage you're in irons near a harbour (any course). */
 const TACK_TIP_ID = 'tip:tacking';
-const TACK_TIP =
-  'We can’t sail straight into the wind, Captain. Tack instead: steer about 45° off it with A or D till ' +
+const tackTip = () =>
+  `We can’t sail straight into the wind, Captain. Tack instead: steer about 45° off it ${byTouch('with A or D', 'with the stick')} till ` +
   'the sails fill, then turn through the wind and zig-zag up to where you’re going.';
 
 const DOCK_RANGE = 38;
@@ -879,7 +881,13 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     await hud.fade(false);
     ironsFor = 0;
     ironsNudged = false;
-    hud.toast('Raise the sails with W. Steer with A and D.', 4);
+    hud.toast(
+      byTouch(
+        'Raise the sails with W. Steer with A and D.',
+        'Push the stick up to raise the sails, and left or right to steer.',
+      ),
+      4,
+    );
     sky.begin(island);
     storyEvent('anchorage', 'setSail', quests(), setQuest);
     contents.get(island)?.onBoard?.();
@@ -1135,6 +1143,31 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     cam,
   });
 
+  // Fingers on the screen: a stick, a drag to look, and the keys as buttons.
+  const touch = new TouchControls(engine.renderer.domElement, hud, input);
+  const touchView: TouchView = {
+    free: false,
+    walking: false,
+    prompt: false,
+    talking: false,
+    scene: false,
+    extra: null,
+  };
+  /** What the on-screen controls show, before the frame's early ways out (a pause, an open card). */
+  function updateTouch(): void {
+    const v = touchView;
+    v.free =
+      (mode === 'walk' || mode === 'sail') && !paused && !learn?.busy && !arrival.active && !overlayModal;
+    v.walking = mode === 'walk' || deck.on;
+    v.prompt = hud.prompting;
+    v.talking = dialogue.active;
+    v.scene = talk.scripting || talk.anyTalking();
+    v.extra = null;
+    if (v.free && isTouch())
+      for (let i = 0; i < puzzles.length && !v.extra; i++) v.extra = puzzles[i]!.touchAction?.() ?? null;
+    touch.update(v);
+  }
+
   // Reused each frame by the walk step (hot loops don't allocate).
   const stepInput = {} as InputState;
   const grounding: CharacterGrounding = {
@@ -1156,6 +1189,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
     {
       frame(dt, t) {
         const s = input.poll();
+        updateTouch();
         // A course picture on screen: the talk shot moves its speaker clear of it.
         const spy = learn?.getState().spyglass;
         if (spy && !spy.full) {
@@ -1323,10 +1357,10 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
             ironsNudged = true;
             // Near a harbour, the first time in a voyage: Wingman says how to tack (E skips him).
             if (nearHarbour() && firstShowing(learn?.progress ?? null, labelsShown, TACK_TIP_ID))
-              void dialogue.say('Wingman', TACK_TIP);
+              void dialogue.say('Wingman', tackTip());
             else
               hud.toast(
-                'We’re head to wind, so the sails can’t fill. Steer with A or D until the arrow’s off the bow.',
+                `We’re head to wind, so the sails can’t fill. Steer ${byTouch('with A or D', 'with the stick')} until the arrow’s off the bow.`,
                 6,
               );
           }
@@ -1662,6 +1696,7 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
       hero.dispose();
       clearCharacterLodView(hero.group);
       footstepPuffs.dispose();
+      touch.dispose();
       hud.dispose();
       releaseRemovedObjects(parkedContent, engine.scene);
     },

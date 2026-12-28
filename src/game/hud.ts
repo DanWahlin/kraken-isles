@@ -59,10 +59,10 @@ const CARDINALS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
 
 export class Hud {
   readonly root: HTMLDivElement;
-  private readonly prompt: HTMLDivElement;
+  readonly prompt: HTMLDivElement;
   private readonly promptLabel: HTMLSpanElement;
   private readonly promptKey: HTMLSpanElement;
-  private readonly subtitle: HTMLDivElement;
+  readonly subtitle: HTMLDivElement;
   private readonly sail: HTMLDivElement;
   private readonly sailTrim: HTMLDivElement;
   private readonly sailRudder: HTMLDivElement;
@@ -268,6 +268,11 @@ export class Hud {
     } catch {
       // Lip sync is optional while voice assets are being regenerated.
     }
+  }
+
+  /** Whether the prompt's up. */
+  get prompting(): boolean {
+    return this.lastPrompt !== '';
   }
 
   setPrompt(label: string | null, key = 'E'): void {

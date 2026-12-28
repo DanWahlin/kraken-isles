@@ -4,7 +4,7 @@ import { AMBIENT_BEDS } from '../audio/beds';
 import { MUSIC_TRACKS, type IslandMusic } from '../audio/music/tracks';
 import type { Engine } from '../engine/engine';
 import { packs } from '../engine/packs';
-import type { Input } from '../engine/input';
+import { DEFAULT_SENSITIVITY, type Input } from '../engine/input';
 import { createTitleBackdrop, type TitleBackdrop } from '../title/title-scene';
 import {
   DEFAULT_SETTINGS,
@@ -753,7 +753,7 @@ export class GameFlow implements GameBridge {
     v.ambience = s.ambience;
     v.sfx = s.sfx;
     v.voice = s.voice;
-    this.o.input.mouseSensitivity = 0.0032 * s.mouseSensitivity;
+    this.o.input.mouseSensitivity = DEFAULT_SENSITIVITY * s.mouseSensitivity;
     this.o.input.invertY = s.invertY;
     document.documentElement.dataset.subtitles = s.subtitles ? s.subtitleSize : 'off';
     document.documentElement.classList.toggle('reduced-motion', s.reducedMotion);

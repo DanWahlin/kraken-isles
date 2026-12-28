@@ -44,7 +44,8 @@ Non-goals:
 - This is not a performance gate. `check:perf`, `check:memory` and `check:frame-budgets` own performance. The suite
   records hitches and errors only.
 - This is not a visual diff suite. `tools/shots.mjs` owns frozen screenshots.
-- Gameplay touch controls are not in the game yet (PLAN Phase 2b). Touch tests cover UI and cards only until then.
+- The scripted players don't play by touch. `npm run check:touch` (tools/touchtest.mjs) plays ashore and at the
+  helm with real multi-touch on a phone (upright and sideways) and a tablet.
 - Teaching accuracy (chapter citations) stays with `content:check`.
 
 ## 3. What exists now
@@ -184,7 +185,7 @@ The loop for each cell:
 | Cards      | "I did it", Later, "What did you see?", reflections, seals and the certificate (reuses `answerCard`).                                              |
 | Battle     | Aims and fires with real keys, brings the ship round, answers the wave quiz, can lose on purpose.                                                  |
 | Gamepad    | An init script replaces `navigator.getGamepads` with a scripted pad. It covers the helm, battle run, choice card, crate yard and menus (`pad-focus`, `menu-pad`). |
-| Touch      | Playwright `hasTouch` and taps for UI and cards at 390×844. Gameplay touch comes with Phase 2b.                                                    |
+| Touch      | Playwright `hasTouch` and taps for UI and cards at 390×844. Gameplay by touch: `npm run check:touch`.                                                    |
 
 L2, L3 and L4 use only these inputs. They may read probes. They may not write state.
 

@@ -20,6 +20,7 @@ import { TIER_NAMES, TIER_ORDER } from '../engine/tier-info';
 import { browserStorage, isOldScope, renameStorageKeys } from '../game/storage-rename';
 import { readOwnPackageUrls } from '../game/own-packages';
 import type { Tier } from '../world/contracts';
+import { watchTouch } from '../util/touch-mode';
 
 const stage = (p: number, msg: string) => window.__load?.(p, msg);
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -208,6 +209,7 @@ async function boot(): Promise<void> {
     engine.renderFn = lean ? lean.render : null;
     rich?.dispose();
   };
+  watchTouch();
   const input = new Input(canvas);
   const audio = createAudio();
   const renderInfo = `${backend === 'webgpu' ? 'WebGPU' : 'WebGL2'} · ${TIER_NAMES[tier.tier]}`;

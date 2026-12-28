@@ -1,5 +1,6 @@
 import { AMBIENT_BEDS, createAudio } from '../audio';
 import { Input } from '../engine/input';
+import { watchTouch } from '../util/touch-mode';
 import { createPost } from '../engine/post';
 import { createSession, type GameSession } from '../game/session';
 import { warmIsland, warmLate, warmWorld } from '../game/island-warm';
@@ -62,6 +63,7 @@ const post = q.has('nopost')
 if (post) engine.renderFn = post.render;
 const buildMs = performance.now() - t0;
 
+watchTouch();
 const input = new Input(canvas);
 const audio = createAudio();
 const memory = new Map<string, string>();
