@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Plays by finger, on an emulated phone (upright and sideways) and a tablet: real multi-touch through
-// DevTools, never the keyboard. Ashore: taps through the welcome, walks and runs with one thumb while
+// Plays by finger, on an emulated phone (sideways: upright, it asks to be turned) and a tablet: real
+// multi-touch through DevTools, never the keyboard. Ashore: taps through the welcome, walks and runs with one thumb while
 // the other looks, hops, pinches, walks up to Nell, talks and taps her lines on, and opens the menu, the
 // Chart, the Logbook and the task list. At sea: steers, lashes the wheel and takes it back. It fails if
 // a control doesn't answer, is under 44 px, runs off the screen or lies over another, on a hitch or a page error.
 //
 //   npx vite --config tools/vite.nohmr.config.mjs --host 127.0.0.1 --port 5353 --strictPort
-//   node tools/touchtest.mjs [--base=http://127.0.0.1:5353] [--views=phone,sideways,tablet] [--tier=low]
+//   node tools/touchtest.mjs [--base=http://127.0.0.1:5353] [--views=phone,short,tablet] [--tier=low]
 //   [--webgl] [--shots=<dir>]
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -14,7 +14,8 @@ import { collectLogs, GPU_ARGS, parseFlags, waitForTitle } from './lib/browser.m
 
 const opt = parseFlags();
 const base = opt.base || 'http://127.0.0.1:5353';
-const VIEWS = { phone: [390, 844], sideways: [844, 390], tablet: [1024, 768] };
+// `short`: an iPhone's Safari sideways, with its address bar.
+const VIEWS = { phone: [844, 390], short: [852, 330], tablet: [1024, 768] };
 const names = String(opt.views || Object.keys(VIEWS)).split(',');
 if (opt.shots) mkdirSync(opt.shots, { recursive: true });
 const failures = [];
@@ -129,6 +130,25 @@ async function play(page, touch, check, [w, h], name) {
     check(false, 'answers a picture quiz');
   }
 
+  /** Upright, the page asks to be turned and nothing runs behind it; turned back, it goes on by itself. */
+  async function turnUpright() {
+    const clock = () => page.evaluate(() => window.__flow.o.engine.clock.sim);
+    const seen = () => page.locator('#turn').isVisible();
+    const running = async () => {
+      const from = await clock();
+      await wait(600);
+      return (await clock()) > from;
+    };
+    check(!(await seen()) && (await running()), 'plays sideways');
+    await page.setViewportSize({ width: h, height: w });
+    await wait(500);
+    await shot('upright');
+    check((await seen()) && !(await running()), 'upright, it asks to be turned and holds');
+    await page.setViewportSize({ width: w, height: h });
+    await wait(500);
+    check(!(await seen()) && (await running()) && (await screen()) === 'playing', 'turned back, it goes on');
+  }
+
   await page.evaluate(() => window.__flow.chooseCaptain());
   await wait(500);
   await page.evaluate(() => window.__flow.newVoyage('woman'));
@@ -137,6 +157,7 @@ async function play(page, touch, check, [w, h], name) {
   await page.evaluate(() => window.__flow.debugSession.debug.skipArrival());
   await wait(4500);
   await shot('welcome');
+  if (name === 'phone') await turnUpright();
   await hush();
   check(!(await state()).dialogue, 'taps through the welcome');
   await layout(page, check, 'ashore');

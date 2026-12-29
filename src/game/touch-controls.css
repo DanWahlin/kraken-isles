@@ -251,7 +251,7 @@ body.ci-battle .tc-key.chart {
     display: none;
   }
   .ci-tracker:not(.collapsed) {
-    max-height: 62vh;
+    max-height: 62dvh;
     overflow-y: auto;
   }
   body:has(.hud-term.show) .ci-tracker {
@@ -321,7 +321,7 @@ body.ci-battle .tc-key.chart {
   :root.touch .hud-sail {
     left: auto;
     bottom: auto;
-    right: calc(max(0.6rem, env(safe-area-inset-right)) + 5.4rem);
+    right: calc(max(1.1rem, env(safe-area-inset-right)) + 5.5rem);
     top: 3.9rem;
   }
 }

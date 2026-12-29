@@ -96,7 +96,7 @@
 .ci-seal {
   position: relative;
   width: min(46rem, 100%);
-  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
   overflow: auto;
   padding: 1.35rem 1.6rem 1.2rem;
   border: 1px solid var(--hair);
@@ -110,7 +110,7 @@
 }
 .ci-quiz-backdrop {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  padding-block: min(1.25rem, 3vh);
+  padding-block: min(1.25rem, 3dvh);
 }
 .ci-quiz {
   display: grid;
@@ -542,7 +542,7 @@
 .ci-hotspot-frame {
   position: relative;
   width: 100%;
-  max-height: 62vh;
+  max-height: 62dvh;
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid rgba(232, 200, 138, 0.45);
@@ -1338,7 +1338,7 @@
 .ci-page-image img {
   display: block;
   width: 100%;
-  max-height: 44vh;
+  max-height: 44dvh;
   object-fit: contain;
 }
 .ci-page-caption {
@@ -1440,7 +1440,7 @@
 .ci-course-img-wait {
   display: block;
   width: 100%;
-  max-height: 44vh;
+  max-height: 44dvh;
   background: rgba(255, 255, 255, 0.85);
 }
 .ci-spyglass-course {
@@ -1481,7 +1481,7 @@
 @media (min-aspect-ratio: 6/5) {
   /* Docked on the left, centred in the space above the dialogue box. */
   .ci-spyglass {
-    top: calc((100vh - var(--ci-dialogue-clearance, 11rem)) / 2);
+    top: calc((100dvh - var(--ci-dialogue-clearance, 11rem)) / 2);
     left: clamp(1rem, 2.5vw, 2.5rem);
     width: min(56rem, 46vw);
     translate: 0 -50%;
@@ -1499,7 +1499,7 @@
 .ci-spyglass img {
   display: block;
   width: 100%;
-  max-height: 56vh;
+  max-height: 56dvh;
   object-fit: contain;
   border-radius: 7px;
   background: #fff;
@@ -1526,7 +1526,7 @@
 .ci-spyglass-stage {
   display: grid;
   place-items: center;
-  height: min(78vh, 60rem);
+  height: min(78dvh, 60rem);
   overflow: hidden;
   border: 1px solid rgba(232, 200, 138, 0.45);
   border-radius: 12px;
@@ -1557,7 +1557,7 @@
   display: grid;
   grid-template-rows: auto auto 1fr;
   width: min(60rem, 100%);
-  height: min(44rem, calc(100vh - 3rem));
+  height: min(44rem, calc(100dvh - 3rem));
   padding: 1.3rem 1.6rem;
   background: radial-gradient(ellipse at top left, rgba(232, 200, 138, 0.08), transparent 55%), var(--panel);
 }
@@ -1790,7 +1790,7 @@
   grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.4fr);
   gap: clamp(1.2rem, 2.4vw, 2.2rem);
   width: min(66rem, 100%);
-  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
   overflow: auto;
   padding: clamp(1.2rem, 2.2vw, 1.8rem);
   border: 1px solid var(--hair);
@@ -2001,7 +2001,7 @@
   flex-direction: column;
   gap: 0.7rem;
   width: min(34rem, 100%);
-  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
   overflow: auto;
   padding: clamp(1.2rem, 2.2vw, 1.7rem);
   border: 1px solid var(--hair);

@@ -419,6 +419,14 @@ export class GameFlow implements GameBridge {
     this.o.engine.renderer.domElement.focus();
   }
 
+  /** Stops everything where it is, with no menu, and lets it go on (a phone that's turned upright). */
+  hold(on: boolean): void {
+    this.o.engine.hold(on);
+    this.o.audio.hold(on);
+    // The captions run on timers of their own, which the session's pause holds.
+    if (this.state.screen === 'playing') this.session?.setPaused(on);
+  }
+
   pause(): void {
     if (!this.session || this.state.screen !== 'playing') return;
     this.session.setPaused(true);
@@ -619,11 +627,19 @@ export class GameFlow implements GameBridge {
     this.set({ settings, qualityNotice });
   }
 
-  applyQuality(): void {
-    if (this.state.qualityNotice?.kind === 'applying') return;
+  /**
+   * Saves, and has the page come back to where it is after a reload: with the graphics settings open
+   * after their Apply, or straight back to play (a lost graphics device).
+   */
+  keepPlace(settings = false): void {
     const inGame = !!this.session;
     if (inGame) this.save();
-    writeSession(RESUME_KEY, { to: inGame && this.readSave() ? 'game' : 'title' });
+    writeSession(RESUME_KEY, { to: inGame && this.readSave() ? 'game' : 'title', settings });
+  }
+
+  applyQuality(): void {
+    if (this.state.qualityNotice?.kind === 'applying') return;
+    this.keepPlace(true);
     this.set({ qualityNotice: { kind: 'applying' } });
     // The setting decides the tier after the reload, so a ?tier= link override goes.
     const url = new URL(location.href);
@@ -647,12 +663,20 @@ export class GameFlow implements GameBridge {
 
   /**
    * After Apply's reload: reopen Graphics settings on the title with the new tier, or continue the
-   * voyage and reopen them once you've landed. Call once the UI is mounted.
+   * voyage and reopen them once you've landed. After a lost graphics device's: only the voyage. Call
+   * once the UI is mounted.
    */
-  resumeAfterApply(): void {
-    const r = readSession<{ to: 'game' | 'title' }>(RESUME_KEY);
+  resumeAfterReload(): void {
+    const r = readSession<{ to: 'game' | 'title'; settings: boolean }>(RESUME_KEY);
     if (!r) return;
     writeSession(RESUME_KEY, null);
+    if (!r.settings) {
+      if (r.to === 'game' && this.readSave()) {
+        this.skipWhenReady = true;
+        this.continueVoyage();
+      }
+      return;
+    }
     const notice: QualityNotice = { kind: 'applied', tier: this.state.graphics.tier };
     if (r.to === 'game' && this.readSave()) {
       this.settingsOnLand = notice;

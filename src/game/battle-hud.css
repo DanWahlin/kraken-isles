@@ -36,7 +36,7 @@
   top: 50%;
   transform: translate(-50%, -50%);
   width: min(36rem, 94vw);
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: auto;
   padding: 1.2rem 1.4rem 1rem;
   border-radius: 1.1rem;
@@ -550,7 +550,7 @@
   left: 50%;
   top: 50%;
   width: min(34rem, 92vw);
-  max-height: 80vh;
+  max-height: 80dvh;
   overflow: auto;
   transform: translate(-50%, -46%);
   padding: 1.3rem 1.5rem 1.2rem;
@@ -782,15 +782,69 @@ body:has(.bh.show) .hud.has-label .hud-subtitle.show {
 @media (max-width: 760px) {
   :root:has(.bh.show) .hud-chart {
     --lt-room: 100vw;
-    /* Under the wave's title card too (game/hud.css .hud-card, 21vh down). */
-    top: calc(env(safe-area-inset-top, 0px) + max(15.5rem, 21vh + 4.5rem));
+    /* Under the wave's title card too (game/hud.css .hud-card, 21dvh down). */
+    top: calc(env(safe-area-inset-top, 0px) + max(15.5rem, 21dvh + 4.5rem));
   }
   body:has(.bh.show) .hud-subtitle {
-    top: max(24.5rem, 21vh + 13.5rem);
+    top: max(24.5rem, 21dvh + 13.5rem);
     /* Don't shrink to the half-screen space remaining to the right of left: 50%. */
     width: max-content;
     max-width: min(36rem, 92vw);
     box-sizing: border-box;
     padding: 0.55em 0.85em;
+  }
+}
+
+/* A phone sideways: the words on the left, the helm's hint and the guns under the right thumb. */
+@media (max-height: 560px) and (min-width: 600px) {
+  .bh-guns,
+  .bh-helm {
+    left: auto;
+    right: max(0.8rem, env(safe-area-inset-right));
+    transform: none;
+  }
+  .bh-guns {
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+  }
+  .bh-helm {
+    bottom: 8.6rem;
+    max-width: 48vw;
+  }
+  .bh-hint {
+    white-space: normal;
+    text-align: center;
+  }
+  .bh-captions {
+    bottom: auto;
+    top: 6.1rem;
+    transform: none;
+    justify-items: start;
+    width: auto;
+  }
+  .bh-card.banner {
+    left: 73%;
+    top: 7.8rem;
+    width: 50vw;
+  }
+  :root:has(.bh.show) .hud-chart {
+    --lt-room: 44vw;
+    left: max(0.8rem, env(safe-area-inset-left));
+    top: 7.2rem;
+    translate: none;
+  }
+  body:has(.bh.show) .hud-subtitle {
+    top: auto;
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    left: max(0.8rem, env(safe-area-inset-left));
+    width: max-content;
+    max-width: 45vw;
+    box-sizing: border-box;
+    padding: 0.45em 0.85em;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  body:has(.bh.show) .hud-subtitle,
+  body:has(.bh.show) .hud.has-label .hud-subtitle.show {
+    transform: none;
   }
 }
