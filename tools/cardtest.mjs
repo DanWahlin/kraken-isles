@@ -53,7 +53,7 @@ const BATTLE_PANELS = [
   '.bh-top',
   '.bh-guns',
   '.bh-skip',
-  '.bh-captions',
+  '.bh-caption',
   '.bh-hint',
   '.hud-subtitle',
   '.ci-purse',
