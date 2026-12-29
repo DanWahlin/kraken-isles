@@ -127,7 +127,7 @@ const APPROACH_STALL = 8;
 const APPROACH_MAX = 150;
 /** The crew can't make way (wind, a wall): your wheel again (game chrome, the same on any course). */
 const APPROACH_GIVE_BACK =
-  'She’s not making way here, so the crew’s given you the wheel back. Steer into open water with A and D, then press Q again.';
+  'She’s not making way here, so the crew’s given you the wheel back. Steer into open water, then press Q again.';
 
 /**
  * P1.2 The Three Helms (Rhea): three orders sailed in your own ship out in Port Meridian's

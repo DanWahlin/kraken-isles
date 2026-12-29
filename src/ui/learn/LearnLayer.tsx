@@ -107,9 +107,14 @@ function LearnLayer({
             )}
             {(s.starfishPurse > 0 || s.starfish.length > 0) && <StarfishPurse count={s.starfishPurse} />}
             {/* Glows from the first page until the player has opened the Logbook once. */}
-            <span className={`ci-purse-hint${!s.logbookOpened && s.pages.length > 0 ? ' nudge' : ''}`}>
-              <kbd>J</kbd> Logbook
-            </span>
+            <button
+              type="button"
+              className={`ci-purse-hint${!s.logbookOpened && s.pages.length > 0 ? ' nudge' : ''}`}
+              aria-label="Logbook (J)"
+              onClick={() => !store.busy && store.openLogbook()}
+            >
+              <kbd>J</kbd> <span className="ci-purse-word">Logbook</span>
+            </button>
           </div>
         )}
         {visible &&

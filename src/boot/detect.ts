@@ -127,3 +127,31 @@ export function chooseBackend(
     return { backend: 'webgl2', reason: opts.preferWebGL ? 'requested' : 'webgl2 fallback' };
   return { backend: null, reason: 'software' };
 }
+
+/**
+ * Whether this is an iPhone or an iPad. Every browser there draws with WebKit, whose WebGPU loses the
+ * device on the title within a minute at any tier (iPhone 15 Pro Max, iOS 27.3.1, issue 385). WebGL2 holds.
+ */
+export function isAppleMobile(nav: { userAgent: string; maxTouchPoints?: number }): boolean {
+  // iPadOS says it's a Mac; no Mac has a touch screen.
+  return (
+    /iPhone|iPod|iPad/.test(nav.userAgent) ||
+    (/Macintosh/.test(nav.userAgent) && (nav.maxTouchPoints ?? 0) > 1)
+  );
+}
+
+/**
+ * The page's query for another try after its graphics device was lost (PLAN §14.2): once as it was,
+ * then on WebGL2. Null when both have been tried, so a device that keeps failing doesn't reload forever.
+ */
+export function queryAfterLoss(search: string, backend: Backend): string | null {
+  const q = new URLSearchParams(search);
+  const tries = q.has('recovered') ? Number(q.get('recovered')) || 1 : 0;
+  if (tries >= 1 && (backend === 'webgl2' || tries >= 2)) return null;
+  q.set('recovered', String(tries + 1));
+  if (tries >= 1) {
+    q.delete('webgpu');
+    q.set('webgl', '1');
+  }
+  return q.toString();
+}

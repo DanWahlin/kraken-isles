@@ -3,10 +3,10 @@
 // reflection, the Continue card, a recap, the Logbook, the Model Market when its island is in) must
 // not intersect any visible HUD panel, and must fit the screen; and in a sea battle the battle's own
 // panels (the hull bar and wave banner, the voiced line, the Skip buttons, the gun rows, the helm
-// hint, the bosun's question) must not overlap each other. At desktop 1280×720 and 1920×1080, touch 390×844, and with
+// hint, the bosun's question) must not overlap each other. At desktop 1280×720 and 1920×1080, touch 844×390, and with
 // reduced motion.
 //
-//   node tools/cardtest.mjs --base=http://127.0.0.1:5301 [--views=desktop-1280,touch-390,…]
+//   node tools/cardtest.mjs --base=http://127.0.0.1:5301 [--views=desktop-1280,touch-844,…]
 //     [--no-battle] [--shots=<dir>] [--tier=low]
 //
 // Exits 1 on an overlap, a card off the screen, or a console error.
@@ -23,7 +23,9 @@ if (shots) mkdirSync(shots, { recursive: true });
 const VIEWS = [
   { name: 'desktop-1280', viewport: { width: 1280, height: 720 } },
   { name: 'desktop-1920', viewport: { width: 1920, height: 1080 } },
-  { name: 'touch-390', viewport: { width: 390, height: 844 }, touch: true },
+  { name: 'touch-844', viewport: { width: 844, height: 390 }, touch: true },
+  // An iPhone's Safari sideways, with its address bar.
+  { name: 'touch-short', viewport: { width: 852, height: 330 }, touch: true },
   { name: 'reduced-1280', viewport: { width: 1280, height: 720 }, reduced: true },
 ].filter((v) => !opt.views || String(opt.views).split(',').includes(v.name));
 
@@ -51,10 +53,11 @@ const BATTLE_PANELS = [
   '.bh-top',
   '.bh-guns',
   '.bh-skip',
-  '.bh-captions',
+  '.bh-caption',
   '.bh-hint',
   '.hud-subtitle',
   '.ci-purse',
+  '.hud-chart',
 ];
 
 /** Chapter 00's quests, done before the battle (it's on the Seal of Anchorage's passage). */
@@ -176,7 +179,7 @@ async function checkBattlePanels(page, view, when) {
   const list = await boxes(page, BATTLE_PANELS);
   if (view.touch && when === 'fight-9s') {
     const subtitle = list.find((box) => box.sel === '.hud-subtitle');
-    if (!subtitle || subtitle.h > view.viewport.height * 0.16)
+    if (!subtitle || subtitle.h > view.viewport.height * 0.22)
       fails.push(`${view.name}: the crew's caption is missing or covers too much of the fight`);
   }
   for (let i = 0; i < list.length; i++)

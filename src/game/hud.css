@@ -37,7 +37,7 @@ body.ci-battle .hud-prompt {
 .hud-prompt {
   position: absolute;
   left: 50%;
-  bottom: 22vh;
+  bottom: 22dvh;
   display: flex;
   align-items: center;
   gap: 0.7em;
@@ -79,7 +79,7 @@ body.ci-battle .hud-prompt {
 .hud-subtitle {
   position: absolute;
   left: 50%;
-  bottom: 7vh;
+  bottom: 7dvh;
   max-width: min(46rem, 86vw);
   padding: 0.8em 1.4em 0.9em;
   border-radius: 0.9em;
@@ -500,14 +500,14 @@ body.ci-battle .hud-prompt {
 }
 /* The toast steps down below the optional line while it's up. */
 .hud:has(.hud-compass.show.has-second) .hud-toast {
-  top: max(7vh, 6.9rem);
+  top: max(7dvh, 6.9rem);
 }
 
 .hud-toast {
   position: absolute;
   left: 50%;
   /* Below the compass, and narrow enough to clear the task list. */
-  top: max(7vh, 5.4rem);
+  top: max(7dvh, 5.4rem);
   max-width: min(28rem, 58vw);
   text-align: center;
   padding: 0.6em 1.3em;
@@ -537,7 +537,7 @@ body.ci-battle .hud-prompt {
   .hud .hud-toast.homecoming,
   .hud:has(.hud-compass.show.has-second) .hud-toast.homecoming {
     top: auto;
-    bottom: 16vh;
+    bottom: 16dvh;
     box-sizing: border-box;
     width: min(28rem, 90vw);
     max-width: none;
@@ -652,7 +652,7 @@ body.ci-battle .hud-prompt {
   position: absolute;
   left: 0;
   right: 0;
-  height: 10.5vh;
+  height: 10.5dvh;
   background: #03080c;
   transform: scaleY(0);
   transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -672,7 +672,7 @@ body.ci-battle .hud-prompt {
 .hud-card {
   position: absolute;
   left: 50%;
-  top: 21vh;
+  top: 21dvh;
   width: min(44rem, 88vw);
   transform: translate(-50%, 10px);
   display: flex;
@@ -743,7 +743,7 @@ body.ci-battle .hud-prompt {
 .hud-skip {
   position: absolute;
   right: 2.4vw;
-  bottom: calc(5.25vh - 1.1rem);
+  bottom: calc(5.25dvh - 1.1rem);
   display: flex;
   align-items: center;
   gap: 0.6em;
@@ -1018,7 +1018,7 @@ body.ci-battle .hud-prompt {
    paper.webp is 1260×322 reel px at 1.25 image px each, the paper inset 40/30/40/56). It unrolls
    with a clip and a curl (paint and transform only, no filters), the seal stamps, and it fades. */
 .hud-chart {
-  --lt-px: clamp(0.5px, min(0.0323vw, 0.0574vh), 0.75px);
+  --lt-px: clamp(0.5px, min(0.0323vw, 0.0574dvh), 0.75px);
   position: absolute;
   left: calc(72 * var(--lt-px));
   bottom: calc(64 * var(--lt-px));
@@ -1038,7 +1038,7 @@ body.ci-battle .hud-prompt {
 }
 /* Over an arrival, the label sits just above the letterbox's bottom bar. */
 .hud.cinematic .hud-chart {
-  bottom: calc(10.5vh + 20 * var(--lt-px));
+  bottom: calc(10.5dvh + 20 * var(--lt-px));
 }
 /* Beside an open puzzle panel (src/ui/puzzles/channel-routing.css), it stays left of the panel. */
 @media (min-width: 761px) and (min-height: 561px) {
@@ -1307,7 +1307,7 @@ body.ci-battle .hud-prompt {
   }
   .hud.cinematic .hud-chart {
     bottom: auto;
-    top: calc(10.5vh + 12px);
+    top: calc(10.5dvh + 12px);
   }
   /* In a sea battle: full width (below its hull bar and Skip battle, above the guns). */
   :root:has(.bh.show) .hud-chart {

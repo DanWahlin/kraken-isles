@@ -42,9 +42,9 @@
 .ci-sc-panel {
   position: absolute;
   right: clamp(12px, 3vw, 40px);
-  bottom: clamp(12px, 4vh, 48px);
+  bottom: clamp(12px, 4dvh, 48px);
   width: min(420px, calc(100vw - 24px));
-  max-height: calc(100vh - 21rem);
+  max-height: calc(100dvh - 21rem);
   overflow: auto;
   padding: 16px 18px 12px;
   border: 1px solid var(--ci-edge, rgba(232, 200, 138, 0.36));
@@ -221,7 +221,7 @@
     bottom: 12px;
     left: 12px;
     width: auto;
-    max-height: 58vh;
+    max-height: 58dvh;
     padding: 12px 14px 10px;
   }
   .ci-sc-help {
@@ -231,7 +231,7 @@
 /* A landscape phone: the choices sit side by side so the card stays short. */
 @media (max-height: 560px) and (min-width: 600px) {
   .ci-sc-panel {
-    max-height: 72vh;
+    max-height: 72dvh;
   }
   .ci-sc-head h2 {
     font-size: 1.05rem;

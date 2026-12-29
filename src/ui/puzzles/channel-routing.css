@@ -67,7 +67,7 @@
   right: clamp(12px, 3vw, 40px);
   transform: translateY(-50%);
   width: min(420px, calc(100vw - 24px));
-  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
   overflow: auto;
   padding: 18px 20px 14px;
   border: 1px solid var(--ci-edge, rgba(232, 200, 138, 0.36));
@@ -281,7 +281,7 @@
 /* The title card over Fen's demo (the old way, then the new way). */
 .ci-cr-card {
   position: absolute;
-  top: clamp(56px, 9vh, 96px);
+  top: clamp(56px, 9dvh, 96px);
   left: 50%;
   transform: translateX(-50%);
   width: min(560px, calc(100vw - 32px));
@@ -559,7 +559,7 @@
     bottom: 12px;
     left: 12px;
     width: auto;
-    max-height: 62vh;
+    max-height: 62dvh;
     transform: none;
     animation-name: ci-fade-only;
   }

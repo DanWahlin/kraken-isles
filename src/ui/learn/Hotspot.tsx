@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { IMAGES, imageUrl } from '../../learn/content/index';
 import type { Answer, Grade } from '../../learn/grade';
 import type { HotspotQuiz, Rect } from '../../learn/types';
+import { isTouch } from '../../util/touch-mode';
 
 const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
 const rectStyle = (r: Rect) => ({ left: pct(r[0]), top: pct(r[1]), width: pct(r[2]), height: pct(r[3]) });
@@ -43,6 +44,87 @@ function sampleMaskColours(img: HTMLImageElement, masks: readonly Rect[]): strin
   });
 }
 
+/** The lens over a finger: its size (px, as in learn.css) and how much it enlarges a phone-sized picture. */
+const FINGER_LENS = 150;
+const FINGER_ZOOM = 3.4;
+/** A fingertip counts for a target this near it (px). */
+const FINGERTIP = 20;
+
+/** The target a fingertip at (x, y) means: none if it's on one (the grader reads the spot), else the nearest close by. */
+export function nearTarget(
+  targets: readonly { id: string; rect: Rect }[],
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): string | null {
+  let best: string | null = null;
+  let gap = FINGERTIP;
+  for (const t of targets) {
+    const [rx, ry, rw, rh] = t.rect;
+    const d = Math.hypot(Math.max(rx - x, 0, x - rx - rw) * width, Math.max(ry - y, 0, y - ry - rh) * height);
+    if (d === 0) return null;
+    if (d < gap) {
+      gap = d;
+      best = t.id;
+    }
+  }
+  return best;
+}
+
+/** The magnifier: the picture round `at`, enlarged, with its callouts patched over as on the picture itself. */
+function Lens({
+  at,
+  frame,
+  url,
+  masks,
+  colours,
+  size,
+  zoom,
+  className = '',
+}: {
+  at: { x: number; y: number };
+  frame: HTMLElement;
+  url: string;
+  masks: readonly Rect[];
+  colours: readonly string[];
+  size: number;
+  zoom: number;
+  className?: string;
+}) {
+  const w = frame.clientWidth * zoom;
+  const h = frame.clientHeight * zoom;
+  const left = size / 2 - at.x * w;
+  const top = size / 2 - at.y * h;
+  return (
+    <div
+      className={`ci-hotspot-lens ${className}`}
+      style={{
+        left: at.x * frame.clientWidth,
+        top: at.y * frame.clientHeight,
+        backgroundImage: `url(${url})`,
+        backgroundSize: `${w}px ${h}px`,
+        backgroundPosition: `${left}px ${top}px`,
+      }}
+      aria-hidden
+    >
+      {masks.map((m, i) => (
+        <div
+          key={i}
+          className="ci-hotspot-mask"
+          style={{
+            left: left + m[0] * w,
+            top: top + m[1] * h,
+            width: m[2] * w,
+            height: m[3] * h,
+            background: colours[i] ?? 'transparent',
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function Hotspot({
   quiz,
   last,
@@ -59,6 +141,8 @@ export function Hotspot({
   const [marker, setMarker] = useState<{ x: number; y: number } | null>(null);
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
   const [shift, setShift] = useState(false);
+  /** A finger's on the picture: the lens stands over it, and lifting it chooses. */
+  const [held, setHeld] = useState(false);
 
   useEffect(() => {
     setMarker(null);
@@ -90,8 +174,26 @@ export function Hotspot({
     const r = frame.current!.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   };
+  const choose = (x: number, y: number) => {
+    setMarker({ x, y });
+    const r = frame.current!.getBoundingClientRect();
+    const near = nearTarget(quiz.targets, x, y, r.width, r.height);
+    if (near) onAnswer({ type: 'hotspot-target', target: near });
+    else onAnswer({ type: 'hotspot', x, y });
+  };
+  const finger = (e: PointerEvent, at: 'down' | 'move' | 'up' | 'cancel') => {
+    if (e.pointerType !== 'touch' || locked || (at !== 'down' && !held)) return;
+    if (at === 'down') setHeld(true);
+    if (at === 'down' || at === 'move') return setLens(norm(e));
+    setHeld(false);
+    setLens(null);
+    const p = norm(e);
+    // Slid off the picture: nothing's chosen.
+    if (at === 'up' && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1) choose(p.x, p.y);
+  };
   const click = (e: MouseEvent) => {
-    if (locked) return;
+    // A finger chose when it lifted.
+    if (locked || (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch') return;
     const p = norm(e);
     setMarker(p);
     onAnswer({ type: 'hotspot', x: p.x, y: p.y });
@@ -116,6 +218,10 @@ export function Hotspot({
         onClick={click}
         onMouseMove={(e) => setLens(norm(e))}
         onMouseLeave={() => setLens(null)}
+        onPointerDown={(e) => finger(e, 'down')}
+        onPointerMove={(e) => finger(e, 'move')}
+        onPointerUp={(e) => finger(e, 'up')}
+        onPointerCancel={(e) => finger(e, 'cancel')}
         role="group"
         aria-label={`${img.alt}. Click where you'd select, or press Tab to cycle through the choices.`}
       >
@@ -154,24 +260,36 @@ export function Hotspot({
           </div>
         )}
         {shift && lens && !locked && frame.current && (
-          <div
-            className="ci-hotspot-lens"
-            style={{
-              left: pct(lens.x),
-              top: pct(lens.y),
-              backgroundImage: `url(${url})`,
-              backgroundSize: `${frame.current.clientWidth * LENS_ZOOM}px ${frame.current.clientHeight * LENS_ZOOM}px`,
-              backgroundPosition: `${LENS_SIZE / 2 - lens.x * frame.current.clientWidth * LENS_ZOOM}px ${
-                LENS_SIZE / 2 - lens.y * frame.current.clientHeight * LENS_ZOOM
-              }px`,
-            }}
-            aria-hidden
+          <Lens
+            at={lens}
+            frame={frame.current}
+            url={url}
+            masks={quiz.mask}
+            colours={colours}
+            size={LENS_SIZE}
+            zoom={LENS_ZOOM}
           />
         )}
       </div>
-      <p className="ci-hotspot-help">
-        Click to choose · hold <kbd>Shift</kbd> to magnify · <kbd>Tab</kbd> cycles the choices
-      </p>
+      {held && lens && frame.current && (
+        <Lens
+          at={lens}
+          frame={frame.current}
+          url={url}
+          masks={quiz.mask}
+          colours={colours}
+          size={FINGER_LENS}
+          zoom={FINGER_ZOOM}
+          className="finger"
+        />
+      )}
+      {isTouch() ? (
+        <p className="ci-hotspot-help">Press and slide to look closer. Lift your finger to choose.</p>
+      ) : (
+        <p className="ci-hotspot-help">
+          Click to choose · hold <kbd>Shift</kbd> to magnify · <kbd>Tab</kbd> cycles the choices
+        </p>
+      )}
     </div>
   );
 }

@@ -191,19 +191,21 @@ export class Engine {
     this.camera.updateProjectionMatrix();
   }
 
+  private held = false;
+
   start(): void {
     if (this.running) return;
     this.running = true;
     this.last = performance.now();
     this.counters.arm();
-    void this.renderer.setAnimationLoop((now: number) => this.tick(now));
-    document.addEventListener('visibilitychange', this.onVisibility);
+    this.syncLoop();
+    document.addEventListener('visibilitychange', this.syncLoop);
   }
 
   stop(): void {
     this.running = false;
     void this.renderer.setAnimationLoop(null);
-    document.removeEventListener('visibilitychange', this.onVisibility);
+    document.removeEventListener('visibilitychange', this.syncLoop);
   }
 
   /** A cutscene is on screen and the world isn't being drawn behind it (its systems rest). */
@@ -245,9 +247,15 @@ export class Engine {
     this.resolving = false;
   };
 
-  private readonly onVisibility = () => {
+  /** Stops the frames as a hidden tab does, whatever the game is doing, until it's let go. */
+  hold(on: boolean): void {
+    this.held = on;
+    this.syncLoop();
+  }
+
+  private readonly syncLoop = () => {
     // PLAN §12.8: nothing renders while hidden; resume without a time jump.
-    if (document.hidden) {
+    if (document.hidden || this.held) {
       void this.renderer.setAnimationLoop(null);
       this.adaptive.setPaused(true);
     } else if (this.running) {

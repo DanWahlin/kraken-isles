@@ -19,6 +19,8 @@ export { AMBIENT_BEDS } from './beds';
 
 export interface IslesAudio {
   unlock(): Promise<boolean>;
+  /** Silences everything where it is, and lets it go on from there. */
+  hold(on: boolean): void;
   readonly music: {
     /**
      * Crossfades to the track for where you are (the title and open sea, ashore, or the opening's
@@ -177,6 +179,7 @@ class IslesAudioImpl implements IslesAudio {
   private bindVoice: ((p: VoicePlayer) => void) | null = null;
   private ducked = false;
   private unlocking: Promise<boolean> | null = null;
+  private held = false;
 
   readonly music = {
     setIsland: (island: MusicCue | null, opts?: { at?: number; fade?: number }) =>
@@ -199,9 +202,15 @@ class IslesAudioImpl implements IslesAudio {
     setTimeOfDay: (night: number) => this.soundscape.setTimeOfDay(night),
   };
 
+  hold(on: boolean): void {
+    this.held = on;
+    if (on) void this.ctx?.suspend().catch(() => undefined);
+    else void this.ctx?.resume().catch(() => undefined);
+  }
+
   unlock(): Promise<boolean> {
     // A context that started before the page had a gesture stays suspended; each later gesture resumes it.
-    if (this.ctx?.state === 'suspended') void this.ctx.resume().catch(() => undefined);
+    if (this.ctx?.state === 'suspended' && !this.held) void this.ctx.resume().catch(() => undefined);
     this.musicPlayer.resume();
     this.unlocking ??= this.doUnlock();
     return this.unlocking;

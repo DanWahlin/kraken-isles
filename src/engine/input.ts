@@ -1,7 +1,7 @@
 /**
  * Input (Phase 0 T2): keyboard (WASD/arrows), hold-right-mouse (or pointer-lock) look, wheel zoom,
  * and the standard gamepad mapping. Call `poll()` once per frame, then read the snapshot.
- * Rebinding and touch controls arrive with the settings UI (Phase 1) and phones (Phase 2b).
+ * The on-screen controls (game/touch-controls.ts) feed the same snapshot: `stick`, `turn`, `wheelBy`, `press`.
  */
 export interface InputState {
   /** Movement intent: x = strafe right, y = forward; length ≤ 1. */
@@ -60,6 +60,9 @@ const KEYMAP: Record<string, keyof InputState | 'up' | 'down' | 'left' | 'right'
 /** Keys with a second action: Space hops ashore and fires at sea. */
 const ALSO: Record<string, string> = { Space: 'fire' };
 
+/** Radians a pixel of mouse travel, at a look speed of 1. */
+export const DEFAULT_SENSITIVITY = 0.0032;
+
 const EDGE = new Set([
   'up',
   'down',
@@ -75,6 +78,9 @@ const EDGE = new Set([
   'fireStarboard',
   'assist',
 ]);
+
+/** What an on-screen button can press. */
+export type InputPress = 'interact' | 'jump' | 'hint' | 'map' | 'menu';
 
 export class Input {
   readonly state: InputState = {
@@ -99,8 +105,10 @@ export class Input {
   };
   /** When false (dialogue, menus), movement and look read as zero; edges still fire. */
   enabled = true;
-  mouseSensitivity = 0.0032;
+  mouseSensitivity = DEFAULT_SENSITIVITY;
   invertY = false;
+  /** The on-screen stick: x right, y forward, at most 1 long. */
+  readonly stick = { x: 0, y: 0, run: false };
 
   private held = new Set<string>();
   private pressed = new Set<string>();
@@ -164,13 +172,30 @@ export class Input {
   };
   private readonly onContext = (e: Event) => e.preventDefault();
 
+  /** An on-screen button, as its key would. */
+  press(action: InputPress): void {
+    this.pressed.add(action);
+  }
+
+  /** Turns the view by a drag of (dx, dy) px, at `rate` radians a pixel (times your look speed). */
+  turn(dx: number, dy: number, rate: number): void {
+    const k = rate / DEFAULT_SENSITIVITY;
+    this.look[0] += dx * k;
+    this.look[1] += dy * k;
+  }
+
+  /** Zooms by so many notches of the wheel (+ out). */
+  wheelBy(notches: number): void {
+    this.wheel += notches;
+  }
+
   poll(): InputState {
     const s = this.state;
-    let mx = (this.held.has('right') ? 1 : 0) - (this.held.has('left') ? 1 : 0);
-    let my = (this.held.has('up') ? 1 : 0) - (this.held.has('down') ? 1 : 0);
+    let mx = (this.held.has('right') ? 1 : 0) - (this.held.has('left') ? 1 : 0) + this.stick.x;
+    let my = (this.held.has('up') ? 1 : 0) - (this.held.has('down') ? 1 : 0) + this.stick.y;
     let lx = this.look[0] * this.mouseSensitivity;
     let ly = this.look[1] * this.mouseSensitivity;
-    let run = this.held.has('run');
+    let run = this.held.has('run') || this.stick.run;
     const edges = new Set(this.pressed);
 
     const pad = navigator.getGamepads?.().find((p) => p && p.connected && p.mapping === 'standard');

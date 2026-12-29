@@ -477,7 +477,7 @@ Text size, dyslexia-friendly font option, adjustable text speed, high-contrast U
 | **1 · Proof of concept** | **Islands 00 + 01 fully playable**, plus all core systems: **tablet touch controls** (with **one cloud iPad A13+ pass through both islands**), a **2D Chart & Logbook proof slice** (title → Chart, Q0.2, H0.2, P0.1), menu, character creation, dialogue, chests/logbook, all quiz types, puzzle toolkit, map/fast travel, settings, save, audio. **Vertical-slice gate first:** Anchorage Q0.2-Q0.8 fully playable with real TTS before the rest of the content is built | You approve the *slice*, then the *fun & teaching* |
 | **1b · Reach** | **Full 2D Chart & Logbook coverage** of every Island 00/01 objective and puzzle, plus the **Android tablet** cloud pass | 2D and tablet parity |
 | **2 · Expansion** | Islands 02-04 (status 2026-11-01: 02 Thousand-Bough, 03 Keelhaven and 04 Guildcrest are playable, with battles 2, 3 and 4 on their passages; Phase 2 is built) | |
-| **2b · Phones** | Phone layout (portrait-friendly HUD, readable screenshot quizzes, a smaller memory budget) and the phone 30 fps tier | Phone UX review |
+| **2b · Phones** | Phone layout (played sideways: upright, it asks to be turned; readable screenshot quizzes, a smaller memory budget) and the phone 30 fps tier | Phone UX review |
 | **3 · Complete** | Islands 05-07 + finale, certificate, polish, accessibility audit, perf pass, credits, deploy | |
 
 ---
@@ -739,7 +739,7 @@ Efficiency is a **Phase 0 gate**. The spike has to hit these budgets on referenc
 3. **Neither is hardware:** start in **2D mode** ("Your browser isn't using the graphics card…" plus a how-to for enabling hardware acceleration). Test overrides: `?webgl`, `?forceGpu`, `?forceSoftware`.
 4. **A ~1.5 s silent benchmark** on the title scene at a fixed render scale, plus GPU-string heuristics and `navigator.deviceMemory` / `hardwareConcurrency` where available. Together these pick Lite/Low/Medium/High/Ultra. The player can always override it, and adaptive resolution (§12.9) fine-tunes within the tier.
 5. **Memory-constrained devices** (tablets, 4 GB machines) keep **one island zone resident** and a lower texture tier. Streaming (§13) respects each tier's memory budget.
-6. **Device loss / context loss** (common on phones and iPads under memory pressure or when backgrounded) is handled on both backends: WebGPU's **`GPUDevice.lost`** (three's `renderer.onDeviceLost`) and WebGL2's `webglcontextlost` both pause the loop, **recreate the device/context**, and re-upload resident packs from the decoded cache. (The Phase 0 scaffold reloads once. T2 builds the real recovery.)
+6. **Device loss / context loss** (common on phones and iPads under memory pressure or when backgrounded) is handled on both backends: WebGPU's **`GPUDevice.lost`** (three's `renderer.onDeviceLost`) and WebGL2's `webglcontextlost` both pause the loop, **recreate the device/context**, and re-upload resident packs from the decoded cache. (Today it saves and reloads into the voyage, then tries WebGL2. T2 builds the real recovery.) iPhones and iPads start on WebGL2: WebKit's WebGPU loses the device there (issues.md #385).
 
 ### 14.3 Browser notes
 | Topic | Handling |

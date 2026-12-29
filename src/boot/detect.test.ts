@@ -3,7 +3,9 @@ import {
   chooseBackend,
   classifyAdapter,
   classifyRenderer,
+  isAppleMobile,
   probeBackend,
+  queryAfterLoss,
   type BackendChoice,
   type GpuInfo,
   type WebGpuInfo,
@@ -121,5 +123,44 @@ describe('probeBackend', () => {
       );
       expect(probes).toBe(1);
     }
+  });
+});
+
+describe('isAppleMobile', () => {
+  it.each([
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 27_3_1 like Mac OS X) AppleWebKit/605.1.15 EdgiOS/159.0', 5, true],
+    [
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/27.3 Safari/605.1.15',
+      5,
+      true,
+    ],
+    [
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/27.3 Safari/605.1.15',
+      0,
+      false,
+    ],
+    [
+      'Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 Chrome/150.0 Mobile Safari/537.36',
+      5,
+      false,
+    ],
+  ])('%s with %i touch points: %s', (userAgent, maxTouchPoints, expected) => {
+    expect(isAppleMobile({ userAgent, maxTouchPoints })).toBe(expected);
+  });
+});
+
+describe('queryAfterLoss', () => {
+  it('tries again as it was, then on WebGL2, then gives up', () => {
+    const first = queryAfterLoss('?tier=low&webgpu', 'webgpu')!;
+    expect(new URLSearchParams(first).has('webgl')).toBe(false);
+    const second = queryAfterLoss(first, 'webgpu')!;
+    expect(second).toBe('tier=low&recovered=2&webgl=1');
+    expect(queryAfterLoss(second, 'webgl2')).toBeNull();
+  });
+  it('tries WebGL2 once more only', () => {
+    expect(queryAfterLoss('', 'webgl2')).toBe('recovered=1');
+    expect(queryAfterLoss('?recovered=1', 'webgl2')).toBeNull();
+    // Without WebGL2 the page stays on WebGPU: it mustn't reload forever.
+    expect(queryAfterLoss('?recovered=2&webgl=1', 'webgpu')).toBeNull();
   });
 });

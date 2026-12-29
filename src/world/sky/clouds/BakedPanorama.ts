@@ -32,6 +32,7 @@ import {
 } from 'three/tsl';
 import { sunState, type SunState } from '../sun';
 import { world } from '../../../engine/uniforms';
+import { loadStraight, multipliesAlpha } from './straight-alpha';
 
 /**
  * The clouds on WebGL2, Low, Lite and Medium: the WebGPU High clouds (Tidewater's volumetric clouds and
@@ -162,9 +163,13 @@ function loadKey(i: number): Promise<Texture> {
   });
   const loader = bitmapLoader;
   const url = `${import.meta.env.BASE_URL}sky/clouds-${SKY_KEYS[i]!.name}.webp`;
-  // Decoded off the main thread (ImageBitmap), so a key arriving mid-play doesn't stall a frame.
-  const p = loader.loadAsync(url).then((bitmap: ImageBitmap) => {
-    const t = new Texture(bitmap);
+  const width = keyWidth;
+  const height = (KEY_SIZE.height * width) / KEY_SIZE.width;
+  // Decoded off the main thread (ImageBitmap, or a worker), so a key arriving mid-play doesn't stall a frame.
+  const picture: Promise<Texture> = multipliesAlpha(navigator.userAgent)
+    ? loadStraight({ url, width, height }).then((px) => new DataTexture(px, width, height))
+    : loader.loadAsync(url).then((bitmap: ImageBitmap) => new Texture(bitmap));
+  const p = picture.then((t) => {
     t.name = `baked-clouds-${SKY_KEYS[i]!.name}`;
     t.colorSpace = SRGBColorSpace;
     t.flipY = false;
