@@ -560,17 +560,24 @@ test('Course Studio: turn an idea into an edited, playable course and reopen its
     await expect(page.getByLabel('Preview island')).toHaveValue('7');
     await expect(page.getByLabel('Start at', { exact: true })).toHaveValue('practice');
     await page.getByLabel('Activity', { exact: true }).selectOption('3');
-    if (process.env.CI)
-      await page
-        .context()
-        .route(/\/devpages\/play\.html\?.*tier=medium/, (route) =>
-          route.continue({ url: route.request().url().replace('tier=medium', 'tier=lite&webgl') }),
-        );
+    if (process.env.CI) {
+      // The game reads location.search. Rewriting only the network request leaves it on Medium.
+      await page.context().route(/\/devpages\/play\.html\?.*tier=medium/, (route) =>
+        route.fulfill({
+          status: 302,
+          headers: { location: route.request().url().replace('tier=medium', 'tier=lite&webgl') },
+        }),
+      );
+    }
     const newPreview = page.waitForEvent('popup');
     await button(/Open game preview/).click();
     const checkpoint = await newPreview;
     try {
       checkpoint.on('pageerror', (e) => errors.push(e.message));
+      if (process.env.CI) {
+        await checkpoint.setViewportSize({ width: 800, height: 450 });
+        await expect(checkpoint).toHaveURL(/tier=lite&webgl/);
+      }
       await expect(
         checkpoint.getByText(course.lessons[7].tasks[3].practice.prompt, { exact: true }),
       ).toBeVisible({ timeout: process.env.CI ? 600000 : 150000 });
