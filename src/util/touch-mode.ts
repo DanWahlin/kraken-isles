@@ -41,3 +41,19 @@ export function watchTouch(): () => void {
     window.removeEventListener('keydown', key, true);
   };
 }
+
+/**
+ * A button that fires on the finger's way down: a browser makes no click from a second finger while
+ * the first holds the stick. The click that follows a lone finger's tap is the same press; a mouse's,
+ * a key's or a screen reader's fires as ever.
+ */
+export function onTap(target: HTMLElement, fire: () => void): void {
+  let tapped = false;
+  target.addEventListener('pointerdown', (e) => {
+    tapped = e.pointerType === 'touch';
+    if (tapped) fire();
+  });
+  target.addEventListener('click', (e) => {
+    if (e.detail === 0 || !tapped) fire();
+  });
+}

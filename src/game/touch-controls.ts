@@ -1,5 +1,5 @@
 import type { Input } from '../engine/input';
-import { isTouch, onTouchMode } from '../util/touch-mode';
+import { onTap, onTouchMode } from '../util/touch-mode';
 import { clamp01 } from '../util/math';
 import './touch-controls.css';
 
@@ -63,6 +63,7 @@ export class TouchControls {
   readonly root = el('div', 'tc');
   private readonly ring = el('div', 'tc-stick');
   private readonly knob = el('div', 'tc-knob');
+  private readonly stickWord = text('span', 'tc-hint', 'Walk');
   private readonly act: HTMLButtonElement;
   private readonly actWord: HTMLSpanElement;
   private readonly hop: HTMLButtonElement;
@@ -86,7 +87,7 @@ export class TouchControls {
     parent: { root: HTMLElement; prompt: HTMLElement; subtitle: HTMLElement },
     private readonly input: Input,
   ) {
-    this.ring.append(this.knob, text('span', 'tc-hint', 'Walk'));
+    this.ring.append(this.knob, this.stickWord);
     const keys = el('div', 'tc-keys');
     const key = (name: string, k: string, word: string, label: string, fire: () => void) => {
       const b = document.createElement('button');
@@ -143,6 +144,12 @@ export class TouchControls {
     const word = v.talking ? 'Next' : 'Act';
     if (this.actWord.textContent !== word) this.actWord.textContent = word;
     flag(this.hop, 'gone', !v.walking);
+    const stick = v.walking ? 'Walk' : 'Steer';
+    if (this.stickWord.textContent !== stick) {
+      this.stickWord.textContent = stick;
+      // A new use for it: the word shows again until you've tried it.
+      this.root.classList.remove('walked');
+    }
     if (v.extra !== this.action) {
       this.action = v.extra;
       flag(this.extra, 'gone', !v.extra);
@@ -244,19 +251,6 @@ export class TouchControls {
     window.removeEventListener('pointercancel', this.onUp);
     this.root.remove();
   }
-}
-
-/**
- * Fires on the finger's way down: a browser makes no click from a second finger while the first holds
- * the stick. A click without a pointer (a screen reader, a switch) counts too.
- */
-function onTap(target: HTMLElement, fire: () => void): void {
-  target.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch' && isTouch()) fire();
-  });
-  target.addEventListener('click', (e) => {
-    if (e.detail === 0 && target instanceof HTMLButtonElement) fire();
-  });
 }
 
 function flag(target: HTMLElement, name: string, on: boolean): void {

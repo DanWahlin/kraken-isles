@@ -2,20 +2,23 @@
 // Plays by finger, on an emulated phone (sideways: upright, it asks to be turned) and a tablet: real
 // multi-touch through DevTools, never the keyboard. Ashore: taps through the welcome, walks and runs with one thumb while
 // the other looks, hops, pinches, walks up to Nell, talks and taps her lines on, and opens the menu, the
-// Chart, the Logbook and the task list. At sea: steers, lashes the wheel and takes it back. It fails if
+// Chart, the Logbook and the task list. At sea: steers, lashes the wheel and takes it back, then fights the
+// first battle through: one thumb steers while a finger fires, and taps answer the bosun. It fails if
 // a control doesn't answer, is under 44 px, runs off the screen or lies over another, on a hitch or a page error.
 //
 //   npx vite --config tools/vite.nohmr.config.mjs --host 127.0.0.1 --port 5353 --strictPort
-//   node tools/touchtest.mjs [--base=http://127.0.0.1:5353] [--views=phone,short,tablet] [--tier=low]
+//   node tools/touchtest.mjs [--base=http://127.0.0.1:5353] [--views=phone,short,small,tablet] [--tier=low]
 //   [--webgl] [--shots=<dir>]
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { battleSnap, fightWave, rightIndex, waitPhase } from './lib/battle-play.mjs';
 import { collectLogs, GPU_ARGS, parseFlags, waitForTitle } from './lib/browser.mjs';
 
 const opt = parseFlags();
 const base = opt.base || 'http://127.0.0.1:5353';
 // `short`: an iPhone's Safari sideways, with its address bar.
-const VIEWS = { phone: [844, 390], short: [852, 330], tablet: [1024, 768] };
+// `small`: the smallest iPhone in use.
+const VIEWS = { phone: [844, 390], short: [852, 330], small: [667, 375], tablet: [1024, 768] };
 const names = String(opt.views || Object.keys(VIEWS)).split(',');
 if (opt.shots) mkdirSync(opt.shots, { recursive: true });
 const failures = [];
@@ -147,6 +150,92 @@ async function play(page, touch, check, [w, h], name) {
     await page.setViewportSize({ width: w, height: h });
     await wait(500);
     check(!(await seen()) && (await running()) && (await screen()) === 'playing', 'turned back, it goes on');
+  }
+
+  /** Sea battle 1, all by finger: the helmsman and the thumb steer, a second finger fires. */
+  async function battle() {
+    const S = (js) => page.evaluate(`(() => { const s = window.__flow.debugSession; return ${js}; })()`);
+    const [sx, sy] = [w * 0.1, h * 0.8];
+    await S('s.debug.sailTo(215, -360, 2.2)');
+    await touch.down(1, sx, sy);
+    await touch.move(1, sx, sy - 60);
+    for (let i = 0; i < 300 && !(await S('!!s.debug.battleRun()?.started')); i++) await wait(250);
+    await touch.lift(1);
+    await page.waitForSelector('.bh-brief', { timeout: 10_000 });
+    await wait(400);
+    check(
+      await page.evaluate(() => document.querySelector('.bh-brief').scrollTop === 0),
+      'the briefing opens at its top',
+    );
+    await shot('briefing');
+    await page.locator('.bh-brief-go').tap();
+    await S('s.debug.battleRun().battle.setCalm(true)');
+    await wait(3000);
+    // A crew's two-line caption (battle 3's), beside the passage's chart label.
+    await page.evaluate(() => {
+      const line = document.querySelector('.hud-subtitle');
+      line.innerHTML =
+        '<span class="hud-speaker">Wingman</span><span>A line long enough to wrap onto a second row, as the crew\'s do in a battle.</span>';
+      line.classList.add('show', 'is-text');
+    });
+    await waitPhase(page, S, ['fight']);
+    await wait(700);
+    await layout(page, check, 'in a battle');
+    await shot('battle');
+    await page.evaluate(() => document.querySelector('.hud-subtitle').classList.remove('show'));
+
+    // The helmsman brings the guns to bear; then the thumb takes the wheel, and holds it while you fire.
+    const loaded = () =>
+      S(
+        `((b) => [0, 1].flatMap((side) => Array.from({ length: b.gunCount() }, (_, g) => b.readiness(side, g))).filter((r) => r >= 1).length)(s.debug.battleRun().battle)`,
+      );
+    let both = false;
+    for (let i = 0; i < 240 && !both; i++) {
+      const now = await battleSnap(S);
+      if (now.phase !== 'fight') break;
+      if (!now.assist) await tap('.bh-assist');
+      if (now.bears[0] || now.bears[1]) {
+        await touch.down(1, sx, sy);
+        await touch.move(1, sx + 50, sy);
+        await wait(120);
+        const ready = await loaded();
+        await tap('.bh-fire');
+        await wait(250);
+        both = (await loaded()) < ready && !(await battleSnap(S)).assist;
+        if (both) await shot('fire');
+        await touch.lift(1);
+      }
+      await wait(400);
+    }
+    check(both, 'fires while the thumb steers');
+
+    const press = (code) => tap({ KeyR: '.bh-assist', Space: '.bh-fire' }[code]);
+    const waves = await S('s.debug.battleRun().plan.waves.length');
+    for (let wave = 0; wave < waves; wave++) {
+      await waitPhase(page, S, ['fight', 'question']);
+      await fightWave(page, S, {
+        hands: { press, tap: press },
+        // Each raider still has to be hit to strike.
+        hurry: () =>
+          S(
+            's.debug.battleRun().battle.raiders().forEach((r, i) => s.debug.battleRun().battle.debugHull(i, 14))',
+          ),
+      });
+      const asked = await waitPhase(page, S, ['question'], 40_000);
+      if (asked?.phase !== 'question') return check(false, `wave ${wave + 1} ends (${asked?.phase})`);
+      await wait(700);
+      if (wave === 0) {
+        await layout(page, check, "at the bosun's question");
+        await shot('question');
+      }
+      await page
+        .locator('.bh-options .bh-choice')
+        .nth(await rightIndex(page, S, wave))
+        .tap();
+      await wait(500);
+      await page.locator('.bh-picks .bh-choice').first().tap();
+    }
+    check((await waitPhase(page, S, ['won'], 30_000))?.phase === 'won', 'wins the battle by touch');
   }
 
   await page.evaluate(() => window.__flow.chooseCaptain());
@@ -287,6 +376,7 @@ async function play(page, touch, check, [w, h], name) {
     timeout: 30_000,
   });
   await wait(1200);
+  check((await page.locator('.tc-hint').textContent()) === 'Steer', 'the stick says Steer');
   await page.evaluate(() => window.__flow.debugSession.debug.sailTo(-101, -330, Math.PI));
   const heading = (await state()).ship.heading;
   await touch.down(1, sx, sy);
@@ -306,6 +396,8 @@ async function play(page, touch, check, [w, h], name) {
   await wait(900);
   check((await state()).deck === null, 'and takes it back');
 
+  await battle();
+
   const hitches = await page.evaluate(() => window.__isles.hitches().length);
   check(hitches === 0, `no hitches (${hitches})`);
 }
@@ -316,14 +408,16 @@ async function layout(page, check, when) {
     const out = [];
     const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     const boxes = [
-      ...document.querySelectorAll('.tc-key, .hud-prompt.show, .ci-purse, .ci-tracker, .hud-sail.show'),
+      ...document.querySelectorAll(
+        '.tc-key, .tc-stick, .hud-prompt.show, .hud-compass.show .hud-compass-window, .hud-compass.show .hud-compass-label, .ci-purse, .ci-tracker, .hud-sail.show, .hud-subtitle.show, .hud-chart.show, .bh-top, .bh-skip, .bh-hint, .bh-assist, .bh-side, .bh-fire, .bh-caption, .bh-card.show:not(.banner)',
+      ),
     ]
       .filter(shown)
       .map((e) => ({ e, name: e.className, r: e.getBoundingClientRect() }));
     for (const { e, name, r } of boxes) {
       if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight)
         out.push(`${name} is off the screen`);
-      if (!e.matches('.tc-key, .hud-prompt')) continue;
+      if (!e.matches('.tc-key, .hud-prompt, .bh button')) continue;
       if (r.width < 44 || r.height < 44) out.push(`${name} is ${r.width} × ${r.height}`);
       const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       if (!e.contains(top)) out.push(`${name} is under ${top?.className}`);

@@ -44,8 +44,8 @@ Non-goals:
 - This is not a performance gate. `check:perf`, `check:memory` and `check:frame-budgets` own performance. The suite
   records hitches and errors only.
 - This is not a visual diff suite. `tools/shots.mjs` owns frozen screenshots.
-- The scripted players don't play by touch. `npm run check:touch` (tools/touchtest.mjs) plays ashore and at the
-  helm with real multi-touch on a phone (sideways) and a tablet.
+- The scripted players don't play by touch. `npm run check:touch` (tools/touchtest.mjs) plays ashore, at the
+  helm and through battle 1 with real multi-touch on three phone sizes (sideways) and a tablet.
 - Teaching accuracy (chapter citations) stays with `content:check`.
 
 ## 3. What exists now
