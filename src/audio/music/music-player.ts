@@ -37,7 +37,9 @@ export class MusicPlayer {
   private ctx: AudioContext | null = null;
   private bus: AudioNode | null = null;
   private readonly decks = new Map<MusicCue, Deck>();
-  private wanted: MusicCue | null = null;
+  /** The music of where you are, and the Songbook's song playing over it (null: none). */
+  private place: MusicCue | null = null;
+  private song: MusicCue | null = null;
   private playing: MusicCue | null = null;
 
   constructor(
@@ -48,16 +50,32 @@ export class MusicPlayer {
   bind(ctx: AudioContext, bus: AudioNode): void {
     this.ctx = ctx;
     this.bus = bus;
-    if (this.wanted) this.switchTo(this.wanted);
+    const cue = this.song ?? this.place;
+    if (cue) this.switchTo(cue);
   }
 
   /**
    * Crossfades to `island`'s track (null fades to silence). `at` starts it from that many seconds
-   * in (instead of picking up where it left off), and `fade` overrides the fade length.
+   * in (instead of picking up where it left off), and `fade` overrides the fade length. Another
+   * place's music ends the Songbook's song.
    */
   setIsland(island: MusicCue | null, opts: { at?: number; fade?: number } = {}): void {
-    this.wanted = island;
-    if (this.ctx) this.switchTo(island, opts);
+    if (island !== this.place) this.song = null;
+    this.place = island;
+    if (this.ctx) this.switchTo(this.song ?? island, this.song ? {} : opts);
+  }
+
+  /** Plays a song from its start over the place's music, until you change place; null goes back to it. */
+  playSong(cue: MusicCue | null): void {
+    this.song = cue;
+    if (!this.ctx) return;
+    const next = cue ?? this.place;
+    this.switchTo(next, cue && cue !== this.playing ? { at: 0 } : {});
+  }
+
+  /** The song `playSong` started, while it's on. */
+  get songPlaying(): MusicCue | null {
+    return this.song;
   }
 
   /** Starts buffering `cue`'s track (no sound, no gesture needed), so it can start at once later. */

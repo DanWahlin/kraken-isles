@@ -1,5 +1,6 @@
 import { Group, Matrix4, Vector3, type Camera, type Material, type Mesh, type Object3D } from 'three/webgpu';
 import type { TierSettings } from '../../engine/quality';
+import { stageInstances } from '../../engine/warm';
 import { clamp01, mulberry32 } from '../../util/math';
 import type { BattleSound } from '../battle/battle';
 import { SplashPool, SplinterPool, fxBudget } from '../battle/fx';
@@ -466,6 +467,8 @@ export class KrakenEncounter {
   readonly marks: TellMarks;
   readonly splashes: SplashPool;
   readonly splinters: SplinterPool;
+  /** Lite has none. */
+  private readonly hasSplinters: boolean;
   /** Seconds since the encounter started (its own clock). */
   time = 0;
   private gentle = false;
@@ -544,7 +547,7 @@ export class KrakenEncounter {
     this.group.name = 'kraken encounter';
     const budget = fxBudget(o.tier);
     this.splinters = new SplinterPool(budget.splinters);
-    if (budget.splinters === 0) this.splinters.mesh.visible = false;
+    this.hasSplinters = budget.splinters > 0;
     this.group.add(kraken.group, hazards.kraken.group, marks.group, splashes.mesh, this.splinters.mesh);
     kraken.arms.forEach((arm, k) => {
       this.states.push({
@@ -1016,11 +1019,8 @@ export class KrakenEncounter {
     for (const w of this.wrecks) show(w.pieces.group);
     for (const arm of this.kraken.arms) show(arm.root);
     restore.push(this.hazards.stageWarm(), this.marks.stageWarm());
-    for (const m of [this.splinters.mesh, this.splashes.mesh]) {
-      const c = m.count;
-      m.count = Math.max(1, c);
-      restore.push(() => (m.count = c));
-    }
+    restore.push(stageInstances(this.splashes.mesh));
+    if (this.hasSplinters) restore.push(stageInstances(this.splinters.mesh));
     return () => {
       for (const r of restore) r();
     };

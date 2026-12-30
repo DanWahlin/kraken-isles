@@ -1817,7 +1817,7 @@ The wiring follows W.1–W.11 with these changes. The places are in W.5.
 | The Sea Gate | New: shut mitre leaves across the cut's mouth at u -24. The cut's walls are as high as Lock 2's (3.6), so the terrace runs level along both; the steps between their copings went with the step. | `shipyard.ts`, `works.ts` |
 | `kh-ring`, `kh-flight` | Frame the circuit's first station and say its `intro` (unvoiced). | `keelhaven-circuits.ts` |
 | `kh-seal` | The Gate Light kindles white-gold, every lock lamp turns green from Lock 2 up to the basin, and the ring's lamps light. There's no beam sweep yet, and the tavern's bell doesn't ring. | `keelhaven-circuits.ts` `seal` |
-| `kh-retake` | Plays the re-take on the choice card. There's no Songbook in the game: Salty Sway is the island's theme. | `keelhaven-session.ts` |
+| `kh-retake` | Plays the re-take on the choice card. Salty Sway, the island's theme, is in the Songbook once Q3.1 is done. | `keelhaven-session.ts` |
 | `kh-sounding` | Dory's planks: one tap each on the choice card, then the sluice. Drydock 1 doesn't flood visibly (its water is static). | `keelhaven-session.ts` |
 | The Gate Light's path | The stair up the North Head (`GATE_PATH`) in place of a rock cut: tread by tread, no step over 0.4 m (`gate-stair.ts`). | `gate-stair.ts`, `town-build.ts` |
 | Walk surfaces | The works' apron (below) is walked as it's drawn. A wall with no apron behind it has a 1.4 m strip past its back. The gates' walkways have their fences a body's width out. | `shipyard.ts` |

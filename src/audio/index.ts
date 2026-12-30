@@ -19,12 +19,18 @@ export { AMBIENT_BEDS } from './beds';
 
 export interface IslesAudio {
   unlock(): Promise<boolean>;
+  /** Silences everything where it is, and lets it go on from there. */
+  hold(on: boolean): void;
   readonly music: {
     /**
      * Crossfades to the track for where you are (the title and open sea, ashore, or the opening's
      * cue); null fades to silence. `at` starts it from that many seconds in; `fade` sets the fade.
      */
     setIsland(island: MusicCue | null, opts?: { at?: number; fade?: number }): void;
+    /** The Songbook: plays a song over the place's music until you change place; null stops it. */
+    playSong(cue: MusicCue | null): void;
+    /** The song `playSong` started, while it's on. */
+    songPlaying(): MusicCue | null;
     /** Seconds into `island`'s track while it's playing, or null (not playing, or it has ended). */
     position(island: IslandMusic): number | null;
     /**
@@ -173,10 +179,13 @@ class IslesAudioImpl implements IslesAudio {
   private bindVoice: ((p: VoicePlayer) => void) | null = null;
   private ducked = false;
   private unlocking: Promise<boolean> | null = null;
+  private held = false;
 
   readonly music = {
     setIsland: (island: MusicCue | null, opts?: { at?: number; fade?: number }) =>
       this.musicPlayer.setIsland(island, opts),
+    playSong: (cue: MusicCue | null) => this.musicPlayer.playSong(cue),
+    songPlaying: () => this.musicPlayer.songPlaying,
     position: (island: IslandMusic) => this.musicPlayer.position(island),
     prefetch: (cue: MusicCue) => this.musicPlayer.prefetch(cue),
     whenBuffered: (cue: MusicCue, timeoutMs: number) => this.musicPlayer.whenBuffered(cue, timeoutMs),
@@ -193,9 +202,15 @@ class IslesAudioImpl implements IslesAudio {
     setTimeOfDay: (night: number) => this.soundscape.setTimeOfDay(night),
   };
 
+  hold(on: boolean): void {
+    this.held = on;
+    if (on) void this.ctx?.suspend().catch(() => undefined);
+    else void this.ctx?.resume().catch(() => undefined);
+  }
+
   unlock(): Promise<boolean> {
     // A context that started before the page had a gesture stays suspended; each later gesture resumes it.
-    if (this.ctx?.state === 'suspended') void this.ctx.resume().catch(() => undefined);
+    if (this.ctx?.state === 'suspended' && !this.held) void this.ctx.resume().catch(() => undefined);
     this.musicPlayer.resume();
     this.unlocking ??= this.doUnlock();
     return this.unlocking;

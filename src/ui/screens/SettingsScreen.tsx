@@ -46,7 +46,7 @@ export function SettingsScreen({ state, bridge }: { state: UiState; bridge: Game
         </SettingsGroup>
         <SettingsGroup title="Controls">
           <Slider
-            label="Mouse sensitivity"
+            label="Look sensitivity"
             value={settings.mouseSensitivity}
             min={0.4}
             max={2}

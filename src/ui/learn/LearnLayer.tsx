@@ -10,6 +10,7 @@ import { IslandSeal } from '../components/IslandSeal';
 import { CourseBoardPanel } from './CourseBoard';
 import { ForkForm } from './ForkForm';
 import { Logbook, PageReveal, Spyglass } from './PageViews';
+import type { SongSource } from './Songbook';
 import { QuestTracker } from './QuestTracker';
 import { QuizPanel } from './QuizPanel';
 import { ForkContext, SetupContext } from './Rich';
@@ -48,10 +49,12 @@ function LearnLayer({
   store,
   playing,
   sound = NO_SOUND,
+  songs,
 }: {
   store: LearnStore;
   playing: PlayingSource;
   sound?: SoundSource;
+  songs?: SongSource;
 }) {
   const s = useSyncExternalStore(store.subscribe, store.getState);
   const visible = useSyncExternalStore(playing.subscribe, playing.get);
@@ -109,9 +112,14 @@ function LearnLayer({
             )}
             {(s.starfishPurse > 0 || s.starfish.length > 0) && <StarfishPurse count={s.starfishPurse} />}
             {/* Glows from the first page until the player has opened the Logbook once. */}
-            <span className={`ci-purse-hint${!s.logbookOpened && s.pages.length > 0 ? ' nudge' : ''}`}>
-              <kbd>J</kbd> Logbook
-            </span>
+            <button
+              type="button"
+              className={`ci-purse-hint${!s.logbookOpened && s.pages.length > 0 ? ' nudge' : ''}`}
+              aria-label="Logbook (J)"
+              onClick={() => !store.busy && store.openLogbook()}
+            >
+              <kbd>J</kbd> <span className="ci-purse-word">Logbook</span>
+            </button>
           </div>
         )}
         {visible &&
@@ -137,7 +145,7 @@ function LearnLayer({
           {s.quiz && <QuizPanel key={`${s.quiz.quiz.id}:${s.quiz.seed}`} store={store} active={s.quiz} />}
           {s.palette && !s.quiz && !s.reveal && <ThemePicker store={store} selected={s.palette.selected} />}
           {s.reveal && !s.quiz && <PageReveal store={store} reveal={s.reveal} firstTime={!s.logbookOpened} />}
-          {s.logbook.open && !s.quiz && !s.reveal && <Logbook store={store} state={s} />}
+          {s.logbook.open && !s.quiz && !s.reveal && <Logbook store={store} state={s} songs={songs} />}
         </ExplorerSettings.Provider>
         {s.banner && !s.quiz && <SealBanner store={store} banner={s.banner} />}
         {s.forkForm && !s.quiz && !s.reveal && (
@@ -212,11 +220,12 @@ export function mountLearn(
   store: LearnStore,
   playing: PlayingSource,
   sound?: SoundSource,
+  songs?: SongSource,
 ): Root {
   const el = document.createElement('div');
   el.className = 'ci-learn';
   parent.append(el);
   const root = createRoot(el);
-  root.render(<LearnLayer store={store} playing={playing} sound={sound} />);
+  root.render(<LearnLayer store={store} playing={playing} sound={sound} songs={songs} />);
   return root;
 }

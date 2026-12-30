@@ -98,7 +98,7 @@ export const MERIDIAN_ISLAND: IslandEntry = {
     terrain: () => import('../world/islands/meridian-chart').then((m) => m.MERIDIAN_CHART_TERRAIN),
   },
   // "Sunset Plains" by Yoiyami (OpenGameArt, CC0).
-  theme: { file: 'music_sunset_plains', lufs: -16.1 },
+  theme: { title: 'Sunset Plains', by: 'Yoiyami', file: 'music_sunset_plains', lufs: -16.1 },
   terrainRegions: meridianTerrainRegions,
   floraPalette: MERIDIAN_FLORA_PALETTE,
   // The market's content is the core's (its stalls are on every island, SHARED_PUZZLES); its file

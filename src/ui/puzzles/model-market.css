@@ -46,7 +46,7 @@
 .ci-mm-panel {
   position: relative;
   width: min(1120px, 100%);
-  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
   overflow: auto;
   padding: 22px 34px 20px;
   border: solid transparent;
@@ -722,7 +722,7 @@ body.ci-mm-open .hud-subtitle {
     padding: 6px;
   }
   .ci-mm-panel {
-    max-height: calc(100vh - 12px);
+    max-height: calc(100dvh - 12px);
     padding: 8px 18px 10px;
     border-width: 16px 22px 18px;
     border-image-width: 26px 34px 30px 34px;
@@ -752,7 +752,7 @@ body.ci-mm-open .hud-subtitle {
   }
   .ci-mm-panel {
     width: 100%;
-    max-height: 92vh;
+    max-height: 92dvh;
     padding: 6px 12px 12px;
     border-width: 18px 18px 14px;
     border-image-width: 28px 26px 22px 26px;

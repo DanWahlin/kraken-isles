@@ -407,6 +407,7 @@
   ],
   "story": {
     "conditions": {
+      "songLearned": { "Q6.1": "done" },
       "firstVisit": {
         "Q6.1": {
           "not": "done"

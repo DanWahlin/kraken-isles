@@ -8,6 +8,7 @@ import { createBottles, type BottleSite } from './bottles';
 import { createCrane, type CraneSite } from './crane';
 import { createGearRack, type GearRackSite } from './gear-rack';
 import { createHammock, type HammockSite } from './hammock';
+import type { WalkBox } from '../../game/collision';
 import { createMill, type MillSite } from './mill';
 import { createPaletteStand, type PaletteStandSite } from './palette-stand';
 import { SignSet } from './sign';
@@ -36,6 +37,8 @@ export interface CoveSites {
   readonly shipObstacles: CircleObstacle[];
   /** Walkable decks and stairs (null elsewhere). */
   heightAt(x: number, z: number): number | null;
+  /** Where `heightAt` can answer. */
+  readonly walkBox: WalkBox;
   /** `camera`: camera-only blockers (CollisionWorld.addCameraBox). */
   readonly colliders: {
     circles: CircleObstacle[];
@@ -101,6 +104,8 @@ export async function createCoveSites(o: {
     bottles,
     shipObstacles: [...crane.shipObstacles],
     heightAt: (x, z) => mill.heightAt(x, z) ?? crane.heightAt(x, z),
+    // The crane adds no surface: it stands on the pier.
+    walkBox: mill.walkBox,
     colliders: {
       circles: [
         ...mill.colliders.circles,

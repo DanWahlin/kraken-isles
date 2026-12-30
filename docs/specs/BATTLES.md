@@ -262,7 +262,7 @@ Shown **only during battles**, faded in when the first raider appears and out af
 - **Hull and the wave.** A slim hull bar (timber planks that go dark as damage builds) at the top-centre with
   "Wave 2 of 3" and the raiders left.
 - **Touch**: a **Fire** button at the lower right (88 px) and two side buttons (64 px) over the powder rows.
-  Every target is ≥ 44 px.
+  Every target is ≥ 44 px, and fires as the finger lands, so one thumb steers while the other fires.
 - **Captions** for every sound that matters: "Port battery fires", "Splash, short", "Hit!", "*Unchecked* strikes
   her colours".
 - **In-world cue.** On your own ship, each loaded gun shows a small **lit slow-match glow** at its gunport, and
@@ -275,7 +275,7 @@ HUD values update at 10 Hz through refs (PLAN §12.8), not per-frame React state
 
 | Action | Keyboard | Gamepad | Touch |
 |---|---|---|---|
-| Trim sails / steer | W/S, A/D (as now) | Left stick | On-screen helm (sailing touch controls) |
+| Trim sails / steer | W/S, A/D (as now) | Left stick | The left thumb's stick |
 | Bring her round (your helmsman steers to the best broadside; any helm key takes it back) | R | Y | A helm-bar button (≥ 44 px) |
 | Fire what bears | **Space** | **A** | **Fire** button |
 | Fire port / starboard | **Z** / **C** | **LB** / **RB** | Side buttons |

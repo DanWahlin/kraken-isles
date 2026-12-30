@@ -4,8 +4,9 @@ import { world as worldUniforms } from '../../../engine/uniforms';
 import { tierSettings } from '../../../engine/quality';
 import type { HeightField } from '../../contracts';
 import { COVE } from '../../layout';
+import { DEFAULT_TERRAIN_BOUNDS, coveHeight } from '../../terrain/cove-height';
 import { insideOutSummary } from '../../village/inside-out';
-import { SQUARE, VILLAGE_BUILDING_COUNT, createVillage, walkable } from './village';
+import { SQUARE, VILLAGE_BUILDING_COUNT, VILLAGE_WALK_BOX, createVillage, walkable } from './village';
 import { LIGHTHOUSE } from './lighthouse-stair';
 
 const heightField: HeightField = {
@@ -303,4 +304,21 @@ describe('village walkable surfaces', () => {
       expect(walkable(-128, z), `z ${z}`).toBe(walkable(-133, z));
     }
   });
+});
+
+describe('VILLAGE_WALK_BOX', () => {
+  it('holds every spot the village has a surface at, on every level of the lighthouse', async () => {
+    const field: HeightField = { ...heightField, heightAt: coveHeight };
+    const village = await createVillage({ tier: tierSettings('high'), heightField: field });
+    const b = DEFAULT_TERRAIN_BOUNDS;
+    const w = VILLAGE_WALK_BOX;
+    const out: string[] = [];
+    for (let x = b.minX; x <= b.maxX; x += 0.5)
+      for (let z = b.minZ; z <= b.maxZ; z += 0.5) {
+        if (x >= w.minX && x <= w.maxX && z >= w.minZ && z <= w.maxZ) continue;
+        for (const y of [undefined, 6, 14, 21]) if (village.walkable(x, z, y) !== null) out.push(`${x},${z}`);
+      }
+    expect(out).toEqual([]);
+    village.dispose();
+  }, 60_000);
 });

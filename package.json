@@ -26,6 +26,7 @@
     "check:secrets": "node tools/check-secrets.mjs",
     "check:opening": "node tools/openingtest.mjs",
     "check:cards": "node tools/cardtest.mjs",
+    "check:touch": "node tools/touchtest.mjs",
     "check:audio": "node tools/audiotest.mjs --serve=dist",
     "check:memory": "node tools/memorytest.mjs",
     "check:perf": "node tools/perftest.mjs",

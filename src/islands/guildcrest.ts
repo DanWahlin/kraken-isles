@@ -83,7 +83,7 @@ export const GUILDCREST_ISLAND: IslandEntry = {
     terrain: () => import('../world/islands/guildcrest/chart').then((m) => m.GUILDCREST_CHART_TERRAIN),
   },
   // "Harp's Return", made for Guildcrest by Dan with Suno: pastoral Celtic folk in D Dorian.
-  theme: { file: 'music_harps_return', lufs: -15.6 },
+  theme: { title: 'Harp’s Return', by: 'Dan Wahlin, with Suno', file: 'music_harps_return', lufs: -15.6 },
   terrainRegions: guildcrestTerrainRegions,
   floraPalette: GUILDCREST_FLORA_PALETTE,
   puzzles: { 'pattern-book': 'circuit', toolbelt: 'circuit', 'song-chart': 'rounds' },

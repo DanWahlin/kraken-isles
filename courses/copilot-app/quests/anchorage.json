@@ -454,6 +454,7 @@
   ],
   "story": {
     "conditions": {
+      "songLearned": { "Q0.9": "done" },
       "firstVisit": {
         "Q0.2": "start"
       },

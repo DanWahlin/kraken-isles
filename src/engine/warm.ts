@@ -270,3 +270,17 @@ function holdVisible(obj: Object3D): () => void {
     });
   };
 }
+
+/**
+ * For a warm: draws one instance of a pool that may be empty (`setInstanceCount` hides it then), and
+ * keeps it shown even if its owner's update empties it meanwhile. Returns the function that undoes it.
+ */
+export function stageInstances(mesh: Object3D & { count: number }): () => void {
+  const count = mesh.count;
+  mesh.count = Math.max(1, count);
+  const release = holdVisible(mesh);
+  return () => {
+    mesh.count = count;
+    release();
+  };
+}

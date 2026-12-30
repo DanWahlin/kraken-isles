@@ -578,7 +578,9 @@ Step 4 took the first two items (the quest skeleton, `migrateQuests` and the leg
 `{ "when"?, "set": { quest: step } }`, applied in order, each read against the steps the rules before
 it set). The game declares what it asks each island (`STORY_CONDITIONS`, `STORY_EVENTS`); a course that
 uses the island defines every one, and a course without the island has no story (a condition is
-false, an event does nothing).
+false, an event does nothing). `songLearned` is optional on every island
+(`STORY_OPTIONAL_CONDITIONS`): when the island's song joins the Logbook's Songbook; without it, when you
+land there.
 
 | Island | Conditions | Events | Copilot app course |
 | --- | --- | --- | --- |

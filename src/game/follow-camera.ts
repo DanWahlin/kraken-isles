@@ -56,6 +56,12 @@ export const SAIL_RIG: CameraRig = {
   ringClear: 0.45,
 };
 
+/** What the follow camera asks of the world round it (the islands', or the ship's deck). */
+export type CameraWorld = Pick<
+  CollisionWorld,
+  'cameraCeilingAt' | 'groundAt' | 'groundUnder' | 'waterAt' | 'cameraBlockedAt' | 'sightBlockedAt'
+>;
+
 export interface CameraLook {
   lookX: number;
   lookY: number;
@@ -95,6 +101,20 @@ export interface CameraShot {
   tz: number;
   /** Lower aim on narrow screens to put the subject above the captions. */
   portraitTy?: number;
+}
+
+/** How tall the screen is, for framing: 0 on a wide or square one, 1 on a phone held upright. */
+export const tallness = (aspect: number) => 1 - smoothstep(0.55, 1, aspect);
+
+/** A flight's lens sees at least this far from side to side (degrees), however narrow the screen. */
+const FILM_WIDTH = 40;
+/** Seconds the lens takes to widen for a flight, or come back. */
+const LENS_EASE = 2.2;
+
+/** The lens (vertical degrees) for a flight: `fov`, or wider where that would see too narrow a slice. */
+export function filmFov(fov: number, aspect: number): number {
+  const half = Math.tan((FILM_WIDTH * Math.PI) / 360) / aspect;
+  return Math.max(fov, (Math.atan(half) * 360) / Math.PI);
 }
 
 /** Seconds to ease into a held shot and back out to the follow camera. */
@@ -162,6 +182,9 @@ export class FollowCamera {
   private readonly goal: CameraShot = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0 };
   private switchMix = 1;
   private switchEase = SHOT_EASE;
+  /** The flight's lens (see `setFilmLens`), wanted and eased. */
+  private film = false;
+  private filmMix = 0;
   private readonly lastLook = { x: 0, y: 0, z: 0 };
   private column: { x: number; z: number; r: number } | null = null;
   /** Where a held shot's subject sits on screen (see `setScreenPan`), wanted and eased. */
@@ -199,6 +222,22 @@ export class FollowCamera {
     this.held = shot;
     this.shotMix = 1;
     this.switchMix = 1;
+  }
+
+  /**
+   * A flight's wider lens on a tall screen (nothing changes on a wide one). It eases in and out, or
+   * with `at` (behind a fade) that camera has it at once.
+   */
+  setFilmLens(on: boolean, at?: PerspectiveCamera): void {
+    this.film = on;
+    if (!at) return;
+    this.filmMix = on ? 1 : 0;
+    at.fov = this.lens(at.aspect);
+    at.updateProjectionMatrix();
+  }
+
+  private lens(aspect: number): number {
+    return lerp(this.rig.fov, filmFov(this.rig.fov, aspect), smoothstep(0, 1, this.filmMix));
   }
 
   /**
@@ -299,7 +338,7 @@ export class FollowCamera {
     target: { x: number; y: number; z: number },
     heading: number,
     moving: boolean,
-    world: CollisionWorld | null,
+    world: CameraWorld | null,
     t: number,
   ): void {
     const r = this.rig;
@@ -403,8 +442,7 @@ export class FollowCamera {
       goal.tx = h.tx;
       goal.ty = h.ty;
       goal.tz = h.tz;
-      if (h.portraitTy !== undefined)
-        goal.ty += (h.portraitTy - h.ty) * (1 - smoothstep(0.55, 1, cam.aspect));
+      if (h.portraitTy !== undefined) goal.ty += (h.portraitTy - h.ty) * tallness(cam.aspect);
       if (this.switchMix < 1) {
         this.switchMix = Math.min(1, this.switchMix + dt / this.switchEase);
         const k = this.switchMix * this.switchMix * (3 - 2 * this.switchMix);
@@ -478,8 +516,10 @@ export class FollowCamera {
 
     cam.position.set(x, y, z);
     cam.lookAt(lx, ly, lz);
-    if (Math.abs(cam.fov - r.fov) > 0.01) {
-      cam.fov += (r.fov - cam.fov) * (1 - Math.exp(-4 * dt));
+    this.filmMix = Math.min(1, Math.max(0, this.filmMix + (this.film ? dt : -dt) / LENS_EASE));
+    const fov = this.lens(cam.aspect);
+    if (Math.abs(cam.fov - fov) > 0.01) {
+      cam.fov += (fov - cam.fov) * (1 - Math.exp(-4 * dt));
       cam.updateProjectionMatrix();
     }
   }
@@ -487,7 +527,7 @@ export class FollowCamera {
 
 /** Whether the camera can't sit at (x, y, z): too near the ground, a cliff face, or a collider. */
 function blocked(
-  world: CollisionWorld,
+  world: CameraWorld,
   r: CameraRig,
   pivot: { x: number; y: number; z: number },
   x: number,
@@ -516,6 +556,6 @@ function blocked(
  * The walkable height under a camera at height y: a stacked surface's lowest level (without y), or
  * the level at the camera's height when that's lower (nothing but a deck far overhead there).
  */
-function groundUnder(world: CollisionWorld, x: number, z: number, y: number): number {
+function groundUnder(world: CameraWorld, x: number, z: number, y: number): number {
   return world.groundUnder(x, z, y);
 }

@@ -188,6 +188,7 @@ export function createCrateYard(
     site.setHome(home());
     save();
   }
+  const UNDO = { key: 'Z', label: 'Undo', fire: takeBack };
   const onKey = (e: KeyboardEvent) => {
     if (e.code !== 'KeyZ' || e.repeat) return;
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -260,6 +261,7 @@ export function createCrateYard(
       tryPush(step.from, step.dir);
       return T('hint3');
     },
+    touchAction: () => (history.length > 0 && started() && !solved && near() ? UNDO : null),
     update() {
       const here = started() && !solved && near();
       focus = here && host.canAct() ? ahead() : null;

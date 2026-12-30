@@ -44,7 +44,8 @@ Non-goals:
 - This is not a performance gate. `check:perf`, `check:memory` and `check:frame-budgets` own performance. The suite
   records hitches and errors only.
 - This is not a visual diff suite. `tools/shots.mjs` owns frozen screenshots.
-- Gameplay touch controls are not in the game yet (PLAN Phase 2b). Touch tests cover UI and cards only until then.
+- The scripted players don't play by touch. `npm run check:touch` (tools/touchtest.mjs) plays ashore, at the
+  helm and through battle 1 with real multi-touch on three phone sizes (sideways) and a tablet.
 - Teaching accuracy (chapter citations) stays with `content:check`.
 
 ## 3. What exists now
@@ -57,7 +58,7 @@ Non-goals:
 | `tools/wayfindtest.mjs`               | Walks compass legs with a simulated walker along `graph.route`  | In-page simulation; the runner's `--reach` walks the real captain.  |
 | `npm run playtest -- --layer=2`, `--journey`, `--reach`, `--battles`, `--gamepad` | L2: the walker, the helm, the chart, battles, quiz buttons and a scripted pad (P2, §6.4) | See §15 for what passes. |
 | `tools/clitest.mjs`, `tests/e2e/courses.spec.ts` | Second course smoke test to Anchorage              | Anchorage only.                                                      |
-| `tools/cardtest.mjs`                  | Cards on screen at 1280×720, 1920×1080, 390×844 and reduced motion | Not part of a play journey.                                      |
+| `tools/cardtest.mjs`                  | Cards on screen at 1280×720, 1920×1080, 844×390 and reduced motion | Not part of a play journey.                                      |
 | `files/simulate-voyages.mjs` (session scratch) | Four personas with real UI at Anchorage                | Scratch file. Not in the repo.                                       |
 
 The gaps: no shared runner, no persona model, no scenarios from data, no softlock watchdog, no matrix and no single
@@ -184,7 +185,7 @@ The loop for each cell:
 | Cards      | "I did it", Later, "What did you see?", reflections, seals and the certificate (reuses `answerCard`).                                              |
 | Battle     | Aims and fires with real keys, brings the ship round, answers the wave quiz, can lose on purpose.                                                  |
 | Gamepad    | An init script replaces `navigator.getGamepads` with a scripted pad. It covers the helm, battle run, choice card, crate yard and menus (`pad-focus`, `menu-pad`). |
-| Touch      | Playwright `hasTouch` and taps for UI and cards at 390×844. Gameplay touch comes with Phase 2b.                                                    |
+| Touch      | Playwright `hasTouch` and taps for UI and cards at 844×390. Gameplay by touch: `npm run check:touch`.                                                    |
 
 L2, L3 and L4 use only these inputs. They may read probes. They may not write state.
 
@@ -387,7 +388,7 @@ the page reads the hitch list as it grows). `--battles` checks the hitch guard a
 ## 11. Run tiers and matrix
 
 Dimensions: course × island × persona × backend (WebGPU, WebGL2) × tier (Lite, Low, Medium, High) × viewport
-(1280×720, 1920×1080, 390×844 for UI) × input (keyboard and mouse, keyboard only, gamepad, touch UI).
+(1280×720, 1920×1080, 844×390 for UI) × input (keyboard and mouse, keyboard only, gamepad, touch UI).
 
 The full product has thousands of cells. The suite uses pairwise selection: each pair of values occurs in at least
 one cell. The nightly seed changes, so the sample turns over each night.

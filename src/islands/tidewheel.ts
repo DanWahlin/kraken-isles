@@ -87,7 +87,12 @@ export const TIDEWHEEL_ISLAND: IslandEntry = {
   },
   // "Tidewheel Lullaby", made for Tidewheel Caldera by Dan with Suno: a music-box lullaby with a slow
   // tide under it (docs/specs/PHASE-3-islands-05-07.md §8).
-  theme: { file: 'music_tidewheel_lullaby', lufs: -15.3 },
+  theme: {
+    title: 'Tidewheel Lullaby',
+    by: 'Dan Wahlin, with Suno',
+    file: 'music_tidewheel_lullaby',
+    lufs: -15.3,
+  },
   terrainRegions: tidewheelTerrainRegions,
   floraPalette: TIDEWHEEL_FLORA_PALETTE,
   puzzles: {

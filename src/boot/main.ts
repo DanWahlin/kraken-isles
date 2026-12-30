@@ -1,5 +1,13 @@
 import { WebGPURenderer } from 'three/webgpu';
-import { chooseBackend, detectWebGL2, detectWebGPU, probeBackend, type Backend } from './detect';
+import {
+  chooseBackend,
+  detectWebGL2,
+  detectWebGPU,
+  isAppleMobile,
+  probeBackend,
+  queryAfterLoss,
+  type Backend,
+} from './detect';
 import { showFallback } from './fallback';
 import {
   detectPlatform,
@@ -20,6 +28,8 @@ import { TIER_NAMES, TIER_ORDER } from '../engine/tier-info';
 import { browserStorage, isOldScope, renameStorageKeys } from '../game/storage-rename';
 import { readOwnPackageUrls } from '../game/own-packages';
 import type { Tier } from '../world/contracts';
+import { watchTouch } from '../util/touch-mode';
+import { watchUpright } from '../util/upright';
 
 const stage = (p: number, msg: string) => window.__load?.(p, msg);
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -31,8 +41,9 @@ async function boot(): Promise<void> {
   // Keys with the game's old name (`copilot-isles.*`) move to `kraken-isles.*` before anything reads them.
   renameStorageKeys(browserStorage('local'));
   renameStorageKeys(browserStorage('session'));
-  // URL options: ?webgl forces the WebGL2 backend; ?hdr enables HDR output on HDR displays (WebGPU);
-  // ?tier= overrides the quality tier; ?forceGpu / ?forceSoftware are test overrides.
+  // URL options: ?webgl forces the WebGL2 backend, and ?webgpu asks for WebGPU on an iPhone or iPad;
+  // ?hdr enables HDR output on HDR displays (WebGPU); ?tier= overrides the quality tier;
+  // ?forceGpu / ?forceSoftware are test overrides.
   const q = new URLSearchParams(location.search);
   if (q.has('package')) {
     stage(0.05, 'Opening the course package');
@@ -76,7 +87,7 @@ async function boot(): Promise<void> {
     async () => {
       const [gpu, gl] = [await detectWebGPU(), detectWebGL2()];
       const options = {
-        preferWebGL: q.has('webgl'),
+        preferWebGL: q.has('webgl') || (isAppleMobile(navigator) && !q.has('webgpu')),
         force: q.has('forceGpu'),
         forceSoftware: q.has('forceSoftware'),
       };
@@ -135,18 +146,22 @@ async function boot(): Promise<void> {
     renderer = create(backend);
     await renderer.init();
   }
-  // PLAN §14.2: mobile GPUs can drop the device (memory pressure, backgrounding). Phase 0 reloads
-  // once; real recovery (recreate device + re-upload packs) is issues.md #5.
+  // PLAN §14.2: mobile GPUs can drop the device (memory pressure, backgrounding). The page reloads into
+  // the voyage; real recovery (recreate device + re-upload packs) is issues.md #5.
+  let keepPlace: (() => void) | null = null;
   renderer.onDeviceLost = (info: unknown) => {
     console.warn('GPU device lost', info);
     void renderer.setAnimationLoop(null);
-    if (!q.has('recovered')) {
-      const url = new URL(location.href);
-      url.searchParams.set('recovered', '1');
-      location.replace(url);
-    } else {
-      stage(1, 'The graphics device was lost. Please reload.');
+    try {
+      keepPlace?.();
+    } catch (error) {
+      console.error(error);
     }
+    const query = queryAfterLoss(location.search, backend);
+    if (query === null) return showFallback('lost');
+    const url = new URL(location.href);
+    url.search = query;
+    location.replace(url);
   };
 
   const engine = Engine.fromRenderer(renderer, { canvas, backend, tier, hdr });
@@ -208,6 +223,7 @@ async function boot(): Promise<void> {
     engine.renderFn = lean ? lean.render : null;
     rich?.dispose();
   };
+  watchTouch();
   const input = new Input(canvas);
   const audio = createAudio();
   const renderInfo = `${backend === 'webgpu' ? 'WebGPU' : 'WebGL2'} · ${TIER_NAMES[tier.tier]}`;
@@ -281,9 +297,15 @@ async function boot(): Promise<void> {
       reduced: () => flow.getState().settings.reducedMotion,
       toggle: () => flow.updateSettings({ muted: !flow.getState().settings.muted }),
     },
+    {
+      playing: audio.music.songPlaying,
+      play: audio.music.playSong,
+      silent: () => audio.volumes.muted || audio.volumes.master === 0 || audio.volumes.music === 0,
+    },
   );
+  watchUpright((upright) => flow.hold(upright));
   engine.start();
-  flow.resumeAfterApply();
+  flow.resumeAfterReload();
   for (let i = 0; i < 12; i++) await nextFrame();
   engine.counters.hitches.length = 0;
   engine.counters.stalls.length = 0;
@@ -322,6 +344,7 @@ async function boot(): Promise<void> {
       },
     },
   );
+  keepPlace = () => flow.keepPlace();
   if (import.meta.env.DEV || q.has('debug')) (window as unknown as { __flow: unknown }).__flow = flow;
 
   const loading = document.getElementById('loading');

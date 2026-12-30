@@ -1,0 +1,351 @@
+/* On-screen controls (touch-controls.ts), and the HUD's layout round them. */
+.tc {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-family: Manrope, Inter, system-ui, sans-serif;
+  --tc-l: max(1.4rem, env(safe-area-inset-left));
+  --tc-r: max(1.1rem, env(safe-area-inset-right));
+  --tc-b: max(1.4rem, env(safe-area-inset-bottom));
+}
+:root.touch .tc.show {
+  display: block;
+}
+body.ci-modal .tc,
+body.ci-battle .tc-keys,
+.tc.scene .tc-stick,
+.tc.scene .tc-look,
+.tc.scene .tc-key:not(.act):not(.menu) {
+  visibility: hidden;
+}
+
+/* The stick: a faint ring in its corner until your thumb lands, then under your thumb. */
+.tc-stick {
+  position: absolute;
+  left: var(--tc-l);
+  bottom: calc(var(--tc-b) + 0.6rem);
+  box-sizing: border-box;
+  width: 108px;
+  height: 108px;
+  border: 2px solid rgba(246, 236, 214, 0.4);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 22, 32, 0.12) 40%, rgba(10, 22, 32, 0.38));
+  opacity: 0.7;
+}
+.tc-stick.held {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  opacity: 1;
+}
+.tc-stick.run {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(232, 200, 138, 0.5);
+}
+.tc-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  margin: -25px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff1cf, #d8b877 70%);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0.85;
+}
+.tc-hint,
+.tc-look {
+  color: #f6ecd6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.5s;
+}
+.tc-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.6rem;
+  text-align: center;
+}
+.tc-look {
+  position: absolute;
+  right: calc(var(--tc-r) + 1.6rem);
+  bottom: calc(var(--tc-b) + 16.6rem);
+}
+.tc-look::before {
+  content: '↔ ';
+}
+.tc.walked .tc-hint,
+.tc.looked .tc-look,
+.tc.talking .tc-look {
+  opacity: 0;
+}
+
+/* The buttons, in reach of the right thumb. */
+.tc-key {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid rgba(232, 200, 138, 0.42);
+  border-radius: 50%;
+  background: rgba(10, 22, 32, 0.56);
+  color: #f6ecd6;
+  font: inherit;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tc-key b {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--gold);
+}
+.tc-key span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.tc-key:active {
+  background: rgba(232, 200, 138, 0.42);
+}
+.tc-key.gone {
+  display: none;
+}
+.tc-key.act {
+  right: var(--tc-r);
+  bottom: calc(var(--tc-b) + 4.4rem);
+  width: 80px;
+  height: 80px;
+}
+.tc-key.act b {
+  font-size: 1.6rem;
+}
+.tc-key.act.lit {
+  border-color: #ffe2a0;
+  background: linear-gradient(#f3dfb2, #d8b877);
+  color: #1d2a33;
+  box-shadow: 0 0 20px rgba(232, 200, 138, 0.55);
+}
+.tc-key.act.lit b {
+  color: #1d2a33;
+}
+.tc-key.hop {
+  right: calc(var(--tc-r) + 4.9rem);
+  bottom: var(--tc-b);
+}
+.tc-key.hint {
+  right: calc(var(--tc-r) + 0.7rem);
+  bottom: calc(var(--tc-b) + 10.2rem);
+}
+.tc-key.extra {
+  right: calc(var(--tc-r) + 5.8rem);
+  bottom: calc(var(--tc-b) + 8rem);
+}
+.tc-top {
+  position: absolute;
+  left: max(0.6rem, env(safe-area-inset-left));
+  top: max(0.6rem, env(safe-area-inset-top));
+  display: flex;
+  gap: 0.5rem;
+}
+.tc-top .tc-key {
+  position: static;
+  width: 48px;
+  height: 48px;
+}
+.tc-top b {
+  font-size: 0.95rem;
+}
+.tc-top span {
+  font-size: 0.6rem;
+}
+
+/* ---- The HUD round them ---- */
+:root.touch .hud-help {
+  display: none;
+}
+:root.touch .hud-prompt {
+  width: max-content;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+:root.touch .hud-prompt.show,
+:root.touch .hud-subtitle.show {
+  pointer-events: auto;
+  touch-action: none;
+}
+/* Captions keep between the stick and the buttons. */
+:root.touch .hud-subtitle {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(46rem, calc(100vw - 24rem));
+}
+/* The task list stands under the two buttons. */
+:root.touch .ci-tracker {
+  top: max(4.4rem, calc(env(safe-area-inset-top) + 4.2rem));
+  left: max(0.6rem, env(safe-area-inset-left));
+}
+:root.touch .ci-purse {
+  top: max(0.6rem, env(safe-area-inset-top));
+  right: max(0.6rem, env(safe-area-inset-right));
+}
+
+/* Under sail the gauge stands over the stick. */
+:root.touch .hud-sail {
+  left: var(--tc-l, 1.4rem);
+  bottom: calc(max(1.4rem, env(safe-area-inset-bottom)) + 8.4rem);
+  width: 11rem;
+  padding: 0.7em 0.9em;
+}
+.hud.sailing .tc-look {
+  display: none;
+}
+/* In a sea battle the stick steers, and the guns have the buttons' corner: only Menu stays. */
+body:has(.bh.briefing, .bh-card.show:not(.slim)) .tc-stick {
+  visibility: hidden;
+}
+body.ci-battle .tc-key.chart {
+  display: none;
+}
+:root.touch .bh-skip {
+  left: 4.4rem;
+  right: auto;
+  top: max(0.7rem, env(safe-area-inset-top));
+}
+
+/* Phones and small windows, touched or not: the purse, the compass and the task each get a row. */
+@media (max-width: 760px), (max-height: 560px) {
+  .ci-purse {
+    top: max(0.6rem, env(safe-area-inset-top));
+    right: max(0.6rem, env(safe-area-inset-right));
+    gap: 0.6rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .ci-purse-word {
+    display: none;
+  }
+  .ci-tracker {
+    left: max(0.6rem, env(safe-area-inset-left));
+    width: min(21rem, calc(100vw - 1.2rem));
+    box-sizing: border-box;
+  }
+  /* Just the task on now; a tap on it opens the whole list. */
+  .ci-tracker.collapsed {
+    padding: 0.45rem 0.6rem;
+  }
+  .ci-tracker.collapsed .ci-tracker-eyebrow,
+  .ci-tracker.collapsed .ci-tracker-goal,
+  .ci-tracker.collapsed .ci-tracker-hint {
+    display: none;
+  }
+  .ci-tracker:not(.collapsed) {
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+  body:has(.hud-term.show) .ci-tracker {
+    visibility: hidden;
+  }
+}
+@media (max-width: 760px) {
+  .hud-compass {
+    top: max(4.3rem, calc(env(safe-area-inset-top) + 4.1rem));
+  }
+  .hud-compass-window {
+    max-width: calc(100vw - 1.2rem);
+  }
+  :root .ci-tracker,
+  :root.touch .ci-tracker {
+    top: max(8.2rem, calc(env(safe-area-inset-top) + 8rem));
+  }
+  .hud-term {
+    right: 0.6rem;
+    top: max(8.2rem, calc(env(safe-area-inset-top) + 8rem));
+    width: calc(100vw - 1.2rem);
+  }
+  .hud .hud-toast,
+  .hud:has(.hud-compass.show.has-second) .hud-toast {
+    top: 15.5rem;
+    max-width: 86vw;
+    border-radius: 1rem;
+  }
+  .hud-subtitle {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 1.6rem);
+  }
+  /* Over the stick and the buttons. */
+  :root.touch .hud-subtitle {
+    bottom: calc(max(1.4rem, env(safe-area-inset-bottom)) + 14.4rem);
+    max-width: calc(100vw - 1.6rem);
+  }
+  :root.touch .hud-prompt {
+    bottom: calc(max(1.4rem, env(safe-area-inset-bottom)) + 14.6rem);
+    max-width: calc(100vw - 1.6rem);
+  }
+  :root.touch .hud.sailing .hud-prompt,
+  :root.touch .hud.sailing .hud-subtitle {
+    bottom: calc(max(1.4rem, env(safe-area-inset-bottom)) + 16.4rem);
+  }
+}
+@media (max-height: 560px) and (min-width: 561px) {
+  .ci-tracker.collapsed {
+    width: 16rem;
+  }
+  :root:not(.touch) .ci-tracker {
+    top: 0.6rem;
+  }
+  .tc {
+    --tc-b: max(0.8rem, env(safe-area-inset-bottom));
+  }
+  .tc-stick {
+    bottom: var(--tc-b);
+  }
+  /* In the ring, under the knob: the room over it is the task's or the chart label's. */
+  .tc-hint {
+    top: auto;
+    bottom: 0.4rem;
+    font-size: 0.72rem;
+  }
+  :root.touch .ci-tracker {
+    top: max(4.4rem, calc(env(safe-area-inset-top) + 4.2rem));
+  }
+  .hud-compass {
+    top: 0.7rem;
+  }
+  :root.touch .hud-subtitle {
+    bottom: 0.9rem;
+  }
+  :root.touch .hud-prompt {
+    bottom: 5.4rem;
+  }
+  .tc-look {
+    bottom: calc(var(--tc-b) + 14.6rem);
+  }
+  :root.touch .hud-sail {
+    left: auto;
+    bottom: auto;
+    right: calc(max(1.1rem, env(safe-area-inset-right)) + 5.5rem);
+    top: 3.9rem;
+  }
+}
+/* The smallest phones sideways: the compass (a fixed width in hud.ts) fits between Chart and the purse. */
+@media (max-height: 560px) and (min-width: 561px) and (max-width: 760px) {
+  .hud-compass-window {
+    scale: 0.84;
+  }
+  :root.touch .hud-sail {
+    top: 4.8rem;
+  }
+}

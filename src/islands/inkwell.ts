@@ -85,7 +85,7 @@ export const INKWELL_ISLAND: IslandEntry = {
   },
   // "Inkwell Waltz", made for Inkwell Bluffs by Dan with Suno: a Mediterranean seaside waltz in G
   // major (docs/specs/PHASE-3-islands-05-07.md §8).
-  theme: { file: 'music_inkwell_waltz', lufs: -16.0 },
+  theme: { title: 'Inkwell Waltz', by: 'Dan Wahlin, with Suno', file: 'music_inkwell_waltz', lufs: -16.0 },
   terrainRegions: inkwellTerrainRegions,
   floraPalette: INKWELL_FLORA_PALETTE,
   puzzles: {

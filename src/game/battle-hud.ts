@@ -4,6 +4,7 @@ import type { ChoiceQuiz, SourceRef } from '../learn/types';
 import './battle-hud.css';
 import { quizOptions } from '../learn/option-order';
 import { inlineHtml } from '../learn/inline-markup';
+import { byTouch, onTap } from '../util/touch-mode';
 
 export interface BattleHudActions {
   fire(which: 'bearing' | 'port' | 'starboard'): void;
@@ -25,10 +26,13 @@ export interface ReadinessSource {
 /** Course copy as safe HTML: `**bold**`, `*italic*` and `code` (src/learn/inline-markup.ts). */
 const md = inlineHtml;
 
-/** The briefing rows: a small diagram, a title, and one line. Your ship points up in every diagram. */
+/**
+ * The briefing rows: a small diagram, a title, one line, and that line for fingers where it differs.
+ * Your ship points up in every diagram.
+ */
 const SHIP =
   '<path d="M30 14 L35 26 L35 44 L30 48 L25 44 L25 26 Z" fill="#2a1d14" stroke="#e8c88a" stroke-width="1.2"/>';
-const BRIEFING: readonly (readonly [string, string, string])[] = [
+const BRIEFING: readonly (readonly [art: string, title: string, body: string, touch?: string])[] = [
   [
     `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M35 31 L58 14 A30 30 0 0 1 58 48 Z" fill="rgba(255,224,150,0.22)" stroke="#f2d08a" stroke-width="1.6"/><path d="M25 31 L2 14 A30 30 0 0 0 2 48 Z" fill="rgba(255,224,150,0.08)" stroke="rgba(242,208,138,0.55)" stroke-width="1.2"/>${SHIP}</svg>`,
     'Gold arcs: where your guns reach',
@@ -43,11 +47,13 @@ const BRIEFING: readonly (readonly [string, string, string])[] = [
     '<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#e7dcc2" stroke="#8c6a32"><rect x="6" y="18" width="9" height="26" rx="3"/><rect x="18" y="18" width="9" height="26" rx="3"/><rect x="30" y="18" width="9" height="26" rx="3"/><rect x="42" y="18" width="9" height="26" rx="3"/></g><g fill="#f2a83a"><rect x="6" y="18" width="9" height="26" rx="3"/><rect x="18" y="18" width="9" height="26" rx="3"/><rect x="30" y="30" width="9" height="14" rx="3"/></g></svg>',
     'Cartridges: your guns reloading',
     'Each bag fills with powder as a gun reloads. Space fires every side that bears; Z and C fire one side.',
+    'Each bag fills with powder as a gun reloads. Tap Fire for every side that bears, or Port or Starboard for one side.',
   ],
   [
     '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="17" fill="none" stroke="#e8c88a" stroke-width="2.4"/><circle cx="30" cy="30" r="4" fill="#e8c88a"/><g stroke="#e8c88a" stroke-width="2.4" stroke-linecap="round"><path d="M30 13 V4 M30 47 V56 M13 30 H4 M47 30 H56 M18 18 L12 12 M42 42 L48 48 M42 18 L48 12 M18 42 L12 48"/></g></svg>',
-    'Bring her round (R)',
-    'Too much to do at once? Your helmsman steers to the best broadside, and you just fire. Any helm key takes the helm back.',
+    'Bring her round',
+    'Too much to do at once? Press R: your helmsman steers to the best broadside, and you just fire. Any helm key takes the helm back.',
+    'Too much to do at once? Your helmsman steers to the best broadside, and you just fire. Move the stick to take the helm back.',
   ],
 ];
 
@@ -135,7 +141,7 @@ export class BattleHud {
     skipEvent.type = 'button';
     skipEvent.innerHTML = '<span>Skip</span><kbd>E</kbd>';
     skipEvent.setAttribute('aria-label', 'Skip this scene');
-    skipEvent.onclick = () => this.actions.skipEvent?.();
+    onTap(skipEvent, () => this.actions.skipEvent?.());
 
     this.captionBox = el('div', 'bh-captions', this.root);
     this.captionBox.setAttribute('role', 'status');
@@ -149,7 +155,7 @@ export class BattleHud {
     this.assistBtn.type = 'button';
     this.assistBtn.setAttribute('aria-pressed', 'false');
     this.assistBtn.innerHTML = '<span>Bring her round</span><kbd>R</kbd>';
-    this.assistBtn.onclick = () => this.actions.assist(!this.lastAssist);
+    onTap(this.assistBtn, () => this.actions.assist(!this.lastAssist));
 
     const guns = el('div', 'bh-guns', this.root);
     const makeRow = (sideIdx: number) => {
@@ -162,7 +168,7 @@ export class BattleHud {
       el('span', 'bh-pennant', side).textContent = 'Bears';
       const row = el('div', 'bh-row', side);
       el('div', 'bh-rail', side);
-      side.onclick = () => this.actions.fire(sideIdx === 0 ? 'port' : 'starboard');
+      onTap(side, () => this.actions.fire(sideIdx === 0 ? 'port' : 'starboard'));
       this.rows.push({ side, fills: [], carts: [] });
       return row;
     };
@@ -171,7 +177,7 @@ export class BattleHud {
     this.fireBtn.type = 'button';
     this.fireBtn.innerHTML = '<span>Fire</span><kbd>Space</kbd>';
     this.fireBtn.setAttribute('aria-label', 'Fire every battery that bears');
-    this.fireBtn.onclick = () => this.actions.fire('bearing');
+    onTap(this.fireBtn, () => this.actions.fire('bearing'));
     const starRow = makeRow(1);
     this.rowsReady = [portRow, starRow];
 
@@ -258,12 +264,12 @@ export class BattleHud {
     h.id = 'bh-brief-title';
     h.textContent = 'Before the fog lifts';
     const list = el('div', 'bh-brief-list', box);
-    for (const [art, title, body] of BRIEFING) {
+    for (const [art, title, body, touch] of BRIEFING) {
       const row = el('div', 'bh-brief-row', list);
       el('div', 'bh-brief-art', row).innerHTML = art;
       const text = el('div', 'bh-brief-text', row);
       el('strong', '', text).textContent = title;
-      el('span', '', text).textContent = body;
+      el('span', '', text).textContent = byTouch(body, touch ?? body);
     }
     const foot = el('div', 'bh-brief-foot', box);
     const label = el('label', 'bh-brief-hide', foot);
@@ -298,7 +304,8 @@ export class BattleHud {
     addEventListener('keydown', onKey, true);
     go.onclick = close;
     skip.onclick = close;
-    go.focus();
+    // The card opens at its top, even where it has to scroll.
+    go.focus({ preventScroll: true });
   }
 
   /** The win card's line for this battle (BattlePlan.won). */

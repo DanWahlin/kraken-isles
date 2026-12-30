@@ -212,7 +212,7 @@
 /* Landscape phones and short windows: a tighter head, two columns of topics. */
 @media (max-height: 560px) {
   .ci-cb {
-    max-height: calc(100dvh - 0.8rem);
+    max-height: calc(100dvh - 3.2rem);
   }
   .ci-cb-paper {
     border-image-width: 36px 46px 46px 46px;

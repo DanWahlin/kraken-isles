@@ -1,10 +1,10 @@
-import type { Camera } from 'three/webgpu';
+import type { PerspectiveCamera } from 'three/webgpu';
 import type { Input } from '../../engine/input';
 import { world as worldUniforms } from '../../engine/uniforms';
 import { CHART_LABELS } from '../../learn/content/labels';
 import type { LearnStore } from '../../learn/store';
 import type { Character } from '../../world/characters';
-import { arrivalKeys, type IslandArrival } from '../arrivals';
+import { arrivalKeys, landingShotFor, type IslandArrival } from '../arrivals';
 import type { CollisionWorld } from '../collision';
 import type { Dialogue } from '../dialogue';
 import { FlyoverPath } from '../flyover';
@@ -25,6 +25,8 @@ const ARRIVAL_SKIP_AFTER = 0.6;
 /** The lowest the camera flies (m): over the ground, and over the sea's level (clear of its waves). */
 const FLOOR_GROUND = 2.2;
 const FLOOR_SEA = 4;
+/** Seconds before the end of a flight that comes down to the follow camera, its lens starts back. */
+const LENS_BACK = 3;
 /** Seconds of flight between the views warmed up while loading. */
 const ARRIVAL_WARM_STEP = 0.5;
 
@@ -35,7 +37,7 @@ export interface ArrivalHost {
   input: Input;
   hero: Character;
   cam: FollowCamera;
-  camera: Camera;
+  camera: PerspectiveCamera;
   world: CollisionWorld;
   player: PlayerController;
   dialogue: Dialogue;
@@ -71,13 +73,18 @@ export function createArrival(host: ArrivalHost) {
     if (!reduced) {
       cam.restPose(player, player.heading, restShot);
       path = new FlyoverPath(
-        arrivalKeys(plan, restShot, welcome.opensOnLanding()),
+        arrivalKeys(plan, restShot, {
+          landing: landingShotFor(plan, player, camera.aspect),
+          holdsLanding: welcome.opensOnLanding(),
+          aspect: camera.aspect,
+        }),
         plan.seconds,
         // Never through the ground or the sea, whatever the keys say.
         (x, z) => Math.max(world.groundAt(x, z) + FLOOR_GROUND, FLOOR_SEA),
       );
       path.sample(0, flyShot);
       cam.cut(flyShot);
+      cam.setFilmLens(true, camera);
     }
     arrival = {
       plan,
@@ -104,17 +111,21 @@ export function createArrival(host: ArrivalHost) {
       await hud.fade(true, 240);
       if (status.disposed) return;
       cam.release();
+      cam.setFilmLens(false, camera);
     }
     hud.setCinematic(false);
     learn?.setCinematic(false);
     input.enabled = !status.paused;
     if (how === 'cut') {
       cam.release();
+      cam.setFilmLens(false, camera);
       welcome.soon(0.8);
       return;
     }
     if (how === 'skipped' && a.path) void hud.fade(false, 460);
     cam.frame(null);
+    // The welcome keeps the flight's lens while it holds the landing shot.
+    if (!welcome.opensOnLanding()) cam.setFilmLens(false);
     if (welcome.lines().length) void welcome.run();
   }
   function updateArrival(
@@ -142,6 +153,8 @@ export function createArrival(host: ArrivalHost) {
     }
     const landed = a.path.sample(a.time, flyShot);
     cam.frame(flyShot);
+    // Down behind the captain, the lens is back to the follow camera's as he gets the controls.
+    if (a.time > plan.seconds - LENS_BACK && !welcome.opensOnLanding()) cam.setFilmLens(false);
     if (landed) void endArrival('landed');
   }
 

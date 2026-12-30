@@ -28,6 +28,7 @@
         inset: 0;
         width: 100vw;
         height: 100vh;
+        height: 100dvh;
         display: block;
         outline: none;
       }
@@ -96,11 +97,68 @@
           transition: none;
         }
       }
+      /* A phone held upright (src/util/upright.ts holds the game by the same query). */
+      #turn {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        padding: 2rem;
+        text-align: center;
+        background: radial-gradient(ellipse 80% 70% at 50% 40%, #13283a 0%, #0b1620 60%, #070e15 100%);
+        font-family: Georgia, 'Times New Roman', serif;
+        color: var(--ink);
+      }
+      @media (orientation: portrait) and (max-width: 600px) and (hover: none) and (pointer: coarse) {
+        #turn {
+          display: grid;
+        }
+      }
+      #turn svg {
+        width: 6rem;
+        height: 6rem;
+        animation: turn 2.8s ease-in-out infinite;
+      }
+      #turn p {
+        margin: 0;
+        max-width: 19em;
+        line-height: 1.5;
+      }
+      #turn .big {
+        font-size: 1.6rem;
+      }
+      @keyframes turn {
+        0%,
+        25% {
+          transform: none;
+        }
+        60%,
+        100% {
+          transform: rotate(-90deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #turn svg {
+          animation: none;
+          transform: rotate(-90deg);
+        }
+      }
     </style>
   </head>
   <body>
     <canvas id="gl" tabindex="0" aria-label="Kraken Isles"></canvas>
     <div id="ui"></div>
+    <div id="turn" role="alert">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="14" y="5" width="20" height="38" rx="4" />
+        <path d="M21 39h6" stroke-linecap="round" />
+      </svg>
+      <p class="big">Turn your phone sideways</p>
+      <p>The isles need the wide view. If nothing turns, switch off your phone's rotation lock.</p>
+    </div>
     <div id="loading" role="status" aria-live="polite">
       <div class="ld">
         <div id="loadArt" aria-hidden="true">

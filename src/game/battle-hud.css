@@ -19,6 +19,13 @@
 .bh.show {
   opacity: 1;
 }
+/* Built while you board, long before the fight: until it shows it mustn't take a tap or a click. */
+.bh:not(.show, .briefing) {
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
+}
 /* While the briefing is open, nothing else of the HUD shows. */
 .bh.briefing > :not(.bh-brief) {
   visibility: hidden;
@@ -29,7 +36,7 @@
   top: 50%;
   transform: translate(-50%, -50%);
   width: min(36rem, 94vw);
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: auto;
   padding: 1.2rem 1.4rem 1rem;
   border-radius: 1.1rem;
@@ -543,7 +550,7 @@
   left: 50%;
   top: 50%;
   width: min(34rem, 92vw);
-  max-height: 80vh;
+  max-height: 80dvh;
   overflow: auto;
   transform: translate(-50%, -46%);
   padding: 1.3rem 1.5rem 1.2rem;
@@ -775,15 +782,182 @@ body:has(.bh.show) .hud.has-label .hud-subtitle.show {
 @media (max-width: 760px) {
   :root:has(.bh.show) .hud-chart {
     --lt-room: 100vw;
-    /* Under the wave's title card too (game/hud.css .hud-card, 21vh down). */
-    top: calc(env(safe-area-inset-top, 0px) + max(15.5rem, 21vh + 4.5rem));
+    /* Under the wave's title card too (game/hud.css .hud-card, 21dvh down). */
+    top: calc(env(safe-area-inset-top, 0px) + max(15.5rem, 21dvh + 4.5rem));
   }
   body:has(.bh.show) .hud-subtitle {
-    top: max(24.5rem, 21vh + 13.5rem);
+    top: max(24.5rem, 21dvh + 13.5rem);
     /* Don't shrink to the half-screen space remaining to the right of left: 50%. */
     width: max-content;
     max-width: min(36rem, 92vw);
     box-sizing: border-box;
     padding: 0.55em 0.85em;
+  }
+}
+
+/* A phone sideways: the words on the left, the helm's hint and the guns under the right thumb. */
+@media (max-height: 560px) and (min-width: 600px) {
+  .bh-guns,
+  .bh-helm {
+    left: auto;
+    right: max(0.8rem, env(safe-area-inset-right));
+    transform: none;
+  }
+  .bh-guns {
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+  }
+  .bh-helm {
+    bottom: 8.6rem;
+    max-width: 48vw;
+  }
+  .bh-hint {
+    white-space: normal;
+    text-align: center;
+  }
+  /* The hull in one row and the wave with its bonuses in the next: the room below is for the rest. */
+  .bh-top {
+    top: 0.6rem;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.2rem 0.7rem;
+    padding: 0.35rem 0.9rem 0.4rem;
+  }
+  .bh-hull,
+  .bh-wave:has(+ .bh-bonus:empty) {
+    grid-column: 1 / -1;
+  }
+  .bh-bonus:empty {
+    display: none;
+  }
+  .bh-bonus {
+    max-width: 24vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bh-captions {
+    bottom: auto;
+    top: 4.2rem;
+    transform: none;
+    justify-items: start;
+    width: auto;
+  }
+  .bh-card.banner {
+    left: 73%;
+    top: 6.2rem;
+    width: 50vw;
+  }
+  .bh-card.slim:not(.banner) {
+    top: 6.2rem;
+    transform: translate(-50%, 0);
+  }
+  .bh-card.show:not(.slim):not(.banner) {
+    top: calc(50% + 2rem);
+    max-height: calc(100% - 5rem);
+    padding: 0.8rem 1.2rem;
+  }
+  .bh-brief {
+    width: min(54rem, 94vw);
+    padding: 0.8rem 1.1rem;
+  }
+  .bh-brief h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+  .bh-brief-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1.1rem;
+  }
+  .bh-brief-row {
+    grid-template-columns: 2.8rem 1fr;
+    gap: 0.7rem;
+    align-items: start;
+  }
+  .bh-brief-art svg {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+  .bh-brief-text span {
+    font-size: 0.82rem;
+  }
+  .bh-brief-foot {
+    margin-top: 0.6rem;
+  }
+  :root:has(.bh.show) .hud-chart {
+    --lt-room: 44vw;
+    left: max(0.8rem, env(safe-area-inset-left));
+    top: 5rem;
+    translate: none;
+  }
+  body:has(.bh.show) .hud-subtitle {
+    top: auto;
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    left: max(0.8rem, env(safe-area-inset-left));
+    width: max-content;
+    max-width: 45vw;
+    box-sizing: border-box;
+    padding: 0.45em 0.85em;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  body:has(.bh.show) .hud-subtitle,
+  body:has(.bh.show) .hud.has-label .hud-subtitle.show {
+    transform: none;
+  }
+}
+
+/* ---- By touch ---- */
+:root.touch .bh kbd {
+  display: none;
+}
+:root.touch .bh :is(.bh-side, .bh-fire, .bh-assist, .bh-skip-event) {
+  /* A quick second tap fires again; it doesn't zoom the page. */
+  touch-action: none;
+}
+:root.touch .bh :is(.bh-side, .bh-fire, .bh-assist):active {
+  border-color: #fff0c8;
+}
+/* The words keep clear of the stick, and a thumb that lands on them steers. */
+:root.touch body.ci-battle .hud-subtitle.show {
+  pointer-events: none;
+}
+/* A tablet: the guns and the helm under the right thumb, and the chart label over the stick. */
+@media (min-width: 761px) and (min-height: 561px) {
+  :root.touch :is(.bh-guns, .bh-helm, .bh-captions) {
+    left: auto;
+    right: max(1.4rem, env(safe-area-inset-right));
+    transform: none;
+  }
+  :root.touch .bh-captions {
+    justify-items: end;
+  }
+  :root.touch:has(.bh.show) .hud-chart {
+    --lt-room: 27rem;
+    bottom: 11.5rem;
+  }
+}
+@media (max-height: 560px) and (min-width: 600px) {
+  :root.touch body:has(.bh.show) .hud-subtitle {
+    left: calc(max(1.4rem, env(safe-area-inset-left)) + 7.6rem);
+    max-width: calc(
+      100vw - max(1.4rem, env(safe-area-inset-left)) - max(0.8rem, env(safe-area-inset-right)) - 31.6rem
+    );
+  }
+}
+/* The smallest phones sideways: no room between the stick and the guns, so the crew speak above the helm. */
+@media (max-height: 560px) and (min-width: 600px) and (max-width: 760px) {
+  .bh-plank {
+    width: 1rem;
+  }
+  .bh-caption:not(:last-child) {
+    display: none;
+  }
+  :root.touch body:has(.bh.show) .hud-subtitle {
+    left: auto;
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: auto;
+    top: 5.9rem;
+    max-width: 48vw;
   }
 }
