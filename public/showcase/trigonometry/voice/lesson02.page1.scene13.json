@@ -1,0 +1,132 @@
+{
+  "id": "lesson02.page1.scene13",
+  "speaker": "Wingman",
+  "text": "At A, the rise is opposite and the run is adjacent. Use tangent because it compares these two legs. We don’t need the cable length.",
+  "words": [
+    {
+      "word": "At",
+      "start": 0,
+      "end": 0.23076923076923075
+    },
+    {
+      "word": "A,",
+      "start": 0.23076923076923075,
+      "end": 0.4615384615384615
+    },
+    {
+      "word": "the",
+      "start": 0.4615384615384615,
+      "end": 0.7692307692307692
+    },
+    {
+      "word": "rise",
+      "start": 0.7692307692307692,
+      "end": 1.1538461538461537
+    },
+    {
+      "word": "is",
+      "start": 1.1538461538461537,
+      "end": 1.3846153846153848
+    },
+    {
+      "word": "opposite",
+      "start": 1.3846153846153848,
+      "end": 2.0769230769230766
+    },
+    {
+      "word": "and",
+      "start": 2.0769230769230766,
+      "end": 2.3846153846153846
+    },
+    {
+      "word": "the",
+      "start": 2.3846153846153846,
+      "end": 2.6923076923076925
+    },
+    {
+      "word": "run",
+      "start": 2.6923076923076925,
+      "end": 3
+    },
+    {
+      "word": "is",
+      "start": 3,
+      "end": 3.2307692307692304
+    },
+    {
+      "word": "adjacent.",
+      "start": 3.2307692307692304,
+      "end": 4
+    },
+    {
+      "word": "Use",
+      "start": 4,
+      "end": 4.29375
+    },
+    {
+      "word": "tangent",
+      "start": 4.29375,
+      "end": 4.88125
+    },
+    {
+      "word": "because",
+      "start": 4.88125,
+      "end": 5.46875
+    },
+    {
+      "word": "it",
+      "start": 5.46875,
+      "end": 5.6890625
+    },
+    {
+      "word": "compares",
+      "start": 5.6890625,
+      "end": 6.35
+    },
+    {
+      "word": "these",
+      "start": 6.35,
+      "end": 6.790625
+    },
+    {
+      "word": "two",
+      "start": 6.790625,
+      "end": 7.084375
+    },
+    {
+      "word": "legs.",
+      "start": 7.084375,
+      "end": 7.525
+    },
+    {
+      "word": "We",
+      "start": 7.525,
+      "end": 7.740625
+    },
+    {
+      "word": "don’t",
+      "start": 7.740625,
+      "end": 8.171875
+    },
+    {
+      "word": "need",
+      "start": 8.171875,
+      "end": 8.53125
+    },
+    {
+      "word": "the",
+      "start": 8.53125,
+      "end": 8.81875
+    },
+    {
+      "word": "cable",
+      "start": 8.81875,
+      "end": 9.25
+    },
+    {
+      "word": "length.",
+      "start": 9.25,
+      "end": 9.5
+    }
+  ]
+}

@@ -66,7 +66,7 @@ const cacheDir = join(root, '.tools', 'voice-cache');
 /** The course pack whose lines to time (`--course <id>`, default copilot-app). */
 const course = courseArg();
 const { voice: outDir, lines: linesPath } = coursePaths(course);
-const rhubarb = join(root, '.tools', 'rhubarb', 'rhubarb');
+const rhubarb = join(root, '.tools', 'rhubarb', process.platform === 'win32' ? 'rhubarb.exe' : 'rhubarb');
 const shapeSet = new Set<string>(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'X']);
 
 /** Authored expressions; every other line falls back to `guessExpression`. */
@@ -218,7 +218,10 @@ async function main(): Promise<void> {
   };
   await writeFile(outPath, `${JSON.stringify(output)}\n`);
   // Match the repo's formatting so format:check stays clean.
-  await exec(join(root, 'node_modules', '.bin', 'prettier'), ['--write', outPath], { cwd: root });
+  if (!process.env.KRAKEN_PACK_ROOT)
+    await exec(process.execPath, [join(root, 'node_modules/prettier/bin/prettier.cjs'), '--write', outPath], {
+      cwd: root,
+    });
   const size = (await stat(outPath)).size;
   console.log(
     `Wrote courses/${course}/public/voice/lipsync.json (${(size / 1024).toFixed(1)} KB, ${wanted.length} lines).`,

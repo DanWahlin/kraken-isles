@@ -1,18 +1,40 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { Brief, Draft } from '../topic';
+import type { Brief, Draft, DraftIssue } from '../topic';
+import { steps, stepNames, resume, first, focusIssue, Issues, type Step, type Position } from './navigation';
 import { Advanced, Library, Overview, Proposal, Settings } from './course';
-import { Field, Modal, Scene, Select } from './controls';
+import { Field, Modal, Scene, Select, Working } from './controls';
 import { Islands, type ChangePlan } from './islands';
 import { Preview, Review } from './review';
-import { download, goalProblem, manualDraft, overviewErrors, port, slug, type State } from './model';
-import { api, createProject, describe, preferences, Workspace, type Connection } from './workspace';
+import { download, goalProblem, manualDraft, overviewErrors, port, type State } from './model';
+import {
+  api,
+  createProject,
+  describe,
+  preferences,
+  speechPreference,
+  loadState,
+  Workspace,
+  type Connection,
+} from './workspace';
+import { titledCourse } from '../document';
+import { Release } from './release';
+import { BuildActions, previewControls } from './play';
+import { AgentPrompt, AgentReview } from './agent';
 
-const steps = ['Course', 'Islands', 'Draft', 'Review', 'Build'] as const;
-type Step = (typeof steps)[number];
 type Dialog =
-  'settings' | 'history' | 'data' | 'preview' | 'manual' | 'generate' | 'more' | 'assist' | 'copy';
-type Suggestion = { brief?: Brief; draft?: Draft; feedback?: string; base?: string };
+  | 'agent'
+  | 'settings'
+  | 'voices'
+  | 'history'
+  | 'data'
+  | 'preview'
+  | 'manual'
+  | 'generate'
+  | 'more'
+  | 'assist'
+  | 'copy';
+type Suggestion = { brief?: Brief; draft?: Draft; replacement?: Draft; feedback?: string; base?: string };
 function App({ store, warning }: { store: Workspace; warning: string }) {
   useSyncExternalStore(store.subscribe, store.snapshot);
   const state = store.state;
@@ -20,27 +42,43 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
   const b = doc?.brief;
   const draft = doc?.draft;
   const offline = !studio;
-  const [library, setLibrary] = useState(!offline && location.pathname !== '/review' && !location.search);
+  const positionKey = `kraken-isles.studio.position.${state?.scope}.${state?.id}`;
+  const [saved] = useState(() => {
+    if (offline) return null;
+    const query = new URLSearchParams(location.search);
+    const island = draft?.lessons.findIndex((l) => l.island === query.get('island')) ?? -1;
+    const page = Number(query.get('page')) - 1;
+    if (draft?.lessons[island]?.sections[page]) return { ...first, step: 'Review' as const, island, page };
+    return resume(positionKey);
+  });
   const [step, setStep] = useState<Step>(
     offline || location.pathname === '/review'
       ? 'Review'
-      : (steps.find((s) => `#${s}` === location.hash) ?? 'Course'),
+      : (steps.find((s) => `#${s}` === location.hash) ?? saved?.step ?? 'Course'),
   );
-  const [island, choose] = useState(0);
+  const [island, choose] = useState(saved?.island ?? 0);
+  const [position, locate] = useState<Position>(saved ?? first);
   const index = Math.min(island, Math.max(0, (b?.route.length ?? 1) - 1));
   const [dialog, open] = useState<Dialog | null>(null);
   const [notice, report] = useState(warning);
   const [busy, setBusy] = useState(false);
+  const [waiting, setWaiting] = useState('');
   const [validate, check] = useState(false);
   const [proposal, suggest] = useState<Suggestion | null>(null);
-  const [assistant, ask] = useState({ action: '', goal: 0 });
+  const [assistant, ask] = useState({ action: '', goal: 0, part: 'practice' });
   const [single, only] = useState(false);
   const [provider, setProvider] = useState(state?.ai ? 'endpoint' : 'cli');
-  const [approved, approve] = useState('');
-  const [speech, record] = useState(false);
   const [copyTitle, nameCopy] = useState('');
   const [ignored, ignore] = useState(0);
-  const showLibrary = !offline && (library || !b);
+  const showLibrary = !offline && !b;
+  useEffect(() => {
+    if (showLibrary || offline) return;
+    try {
+      localStorage.setItem(positionKey, JSON.stringify({ ...position, step, island: index }));
+    } catch (error) {
+      console.warn('Could not save the editing position.', error);
+    }
+  }, [position, positionKey, step, index, showLibrary, offline]);
   const stale = !!draft && (store.dirty ? JSON.stringify(draft.brief) !== JSON.stringify(b) : !!state?.stale);
   const pending = state?.job?.running;
   const dirty = store.dirty;
@@ -53,15 +91,21 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
   const ready = b && !errors.length && b.route.length > 0 && broken === -1;
   const current = !!draft && !stale;
   const valid = current && !dirty && !state?.draftError;
-  const duration = draft?.lessons.reduce((sum, l) => sum + l.minutes, 0);
+  const issues = current && !dirty ? (state?.issues ?? []) : [];
+  const reviewed = doc?.reviewed ?? [];
   const close = () => open(null);
-  function run(task: () => Promise<void>) {
+  useEffect(() => previewControls(store), [store]);
+  function run(task: () => Promise<void>, label = '') {
     if (busy) return;
     setBusy(true);
+    setWaiting(label);
     report('');
     void task()
       .catch((e) => report(describe(e)))
-      .finally(() => setBusy(false));
+      .finally(() => {
+        setBusy(false);
+        setWaiting('');
+      });
   }
   useEffect(() => {
     const leave = (e: BeforeUnloadEvent) => {
@@ -70,13 +114,26 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
     const refresh = () => void store.refresh().catch((e) => report(describe(e)));
     window.addEventListener('beforeunload', leave);
     window.addEventListener('focus', refresh);
-    const timer = pending ? setInterval(refresh, 1800) : undefined;
+    const timer = offline
+      ? undefined
+      : setInterval(
+          () => {
+            if (document.hidden || store.dirty || store.saving) return;
+            if (pending) return refresh();
+            void api<{ agentVersion: number }>('agent-version')
+              .then(({ agentVersion }) => {
+                if (agentVersion !== store.state?.agentVersion) refresh();
+              })
+              .catch((e) => report(describe(e)));
+          },
+          pending ? 1800 : 3500,
+        );
     return () => {
       clearInterval(timer);
       window.removeEventListener('beforeunload', leave);
       window.removeEventListener('focus', refresh);
     };
-  }, [store, pending]);
+  }, [store, pending, offline]);
   function go(next: Step) {
     setStep(next);
     report('');
@@ -86,16 +143,41 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
     window.scrollTo(0, 0);
     requestAnimationFrame(() => document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true }));
   }
+  function openLibrary() {
+    run(async () => {
+      if (await store.flush()) location.assign('/');
+    });
+  }
   function pick(i: number) {
     choose(i);
+    locate(first);
     window.scrollTo(0, 0);
   }
+  function fix(issue: DraftIssue) {
+    if (state?.briefError) {
+      go(errors.length ? 'Course' : 'Islands');
+      check(true);
+      return;
+    }
+    choose(issue.island);
+    locate({ tab: issue.tab, goal: issue.goal ?? 0, page: issue.page ?? 0 });
+    go('Review');
+    focusIssue(issue);
+  }
   const edit: ChangePlan = (fn) => {
-    approve('');
-    store.edit((d) => fn(d.brief));
+    store.edit((d) => {
+      fn(d.brief);
+      if (!d.draft) return;
+      const shape = (plan: Brief) =>
+        plan.route.map((stop) => [
+          stop.island,
+          stop.goals.map((g) => [g.id, g.activity, g.site, g.puzzle?.mechanic, g.puzzle?.rule]),
+        ]);
+      if (JSON.stringify(shape(d.brief)) === JSON.stringify(shape(d.draft.brief)))
+        d.draft.brief = structuredClone(d.brief);
+    });
   };
   function write(next: Draft) {
-    approve('');
     store.edit((d) => {
       d.draft = next;
       d.brief = structuredClone(next.brief);
@@ -112,33 +194,53 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
         go('Course');
         check(true);
       } else {
-        if (broken >= 0) pick(broken);
+        if (b && broken >= 0) {
+          pick(broken);
+          const goal = Math.max(
+            0,
+            b.route[broken].goals.findIndex((g) => goalProblem(b, g)),
+          );
+          locate({ ...first, goal });
+          requestAnimationFrame(() => {
+            const field = document.querySelector<HTMLElement>('.objective .inside textarea');
+            field?.focus();
+            field?.scrollIntoView({ block: 'center' });
+          });
+        }
         report('Choose an island and complete each learning objective first.');
       }
       return;
     }
     run(async () => {
-      if (await store.flush()) go(steps[steps.indexOf(step) + 1]);
+      if (!(await store.flush())) return;
+      const issue = store.state?.issues[0];
+      if (step === 'Review' && issue) return fix(issue);
+      go(steps[steps.indexOf(step) + 1]);
     });
   }
   function request(action: string, goal = 0) {
-    ask({ action, goal });
+    ask({ action, goal, part: position.tab === 'Trial' ? 'trial' : 'practice' });
     open('assist');
   }
   function assist() {
     close();
-    run(async () => {
-      if (!(await store.flush())) return;
-      const source = store.doc;
-      const value = await api<Suggestion>('assist', {
-        ...state!.ai,
-        base: store.state!.stamp,
-        island: index,
-        ...assistant,
-      });
-      if (source !== store.doc) throw new Error('The course changed. Request a new suggestion.');
-      suggest({ ...value, base: store.state!.stamp });
-    });
+    run(
+      async () => {
+        if (!(await store.flush())) return;
+        const source = store.doc;
+        const value = await api<Suggestion>('assist', {
+          ...(state!.ai ?? { writer: 'cli' }),
+          base: store.state!.stamp,
+          island: index,
+          ...assistant,
+        });
+        if (source !== store.doc) throw new Error('The course changed. Request a new suggestion.');
+        suggest({ ...value, base: store.state!.stamp });
+      },
+      assistant.action === 'quality'
+        ? 'Reviewing lesson accuracy, progression and answers…'
+        : 'Preparing a suggestion for your review…',
+    );
   }
   function generate() {
     close();
@@ -158,8 +260,8 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
           ? 'Local copy'
           : 'Saved';
   const settings = (
-    <button className="quiet settings" aria-label="AI settings" onClick={() => open('settings')}>
-      ⚙ <span>AI settings</span>
+    <button className="quiet settings" aria-label="Settings" onClick={() => open('settings')}>
+      ⚙ <span>Settings</span>
     </button>
   );
   const available = (s: Step) =>
@@ -170,7 +272,7 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
   const heading = showLibrary ? 'Course Studio' : offline ? 'Course review' : b!.title || 'Untitled course';
   function explainError() {
     if (!ready) return errors[0] ?? 'Complete your island objectives.';
-    if (stale) return 'The plan has changed. Update the lessons in Draft before building.';
+    if (stale) return 'The route or activity changed. Select Update existing lessons in Create lessons.';
     if (!draft) return 'Create a draft to review the lessons.';
     if (dirty) return 'Save your changes to check the course.';
     return state?.draftError ? friendly(state.draftError, b!) : '';
@@ -189,24 +291,24 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
       ) : (
         <div className="mast">
           <div className="wrap line">
-            <button
-              className="text home"
-              onClick={() =>
-                run(async () => {
-                  if (await store.flush()) {
-                    setLibrary(true);
-                    history.replaceState(null, '', '/');
-                    window.scrollTo(0, 0);
-                  }
-                })
-              }
-            >
+            <button className="text home" onClick={openLibrary}>
               ‹ Courses
             </button>
             <div className="grow">
               <span className="eyebrow">Kraken Isles · Course Studio</span>
               <h1>{heading}</h1>
             </div>
+            <button
+              className="quiet settings"
+              aria-label="Use my agent"
+              onClick={() =>
+                run(async () => {
+                  if (await store.flush()) open('agent');
+                })
+              }
+            >
+              ✧ <span>Use my agent</span>
+            </button>
             {settings}
             <button aria-label="Project options" className="quiet square" onClick={() => open('more')}>
               •••
@@ -225,8 +327,8 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
                 onClick={() => go(s)}
               >
                 <span>{i + 1}</span>
-                {s}
-                {s === 'Build' && <b> &amp; Play</b>}
+                <b>{stepNames[s]}</b>
+                <em>{['Course', 'Islands', 'Lessons', 'Edit', 'Share'][i]}</em>
               </button>
             ))}
           </div>
@@ -234,7 +336,12 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
       )}
       <main tabIndex={-1} className="wrap">
         {showLibrary && state ? (
-          <Library state={state} configure={() => open('settings')} />
+          <Library
+            state={state}
+            configure={() => open('settings')}
+            agent={() => open('agent')}
+            refresh={() => store.refresh()}
+          />
         ) : (
           b &&
           doc && (
@@ -257,15 +364,29 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
                   </details>
                 </>
               )}
+              {state?.agent && (
+                <AgentReview key={state.agent.id} proposal={state.agent} state={state} store={store} />
+              )}
               {job?.error && (
                 <p className="problem" role="alert">
                   {job.error}
                 </p>
               )}
+              {waiting && <Working>{waiting}</Working>}
               {pending && (
-                <p role="status" className="good">
-                  {job?.kind === 'draft' ? 'Writing lessons' : 'Building the course'}… You can keep this page
-                  open.
+                <Working>
+                  {job?.progress ??
+                    (job?.kind === 'draft'
+                      ? 'Writing lessons'
+                      : job?.kind === 'playtest'
+                        ? 'Testing the course'
+                        : 'Building the course')}
+                  … Your current work stays available.
+                </Working>
+              )}
+              {job?.report && (
+                <p role="status" className={job.report.passed ? 'good' : 'problem'}>
+                  Playtest {job.report.passed ? 'passed' : 'failed'}. Report: <code>{job.report.path}</code>
                 </p>
               )}
               {generated && (
@@ -286,6 +407,9 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
               {step === 'Islands' && (
                 <Islands
                   brief={b}
+                  previous={draft?.brief}
+                  expanded={position.goal}
+                  setExpanded={(goal) => locate({ ...position, goal })}
                   index={index}
                   select={pick}
                   change={edit}
@@ -294,11 +418,13 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
               )}
               {step === 'Draft' && (
                 <section>
-                  <span className="eyebrow">03 · Draft</span>
-                  <h2>Bring your lessons to life</h2>
+                  <span className="eyebrow">03 · Create lessons</span>
+                  <div className="line">
+                    <h2>Bring your lessons to life</h2>
+                  </div>
                   <p className="note">
                     {b.route.length} islands · {b.route.flatMap((s) => s.goals).length} learning objectives{' '}
-                    {current && `· About ${duration} min`}
+                    {current && `· About ${draft.lessons.reduce((sum, l) => sum + l.minutes, 0)} min`}
                   </p>
                   {(!ready || stale || (state?.briefError && !dirty)) && (
                     <div className="problem">
@@ -308,39 +434,14 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
                       </button>
                     </div>
                   )}
-                  {b.route.map((s, i) => (
-                    <button
-                      className="routeSummary"
-                      key={s.island}
-                      onClick={() => {
-                        pick(i);
-                        go('Islands');
-                      }}
-                    >
-                      <Scene id={s.island} />
-                      <span>
-                        <b>
-                          {i + 1}. {port(s.island).name}
-                        </b>
-                        <small>{s.goals.map((g) => g.objective || 'Missing objective').join(' · ')}</small>
-                      </span>
-                      <span className="push">
-                        {s.goals.some((g) => goalProblem(b, g)) ? 'Check' : 'Edit'}
-                      </span>
-                    </button>
-                  ))}
                   <div className="row">
-                    {state?.ai && (
-                      <button className="quiet" disabled={busy || !ready} onClick={() => request('check')}>
-                        ✧ Check my course
-                      </button>
-                    )}
                     {!current && (
-                      <button className="quiet" disabled={!ready || busy} onClick={() => open('manual')}>
+                      <button disabled={!ready || busy} onClick={() => open('manual')}>
                         {draft ? 'Update existing lessons' : 'Write lessons myself'}
                       </button>
                     )}
                     <button
+                      className="quiet"
                       disabled={busy || pending || !ready}
                       onClick={() => {
                         only(false);
@@ -349,23 +450,97 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
                     >
                       ✧ {draft ? 'Generate a new draft' : 'Generate lessons'}
                     </button>
+                    {state?.ai && (
+                      <button className="text" disabled={busy || !ready} onClick={() => request('check')}>
+                        ✧ Check my plan
+                      </button>
+                    )}
+                    {current && (
+                      <button className="text" disabled={busy} onClick={() => request('quality')}>
+                        ✧ Review course quality
+                      </button>
+                    )}
                   </div>
-                  <small>
-                    Write the lessons yourself or use {state?.ai ? 'your AI service or ' : ''}Copilot CLI. You
-                    can review all suggestions before you apply them.
-                  </small>
+                  <p className="note">
+                    {current
+                      ? 'Your lessons are ready to edit. Generating another draft won’t replace them until you approve it.'
+                      : 'Write your own lessons or use AI. Review each suggestion before you apply it.'}
+                  </p>
+                  <details className="sheet">
+                    <summary>Review the island plan</summary>
+                    {b.route.map((s, i) => (
+                      <button
+                        className="routeSummary"
+                        key={s.island}
+                        onClick={() => {
+                          pick(i);
+                          go('Islands');
+                        }}
+                      >
+                        <Scene id={s.island} />
+                        <span>
+                          <b>
+                            {i + 1}. {port(s.island).name}
+                          </b>
+                          <small>{s.goals.map((g) => g.objective || 'Missing objective').join(' · ')}</small>
+                        </span>
+                        <span className="push">
+                          {s.goals.some((g) => goalProblem(b, g)) ? 'Check' : 'Edit'}
+                        </span>
+                      </button>
+                    ))}
+                  </details>
                 </section>
               )}
               {step === 'Review' && current && draft && (
                 <>
-                  {state?.draftError && !dirty && <p className="problem">{friendly(state.draftError, b)}</p>}
+                  {issues.length > 0 && (
+                    <div className="line">
+                      <Issues draft={draft} issues={issues} fix={fix} />
+                      <button
+                        className="quiet"
+                        onClick={() => {
+                          const here = issues.findIndex(
+                            (x) =>
+                              x.island === index &&
+                              x.tab === position.tab &&
+                              (x.goal === undefined || x.goal === position.goal) &&
+                              (x.page === undefined || x.page === position.page),
+                          );
+                          fix(
+                            here >= 0
+                              ? issues[(here + 1) % issues.length]
+                              : (issues.find((x) => x.island >= index) ?? issues[0]),
+                          );
+                        }}
+                      >
+                        Next incomplete item
+                      </button>
+                    </div>
+                  )}
                   <Review
                     key={`${index}-${draft.lessons[index].island}`}
                     draft={draft}
                     index={index}
                     select={pick}
+                    position={position}
+                    locate={locate}
+                    issues={issues}
+                    checking={dirty && !offline}
+                    reviewed={reviewed}
+                    assist={offline || busy || pending ? undefined : request}
+                    mark={
+                      offline
+                        ? undefined
+                        : () =>
+                            store.edit((d) => {
+                              const id = draft.lessons[index].island;
+                              d.reviewed = reviewed.includes(id)
+                                ? reviewed.filter((x) => x !== id)
+                                : [...reviewed, id];
+                            })
+                    }
                     change={(fn) => {
-                      approve('');
                       store.edit((d) => {
                         fn(d.draft!);
                         d.brief = structuredClone(d.draft!.brief);
@@ -385,121 +560,44 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
               {step === 'Review' && !current && (
                 <section>
                   <p>{explainError()}</p>
-                  <button onClick={() => go('Draft')}>Go to Draft</button>
+                  <button onClick={() => go('Draft')}>Go to Create lessons</button>
                 </section>
               )}
               {step === 'Build' && state && (
                 <section>
-                  <span className="eyebrow">05 · Build &amp; Play</span>
-                  <h2>{heading}</h2>
-                  {!valid ? (
-                    <p className="problem">{explainError()}</p>
+                  <span className="eyebrow">05 · Build &amp; share</span>
+                  <div className="line">
+                    <h2>{heading}</h2>
+                  </div>
+                  {current && draft ? (
+                    <Release
+                      store={store}
+                      state={state}
+                      draft={draft}
+                      busy={busy}
+                      run={run}
+                      review={(i) => {
+                        pick(i);
+                        go('Review');
+                      }}
+                      fix={fix}
+                      configure={() => open('voices')}
+                      problem={explainError()}
+                    />
                   ) : (
-                    <>
-                      <p>
-                        {b.route.length} islands · {duration} min · Version {b.version}
-                      </p>
-                      {draft!.lessons.map((l, i) => (
-                        <button
-                          className="routeSummary"
-                          key={l.island}
-                          onClick={() => {
-                            pick(i);
-                            go('Review');
-                          }}
-                        >
-                          <Scene id={l.island} />
-                          <span>
-                            {l.title}
-                            <small>
-                              {port(l.island).name} · {l.minutes} min
-                            </small>
-                          </span>
-                          <span className="push">Review</span>
-                        </button>
-                      ))}
-                      {state.packages.includes(state.package!) ? (
-                        <p className="good">This version is ready to play.</p>
-                      ) : (
-                        <>
-                          <label className="check">
-                            <input
-                              type="checkbox"
-                              checked={approved === state.revision}
-                              onChange={(e) => approve(e.target.checked ? state.revision! : '')}
-                            />
-                            I reviewed the lessons and confirm the copyright and license: {b.copyright} ·{' '}
-                            {b.license}.
-                          </label>
-                          <label className="check">
-                            <input
-                              type="checkbox"
-                              checked={speech}
-                              onChange={(e) => record(e.target.checked)}
-                            />
-                            Generate voice lines (optional, may use paid speech credits)
-                          </label>
-                          <p className="note">
-                            {speech
-                              ? 'Requires voice provider access, ffmpeg and Rhubarb.'
-                              : 'Captions only. No speech credits needed.'}{' '}
-                            Building saves a playable copy locally. It does not publish the course.
-                          </p>
-                          <button
-                            disabled={approved !== state.revision || pending || busy}
-                            onClick={() =>
-                              run(async () => {
-                                await api('build', { approve: approved, speech });
-                                approve('');
-                                await store.refresh();
-                              })
-                            }
-                          >
-                            Build course
-                          </button>
-                        </>
-                      )}
-                    </>
+                    <p className="problem">{explainError()}</p>
                   )}
-                  {state.builds.length > 0 && <h3>Playable versions</h3>}
-                  {state.builds.map((build) => (
-                    <div key={build.name} className="row build">
-                      <span className="grow">
-                        {build.title} · v{build.version}
-                        <small>
-                          {new Date(build.created).toLocaleString()}{' '}
-                          {valid && build.name === state.package ? '· Current' : '· Earlier build'}
-                        </small>
-                      </span>
-                      {state.preview?.name === build.name ? (
-                        <>
-                          <a
-                            className="button"
-                            target="_blank"
-                            rel="noopener"
-                            href={`${state.preview.url}?package=/__lesson/`}
-                          >
-                            Play this course ↗
-                          </a>
-                          <a target="_blank" rel="noopener" href={state.preview.url}>
-                            Course list
-                          </a>
-                        </>
-                      ) : (
-                        <button
-                          disabled={busy}
-                          onClick={() =>
-                            run(async () => {
-                              await api('preview', { name: build.name });
-                              await store.refresh();
-                            })
-                          }
-                        >
-                          Start preview
-                        </button>
-                      )}
-                    </div>
-                  ))}
+                  <BuildActions
+                    state={state}
+                    current={valid}
+                    busy={busy}
+                    run={run}
+                    refresh={() => store.refresh()}
+                  />
+                  <button className="quiet" onClick={() => download(doc, 'studio-course.json')}>
+                    Download editable project
+                  </button>
+                  <small>Private backup with teaching notes. Share the player ZIP instead.</small>
                 </section>
               )}
             </>
@@ -514,11 +612,14 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
               <button className="text" onClick={() => download(doc, 'unsaved-course.json')}>
                 Download edits
               </button>
+              <button className="text" disabled={store.saving} onClick={() => void store.flush()}>
+                Retry save
+              </button>
               <button
                 className="text"
                 onClick={() =>
                   run(async () => {
-                    await createProject(doc);
+                    await createProject({ document: doc });
                   })
                 }
               >
@@ -541,28 +642,12 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
             {!offline && (
               <button
                 className="quiet"
-                onClick={() =>
-                  step === 'Course'
-                    ? run(async () => {
-                        if (await store.flush()) {
-                          setLibrary(true);
-                          history.replaceState(null, '', '/');
-                        }
-                      })
-                    : go(steps[steps.indexOf(step) - 1])
-                }
+                onClick={() => (step === 'Course' ? openLibrary() : go(steps[steps.indexOf(step) - 1]))}
               >
                 Back
               </button>
             )}
-            <button
-              className="text"
-              disabled={!store.canUndo}
-              onClick={() => {
-                approve('');
-                store.undo();
-              }}
-            >
+            <button className="text undo" disabled={!store.canUndo} onClick={store.undo}>
               Undo
             </button>
             <span role="status" className="saveState">
@@ -570,28 +655,22 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
             </span>
             <div className="push row">
               {offline ? (
-                <button
-                  onClick={() => {
-                    download(draft, `${b.id}-edited.json`);
-                    store.dirty = false;
-                    report('Downloaded. Run the review command to check the file before building.');
-                  }}
-                >
-                  Download edited draft
-                </button>
+                <>
+                  <button className="quiet" onClick={() => open('preview')}>
+                    Preview
+                  </button>
+                  <button
+                    onClick={() => {
+                      download(draft, `${b.id}-edited.json`);
+                      store.dirty = false;
+                      report('Downloaded. Run the review command to check the file before building.');
+                    }}
+                  >
+                    Download edited draft
+                  </button>
+                </>
               ) : (
                 <>
-                  <button
-                    className="text"
-                    disabled={busy || store.saving}
-                    onClick={() =>
-                      run(async () => {
-                        if (await store.flush()) report('Saved to this project.');
-                      })
-                    }
-                  >
-                    Save
-                  </button>
                   <button className="quiet" onClick={() => open('preview')}>
                     Preview
                   </button>
@@ -600,7 +679,24 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
                       disabled={busy || (step === 'Draft' && !current) || (step === 'Review' && !current)}
                       onClick={next}
                     >
-                      Continue →
+                      <b>
+                        {step === 'Review' && issues.length
+                          ? 'Fix next item'
+                          : stepNames[steps[steps.indexOf(step) + 1]]}{' '}
+                        →
+                      </b>
+                      <em>
+                        {step === 'Review' && issues.length
+                          ? 'Fix'
+                          : step === 'Course'
+                            ? 'Islands'
+                            : step === 'Islands'
+                              ? 'Lessons'
+                              : step === 'Draft'
+                                ? 'Edit'
+                                : 'Share'}{' '}
+                        →
+                      </em>
                     </button>
                   )}
                 </>
@@ -609,12 +705,21 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
           </div>
         </footer>
       )}
-      {dialog === 'settings' && state && (
+      {dialog === 'agent' && state && (
+        <AgentPrompt
+          state={state}
+          index={showLibrary ? undefined : index}
+          position={position}
+          close={close}
+        />
+      )}
+      {(dialog === 'settings' || dialog === 'voices') && state && (
         <Settings
+          voices={dialog === 'voices'}
           state={state}
           close={close}
           done={(value, warning) => {
-            setProvider(value.ai ? 'endpoint' : 'cli');
+            if ('ai' in value) setProvider(value.ai ? 'endpoint' : 'cli');
             store.settings(value);
             report(warning);
             close();
@@ -623,17 +728,26 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
       )}
       {dialog === 'preview' && b && (
         <Preview
-          initial="Course card"
+          initial={
+            step === 'Review' ? position.tab : step === 'Islands' && current ? 'Practice' : 'Course card'
+          }
+          pageIndex={position.page}
           brief={b}
           draft={current && draft ? draft : undefined}
           index={index}
-          goal={0}
+          goal={Math.max(0, position.goal)}
           close={close}
         />
       )}
       {dialog === 'more' && state && doc && (
         <Modal title="Project options" close={close}>
           <div className="stack">
+            <button className="quiet" onClick={() => download(doc, 'studio-course.json')}>
+              Download editable project
+            </button>
+            <small>
+              Includes unfinished work and private teaching notes. Don’t share this backup with players.
+            </small>
             <button
               className="quiet"
               onClick={() => {
@@ -669,11 +783,7 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
               close();
               run(async () => {
                 if (!(await store.flush())) return;
-                const copy = structuredClone(doc);
-                const meta = { title: copyTitle, id: slug(copyTitle), version: 1 };
-                Object.assign(copy.brief, meta);
-                if (copy.draft) Object.assign(copy.draft.brief, meta);
-                await createProject(copy);
+                await createProject({ document: titledCourse(doc, copyTitle.trim(), true) });
               });
             }}
           >
@@ -695,7 +805,6 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
                     close();
                     run(async () => {
                       await store.restore(name);
-                      approve('');
                       pick(0);
                       go('Course');
                     });
@@ -712,9 +821,10 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
         <Advanced
           doc={doc}
           close={close}
-          apply={(next) => {
+          apply={(next, original) => {
+            if (store.doc !== original)
+              throw new Error('The course changed. Reopen Course JSON before applying edits.');
             store.edit((d) => Object.assign(d, next));
-            approve('');
             choose(0);
             go('Course');
           }}
@@ -764,11 +874,20 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
           </button>
         </Modal>
       )}
-      {dialog === 'assist' && state?.ai && (
-        <Modal title="Ask your AI service" close={close}>
+      {dialog === 'assist' && state && (
+        <Modal title="Ask the lesson writer" close={close}>
           <p>
-            Send this course plan and the island guide to {new URL(state.ai.endpoint).host} ({state.ai.model}
-            )? This can use paid credits. No changes are applied automatically.
+            Send{' '}
+            {assistant.action === 'quality'
+              ? 'the full draft, including answer keys and guidance'
+              : step === 'Review'
+                ? 'this objective, teaching notes, page and questions'
+                : 'this course plan and the island guide'}{' '}
+            to{' '}
+            {state.ai
+              ? `${new URL(state.ai.endpoint).host} (${state.ai.model})`
+              : 'the signed-in Copilot CLI'}
+            ? This can use paid credits. No changes are applied automatically.
           </p>
           <button disabled={busy} onClick={assist}>
             Get suggestion
@@ -778,6 +897,7 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
       {proposal && (
         <Proposal
           {...proposal}
+          before={doc ?? undefined}
           close={() => {
             if (proposal.draft && job) ignore(job.started);
             suggest(null);
@@ -794,6 +914,9 @@ function App({ store, warning }: { store: Workspace; warning: string }) {
               go('Review');
             } else if (proposal.base !== state?.stamp || dirty) {
               report('The course changed. Request a fresh suggestion.');
+            } else if (proposal.replacement) {
+              write(proposal.replacement);
+              suggest(null);
             } else if (proposal.brief) {
               edit((x) => Object.assign(x, proposal.brief));
               if (assistant.action === 'island') pick(proposal.brief.route.length - 1);
@@ -842,7 +965,7 @@ function friendly(error: string, b: Brief) {
 
 const root = createRoot(document.getElementById('app')!);
 async function start() {
-  const state = studio ? await api<State>('state') : null;
+  const state = studio ? await loadState() : null;
   let warning = '';
   if (state && !state.ai) {
     try {
@@ -850,6 +973,14 @@ async function start() {
       if (saved) Object.assign(state, await api<Connection>('ai', saved));
     } catch (error) {
       warning = `Could not restore AI settings. ${describe(error)} You can still work without AI.`;
+    }
+  }
+  if (state && !state.speech.configured) {
+    try {
+      if (localStorage.getItem(speechPreference(state.scope)) === 'yes')
+        state.speech = await api<State['speech']>('speech-key', {});
+    } catch (e) {
+      warning += ` Could not restore ElevenLabs. ${describe(e)} Free Kokoro voices are still available.`;
     }
   }
   root.render(<App store={new Workspace(state)} warning={warning} />);

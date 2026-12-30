@@ -1,0 +1,227 @@
+{
+  "id": "lesson02.page1.scene1",
+  "speaker": "Wingman",
+  "text": "Stand at A. An inclinometer measures the angle above level ground. Aim it along the cable. It reads thirty-six point eight seven degrees. We’ll call this angle theta. The level side touches that angle. That’s the adjacent leg. Let’s call its unknown length x.",
+  "words": [
+    {
+      "word": "Stand",
+      "start": 0,
+      "end": 0.825
+    },
+    {
+      "word": "at",
+      "start": 0.825,
+      "end": 1.2375
+    },
+    {
+      "word": "A.",
+      "start": 1.2375,
+      "end": 1.65
+    },
+    {
+      "word": "An",
+      "start": 1.65,
+      "end": 1.8695454545454546
+    },
+    {
+      "word": "inclinometer",
+      "start": 1.8695454545454546,
+      "end": 2.820909090909091
+    },
+    {
+      "word": "measures",
+      "start": 2.820909090909091,
+      "end": 3.4795454545454545
+    },
+    {
+      "word": "the",
+      "start": 3.4795454545454545,
+      "end": 3.7722727272727274
+    },
+    {
+      "word": "angle",
+      "start": 3.7722727272727274,
+      "end": 4.211363636363636
+    },
+    {
+      "word": "above",
+      "start": 4.211363636363636,
+      "end": 4.650454545454545
+    },
+    {
+      "word": "level",
+      "start": 4.650454545454545,
+      "end": 5.089545454545455
+    },
+    {
+      "word": "ground.",
+      "start": 5.089545454545455,
+      "end": 5.675
+    },
+    {
+      "word": "Aim",
+      "start": 5.675,
+      "end": 6.045833333333333
+    },
+    {
+      "word": "it",
+      "start": 6.045833333333333,
+      "end": 6.323958333333334
+    },
+    {
+      "word": "along",
+      "start": 6.323958333333334,
+      "end": 6.880208333333333
+    },
+    {
+      "word": "the",
+      "start": 6.880208333333333,
+      "end": 7.251041666666667
+    },
+    {
+      "word": "cable.",
+      "start": 7.251041666666667,
+      "end": 7.9
+    },
+    {
+      "word": "It",
+      "start": 7.9,
+      "end": 8.121808510638298
+    },
+    {
+      "word": "reads",
+      "start": 8.121808510638298,
+      "end": 8.565425531914894
+    },
+    {
+      "word": "thirty-six",
+      "start": 8.565425531914894,
+      "end": 9.37872340425532
+    },
+    {
+      "word": "point",
+      "start": 9.37872340425532,
+      "end": 9.822340425531914
+    },
+    {
+      "word": "eight",
+      "start": 9.822340425531914,
+      "end": 10.26595744680851
+    },
+    {
+      "word": "seven",
+      "start": 10.26595744680851,
+      "end": 10.709574468085107
+    },
+    {
+      "word": "degrees.",
+      "start": 10.709574468085107,
+      "end": 11.375
+    },
+    {
+      "word": "We’ll",
+      "start": 11.375,
+      "end": 11.876724137931033
+    },
+    {
+      "word": "call",
+      "start": 11.876724137931033,
+      "end": 12.294827586206896
+    },
+    {
+      "word": "this",
+      "start": 12.294827586206896,
+      "end": 12.712931034482759
+    },
+    {
+      "word": "angle",
+      "start": 12.712931034482759,
+      "end": 13.214655172413792
+    },
+    {
+      "word": "theta.",
+      "start": 13.214655172413792,
+      "end": 13.8
+    },
+    {
+      "word": "The",
+      "start": 13.8,
+      "end": 14.128571428571428
+    },
+    {
+      "word": "level",
+      "start": 14.128571428571428,
+      "end": 14.621428571428572
+    },
+    {
+      "word": "side",
+      "start": 14.621428571428572,
+      "end": 15.032142857142858
+    },
+    {
+      "word": "touches",
+      "start": 15.032142857142858,
+      "end": 15.689285714285715
+    },
+    {
+      "word": "that",
+      "start": 15.689285714285715,
+      "end": 16.1
+    },
+    {
+      "word": "angle.",
+      "start": 16.1,
+      "end": 16.675
+    },
+    {
+      "word": "That’s",
+      "start": 16.675,
+      "end": 17.305
+    },
+    {
+      "word": "the",
+      "start": 17.305,
+      "end": 17.665
+    },
+    {
+      "word": "adjacent",
+      "start": 17.665,
+      "end": 18.475
+    },
+    {
+      "word": "leg.",
+      "start": 18.475,
+      "end": 18.925
+    },
+    {
+      "word": "Let’s",
+      "start": 18.925,
+      "end": 19.43409090909091
+    },
+    {
+      "word": "call",
+      "start": 19.43409090909091,
+      "end": 19.858333333333334
+    },
+    {
+      "word": "its",
+      "start": 19.858333333333334,
+      "end": 20.19772727272727
+    },
+    {
+      "word": "unknown",
+      "start": 20.19772727272727,
+      "end": 20.876515151515154
+    },
+    {
+      "word": "length",
+      "start": 20.876515151515154,
+      "end": 21.470454545454544
+    },
+    {
+      "word": "x.",
+      "start": 21.470454545454544,
+      "end": 21.720454545454544
+    }
+  ]
+}

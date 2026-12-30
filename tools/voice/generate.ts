@@ -10,6 +10,7 @@ import { rateFactor, wordsFromAlignment, type CharacterAlignment } from '../../s
 import { courseArg, coursePaths } from '../course-pack/read';
 import { ELEVENLABS_MODEL, lineHash, pendingLines, readLines, type VoiceLineDefinition } from './lines';
 import { readingTime } from '../../src/audio/voice/reading';
+import { elevenSpeech, kokoro } from './studio-speech';
 
 interface WordTiming {
   readonly word: string;
@@ -85,7 +86,7 @@ async function check(): Promise<void> {
     const m = made.get(line.id);
     if (!m || m.text !== line.text || m.speaker !== line.speaker || lineHash(line, m.voice) !== m.hash) {
       stale.push(line.id);
-      if (line.tts !== 'elevenlabs') staleAzure.push(line.id);
+      if (!line.tts || line.tts === 'azure') staleAzure.push(line.id);
     }
   }
   for (const line of pendingLines(course)) {
@@ -182,20 +183,24 @@ async function main(): Promise<void> {
   if (process.argv.includes('--check')) return check();
   if (process.argv.includes('--pending')) return writePending();
   const only = parseOnly(process.argv.slice(2));
-  const env = await loadEnv();
-  const secrets = [...env.values.values()];
   const data = readLines(course);
   const selected = only
     ? data.lines.filter((line) => only.has(line.speaker) || only.has(line.id))
     : data.lines;
   if (only && !selected.length) throw new Error(`--only matched no lines: ${[...only].join(', ')}`);
+  const env = selected.some((line) => !line.tts || line.tts === 'azure')
+    ? await loadEnv()
+    : parseKeyValueEnv('');
+  const apiKey = process.argv.includes('--eleven-key-stdin') ? readFileSync(0, 'utf8').trim() : undefined;
+  if (apiKey === '') throw new Error('Set the ElevenLabs API key before building.');
+  const secrets = [...env.values.values(), ...(apiKey ? [apiKey] : [])];
   await mkdir(cacheDir, { recursive: true });
   await mkdir(outDir, { recursive: true });
   const lines: GeneratedLine[] = [];
   const fallbackSpeakers = new Set<string>();
 
   for (const line of selected) {
-    const result = await generateLine(line, env.values, secrets);
+    const result = await generateLine(line, env.values, secrets, apiKey);
     lines.push(result);
     if (result.usedFallback) fallbackSpeakers.add(line.speaker);
     console.log(
@@ -247,6 +252,7 @@ async function generateLine(
   line: VoiceLineDefinition,
   env: ReadonlyMap<string, string>,
   secrets: readonly string[],
+  apiKey?: string,
 ): Promise<GeneratedLine> {
   const elevenLabs = line.tts === 'elevenlabs';
   const requestedVoice = !elevenLabs && line.voiceEnv ? env.get(line.voiceEnv) : line.voice;
@@ -266,9 +272,12 @@ async function generateLine(
     try {
       let cacheData: CacheData;
       if (!(await exists(wavPath)) || !(await exists(cacheJsonPath))) {
-        const synthesized = elevenLabs
-          ? await synthesizeElevenLabs(line, voice, hash)
-          : await synthesize(line, voice, env, secrets);
+        const synthesized =
+          line.tts === 'kokoro'
+            ? await kokoro(line.text, voice)
+            : elevenLabs
+              ? await synthesizeElevenLabs(line, voice, hash, apiKey)
+              : await synthesize(line, voice, env, secrets);
         await writeFile(wavPath, synthesized.wav);
         cacheData = { voice, words: synthesized.words, usedFallback: index > 0 };
         await writeJson(cacheJsonPath, cacheData);
@@ -302,14 +311,16 @@ async function generateLine(
   }
 
   throw new Error(
-    elevenLabs
-      ? `Synthesis failed for ${line.id}. Check the ElevenLabs CLI sign-in (elevenlabs auth status). ${lastError}`
-      : `Synthesis failed for ${line.id}. Check env variable names AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. ${lastError}`,
+    line.tts === 'kokoro' || apiKey
+      ? `Speech failed for ${line.id}. ${lastError}`
+      : elevenLabs
+        ? `Synthesis failed for ${line.id}. Check the ElevenLabs CLI sign-in (elevenlabs auth status). ${lastError}`
+        : `Synthesis failed for ${line.id}. Check env variable names AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. ${lastError}`,
   );
 }
 
 /**
- * ElevenLabs speech through the signed-in `elevenlabs` CLI, as 24 kHz PCM with character timings.
+ * ElevenLabs speech through Studio's SDK or the signed-in CLI, as 24 kHz PCM with character timings.
  * A `prosody.rate` is applied afterwards with ffmpeg's atempo (word times scaled to match), so the
  * cached WAV that Rhubarb reads already has the final timing.
  */
@@ -317,6 +328,7 @@ async function synthesizeElevenLabs(
   line: VoiceLineDefinition,
   voice: string,
   hash: string,
+  apiKey?: string,
 ): Promise<{ readonly wav: Uint8Array; readonly words: readonly WordTiming[] }> {
   const unsupported = Object.keys(line.prosody ?? {}).filter((key) => key !== 'rate');
   if (unsupported.length || line.sub)
@@ -324,29 +336,34 @@ async function synthesizeElevenLabs(
       `${line.id}: ElevenLabs lines support only prosody.rate (not ${[...unsupported, ...(line.sub ? ['sub'] : [])].join(', ')}).`,
     );
   const tempo = rateFactor(line.prosody?.rate);
-  const { stdout } = await exec(
-    'elevenlabs',
-    [
-      'text-to-speech',
-      'convert_with_timestamps',
-      '--voice-id',
-      voice,
-      '--model-id',
-      line.model ?? ELEVENLABS_MODEL,
-      '--output-format',
-      `pcm_${SAMPLE_RATE}`,
-      '--text',
-      line.text,
-      '--format',
-      'json',
-      '--via',
-      'kraken-isles-voice',
-    ],
-    { maxBuffer: 64 * 1024 * 1024 },
-  );
-  const response = JSON.parse(stdout) as ElevenLabsResponse;
+  const response: ElevenLabsResponse = apiKey
+    ? await elevenSpeech(line.text, voice, apiKey, line.model)
+    : JSON.parse(
+        (
+          await exec(
+            'elevenlabs',
+            [
+              'text-to-speech',
+              'convert_with_timestamps',
+              '--voice-id',
+              voice,
+              '--model-id',
+              line.model ?? ELEVENLABS_MODEL,
+              '--output-format',
+              `pcm_${SAMPLE_RATE}`,
+              '--text',
+              line.text,
+              '--format',
+              'json',
+              '--via',
+              'kraken-isles-voice',
+            ],
+            { maxBuffer: 64 * 1024 * 1024 },
+          )
+        ).stdout,
+      );
   if (!response.audio_base64 || !response.alignment)
-    throw new Error(response.error?.message ?? `ElevenLabs returned no audio: ${stdout.slice(0, 300)}`);
+    throw new Error('ElevenLabs returned no audio or alignment.');
 
   const pcmPath = join(cacheDir, `${hash}.pcm`);
   const wavPath = join(cacheDir, `${hash}.elevenlabs.wav`);

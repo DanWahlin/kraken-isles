@@ -15,6 +15,8 @@ const {
   options: {
     approve: { type: 'string' },
     speech: { type: 'boolean' },
+    kokoro: { type: 'boolean' },
+    'eleven-key-stdin': { type: 'boolean' },
     port: { type: 'string' },
   },
 });
@@ -22,7 +24,7 @@ const read = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
 if (cmd === 'map')
   console.log(JSON.stringify({ activities, mechanics: CHALLENGE_TYPES, islands: atlas }, null, 2));
 else if (cmd === 'preview' && input) {
-  const { url } = await startPreview(input);
+  const { url } = await startPreview(input, Number(values.port ?? 5301));
   console.log(`Course list with the built-in courses: ${url}`);
   console.log(`This course only: ${url}?package=/__lesson/`);
 } else if (cmd === 'studio') {
@@ -51,10 +53,19 @@ else if (cmd === 'preview' && input) {
     console.log(`\nAfter you approve this content: --approve=${revision(draft)}`);
   } else {
     if (!out) throw new Error('Specify a new package folder.');
-    buildPackage(draft, out, values.approve ?? '', !!values.speech);
+    const paid = values['eleven-key-stdin'];
+    if ([paid, values.kokoro, values.speech].filter(Boolean).length > 1)
+      throw new Error('Choose one speech provider.');
+    buildPackage(
+      draft,
+      out,
+      values.approve ?? '',
+      paid ? 'elevenlabs' : values.kokoro ? 'kokoro' : !!values.speech,
+      paid ? readFileSync(0, 'utf8').trim() : undefined,
+    );
     console.log(`Package ready. Run npm run topic -- preview ${out}`);
   }
 } else
   throw new Error(
-    'Use studio [WORKSPACE] [--port=5310] | map | prompt BRIEF | draft BRIEF NEW_FILE | review DRAFT [NEW_HTML] | build DRAFT NEW_FOLDER --approve=HASH [--speech] | preview FOLDER',
+    'Use studio [WORKSPACE] [--port=5310] | map | prompt BRIEF | draft BRIEF NEW_FILE | review DRAFT [NEW_HTML] | build DRAFT NEW_FOLDER --approve=HASH [--kokoro|--speech] | preview FOLDER',
   );

@@ -1,0 +1,117 @@
+{
+  "id": "lesson02.page1.scene10",
+  "speaker": "Wingman",
+  "text": "Now compare the adjacent leg with the cable. That’s four divided by five, or zero point eight. This ratio is called cosine.",
+  "words": [
+    {
+      "word": "Now",
+      "start": 0,
+      "end": 0.2977777777777778
+    },
+    {
+      "word": "compare",
+      "start": 0.2977777777777778,
+      "end": 0.8933333333333333
+    },
+    {
+      "word": "the",
+      "start": 0.8933333333333333,
+      "end": 1.1911111111111112
+    },
+    {
+      "word": "adjacent",
+      "start": 1.1911111111111112,
+      "end": 1.861111111111111
+    },
+    {
+      "word": "leg",
+      "start": 1.861111111111111,
+      "end": 2.158888888888889
+    },
+    {
+      "word": "with",
+      "start": 2.158888888888889,
+      "end": 2.531111111111111
+    },
+    {
+      "word": "the",
+      "start": 2.531111111111111,
+      "end": 2.828888888888889
+    },
+    {
+      "word": "cable.",
+      "start": 2.828888888888889,
+      "end": 3.35
+    },
+    {
+      "word": "That’s",
+      "start": 3.35,
+      "end": 3.8645
+    },
+    {
+      "word": "four",
+      "start": 3.8645,
+      "end": 4.232
+    },
+    {
+      "word": "divided",
+      "start": 4.232,
+      "end": 4.82
+    },
+    {
+      "word": "by",
+      "start": 4.82,
+      "end": 5.0405
+    },
+    {
+      "word": "five,",
+      "start": 5.0405,
+      "end": 5.4815
+    },
+    {
+      "word": "or",
+      "start": 5.4815,
+      "end": 5.702
+    },
+    {
+      "word": "zero",
+      "start": 5.702,
+      "end": 6.0695
+    },
+    {
+      "word": "point",
+      "start": 6.0695,
+      "end": 6.5105
+    },
+    {
+      "word": "eight.",
+      "start": 6.5105,
+      "end": 7.025
+    },
+    {
+      "word": "This",
+      "start": 7.025,
+      "end": 7.494827586206896
+    },
+    {
+      "word": "ratio",
+      "start": 7.494827586206896,
+      "end": 8.058620689655173
+    },
+    {
+      "word": "is",
+      "start": 8.058620689655173,
+      "end": 8.34051724137931
+    },
+    {
+      "word": "called",
+      "start": 8.34051724137931,
+      "end": 8.998275862068967
+    },
+    {
+      "word": "cosine.",
+      "start": 8.998275862068967,
+      "end": 9.248275862068967
+    }
+  ]
+}

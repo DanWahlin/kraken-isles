@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import sample from '../../examples/trigonometry/topic.json';
 import { buildPackage, revision } from '../../tools/topic/build';
 import { compile } from '../../tools/topic/compile';
-import { atlas, checkDraft, readDraftResponse } from '../../tools/topic/topic';
+import { assembleDraft, atlas, checkDraft, readCopilotResponse } from '../../tools/topic/topic';
 import { LAST_COURSE_KEY, setLastCourse } from '../game/save-keys';
 import { islandOpen, noteIslandStory } from '../islands/open';
 import { coursePack } from './active';
@@ -27,19 +27,19 @@ describe('authoring and opening an independent course', () => {
     ]
       .map((event) => JSON.stringify(event))
       .join('\n');
-    expect(readDraftResponse(draft.brief, response)).toEqual(sample);
-    expect(() => readDraftResponse(draft.brief, '')).toThrow('no course draft');
+    expect(assembleDraft(draft.brief, readCopilotResponse(response))).toEqual(sample);
+    expect(() => readCopilotResponse('')).toThrow('no course draft');
   });
 
   it('requires the planned goal, host, assessment and exact reviewed revision', () => {
     const draft: unknown = structuredClone(sample);
     checkDraft(draft);
-    draft.lessons[1].tasks[0].goal = 'extra';
+    draft.lessons.at(-1)!.tasks[0].goal = 'extra';
     expect(() => checkDraft(draft)).toThrow('height');
-    draft.lessons[1].tasks[0].goal = 'height';
-    draft.brief.route[1].goals[0].site = 'crane';
+    draft.lessons.at(-1)!.tasks[0].goal = 'height';
+    draft.brief.route.at(-1)!.goals[0].site = 'crane';
     expect(() => checkDraft(draft)).toThrow('crane');
-    draft.brief.route[1].goals[0].site = 'the-lever';
+    draft.brief.route.at(-1)!.goals[0].site = 'the-lever';
     const question = draft.lessons[0].tasks[0].practice;
     if (question.type !== 'mc') throw new Error('Expected a choice question');
     question.answer = 'missing';
@@ -56,13 +56,10 @@ describe('authoring and opening an independent course', () => {
     checkDraft(draft);
     const response = (variants: unknown) => {
       const copy = structuredClone(draft);
-      Object.assign(copy.lessons[1].tasks[0].practice, { variants });
-      return readDraftResponse(
-        draft.brief,
-        JSON.stringify({ type: 'assistant.message', data: { content: JSON.stringify(copy) } }),
-      );
+      Object.assign(copy.lessons.at(-1)!.tasks[0].practice, { variants });
+      return assembleDraft(draft.brief, copy);
     };
-    expect(response(draft.brief.route[1].goals[0].puzzle!.variants)).toEqual(sample);
+    expect(response(draft.brief.route.at(-1)!.goals[0].puzzle!.variants)).toEqual(sample);
     expect(() => checkDraft(response([{ distance: 12, angle: 44 }]))).toThrow('variants');
   });
 
@@ -82,14 +79,14 @@ describe('authoring and opening an independent course', () => {
       const { meta, lines } = compile(draft, root);
       expect(meta.about).toEqual({
         why: brief.why,
-        learn: brief.route.flatMap((r) => r.goals.map((g) => g.objective)),
+        learn: brief.route.flatMap((r) => r.goals.map((g) => g.objective)).slice(0, 6),
         audience: brief.audience,
       });
       const text = (id: string) => lines.find((l) => l.id === id)?.text;
       expect(meta.hooks.briefing.lines.map(text)).toEqual([
         draft.briefing,
         brief.why,
-        "There are 2 islands on our chart: Anchorage Cay, then Tidewheel Caldera. Finish an island's quests to earn its Seal.",
+        "There are 8 islands on our chart: Anchorage Cay, Port Meridian, Thousand-Bough Isle, Keelhaven, Guildcrest, Sunspire Sands, Inkwell Bluffs, then Tidewheel Caldera. Finish an island's quests to earn its Seal.",
       ]);
       delete draft.brief.why;
       const plain = compile(draft, join(root, 'plain')).meta;
@@ -109,6 +106,7 @@ describe('authoring and opening an independent course', () => {
       const places = atlas.slice().reverse();
       const goal = draft.brief.route[0].goals[0];
       const lesson = draft.lessons[0];
+      lesson.sections[3].figure = draft.lessons.at(-1)!.sections[0].figure;
       draft.brief.route = places.map(({ island, instructors }, i) => ({
         island,
         goals: [

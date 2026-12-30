@@ -1,0 +1,102 @@
+{
+  "id": "lesson01.0.teach",
+  "speaker": "Tobias",
+  "text": "Find the little square. The side that never touches it is the hypotenuse. Say it slowly with me: hypotenuse.",
+  "words": [
+    {
+      "word": "Find",
+      "start": 0,
+      "end": 0.4322916666666667
+    },
+    {
+      "word": "the",
+      "start": 0.4322916666666667,
+      "end": 0.778125
+    },
+    {
+      "word": "little",
+      "start": 0.778125,
+      "end": 1.3833333333333333
+    },
+    {
+      "word": "square.",
+      "start": 1.3833333333333333,
+      "end": 2.075
+    },
+    {
+      "word": "The",
+      "start": 2.075,
+      "end": 2.365
+    },
+    {
+      "word": "side",
+      "start": 2.365,
+      "end": 2.7275
+    },
+    {
+      "word": "that",
+      "start": 2.7275,
+      "end": 3.09
+    },
+    {
+      "word": "never",
+      "start": 3.09,
+      "end": 3.525
+    },
+    {
+      "word": "touches",
+      "start": 3.525,
+      "end": 4.105
+    },
+    {
+      "word": "it",
+      "start": 4.105,
+      "end": 4.3225
+    },
+    {
+      "word": "is",
+      "start": 4.3225,
+      "end": 4.54
+    },
+    {
+      "word": "the",
+      "start": 4.54,
+      "end": 4.83
+    },
+    {
+      "word": "hypotenuse.",
+      "start": 4.83,
+      "end": 5.7
+    },
+    {
+      "word": "Say",
+      "start": 5.7,
+      "end": 6.037142857142857
+    },
+    {
+      "word": "it",
+      "start": 6.037142857142857,
+      "end": 6.29
+    },
+    {
+      "word": "slowly",
+      "start": 6.29,
+      "end": 6.88
+    },
+    {
+      "word": "with",
+      "start": 6.88,
+      "end": 7.301428571428572
+    },
+    {
+      "word": "me:",
+      "start": 7.301428571428572,
+      "end": 7.638571428571429
+    },
+    {
+      "word": "hypotenuse.",
+      "start": 7.638571428571429,
+      "end": 7.888571428571429
+    }
+  ]
+}

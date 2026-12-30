@@ -1,0 +1,137 @@
+{
+  "id": "lesson05.3.teach",
+  "speaker": "Idris",
+  "text": "Try a vertical direction. There is rise but no horizontal run. You cannot divide by zero. Which directions must the crew leave off its slope chart?",
+  "words": [
+    {
+      "word": "Try",
+      "start": 0,
+      "end": 0.3730769230769231
+    },
+    {
+      "word": "a",
+      "start": 0.3730769230769231,
+      "end": 0.5596153846153846
+    },
+    {
+      "word": "vertical",
+      "start": 0.5596153846153846,
+      "end": 1.3990384615384617
+    },
+    {
+      "word": "direction.",
+      "start": 1.3990384615384617,
+      "end": 2.425
+    },
+    {
+      "word": "There",
+      "start": 2.425,
+      "end": 2.9277027027027027
+    },
+    {
+      "word": "is",
+      "start": 2.9277027027027027,
+      "end": 3.179054054054054
+    },
+    {
+      "word": "rise",
+      "start": 3.179054054054054,
+      "end": 3.597972972972973
+    },
+    {
+      "word": "but",
+      "start": 3.597972972972973,
+      "end": 3.9331081081081076
+    },
+    {
+      "word": "no",
+      "start": 3.9331081081081076,
+      "end": 4.184459459459459
+    },
+    {
+      "word": "horizontal",
+      "start": 4.184459459459459,
+      "end": 5.106081081081081
+    },
+    {
+      "word": "run.",
+      "start": 5.106081081081081,
+      "end": 5.525
+    },
+    {
+      "word": "You",
+      "start": 5.525,
+      "end": 5.906481481481482
+    },
+    {
+      "word": "cannot",
+      "start": 5.906481481481482,
+      "end": 6.574074074074074
+    },
+    {
+      "word": "divide",
+      "start": 6.574074074074074,
+      "end": 7.241666666666666
+    },
+    {
+      "word": "by",
+      "start": 7.241666666666666,
+      "end": 7.527777777777778
+    },
+    {
+      "word": "zero.",
+      "start": 7.527777777777778,
+      "end": 8.1
+    },
+    {
+      "word": "Which",
+      "start": 8.1,
+      "end": 8.475
+    },
+    {
+      "word": "directions",
+      "start": 8.475,
+      "end": 9.1625
+    },
+    {
+      "word": "must",
+      "start": 9.1625,
+      "end": 9.475
+    },
+    {
+      "word": "the",
+      "start": 9.475,
+      "end": 9.725
+    },
+    {
+      "word": "crew",
+      "start": 9.725,
+      "end": 10.0375
+    },
+    {
+      "word": "leave",
+      "start": 10.0375,
+      "end": 10.4125
+    },
+    {
+      "word": "off",
+      "start": 10.4125,
+      "end": 10.6625
+    },
+    {
+      "word": "its",
+      "start": 10.6625,
+      "end": 10.9125
+    },
+    {
+      "word": "slope",
+      "start": 10.9125,
+      "end": 11.2875
+    },
+    {
+      "word": "chart?",
+      "start": 11.2875,
+      "end": 11.5375
+    }
+  ]
+}

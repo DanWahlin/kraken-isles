@@ -5,12 +5,7 @@ import { hash } from './topic';
 
 export type CredentialStore = Pick<AsyncEntry, 'getPassword' | 'setPassword' | 'deleteCredential'>;
 
-export function createConnection(workspace: string, store?: CredentialStore) {
-  let active: AiSettings | null = null;
-  let remembered = false;
-  let busy = false;
-  const scope = hash(workspace).slice(0, 24);
-
+function credentialVault(scope: string, store?: CredentialStore) {
   async function vault<T>(action: (entry: CredentialStore) => Promise<T>) {
     try {
       // Do not fall back to a non-persistent Linux kernel keyring.
@@ -25,6 +20,62 @@ export function createConnection(workspace: string, store?: CredentialStore) {
       );
     }
   }
+  return vault;
+}
+
+export function speechConnection(workspace: string, store?: CredentialStore) {
+  const vault = credentialVault(`speech-${hash(workspace).slice(0, 24)}`, store);
+  let key: string | undefined;
+  let remembered = false;
+  let busy = false;
+  let version = 0;
+  const info = () => ({ configured: !!key, remembered, version });
+  async function update(method: string, input: Record<string, unknown>) {
+    if (busy) throw new Refusal(409, 'Wait for the voice settings to finish saving.');
+    busy = true;
+    try {
+      if (method === 'DELETE') {
+        if (remembered) await vault((entry) => entry.deleteCredential());
+        key = undefined;
+        remembered = false;
+      } else if (method === 'POST') {
+        if (!key) {
+          const stored = await vault((entry) => entry.getPassword());
+          if (!stored) throw new Refusal(404, 'Enter your ElevenLabs API key in Voice settings.');
+          key = stored;
+          version++;
+          remembered = true;
+        }
+      } else {
+        const next = input.key || key;
+        if (typeof next !== 'string' || !/^[!-~]+$/.test(next.trim()))
+          throw new Refusal(400, 'Enter a valid ElevenLabs API key.');
+        if (input.remember === true) await vault((entry) => entry.setPassword(next.trim()));
+        else if (remembered) await vault((entry) => entry.deleteCredential());
+        key = next.trim();
+        version++;
+        remembered = input.remember === true;
+      }
+      return info();
+    } finally {
+      busy = false;
+    }
+  }
+  return {
+    info,
+    update,
+    get key() {
+      return key;
+    },
+  };
+}
+
+export function createConnection(workspace: string, store?: CredentialStore) {
+  let active: AiSettings | null = null;
+  let remembered = false;
+  let busy = false;
+  const scope = hash(workspace).slice(0, 24);
+  const vault = credentialVault(scope, store);
 
   const info = () => active && { endpoint: active.endpoint, model: active.model };
   async function update(method: string, input: Record<string, unknown>) {

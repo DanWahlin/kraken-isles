@@ -9,7 +9,7 @@ export function SightTriangle({ figure, practice = false }: { figure: SightFigur
   const { distance, station, reference = 0 } = figure;
   const [angle, setAngle] = useState(figure.angle);
   const [fromB, setFromB] = useState(false);
-  const { rise, height } = sightMeasurement({ distance, angle, reference });
+  const { rise, height, cable } = sightMeasurement({ distance, angle, reference });
   const scale = Math.min(216 / Math.max(distance, station ?? 0), 108 / height);
   const x = 240;
   const y = 124 - reference * scale;
@@ -58,6 +58,11 @@ export function SightTriangle({ figure, practice = false }: { figure: SightFigur
         <text x={x + 10} y={(y + top) / 2 + 4} fill="currentColor">
           Rise
         </text>
+        {practice && (
+          <text x={(origin + x) / 2} y={Math.min(151, y + 30)} fill="currentColor" textAnchor="middle">
+            Run
+          </text>
+        )}
       </svg>
       <figcaption>
         <div aria-live="polite" aria-atomic="true">
@@ -74,6 +79,11 @@ export function SightTriangle({ figure, practice = false }: { figure: SightFigur
           {practice && (
             <div>
               Rise: {rise.toFixed(2)} m{reference > 0 && ` · Height: ${height.toFixed(2)} m`}
+              <br />
+              Slope length: {(fromB && station !== undefined ? Math.hypot(station, rise) : cable).toFixed(
+                2,
+              )}{' '}
+              m
             </div>
           )}
         </div>

@@ -63,6 +63,7 @@
         margin-bottom: 1.4rem;
       }
       .choices button,
+      .card .ci-btn,
       #go {
         font: inherit;
         color: inherit;
@@ -75,6 +76,11 @@
         transition:
           background 0.2s ease,
           border-color 0.2s ease;
+      }
+      .card a {
+        display: block;
+        margin-top: 1rem;
+        color: #e8c88a;
       }
       .choices button[aria-pressed='true'] {
         border-color: #e8c88a;
@@ -127,6 +133,6 @@
         <button id="go" disabled>Loading the cove…</button>
       </div>
     </div>
-    <script type="module" src="/src/dev/play.ts"></script>
+    <script type="module" src="/src/dev/play-entry.ts"></script>
   </body>
 </html>

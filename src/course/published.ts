@@ -8,6 +8,7 @@ import learningSchema from '../../courses/schemas/learning.schema.json';
 import { isIslandId } from '../islands/registry';
 import { validate, type JsonSchema } from '../util/json-schema';
 import type { ChapterContent } from '../learn/types';
+import { explorerProblem } from '../learn/explorer';
 import type { LearningFile } from '../learn/learning';
 import {
   addCatalogCourse,
@@ -187,8 +188,7 @@ const shared = {
   'learning.json': learningSchema,
 };
 
-export async function loadPublishedCore(meta: CourseMeta) {
-  const base = courseAssetBase(meta.id);
+export async function loadPublishedCore(meta: CourseMeta, base = courseAssetBase(meta.id)) {
   const core = await read(`${base}core.json`, 512 * 1024);
   const expected = new Set(Object.keys(shared));
   for (const [path, schema] of Object.entries(shared)) check(schema, core[path], path);
@@ -240,6 +240,15 @@ export async function loadPublishedCore(meta: CourseMeta) {
   return { core, parts };
 }
 
+/** Check every part of a local import before adding it to the player's list. */
+export async function checkImportedPackage(base: string) {
+  const meta = await readPackage(base);
+  const { core, parts } = await loadPublishedCore(meta, base);
+  for (const [chapter, url] of Object.entries(parts))
+    await loadPublishedPart(meta, chapter, core, url, 'auto');
+  return meta;
+}
+
 export async function loadPublishedPart(
   meta: CourseMeta,
   chapter: string,
@@ -267,6 +276,11 @@ export async function loadPublishedPart(
   const merged = mergePackPart(files, part);
   const { index, ...content } = merged[path] as ChapterContent & { index: ChapterIndex };
   check(chapterSchema, content, path);
+  for (const page of content.pages)
+    if (page.explorer) {
+      const issue = explorerProblem(page.explorer);
+      if (issue) throw new Error(`${page.id}: ${issue}`);
+    }
   const q = merged[quests];
   check<IslandQuestsFile>(questsSchema, q, quests);
   checkStations(q, content.quizzes);

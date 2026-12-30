@@ -1,0 +1,42 @@
+{
+  "id": "nav",
+  "speaker": "Wingman",
+  "text": "Follow the compass to your next task.",
+  "words": [
+    {
+      "word": "Follow",
+      "start": 0,
+      "end": 0.4973684210526316
+    },
+    {
+      "word": "the",
+      "start": 0.4973684210526316,
+      "end": 0.7815789473684212
+    },
+    {
+      "word": "compass",
+      "start": 0.7815789473684212,
+      "end": 1.35
+    },
+    {
+      "word": "to",
+      "start": 1.35,
+      "end": 1.5631578947368423
+    },
+    {
+      "word": "your",
+      "start": 1.5631578947368423,
+      "end": 1.9184210526315788
+    },
+    {
+      "word": "next",
+      "start": 1.9184210526315788,
+      "end": 2.2736842105263158
+    },
+    {
+      "word": "task.",
+      "start": 2.2736842105263158,
+      "end": 2.5236842105263158
+    }
+  ]
+}

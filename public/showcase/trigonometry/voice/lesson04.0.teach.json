@@ -1,0 +1,112 @@
+{
+  "id": "lesson04.0.teach",
+  "speaker": "Elspeth",
+  "text": "Our chart needs two numbers. Read across first, then up or down. A minus sign sends you in the opposite direction.",
+  "words": [
+    {
+      "word": "Our",
+      "start": 0,
+      "end": 0.33793103448275863
+    },
+    {
+      "word": "chart",
+      "start": 0.33793103448275863,
+      "end": 0.8448275862068966
+    },
+    {
+      "word": "needs",
+      "start": 0.8448275862068966,
+      "end": 1.3517241379310345
+    },
+    {
+      "word": "two",
+      "start": 1.3517241379310345,
+      "end": 1.6896551724137931
+    },
+    {
+      "word": "numbers.",
+      "start": 1.6896551724137931,
+      "end": 2.45
+    },
+    {
+      "word": "Read",
+      "start": 2.45,
+      "end": 2.852777777777778
+    },
+    {
+      "word": "across",
+      "start": 2.852777777777778,
+      "end": 3.4166666666666665
+    },
+    {
+      "word": "first,",
+      "start": 3.4166666666666665,
+      "end": 3.980555555555556
+    },
+    {
+      "word": "then",
+      "start": 3.980555555555556,
+      "end": 4.383333333333334
+    },
+    {
+      "word": "up",
+      "start": 4.383333333333334,
+      "end": 4.625
+    },
+    {
+      "word": "or",
+      "start": 4.625,
+      "end": 4.866666666666666
+    },
+    {
+      "word": "down.",
+      "start": 4.866666666666666,
+      "end": 5.35
+    },
+    {
+      "word": "A",
+      "start": 5.35,
+      "end": 5.495
+    },
+    {
+      "word": "minus",
+      "start": 5.495,
+      "end": 5.93
+    },
+    {
+      "word": "sign",
+      "start": 5.93,
+      "end": 6.2925
+    },
+    {
+      "word": "sends",
+      "start": 6.2925,
+      "end": 6.7275
+    },
+    {
+      "word": "you",
+      "start": 6.7275,
+      "end": 7.0175
+    },
+    {
+      "word": "in",
+      "start": 7.0175,
+      "end": 7.235
+    },
+    {
+      "word": "the",
+      "start": 7.235,
+      "end": 7.525
+    },
+    {
+      "word": "opposite",
+      "start": 7.525,
+      "end": 8.1775
+    },
+    {
+      "word": "direction.",
+      "start": 8.1775,
+      "end": 8.4275
+    }
+  ]
+}

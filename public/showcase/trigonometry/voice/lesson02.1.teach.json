@@ -1,0 +1,142 @@
+{
+  "id": "lesson02.1.teach",
+  "speaker": "Tamsin",
+  "text": "Stand at the angle you care about. The opposite leg is across from you. The adjacent leg is beside you, but it is not the longest side.",
+  "words": [
+    {
+      "word": "Stand",
+      "start": 0,
+      "end": 0.4157142857142857
+    },
+    {
+      "word": "at",
+      "start": 0.4157142857142857,
+      "end": 0.6235714285714286
+    },
+    {
+      "word": "the",
+      "start": 0.6235714285714286,
+      "end": 0.9007142857142858
+    },
+    {
+      "word": "angle",
+      "start": 0.9007142857142858,
+      "end": 1.3164285714285715
+    },
+    {
+      "word": "you",
+      "start": 1.3164285714285715,
+      "end": 1.5935714285714284
+    },
+    {
+      "word": "care",
+      "start": 1.5935714285714284,
+      "end": 1.94
+    },
+    {
+      "word": "about.",
+      "start": 1.94,
+      "end": 2.425
+    },
+    {
+      "word": "The",
+      "start": 2.425,
+      "end": 2.706081081081081
+    },
+    {
+      "word": "opposite",
+      "start": 2.706081081081081,
+      "end": 3.3385135135135133
+    },
+    {
+      "word": "leg",
+      "start": 3.3385135135135133,
+      "end": 3.6195945945945946
+    },
+    {
+      "word": "is",
+      "start": 3.6195945945945946,
+      "end": 3.8304054054054055
+    },
+    {
+      "word": "across",
+      "start": 3.8304054054054055,
+      "end": 4.322297297297297
+    },
+    {
+      "word": "from",
+      "start": 4.322297297297297,
+      "end": 4.673648648648649
+    },
+    {
+      "word": "you.",
+      "start": 4.673648648648649,
+      "end": 5.025
+    },
+    {
+      "word": "The",
+      "start": 5.025,
+      "end": 5.296875
+    },
+    {
+      "word": "adjacent",
+      "start": 5.296875,
+      "end": 5.90859375
+    },
+    {
+      "word": "leg",
+      "start": 5.90859375,
+      "end": 6.18046875
+    },
+    {
+      "word": "is",
+      "start": 6.18046875,
+      "end": 6.384375
+    },
+    {
+      "word": "beside",
+      "start": 6.384375,
+      "end": 6.86015625
+    },
+    {
+      "word": "you,",
+      "start": 6.86015625,
+      "end": 7.2
+    },
+    {
+      "word": "but",
+      "start": 7.2,
+      "end": 7.471875
+    },
+    {
+      "word": "it",
+      "start": 7.471875,
+      "end": 7.67578125
+    },
+    {
+      "word": "is",
+      "start": 7.67578125,
+      "end": 7.8796875
+    },
+    {
+      "word": "not",
+      "start": 7.8796875,
+      "end": 8.1515625
+    },
+    {
+      "word": "the",
+      "start": 8.1515625,
+      "end": 8.4234375
+    },
+    {
+      "word": "longest",
+      "start": 8.4234375,
+      "end": 8.9671875
+    },
+    {
+      "word": "side.",
+      "start": 8.9671875,
+      "end": 9.2171875
+    }
+  ]
+}

@@ -228,9 +228,9 @@ export async function arrive(
   opts: { fixture?: boolean } = {},
 ): Promise<void> {
   const before = model.islands.slice(0, model.islands.indexOf(isle));
-  // A journey has sailed here and docked: no fixture.
+  // A continuous run earns every seal. L2 sails here; L1 travels only to an unlocked quay.
   const prior = opts.fixture === false ? [] : before.flatMap((i) => i.quests.map((q) => q.id));
-  if (opts.fixture === false && (await g.island()) !== isle.id) {
+  if (opts.fixture === false && g.real && (await g.island()) !== isle.id) {
     fail(g, isle.id, `the journey isn't at ${isle.id} (it's at ${await g.island()})`);
     return;
   }

@@ -1,0 +1,167 @@
+{
+  "id": "lesson02.page1.scene11",
+  "speaker": "Wingman",
+  "text": "Compare the rise with the run. That’s three divided by four, or zero point seven five. We call it tangent. Could we work backward from those two lengths to find an angle?",
+  "words": [
+    {
+      "word": "Compare",
+      "start": 0,
+      "end": 0.6387096774193549
+    },
+    {
+      "word": "the",
+      "start": 0.6387096774193549,
+      "end": 0.9580645161290322
+    },
+    {
+      "word": "rise",
+      "start": 0.9580645161290322,
+      "end": 1.3572580645161292
+    },
+    {
+      "word": "with",
+      "start": 1.3572580645161292,
+      "end": 1.7564516129032257
+    },
+    {
+      "word": "the",
+      "start": 1.7564516129032257,
+      "end": 2.075806451612903
+    },
+    {
+      "word": "run.",
+      "start": 2.075806451612903,
+      "end": 2.475
+    },
+    {
+      "word": "That’s",
+      "start": 2.475,
+      "end": 3.00625
+    },
+    {
+      "word": "three",
+      "start": 3.00625,
+      "end": 3.4616071428571424
+    },
+    {
+      "word": "divided",
+      "start": 3.4616071428571424,
+      "end": 4.06875
+    },
+    {
+      "word": "by",
+      "start": 4.06875,
+      "end": 4.296428571428571
+    },
+    {
+      "word": "four,",
+      "start": 4.296428571428571,
+      "end": 4.751785714285714
+    },
+    {
+      "word": "or",
+      "start": 4.751785714285714,
+      "end": 4.979464285714285
+    },
+    {
+      "word": "zero",
+      "start": 4.979464285714285,
+      "end": 5.358928571428571
+    },
+    {
+      "word": "point",
+      "start": 5.358928571428571,
+      "end": 5.814285714285715
+    },
+    {
+      "word": "seven",
+      "start": 5.814285714285715,
+      "end": 6.269642857142857
+    },
+    {
+      "word": "five.",
+      "start": 6.269642857142857,
+      "end": 6.725
+    },
+    {
+      "word": "We",
+      "start": 6.725,
+      "end": 7.01375
+    },
+    {
+      "word": "call",
+      "start": 7.01375,
+      "end": 7.495
+    },
+    {
+      "word": "it",
+      "start": 7.495,
+      "end": 7.78375
+    },
+    {
+      "word": "tangent.",
+      "start": 7.78375,
+      "end": 8.65
+    },
+    {
+      "word": "Could",
+      "start": 8.65,
+      "end": 9.0109375
+    },
+    {
+      "word": "we",
+      "start": 9.0109375,
+      "end": 9.19140625
+    },
+    {
+      "word": "work",
+      "start": 9.19140625,
+      "end": 9.4921875
+    },
+    {
+      "word": "backward",
+      "start": 9.4921875,
+      "end": 10.03359375
+    },
+    {
+      "word": "from",
+      "start": 10.03359375,
+      "end": 10.334375
+    },
+    {
+      "word": "those",
+      "start": 10.334375,
+      "end": 10.6953125
+    },
+    {
+      "word": "two",
+      "start": 10.6953125,
+      "end": 10.9359375
+    },
+    {
+      "word": "lengths",
+      "start": 10.9359375,
+      "end": 11.4171875
+    },
+    {
+      "word": "to",
+      "start": 11.4171875,
+      "end": 11.59765625
+    },
+    {
+      "word": "find",
+      "start": 11.59765625,
+      "end": 11.8984375
+    },
+    {
+      "word": "an",
+      "start": 11.8984375,
+      "end": 12.07890625
+    },
+    {
+      "word": "angle?",
+      "start": 12.07890625,
+      "end": 12.32890625
+    }
+  ]
+}

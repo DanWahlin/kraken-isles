@@ -2,6 +2,10 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { zipSync } from 'fflate';
+import { unpackCourse } from './unpack';
+import { readPlayerZip } from '../../tools/topic/editor/import-course';
+import { courseZip } from '../../tools/topic/archive';
 import sample from '../../examples/trigonometry/topic.json';
 import { buildPackage, revision } from '../../tools/topic/build';
 import { checkDraft } from '../../tools/topic/topic';
@@ -37,6 +41,29 @@ function serve(files: Record<string, string>) {
     url in files ? new Response(files[url]) : new Response('', { status: 404 }),
   );
 }
+
+describe('Course Studio ZIP files', () => {
+  it('reopens every island and caption without sharing private guidance or the author file', () => {
+    const folder = join(root, 'package');
+    const zip = courseZip(folder);
+    expect(Buffer.from(zip).equals(courseZip(folder))).toBe(true);
+    const files = unpackCourse(zip);
+    expect(files['topic.json']).toBeUndefined();
+    const restored = JSON.parse(JSON.stringify(readPlayerZip(zip)));
+    checkDraft(restored);
+    expect(restored.lessons).toEqual(sample.lessons);
+    expect(JSON.stringify(restored)).not.toContain('guidance');
+    for (const chapter of JSON.parse(courseJson).source.chapters) {
+      expect(files[`parts/${chapter.id}.json`].length).toBeGreaterThan(0);
+    }
+    expect(files['voice/intro.json'].length).toBeGreaterThan(0);
+  });
+  it('rejects unrelated files and incomplete packages', () => {
+    const data = new Uint8Array([1]);
+    expect(() => unpackCourse(zipSync({ 'index.html': data }))).toThrow('Course Studio');
+    expect(() => unpackCourse(zipSync({ 'course.json': data }))).toThrow('core.json');
+  });
+});
 
 describe('"Add a course" by URL', () => {
   it('refuses a link that isn’t a full http(s) address', async () => {

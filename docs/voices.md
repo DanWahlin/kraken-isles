@@ -1,6 +1,8 @@
 # Character voices
 
-Every character voice is AI-generated (ElevenLabs or Azure AI Speech). Provenance and dates are in
+The built-in courses use AI-generated voices from ElevenLabs and Azure AI Speech. Portable courses
+also support local Kokoro speech. See [Choose course audio](adding-a-course.md#choose-course-audio)
+for Studio previews, voice selection and paid authorization. Provenance and dates are in
 [`ART_PROVENANCE.md`](../ART_PROVENANCE.md).
 
 Voice lines belong to a course pack ([COURSE-PACKS.md](specs/COURSE-PACKS.md)). The Copilot app

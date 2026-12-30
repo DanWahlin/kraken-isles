@@ -1,0 +1,122 @@
+{
+  "id": "lesson03.2.teach",
+  "speaker": "Cass",
+  "text": "The cable is our missing hypotenuse. It must be longer than the distance across. Try a survey at the drydock lookout, then return.",
+  "words": [
+    {
+      "word": "The",
+      "start": 0,
+      "end": 0.3108108108108108
+    },
+    {
+      "word": "cable",
+      "start": 0.3108108108108108,
+      "end": 0.7770270270270271
+    },
+    {
+      "word": "is",
+      "start": 0.7770270270270271,
+      "end": 1.010135135135135
+    },
+    {
+      "word": "our",
+      "start": 1.010135135135135,
+      "end": 1.320945945945946
+    },
+    {
+      "word": "missing",
+      "start": 1.320945945945946,
+      "end": 1.9425675675675675
+    },
+    {
+      "word": "hypotenuse.",
+      "start": 1.9425675675675675,
+      "end": 2.875
+    },
+    {
+      "word": "It",
+      "start": 2.875,
+      "end": 3.0642045454545452
+    },
+    {
+      "word": "must",
+      "start": 3.0642045454545452,
+      "end": 3.379545454545455
+    },
+    {
+      "word": "be",
+      "start": 3.379545454545455,
+      "end": 3.56875
+    },
+    {
+      "word": "longer",
+      "start": 3.56875,
+      "end": 4.010227272727272
+    },
+    {
+      "word": "than",
+      "start": 4.010227272727272,
+      "end": 4.3255681818181815
+    },
+    {
+      "word": "the",
+      "start": 4.3255681818181815,
+      "end": 4.577840909090909
+    },
+    {
+      "word": "distance",
+      "start": 4.577840909090909,
+      "end": 5.1454545454545455
+    },
+    {
+      "word": "across.",
+      "start": 5.1454545454545455,
+      "end": 5.65
+    },
+    {
+      "word": "Try",
+      "start": 5.65,
+      "end": 5.938
+    },
+    {
+      "word": "a",
+      "start": 5.938,
+      "end": 6.082
+    },
+    {
+      "word": "survey",
+      "start": 6.082,
+      "end": 6.586
+    },
+    {
+      "word": "at",
+      "start": 6.586,
+      "end": 6.802
+    },
+    {
+      "word": "the",
+      "start": 6.802,
+      "end": 7.09
+    },
+    {
+      "word": "drydock",
+      "start": 7.09,
+      "end": 7.666
+    },
+    {
+      "word": "lookout,",
+      "start": 7.666,
+      "end": 8.314
+    },
+    {
+      "word": "then",
+      "start": 8.314,
+      "end": 8.674
+    },
+    {
+      "word": "return.",
+      "start": 8.674,
+      "end": 8.924
+    }
+  ]
+}

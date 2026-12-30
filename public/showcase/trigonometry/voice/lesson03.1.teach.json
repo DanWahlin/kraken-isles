@@ -1,0 +1,147 @@
+{
+  "id": "lesson03.1.teach",
+  "speaker": "Hester",
+  "text": "The ladder is the longest side. Multiply its length by the sine of the ground angle to get the height. What would you use for the horizontal distance?",
+  "words": [
+    {
+      "word": "The",
+      "start": 0,
+      "end": 0.334375
+    },
+    {
+      "word": "ladder",
+      "start": 0.334375,
+      "end": 0.91953125
+    },
+    {
+      "word": "is",
+      "start": 0.91953125,
+      "end": 1.1703125
+    },
+    {
+      "word": "the",
+      "start": 1.1703125,
+      "end": 1.5046875
+    },
+    {
+      "word": "longest",
+      "start": 1.5046875,
+      "end": 2.1734375
+    },
+    {
+      "word": "side.",
+      "start": 2.1734375,
+      "end": 2.675
+    },
+    {
+      "word": "Multiply",
+      "start": 2.675,
+      "end": 3.2264084507042257
+    },
+    {
+      "word": "its",
+      "start": 3.2264084507042257,
+      "end": 3.4714788732394366
+    },
+    {
+      "word": "length",
+      "start": 3.4714788732394366,
+      "end": 3.9003521126760563
+    },
+    {
+      "word": "by",
+      "start": 3.9003521126760563,
+      "end": 4.0841549295774655
+    },
+    {
+      "word": "the",
+      "start": 4.0841549295774655,
+      "end": 4.329225352112676
+    },
+    {
+      "word": "sine",
+      "start": 4.329225352112676,
+      "end": 4.63556338028169
+    },
+    {
+      "word": "of",
+      "start": 4.63556338028169,
+      "end": 4.819366197183099
+    },
+    {
+      "word": "the",
+      "start": 4.819366197183099,
+      "end": 5.06443661971831
+    },
+    {
+      "word": "ground",
+      "start": 5.06443661971831,
+      "end": 5.49330985915493
+    },
+    {
+      "word": "angle",
+      "start": 5.49330985915493,
+      "end": 5.860915492957747
+    },
+    {
+      "word": "to",
+      "start": 5.860915492957747,
+      "end": 6.044718309859155
+    },
+    {
+      "word": "get",
+      "start": 6.044718309859155,
+      "end": 6.289788732394366
+    },
+    {
+      "word": "the",
+      "start": 6.289788732394366,
+      "end": 6.534859154929577
+    },
+    {
+      "word": "height.",
+      "start": 6.534859154929577,
+      "end": 7.025
+    },
+    {
+      "word": "What",
+      "start": 7.025,
+      "end": 7.355729166666666
+    },
+    {
+      "word": "would",
+      "start": 7.355729166666666,
+      "end": 7.752604166666667
+    },
+    {
+      "word": "you",
+      "start": 7.752604166666667,
+      "end": 8.0171875
+    },
+    {
+      "word": "use",
+      "start": 8.0171875,
+      "end": 8.281770833333333
+    },
+    {
+      "word": "for",
+      "start": 8.281770833333333,
+      "end": 8.546354166666667
+    },
+    {
+      "word": "the",
+      "start": 8.546354166666667,
+      "end": 8.8109375
+    },
+    {
+      "word": "horizontal",
+      "start": 8.8109375,
+      "end": 9.538541666666667
+    },
+    {
+      "word": "distance?",
+      "start": 9.538541666666667,
+      "end": 9.788541666666667
+    }
+  ]
+}

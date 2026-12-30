@@ -20,14 +20,14 @@
         "properties": {
           "tts": {
             "description": "The speech service (default Azure).",
-            "enum": ["azure", "elevenlabs"]
+            "enum": ["azure", "elevenlabs", "kokoro"]
           },
           "model": {
             "description": "ElevenLabs model id (default eleven_v3).",
             "type": "string"
           },
           "voice": {
-            "description": "An Azure voice name, or an ElevenLabs voice id.",
+            "description": "An Azure voice name, ElevenLabs voice ID or Kokoro voice ID.",
             "$ref": "#/$defs/text"
           },
           "voiceEnv": {

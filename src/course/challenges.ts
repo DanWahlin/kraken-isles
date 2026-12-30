@@ -177,7 +177,7 @@ export function checkChallenge(island: string, spec: Challenge, q: Quiz) {
     }
   }
   if (q.type === 'numeric') {
-    if (!q.figure?.alt.trim() || q.unit !== 'm') fail('supply a labelled sight in metres');
+    if (!q.figure?.alt.trim() || q.unit !== 'm') fail('supply a labeled sight in meters');
     if (
       !q.figure ||
       q.figure.distance > 100000 ||

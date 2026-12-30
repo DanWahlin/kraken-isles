@@ -2,6 +2,7 @@ import { AMBIENT_BEDS, createAudio } from '../audio';
 import { Input } from '../engine/input';
 import { createPost } from '../engine/post';
 import { createSession, type GameSession } from '../game/session';
+import { studioPreview } from './studio-preview';
 import { warmIsland, warmLate, warmWorld } from '../game/island-warm';
 import { installDebug } from '../engine/debug';
 import '../game/hud.css';
@@ -26,12 +27,22 @@ const COURSE_ID = () => COURSE.id;
 // Anchorage's chapter part only, and the other parts load as their islands stream in; `?allparts`
 // loads every part first.
 const PAGE_Q = new URLSearchParams(location.search);
+const studioIsland = PAGE_Q.has('studio') && PAGE_Q.has('package') ? PAGE_Q.get('island') : null;
+if (studioIsland) {
+  document.title = 'Course Studio · Game preview';
+  document.querySelector('.card h1')!.textContent = 'Game preview';
+  document.querySelector('.card p')!.textContent = 'Opening your draft…';
+  document.querySelector<HTMLElement>('.choices')!.style.display = 'none';
+}
 if (PAGE_Q.has('package')) {
   const { openPackage } = await import('../course/published');
   await openPackage(PAGE_Q.get('package')!);
 }
 const PACK = PAGE_Q.get('pack') ?? undefined;
-await activateCourse(PACK, PAGE_Q.has('allparts') ? {} : { islands: [HOME_ISLAND] });
+await activateCourse(
+  PACK,
+  PAGE_Q.has('allparts') ? {} : { islands: studioIsland ? [HOME_ISLAND, studioIsland] : [HOME_ISLAND] },
+);
 
 /**
  * Test Cove play page (Phase 0 T11): walk the harbor, talk to Nell, board the brigantine, sail,
@@ -68,7 +79,7 @@ const memory = new Map<string, string>();
 const learn = q.has('nolearn')
   ? null
   : new LearnStore(
-      q.has('keep')
+      q.has('keep') && !studioIsland
         ? new Progress(undefined, PACK)
         : new Progress(
             {
@@ -79,6 +90,7 @@ const learn = q.has('nolearn')
             PACK,
           ),
     );
+const preview = studioIsland && learn ? studioPreview(q, learn) : null;
 const playingListeners = new Set<() => void>();
 if (learn)
   mountLearn(document.body, learn, {
@@ -114,7 +126,8 @@ async function begin(unlock: boolean): Promise<void> {
     hudParent: document.body,
     audio: unlock ? audio : null,
     body,
-    quiet: q.has('quiet'),
+    start: preview?.island.quay,
+    quiet: preview?.quiet ?? q.has('quiet'),
     // `?resume`: as a Continue does, the "where you left off" card and a due recap once ashore.
     resume: q.has('resume'),
     learn,
@@ -129,7 +142,16 @@ async function begin(unlock: boolean): Promise<void> {
   s.onIslandSetup((id, setup) => void counted(warmIsland({ engine, cove, id, setup, post, live })));
   // Match GameFlow: the night sky must already be resident when Juno says goodbye.
   await cove.sky.prefetch(ISLAND_LIST.map((e) => e.sky.hours));
-  await counted(warmWorld({ engine, cove, post, frame, terrains: [cove.terrain] }));
+  const first = preview && s.island !== HOME_ISLAND ? cove.islands[s.island] : null;
+  if (first) {
+    first.hold(true);
+    for (const root of first.roots()) root.visible = true;
+  }
+  try {
+    await counted(warmWorld({ engine, cove, post, frame, terrains: [cove.terrain, first?.terrain ?? null] }));
+  } finally {
+    first?.hold(false);
+  }
   engine.counters.hitches.length = 0;
   engine.counters.stalls.length = 0;
   engine.counters.arm();
@@ -138,6 +160,7 @@ async function begin(unlock: boolean): Promise<void> {
   document.getElementById('start')!.classList.add('hide');
   canvas.focus();
   s.begin();
+  preview?.start(s);
 }
 
 const startBtn = document.getElementById('go') as HTMLButtonElement;
@@ -185,7 +208,18 @@ installDebug(
 );
 startBtn.disabled = false;
 startBtn.textContent = 'Set sail';
-if (q.has('auto')) await begin(false);
+if (preview) {
+  startBtn.disabled = true;
+  startBtn.textContent = `Loading ${preview.island.name}…`;
+  try {
+    await begin(false);
+  } catch (error) {
+    document.getElementById('start')!.classList.remove('hide');
+    document.querySelector('.card p')!.textContent = error instanceof Error ? error.message : String(error);
+    startBtn.textContent = 'Return to Studio and try again';
+    console.error(error);
+  }
+} else if (q.has('auto')) await begin(false);
 
 const keys = new Set<string>();
 const key = (code: string, down: boolean) => {

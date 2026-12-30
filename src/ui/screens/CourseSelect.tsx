@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PLAYABLE_COURSES, courseVoiced, type CourseMeta } from '../../course/catalog';
+import { importedBase } from '../../course/archive';
 import { courseHome } from '../../learn/course/chapters';
 import type { GameBridge, UiState } from '../bridge';
 import { CourseAbout } from '../components/CourseAbout';
@@ -12,7 +13,7 @@ import { OverlayShell } from '../components/OverlayShell';
  * chapters and minutes on the chart, whether it's voiced, what it's about (`about`), its license and
  * its source. A course with a
  * saved voyage has its own Continue, so each course keeps its place. "Add a course" lists a package
- * from its URL; only the URL is kept in this browser. Keyboard (the arrows, Enter, Esc), touch (a tap)
+ * from a URL or a ZIP. Keyboard (the arrows, Enter, Esc), touch (a tap)
  * and a gamepad (the d-pad, A, B) all pick.
  */
 export function CourseSelect({ state, bridge }: { state: UiState; bridge: GameBridge }) {
@@ -56,7 +57,11 @@ export function CourseSelect({ state, bridge }: { state: UiState; bridge: GameBr
           })}
           {unread.map((p) => (
             <div key={p.url} role="listitem" className="ci-course-card ci-course-unread">
-              <p className="ci-course-desc">{`Couldn't open the course at ${p.url} this time.`}</p>
+              <p className="ci-course-desc">
+                {importedBase(p.url)
+                  ? 'This imported course is unavailable. Import its ZIP again.'
+                  : `Couldn't open the course at ${p.url} this time.`}
+              </p>
               {bridge.removeCourse && (
                 <button
                   className="ci-secondary ci-course-remove"
@@ -86,20 +91,19 @@ export function CourseSelect({ state, bridge }: { state: UiState; bridge: GameBr
   );
 }
 
-/**
- * "Add a course": the address of a course package's folder (one with `course.json`). The package
- * stays on its host: the game keeps its URL in this browser and reads it from there each visit.
- */
 function AddCourse({ add }: { add: NonNullable<GameBridge['addCourse']> }) {
   const [url, setUrl] = useState('');
+  const file = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (busy || !url.trim()) return;
+  const submit = async (source: string | File) => {
+    if (busy || !source) return;
     setBusy(true);
-    setMessage(null);
-    const result = await add(url.trim());
+    setMessage({
+      text: typeof source === 'string' ? 'Checking course…' : 'Checking and importing the ZIP…',
+      error: false,
+    });
+    const result = await add(source);
     setBusy(false);
     if (result.ok) {
       setUrl('');
@@ -107,10 +111,38 @@ function AddCourse({ add }: { add: NonNullable<GameBridge['addCourse']> }) {
     } else setMessage({ text: result.message, error: true });
   };
   return (
-    <form className="ci-course-add" onSubmit={(e) => void submit(e)}>
+    <form
+      className="ci-course-add"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit(url.trim());
+      }}
+    >
       <label htmlFor="ci-course-url">Add a course</label>
+      <div className="ci-course-add-row">
+        <input
+          hidden
+          type="file"
+          accept=".zip,application/zip"
+          ref={file}
+          aria-label="Course pack ZIP"
+          onChange={(e) => {
+            const zip = e.target.files?.[0];
+            e.target.value = '';
+            if (zip) void submit(zip);
+          }}
+        />
+        <button
+          type="button"
+          className="ci-secondary ci-course-add-button"
+          disabled={busy}
+          onClick={() => file.current?.click()}
+        >
+          Import course ZIP
+        </button>
+      </div>
       <p className="ci-course-add-help" id="ci-course-url-help">
-        Paste the https:// address of a course package&apos;s folder. Only the address stays in this browser.
+        ZIP files stay in this browser. Or paste the https:// address of a course package’s folder.
       </p>
       <div className="ci-course-add-row">
         <input
@@ -250,5 +282,6 @@ function pressed(): number[] {
 
 /** A package URL without its scheme and last slash: `example.com/my-course`. */
 function shortUrl(url: string): string {
+  if (importedBase(url)) return 'a ZIP on this device';
   return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
 }

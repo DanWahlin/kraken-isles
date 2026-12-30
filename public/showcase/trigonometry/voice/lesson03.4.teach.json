@@ -1,0 +1,132 @@
+{
+  "id": "lesson03.4.teach",
+  "speaker": "Stroud",
+  "text": "Before cutting rope, ask two questions. Do the angles add up? Do the lengths fit? Use both checks at the lock gate, then come back.",
+  "words": [
+    {
+      "word": "Before",
+      "start": 0,
+      "end": 0.529375
+    },
+    {
+      "word": "cutting",
+      "start": 0.529375,
+      "end": 1.134375
+    },
+    {
+      "word": "rope,",
+      "start": 1.134375,
+      "end": 1.588125
+    },
+    {
+      "word": "ask",
+      "start": 1.588125,
+      "end": 1.890625
+    },
+    {
+      "word": "two",
+      "start": 1.890625,
+      "end": 2.193125
+    },
+    {
+      "word": "questions.",
+      "start": 2.193125,
+      "end": 3.025
+    },
+    {
+      "word": "Do",
+      "start": 3.025,
+      "end": 3.318181818181818
+    },
+    {
+      "word": "the",
+      "start": 3.318181818181818,
+      "end": 3.7090909090909094
+    },
+    {
+      "word": "angles",
+      "start": 3.7090909090909094,
+      "end": 4.3931818181818185
+    },
+    {
+      "word": "add",
+      "start": 4.3931818181818185,
+      "end": 4.784090909090909
+    },
+    {
+      "word": "up?",
+      "start": 4.784090909090909,
+      "end": 5.175
+    },
+    {
+      "word": "Do",
+      "start": 5.175,
+      "end": 5.44125
+    },
+    {
+      "word": "the",
+      "start": 5.44125,
+      "end": 5.79625
+    },
+    {
+      "word": "lengths",
+      "start": 5.79625,
+      "end": 6.50625
+    },
+    {
+      "word": "fit?",
+      "start": 6.50625,
+      "end": 6.95
+    },
+    {
+      "word": "Use",
+      "start": 6.95,
+      "end": 7.222
+    },
+    {
+      "word": "both",
+      "start": 7.222,
+      "end": 7.562
+    },
+    {
+      "word": "checks",
+      "start": 7.562,
+      "end": 8.038
+    },
+    {
+      "word": "at",
+      "start": 8.038,
+      "end": 8.242
+    },
+    {
+      "word": "the",
+      "start": 8.242,
+      "end": 8.514
+    },
+    {
+      "word": "lock",
+      "start": 8.514,
+      "end": 8.854
+    },
+    {
+      "word": "gate,",
+      "start": 8.854,
+      "end": 9.262
+    },
+    {
+      "word": "then",
+      "start": 9.262,
+      "end": 9.602
+    },
+    {
+      "word": "come",
+      "start": 9.602,
+      "end": 9.942
+    },
+    {
+      "word": "back.",
+      "start": 9.942,
+      "end": 10.192
+    }
+  ]
+}

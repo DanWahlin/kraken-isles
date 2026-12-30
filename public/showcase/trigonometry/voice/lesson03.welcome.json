@@ -1,0 +1,62 @@
+{
+  "id": "lesson03.welcome",
+  "speaker": "Wingman",
+  "text": "Hester has a ladder problem at the shipyard. Bring a calculator.",
+  "words": [
+    {
+      "word": "Hester",
+      "start": 0,
+      "end": 0.4861111111111111
+    },
+    {
+      "word": "has",
+      "start": 0.4861111111111111,
+      "end": 0.7638888888888888
+    },
+    {
+      "word": "a",
+      "start": 0.7638888888888888,
+      "end": 0.9027777777777778
+    },
+    {
+      "word": "ladder",
+      "start": 0.9027777777777778,
+      "end": 1.388888888888889
+    },
+    {
+      "word": "problem",
+      "start": 1.388888888888889,
+      "end": 1.9444444444444444
+    },
+    {
+      "word": "at",
+      "start": 1.9444444444444444,
+      "end": 2.1527777777777777
+    },
+    {
+      "word": "the",
+      "start": 2.1527777777777777,
+      "end": 2.430555555555556
+    },
+    {
+      "word": "shipyard.",
+      "start": 2.430555555555556,
+      "end": 3.125
+    },
+    {
+      "word": "Bring",
+      "start": 3.125,
+      "end": 3.74
+    },
+    {
+      "word": "a",
+      "start": 3.74,
+      "end": 3.945
+    },
+    {
+      "word": "calculator.",
+      "start": 3.945,
+      "end": 4.195
+    }
+  ]
+}

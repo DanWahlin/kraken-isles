@@ -274,6 +274,11 @@ async function boot(): Promise<void> {
     {
       subscribe: (fn) => flow.subscribe(() => fn()),
       muted: () => flow.getState().settings.muted,
+      volume: () => {
+        const { voice, master } = flow.getState().settings;
+        return (voice * master) ** 2;
+      },
+      reduced: () => flow.getState().settings.reducedMotion,
       toggle: () => flow.updateSettings({ muted: !flow.getState().settings.muted }),
     },
   );

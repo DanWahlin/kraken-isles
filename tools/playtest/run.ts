@@ -6,7 +6,8 @@
  *     [--backend=webgpu|webgl] [--tier=<tier>] [--headed] [--reduced] [--allparts] [--base=<url>]
  *     [--layer=1|2] [--input=keys|pad]
  *   npm run playtest -- --package=<folder> [--package-url=/__lesson/] [the same options]
- *     a built topic package, served by `npm run topic -- preview <folder>` (not --journey or --gamepad)
+ *     a built topic package, served by `npm run topic -- preview <folder>` (not --gamepad)
+ *     --journey=all --layer=1 plays one save with fast travel, without granting seals or quest progress
  *   modes (L2, real input only; §15 P2):
  *     --journey[=<islands>] [--battle=win|breakoff|skip] [--chart]   the title to the islands, no shortcuts
  *     --reach                                                        the compass to every quest step's target
@@ -103,20 +104,23 @@ const result = (report: Report, at: string, who: string, t0: number) => {
   );
 };
 
-/** The first-timer's journey from the title (L2). */
+/** One continuous course run, with real travel by default. */
 async function runJourney(a: Map<string, string>, ctx: Ctx): Promise<void> {
-  const n = Number(a.get('journey'));
+  const n = journeyLength(a, ctx.model);
   const battle = (a.get('battle') ?? 'win') as BattlePlan;
   for (const p of ctx.personas) {
     const t0 = Date.now();
     await cell(
       ctx.report,
-      () => Game.openTitle(ctx.opts, ctx.report, ctx.model.listed),
+      () =>
+        ctx.opts.layer === 1
+          ? Game.open(ctx.opts, ctx.report)
+          : Game.openTitle(ctx.opts, ctx.report, ctx.model.listed),
       'journey',
       `${p.id} journey`,
       (g) =>
         journey(g, ctx.model, p, ctx.cfg, {
-          islands: Number.isFinite(n) && n > 0 ? n : 2,
+          islands: n,
           battle,
           chart: a.has('chart'),
         }),
@@ -250,6 +254,16 @@ async function runIslands(ctx: Ctx): Promise<void> {
   }
 }
 
+function journeyLength(a: Map<string, string>, model: CourseModel) {
+  const count = a.get('journey');
+  if (count === 'all') return model.islands.length;
+  if (count === 'true') return Math.min(2, model.islands.length);
+  const n = Number(count);
+  if (!Number.isInteger(n) || n < 1 || n > model.islands.length)
+    throw new Error(`Choose --journey=all or an island count from 1 to ${model.islands.length}.`);
+  return n;
+}
+
 interface Ctx {
   model: CourseModel;
   cfg: CourseConfig;
@@ -268,8 +282,8 @@ async function main(): Promise<number> {
     console.error('--course=<id> (a folder in courses/) or --package=<built package folder> is required');
     return 2;
   }
-  if (built && ['journey', 'gamepad'].some((m) => a.has(m))) {
-    console.error('--journey and --gamepad start from the title, which lists courses/ only');
+  if (built && a.has('gamepad')) {
+    console.error('--gamepad requires the bundled course picker');
     return 2;
   }
   const model = built?.model ?? readCourse(course);
@@ -278,7 +292,17 @@ async function main(): Promise<number> {
   const islands = islandArg === 'all' ? model.islands : islandArg.split(',').map((id) => model.island(id));
   const personaArg = a.get('persona') ?? 'first-timer';
   const personas = (personaArg === 'all' ? Object.keys(PERSONAS) : personaArg.split(',')).map(persona);
-  const l2 = ['journey', 'reach', 'battles', 'gamepad'].some((m) => a.has(m));
+  const fastJourney = a.has('journey') && a.get('layer') === '1';
+  if (
+    fastJourney &&
+    (!built ||
+      ['island', 'chart', 'battle', 'battles', 'reach', 'gamepad'].some((m) => a.has(m)) ||
+      a.get('input') === 'pad')
+  )
+    throw new Error(
+      'A layer 1 journey requires a package and does not support other modes, chart, battle or pad input.',
+    );
+  const l2 = !fastJourney && ['journey', 'reach', 'battles', 'gamepad'].some((m) => a.has(m));
   const opts: GameOptions = {
     base: (a.get('base') ?? 'http://localhost:5301').replace(/\/$/, ''),
     course,
@@ -290,7 +314,7 @@ async function main(): Promise<number> {
     allparts: a.has('allparts'),
     layer: a.get('layer') === '2' || l2 || a.get('input') === 'pad' ? 2 : 1,
     input: a.get('input') === 'pad' ? 'pad' : 'keys',
-    ...(built ? { package: a.get('package-url') ?? '/__lesson/' } : {}),
+    ...(built ? { package: a.get('package-url') ?? '/__lesson/', packageVersion: built.meta.version } : {}),
   };
   const report = new Report(join(ROOT, 'playtest-results'));
   const ctx: Ctx = { model, cfg, opts, report, islands, personas };
@@ -305,13 +329,15 @@ async function main(): Promise<number> {
   else {
     if (mode === 'journey') await runJourney(a, ctx);
     else await runIslands(ctx);
-    const n = Number(a.get('journey'));
-    const played = mode === 'journey' ? model.islands.slice(0, n > 0 ? n : 2) : islands;
+    const played = mode === 'journey' ? model.islands.slice(0, journeyLength(a, model)) : islands;
     const cover = coverage(
       model,
       played.map((i) => i.id),
       report.cases.filter((c) => c.persona !== 'runner'),
-      { optional: personas.some((p) => p.optional), gated: !!cfg.gateCoverage && mode === 'islands' },
+      {
+        optional: personas.some((p) => p.optional),
+        gated: mode === 'journey' ? !!built : !!cfg.gateCoverage,
+      },
     );
     const gaps = coverageGaps(cover);
     console.log(

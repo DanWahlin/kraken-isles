@@ -2,10 +2,10 @@
 
 > Formerly Copilot Isles (renamed 2026-10-26).
 
-A pirate island adventure in the browser that teaches GitHub Copilot. Each island is one chapter of a
-course: pick the [GitHub Copilot app for Beginners](https://github.com/github/copilot-app-for-beginners)
-or the [GitHub Copilot CLI for Beginners](https://github.com/github/copilot-cli-for-beginners) course
-when you start a voyage.
+A browser adventure where each island teaches one chapter. Choose
+[GitHub Copilot app for Beginners](https://github.com/github/copilot-app-for-beginners) or
+[Trigonometry at Sea](examples/trigonometry/topic.json). The [GitHub Copilot CLI for Beginners](https://github.com/github/copilot-cli-for-beginners)
+preview is available with `?courses=all`.
 
 **▶ Play the early preview: https://danwahlin.github.io/kraken-isles/**
 
@@ -18,6 +18,9 @@ storage keys when it starts.
 
 ## What you'll do
 
+- **Learn trigonometry from the beginning.** Count gaps on a ruler, measure a cable angle in 3D,
+  survey a distant point and calculate a beacon's height above a changing tide. The eight islands
+  include interactive diagrams, guided practice and independent problems.
 - **Sail between islands.** All eight are playable: Anchorage Cay (Chapter 00 · Setup), Port
   Meridian (01 · Tour the App), Thousand-Bough Isle (02 · Sessions, Worktrees & Context),
   Keelhaven (03 · Dev & GitHub Workflows), Guildcrest (04 · Skills & Custom Agents), Sunspire
@@ -52,6 +55,10 @@ says: its chapters, quests, NPC lines, quizzes, puzzle content, signs and voice 
 
 **New Voyage** lists the courses, and **Continue** picks up the last one you played (each course keeps
 its own save). To add one, see [Adding a course](docs/adding-a-course.md).
+
+To create or edit a course with your AI agent, start Course Studio with `npm run topic -- studio`.
+Select [**Use my agent**](docs/adding-a-course.md#use-your-ai-agent) to copy a prompt for the
+whole course or the current activity.
 
 ## Run it locally
 

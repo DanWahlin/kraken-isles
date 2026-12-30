@@ -30,6 +30,7 @@ export interface GameOptions {
   input?: 'keys' | 'pad';
   /** A built package's URL on the server (`?package=`), in place of a course pack from `courses/`. */
   package?: string;
+  packageVersion?: number;
 }
 
 /** The standard mapping's buttons (W3C Gamepad), by the names the game's controls use. */
@@ -342,7 +343,7 @@ export class Game {
     collectLogs(page, { types: ['error'], logs: game.errors });
     const q = [
       'debug',
-      ...(!listed ? ['courses=all'] : []),
+      ...(opts.package ? [`package=${encodeURIComponent(opts.package)}`] : !listed ? ['courses=all'] : []),
       ...(opts.backend === 'webgl' ? ['webgl'] : []),
       ...(opts.tier ? [`tier=${opts.tier}`] : []),
     ];

@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "scope": "Beginner applied trigonometry. Use a scientific calculator. Give numbers without units, round only at the end, and use the requested precision. For a word answer use one of the stated choices.",
+  "references": {
+    "ratios": "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate",
+    "geometry": "https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem",
+    "angles": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-1-angles",
+    "triangles": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry",
+    "circle": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle",
+    "identities": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-4-the-other-trigonometric-functions",
+    "waves": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions",
+    "inverse": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-3-inverse-trigonometric-functions",
+    "sines": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-1-non-right-triangles-law-of-sines",
+    "cosines": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-2-non-right-triangles-law-of-cosines"
+  },
+  "items": [
+    [
+      "measure",
+      "ratios",
+      "A ribbon covers the 7 to 21 cm marks on a ruler. How many centimeters does it cover?",
+      "14",
+      "21 − 7"
+    ],
+    [
+      "fraction",
+      "ratios",
+      "A crew uses five eighths of a 24 m roll. How many meters remain?",
+      "9",
+      "24 − 5 × (24 ÷ 8)"
+    ],
+    [
+      "turn",
+      "geometry",
+      "A wheel turns clockwise 270°. How many more degrees clockwise return it to its start?",
+      "90",
+      "360 − 270"
+    ],
+    [
+      "rise",
+      "triangles",
+      "A drone is 15 m above your eye and 20 m horizontally away. Which length in meters is the rise?",
+      "15",
+      "Vertical distance from eye level"
+    ],
+    [
+      "ratio",
+      "ratios",
+      "A trail climbs 12 m per 48 horizontal meters. How many meters does it climb over 80 horizontal meters at this slope?",
+      "20",
+      "80 × 12 ÷ 48"
+    ],
+    [
+      "sides",
+      "geometry",
+      "In a triangle with a right angle at P, which side is the hypotenuse: PQ, PR or QR?",
+      "QR",
+      "The side opposite P"
+    ],
+    [
+      "angles",
+      "geometry",
+      "Two straight beams meet at 41°. How many degrees must the smaller angle increase to become a right angle?",
+      "49",
+      "90 − 41"
+    ],
+    [
+      "squares",
+      "geometry",
+      "Four identical square tiles cover 196 square meters. How long in meters is one tile edge?",
+      "7",
+      "√(196 ÷ 4)"
+    ],
+    [
+      "pythagoras",
+      "geometry",
+      "A rectangular screen is 9 cm tall and 40 cm wide. Find its diagonal in centimeters.",
+      "41",
+      "√(9² + 40²)"
+    ],
+    [
+      "leg",
+      "geometry",
+      "A 25 m rescue line reaches a ledge 7 m above you. How many meters away is it horizontally if the line is straight?",
+      "24",
+      "√(25² − 7²)"
+    ],
+    [
+      "scale",
+      "ratios",
+      "A 7 cm mast in a model represents 28 m. How many meters does a 5 cm deck represent?",
+      "20",
+      "5 × (28 ÷ 7)"
+    ],
+    [
+      "reference",
+      "triangles",
+      "Triangle ABC is right at C. Which leg is adjacent to angle B: AB, AC or BC?",
+      "BC",
+      "BC touches B and is not the hypotenuse"
+    ],
+    [
+      "sine",
+      "triangles",
+      "A 25 m ski tow rises 7 m. Find the sine of its angle above horizontal to two decimal places.",
+      "0.28",
+      "7 ÷ 25"
+    ],
+    [
+      "cosine",
+      "triangles",
+      "A straight 17 m slide rises 8 m and spans 15 m horizontally. Find the cosine of its angle to the ground to two decimal places.",
+      "0.88",
+      "15 ÷ 17"
+    ],
+    [
+      "tan",
+      "triangles",
+      "A road rises 3 m over 20 m of horizontal travel. Which ratio is 0.15 for its elevation: sine, cosine or tangent?",
+      "tangent",
+      "Rise divided by run"
+    ],
+    ["calculator", "triangles", "Evaluate sin(52°) to three decimal places.", "0.788", "DEG: 0.788010…"],
+    [
+      "find-leg",
+      "triangles",
+      "A straight 23 m zip line slopes 37° below horizontal. Find the horizontal span in meters to one decimal place.",
+      "18.4",
+      "23 cos(37°)"
+    ],
+    [
+      "divide",
+      "triangles",
+      "A roof rises at 34° above level ground and spans 12 m horizontally. Find the sloping length in meters to one decimal place.",
+      "14.5",
+      "12 ÷ cos(34°)"
+    ],
+    [
+      "inverse",
+      "inverse",
+      "A ramp rises 2.4 m over a horizontal run of 9 m. Find its elevation angle in degrees to one decimal place.",
+      "14.9",
+      "atan(2.4 ÷ 9) in degrees"
+    ],
+    [
+      "solve",
+      "triangles",
+      "A 20 m line rises 10 m. A surveyor reports a horizontal run of 19 m. Is this possible in a right triangle? Answer yes or no.",
+      "no",
+      "10² + 19² ≠ 20²"
+    ],
+    [
+      "coordinates",
+      "circle",
+      "From the origin, go 6 left and 3 up. Enter the coordinates as x,y.",
+      "-6,3",
+      "Horizontal first, left is negative"
+    ],
+    [
+      "radians",
+      "angles",
+      "A wheel of radius 8 cm rolls 20 cm without slipping. How many radians did it turn?",
+      "2.5",
+      "20 ÷ 8"
+    ],
+    ["convert", "angles", "A sensor reports 7π/6 radians. Convert to degrees.", "210", "7π/6 × 180/π"],
+    [
+      "circle",
+      "circle",
+      "A unit wheel starts at (1,0) and turns half a revolution. Enter the new coordinates as x,y.",
+      "-1,0",
+      "Opposite point on the horizontal axis"
+    ],
+    [
+      "special",
+      "circle",
+      "For a 60° turn, what is the vertical coordinate on a unit circle? Give three decimal places.",
+      "0.866",
+      "sin(60°) = √3/2"
+    ],
+    [
+      "signs",
+      "circle",
+      "A unit-circle point has negative x and negative y. Enter its quadrant as I, II, III or IV.",
+      "III",
+      "Left and below the origin"
+    ],
+    [
+      "reference-angle",
+      "circle",
+      "Find sin(225°) to three decimal places.",
+      "-0.707",
+      "Reference angle 45°, negative y"
+    ],
+    [
+      "identity",
+      "identities",
+      "In quadrant II, sine is 0.28. Find cosine to two decimal places.",
+      "-0.96",
+      "−√(1 − 0.28²)"
+    ],
+    [
+      "undefined",
+      "identities",
+      "At (0,−1) on the unit circle, is tangent zero, positive, negative or undefined?",
+      "undefined",
+      "The denominator x is zero"
+    ],
+    [
+      "bearing",
+      "angles",
+      "A ship heads on compass bearing 235°. Find the equivalent math angle in degrees from 0 up to 360.",
+      "215",
+      "90 − 235 + 360"
+    ],
+    [
+      "label",
+      "sines",
+      "In triangle XYZ, X = 48° and Y = 57°. Which side is longest: XY, XZ or YZ?",
+      "XY",
+      "Z is 75°, the largest angle"
+    ],
+    [
+      "sine-rule",
+      "sines",
+      "In triangle ABC, A = 42°, B = 71° and the side facing A is 20 m. Find the side facing B in meters to one decimal place.",
+      "28.3",
+      "20 sin(71°) ÷ sin(42°)"
+    ],
+    [
+      "cosine-rule",
+      "cosines",
+      "Trails of 8 and 13 km start together and diverge by 75°. How far apart are their endpoints in kilometers to one decimal place?",
+      "13.4",
+      "√(8² + 13² − 2 × 8 × 13 cos(75°))"
+    ],
+    [
+      "ambiguous",
+      "sines",
+      "A = 25° and sin B = sin(55°). How many different values of B give a valid triangle?",
+      "2",
+      "Both 55° and 125° leave room for C"
+    ],
+    [
+      "triangulate",
+      "sines",
+      "You know one baseline and both angles at its ends. After finding the third angle, which rule directly finds another side: sine or cosine?",
+      "sine",
+      "The baseline and third angle are an opposite pair"
+    ],
+    [
+      "height",
+      "triangles",
+      "An observer 85 m horizontally from a tower measures 28° above horizontal. The instrument is 1.6 m above the level base. Find the total height in meters to one decimal place.",
+      "46.8",
+      "85 tan(28°) + 1.6"
+    ],
+    [
+      "cycle",
+      "waves",
+      "A pump reaches consecutive minimum levels at minutes 7 and 25. What is its period in minutes?",
+      "18",
+      "25 − 7"
+    ],
+    [
+      "amplitude",
+      "waves",
+      "A buoy oscillates from −2 m to 6 m relative to a dock. Give midline,amplitude in meters.",
+      "2,4",
+      "Average the extremes, then halve their difference"
+    ],
+    [
+      "predict",
+      "waves",
+      "An idealized depth in meters is 6 + 3 cos(360° × t/8), where t is hours after high water. Find the depth at t = 3 to one decimal place.",
+      "3.9",
+      "6 + 3 cos(135°)"
+    ],
+    [
+      "report",
+      "waves",
+      "At a river crossing an instrument is 3 m above the same zero used by a water gauge. A cable is 50 m horizontally away at 32° elevation. Water height is 4 + 1.5 cos(360° × t/10) meters. At t = 4 hours, find the cable clearance above water in meters to one decimal place.",
+      "31.5",
+      "3 + 50 tan(32°) − (4 + 1.5 cos(144°))"
+    ]
+  ]
+}

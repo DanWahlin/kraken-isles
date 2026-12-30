@@ -14,6 +14,9 @@ import { ISLAND_LIST, type IslandId } from '../../src/islands/registry';
 import { validate, type JsonSchema } from '../../src/util/json-schema';
 import type { Quiz, SightFigure } from '../../src/learn/types';
 import { exampleAnswer, grade } from '../../src/learn/grade';
+import { localVoices, paidVoices, type Casting } from './voices';
+import { explorerProblem, type Explorer } from '../../src/learn/explorer';
+import { plots, type Plot } from '../../src/learn/plots';
 
 // An instructor can introduce a station without running the original course-specific machinery.
 const hosts: Record<string, string> = {
@@ -64,6 +67,27 @@ const instructors: Record<IslandId, string[]> = {
 };
 
 export const activities = ['mc', 'scenario', 'multi', 'ordering', 'matching', 'numeric'] as const;
+const speakerNames: Record<string, string> = {
+  rhea: 'Rhea',
+  oak: 'Oak',
+  elder: 'Maren',
+  stroud: 'Stroud',
+  elspeth: 'Elspeth',
+  aidan: 'Aidan',
+  brigid: 'Brigid',
+  ewan: 'Ewan',
+  fergus: 'Fergus',
+  seren: 'Seren',
+  noor: 'Noor',
+  paloma: 'Paloma',
+  calla: 'Calla',
+  doran: 'Doran',
+  iris: 'Iris',
+  agnes: 'Agnes',
+  ansel: 'Ansel',
+  greta: 'Greta',
+  silas: 'Silas',
+};
 export const atlas = await Promise.all(
   ISLAND_LIST.map(async (island) => {
     const code = await island.code();
@@ -74,7 +98,7 @@ export const atlas = await Promise.all(
       instructors: instructors[island.id].map((id) => {
         const npc = cast.find((n) => n.id === id);
         if (!npc) throw new Error(`Unknown instructor ${id} on ${island.id}`);
-        return { id, name: npc.name };
+        return { id, name: npc.name, speaker: speakerNames[id] ?? npc.name.split(' ')[0] };
       }),
       sites: Object.entries(island.puzzles).map(([site, mechanic]) => ({ site, mechanic, npc: hosts[site] })),
       // Everyone you can talk to by E. A market keeper talks at the stall's counter instead.
@@ -129,7 +153,13 @@ export interface Lesson {
   title: string;
   minutes: number;
   welcome: string;
-  sections: { title: string; text: string; figure?: SightFigure }[];
+  sections: {
+    title: string;
+    text: string;
+    figure?: SightFigure;
+    plot?: Plot;
+    explorer?: Explorer;
+  }[];
   glossary: { term: string; definition: string }[];
   tasks: { goal: string; section: number; dialogue: string; practice: Question; trial: Question }[];
 }
@@ -137,6 +167,7 @@ export interface Draft {
   brief: Brief;
   briefing: string;
   lessons: Lesson[];
+  voices?: Casting;
 }
 
 export function readModelJson(message: string): unknown {
@@ -149,7 +180,7 @@ export function readModelJson(message: string): unknown {
 }
 
 /** Use the final message, not terminal output, which can wrap a line inside a JSON string. */
-export function readDraftResponse(brief: Brief, jsonl: string): unknown {
+export function readCopilotResponse(jsonl: string): unknown {
   let message = '';
   for (const line of jsonl.split(/\r?\n/)) {
     if (!line.trim()) continue;
@@ -158,7 +189,7 @@ export function readDraftResponse(brief: Brief, jsonl: string): unknown {
       message = event.data.content;
   }
   if (!message) throw new Error('Copilot CLI returned no course draft.');
-  return assembleDraft(brief, readModelJson(message));
+  return readModelJson(message);
 }
 
 export function assembleDraft(brief: Brief, answer: unknown): unknown {
@@ -231,7 +262,19 @@ const lessonSchema = record({
   title: text,
   minutes: { type: 'integer', minimum: 1 },
   welcome: text,
-  sections: list(record({ title: text, text, figure: { type: 'object' } }, ['figure']), 5),
+  sections: list(
+    record(
+      {
+        title: text,
+        text,
+        figure: { type: 'object' },
+        plot: { enum: Object.keys(plots) },
+        explorer: chapterSchema.$defs.explorer,
+      },
+      ['figure', 'plot', 'explorer'],
+    ),
+    5,
+  ),
   glossary: list(record({ term: text, definition: text })),
   tasks: list(
     record({
@@ -290,6 +333,8 @@ function checkQuestion(q: Question, path: string) {
   if (!activities.includes(q.type) || 'source' in q || 'id' in q)
     throw new Error(`${path}: invalid activity or reserved field`);
   const sample = practiceQuiz(q, 'sample');
+  if (q.type === 'scenario' && !q.situation?.trim())
+    throw new Error(`${path}.situation: Describe the situation.`);
   const issue = validate(chapterSchema.properties.quizzes.items, sample, chapterSchema)[0];
   if (issue) throw new Error(`${path}.${issue.path} ${issue.message}`);
   if (!grade(sample, exampleAnswer(sample)).correct)
@@ -312,8 +357,211 @@ function checkQuestion(q: Question, path: string) {
   }
 }
 
+const voices = record(
+  {
+    kokoro: { type: 'object', additionalProperties: { enum: Object.keys(localVoices) } },
+    elevenlabs: { type: 'object', additionalProperties: { enum: Object.keys(paidVoices) } },
+  },
+  ['kokoro', 'elevenlabs'],
+);
+const draftSchema = record({ brief: briefSchema, briefing: text, lessons: list(lessonSchema), voices }, [
+  'voices',
+]);
+
+/** Recovery keeps field types and the editor's layout, but permits unfinished values. */
+function editable(schema: JsonSchema): JsonSchema {
+  return JSON.parse(
+    JSON.stringify(schema, (key, value) => {
+      if (
+        [
+          'pattern',
+          'minLength',
+          'minimum',
+          'maximum',
+          'exclusiveMinimum',
+          'exclusiveMaximum',
+          'uniqueItems',
+        ].includes(key)
+      )
+        return undefined;
+      if (key === 'type' && value === 'integer') return 'number';
+      if (key === 'answers' && value?.type === 'array') return { ...value, minItems: 0 };
+      return value;
+    }),
+  );
+}
+const editableBrief = editable({
+  ...briefSchema,
+  properties: {
+    ...briefSchema.properties,
+    route: Object.assign({}, briefSchema.properties.route, { minItems: 0 }),
+  },
+});
+const editableDraft = editable(draftSchema);
+const editableChapter = editable(chapterSchema);
+const editableFigure = editable(chapterSchema.$defs.figure);
+const editableQuiz = editable(chapterSchema.properties.quizzes.items);
+const editableChallenge = editable(questSchema.$defs.challenge);
+const editableQuests = editable(questSchema);
+export function checkEditable(brief: unknown, draft: unknown) {
+  function plan(value: unknown): asserts value is Brief {
+    if (!value || typeof value !== 'object' || !('route' in value) || !Array.isArray(value.route))
+      throw new Error('Choose a course plan or Studio backup.');
+    // An author can save before choosing an island.
+    requireShape(editableBrief, value, 'brief');
+    for (const stop of (value as Brief).route) {
+      const place = atlas.find((p) => p.island === stop.island)!;
+      for (const g of stop.goals) {
+        if (!place.instructors.some((n) => n.id === g.npc)) throw new Error('Unknown instructor.');
+        if (g.puzzle) {
+          const issue = validate(
+            editableChallenge,
+            { ...g.puzzle, site: g.site, quiz: 'sample' },
+            editableQuests,
+          )[0];
+          if (issue || !place.stations.some((s) => s.site === g.site))
+            throw new Error('Check the puzzle settings.');
+        }
+      }
+    }
+  }
+  plan(brief);
+  if (draft === null) return { brief, draft };
+  requireShape(editableDraft, draft, 'draft');
+  const d = draft as Draft;
+  plan(d.brief);
+  if (d.lessons.length !== d.brief.route.length) throw new Error('Missing lessons.');
+  for (const [i, l] of d.lessons.entries()) {
+    const stop = d.brief.route[i];
+    if (l.island !== stop.island || l.tasks.length !== stop.goals.length)
+      throw new Error('Missing lesson activities.');
+    for (const s of l.sections)
+      if (s.figure && validate(editableFigure, s.figure, editableChapter).length)
+        throw new Error('Invalid lesson diagram.');
+    for (const [j, task] of l.tasks.entries()) {
+      if (task.goal !== stop.goals[j].id || task.practice.type !== stop.goals[j].activity)
+        throw new Error(`${l.island}: task ${j + 1} must match its objective ID and activity.`);
+      for (const q of [task.practice, task.trial]) {
+        if (
+          !activities.includes(q.type) ||
+          validate(editableQuiz, practiceQuiz(q, 'sample'), editableChapter).length
+        )
+          throw new Error('Invalid question format.');
+      }
+    }
+  }
+  return { brief, draft: d };
+}
+
+function checkActivity(goal: Goal, task: Lesson['tasks'][number], island: IslandId) {
+  checkQuestion(task.practice, `${goal.id}.practice`);
+  if (goal.puzzle) {
+    const spec = { ...goal.puzzle, site: goal.site!, quiz: goal.id };
+    const base = practiceQuiz(task.practice, goal.id);
+    checkChallenge(island, spec, base);
+    for (let v = 0; v <= (spec.variants?.length ?? 0); v++) {
+      const actual = challengeQuiz(spec, base, v);
+      if (!grade(actual, exampleAnswer(actual)).correct)
+        throw new Error(`${goal.id}: unsolvable reading ${v + 1}`);
+    }
+  }
+}
+function checkTrial(goal: Goal, task: Lesson['tasks'][number]) {
+  checkQuestion(task.trial, `${goal.id}.trial`);
+  if (task.practice.prompt.trim() === task.trial.prompt.trim())
+    throw new Error(`${goal.id}: use a fresh Trial question`);
+}
+
+export interface DraftIssue {
+  island: number;
+  tab: 'Lesson' | 'Dialogue' | 'Practice' | 'Trial';
+  goal?: number;
+  page?: number;
+  field: string;
+  message: string;
+}
+/** One destination per problem, using the same schemas, grading and station checks as a build. */
+export function draftIssues(d: Draft): DraftIssue[] {
+  const issues: DraftIssue[] = [];
+  for (const issue of validate(draftSchema, d)) {
+    const [, i, page, j] =
+      /^lessons\[(\d+)\](?:\.sections\[(\d+)\]|\.tasks\[(\d+)\])?/.exec(issue.path) ?? [];
+    const field = issue.path.split('.').at(-1)!;
+    issues.push({
+      island: Number(i ?? 0),
+      tab: j ? 'Dialogue' : 'Lesson',
+      goal: j ? Number(j) : undefined,
+      page: page ? Number(page) : undefined,
+      field,
+      message:
+        field === 'briefing'
+          ? 'Write Juno’s welcome.'
+          : field === 'welcome'
+            ? 'Write the arrival message.'
+            : field === 'minutes'
+              ? 'Enter a whole number of minutes.'
+              : j
+                ? 'Write the instructor dialogue.'
+                : issue.path.includes('glossary')
+                  ? 'Complete the glossary entry.'
+                  : `Complete the ${field === 'text' ? 'lesson text' : field}.`,
+    });
+  }
+  for (const [island, l] of d.lessons.entries()) {
+    for (const [page, s] of l.sections.entries()) {
+      if (s.explorer) {
+        const message = explorerProblem(s.explorer);
+        if (message) issues.push({ island, page, tab: 'Lesson', field: 'explorer', message });
+      }
+      if (s.figure && validate(chapterSchema.$defs.figure, s.figure, chapterSchema).length)
+        issues.push({
+          island,
+          page,
+          tab: 'Lesson',
+          field: 'figure',
+          message: 'Check the diagram and its description.',
+        });
+    }
+    for (const [goal, t] of l.tasks.entries()) {
+      const g = d.brief.route[island]?.goals[goal];
+      if (!g) continue;
+      if (t.section > l.sections.length)
+        issues.push({
+          island,
+          goal,
+          tab: 'Dialogue',
+          field: 'section',
+          message: 'Choose a supporting page.',
+        });
+      for (const tab of ['Practice', 'Trial'] as const) {
+        try {
+          if (tab === 'Practice') checkActivity(g, t, l.island);
+          else checkTrial(g, t);
+        } catch (e) {
+          const text = (e instanceof Error ? e.message : String(e))
+            .replace(`${g.id}.${tab.toLowerCase()}.`, '')
+            .replace(`${g.id}: `, '');
+          const field = text.split(/[. :[]/)[0];
+          const descriptions: Record<string, string> = {
+            prompt: 'Enter a question.',
+            options: 'Complete the answer choices.',
+            situation: 'Describe the situation.',
+            explain: 'Explain the correct and incorrect answers.',
+            hints: 'Check the hints.',
+            pairs: 'Complete the matching pairs.',
+            items: 'Enter the items in order.',
+            unit: 'Enter the answer unit.',
+          };
+          issues.push({ island, goal, tab, field, message: descriptions[field] ?? text });
+        }
+      }
+    }
+  }
+  return issues;
+}
+
 export function checkDraft(input: unknown): asserts input is Draft {
-  requireShape(record({ brief: briefSchema, briefing: text, lessons: list(lessonSchema) }), input, 'draft');
+  requireShape(draftSchema, input, 'draft');
   const { brief, lessons } = input as Draft;
   checkBrief(brief);
   if (lessons.length !== brief.route.length) throw new Error('Expected one lesson per island');
@@ -322,6 +570,10 @@ export function checkDraft(input: unknown): asserts input is Draft {
     if (lesson.island !== island || goals.length !== lesson.tasks.length)
       throw new Error(`${island}: incorrect route or missing tasks`);
     for (const [n, section] of lesson.sections.entries()) {
+      if (section.explorer) {
+        const message = explorerProblem(section.explorer);
+        if (message) throw new Error(`${island}.sections[${n}].explorer: ${message}`);
+      }
       if (section.figure) {
         const issue = validate(chapterSchema.$defs.figure, section.figure, chapterSchema)[0];
         if (issue) throw new Error(`${island}.sections[${n}].figure.${issue.path} ${issue.message}`);
@@ -337,20 +589,8 @@ export function checkDraft(input: unknown): asserts input is Draft {
         throw new Error(
           `${island}/${goal.id}: expected ${goal.activity}, a valid section and the planned objective`,
         );
-      checkQuestion(task.practice, `${goal.id}.practice`);
-      if (goal.puzzle) {
-        const spec = { ...goal.puzzle, site: goal.site!, quiz: goal.id };
-        const base = practiceQuiz(task.practice, goal.id);
-        checkChallenge(island, spec, base);
-        for (let v = 0; v <= (spec.variants?.length ?? 0); v++) {
-          const actual = challengeQuiz(spec, base, v);
-          if (!grade(actual, exampleAnswer(actual)).correct)
-            throw new Error(`${goal.id}: unsolvable reading ${v + 1}`);
-        }
-      }
-      checkQuestion(task.trial, `${goal.id}.trial`);
-      if (task.practice.prompt.trim() === task.trial.prompt.trim())
-        throw new Error(`${goal.id}: use a fresh Trial question`);
+      checkActivity(goal, task, island);
+      checkTrial(goal, task);
     }
   }
 }
@@ -378,8 +618,39 @@ export function review(draft: Draft): string {
       `\n${i + 1}. ${place.name} (${lesson.island}) | ${lesson.minutes} min | ${lesson.title}`,
       `Wingman: ${lesson.welcome}`,
     );
-    for (const [j, s] of lesson.sections.entries())
+    for (const [j, s] of lesson.sections.entries()) {
       lines.push(`  ${j + 1}. ${s.title}: ${s.text}${s.figure ? ` ${JSON.stringify(s.figure)}` : ''}`);
+      if (s.explorer) {
+        const explorer = s.explorer;
+        if (explorer.model === 'seasons') {
+          lines.push(`    Concept Explorer: ${explorer.title} (${explorer.latitude}° north and south)`);
+          for (const step of explorer.steps)
+            lines.push(
+              `    ${step.title} [${step.focus}, orbit ${step.phase}°, tilt ${step.tilt}°]: ${step.say}`,
+            );
+          for (const check of explorer.checks)
+            lines.push(
+              `    ${check.prompt} [${check.target}, orbit ${check.phase}°, tilt ${check.tilt}°] ${check.explain}`,
+            );
+          continue;
+        }
+        lines.push(
+          `    Concept Explorer: ${explorer.title} (${explorer.run} m across, ${explorer.rise} m up)`,
+        );
+        for (const step of explorer.steps) {
+          lines.push(
+            `    ${step.title} [${step.focus}${step.camera ? `, camera: ${step.camera}` : ''}]: ${step.say}`,
+          );
+          if (step.focus === 'problem')
+            lines.push(
+              `      Find ${step.unknown ?? explorer.unknown ?? 'adjacent'}. ${step.origin ?? ''}`.trimEnd(),
+            );
+          if (step.beats) lines.push(`      Timed phrases: ${step.beats.join(' → ')}`);
+        }
+        for (const check of s.explorer.checks)
+          lines.push(`    ${check.prompt} [${check.target}] ${check.explain}`);
+      }
+    }
     for (const g of lesson.glossary) lines.push(`${g.term}: ${g.definition}`);
     for (const [j, t] of lesson.tasks.entries()) {
       const g = draft.brief.route[i].goals[j];

@@ -1,0 +1,72 @@
+{
+  "id": "lesson05.welcome",
+  "speaker": "Wingman",
+  "text": "Meet Zahra near the bazaar. Learn to aim a signal in any direction.",
+  "words": [
+    {
+      "word": "Meet",
+      "start": 0,
+      "end": 0.4375
+    },
+    {
+      "word": "Zahra",
+      "start": 0.4375,
+      "end": 0.9625
+    },
+    {
+      "word": "near",
+      "start": 0.9625,
+      "end": 1.4
+    },
+    {
+      "word": "the",
+      "start": 1.4,
+      "end": 1.75
+    },
+    {
+      "word": "bazaar.",
+      "start": 1.75,
+      "end": 2.45
+    },
+    {
+      "word": "Learn",
+      "start": 2.45,
+      "end": 2.915
+    },
+    {
+      "word": "to",
+      "start": 2.915,
+      "end": 3.1475
+    },
+    {
+      "word": "aim",
+      "start": 3.1475,
+      "end": 3.4575
+    },
+    {
+      "word": "a",
+      "start": 3.4575,
+      "end": 3.6125
+    },
+    {
+      "word": "signal",
+      "start": 3.6125,
+      "end": 4.155
+    },
+    {
+      "word": "in",
+      "start": 4.155,
+      "end": 4.3875
+    },
+    {
+      "word": "any",
+      "start": 4.3875,
+      "end": 4.6975
+    },
+    {
+      "word": "direction.",
+      "start": 4.6975,
+      "end": 4.9475
+    }
+  ]
+}

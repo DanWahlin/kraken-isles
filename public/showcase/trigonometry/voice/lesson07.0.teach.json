@@ -1,0 +1,142 @@
+{
+  "id": "lesson07.0.teach",
+  "speaker": "Ansel",
+  "text": "Remember our first slope? Multiply the horizontal distance by the tangent. Add the height of your instrument. Use the great lever to start the works, then return.",
+  "words": [
+    {
+      "word": "Remember",
+      "start": 0,
+      "end": 0.7788461538461539
+    },
+    {
+      "word": "our",
+      "start": 0.7788461538461539,
+      "end": 1.125
+    },
+    {
+      "word": "first",
+      "start": 1.125,
+      "end": 1.6442307692307692
+    },
+    {
+      "word": "slope?",
+      "start": 1.6442307692307692,
+      "end": 2.25
+    },
+    {
+      "word": "Multiply",
+      "start": 2.25,
+      "end": 2.938775510204082
+    },
+    {
+      "word": "the",
+      "start": 2.938775510204082,
+      "end": 3.2448979591836737
+    },
+    {
+      "word": "horizontal",
+      "start": 3.2448979591836737,
+      "end": 4.086734693877551
+    },
+    {
+      "word": "distance",
+      "start": 4.086734693877551,
+      "end": 4.775510204081633
+    },
+    {
+      "word": "by",
+      "start": 4.775510204081633,
+      "end": 5.005102040816326
+    },
+    {
+      "word": "the",
+      "start": 5.005102040816326,
+      "end": 5.311224489795919
+    },
+    {
+      "word": "tangent.",
+      "start": 5.311224489795919,
+      "end": 6
+    },
+    {
+      "word": "Add",
+      "start": 6,
+      "end": 6.297142857142857
+    },
+    {
+      "word": "the",
+      "start": 6.297142857142857,
+      "end": 6.594285714285713
+    },
+    {
+      "word": "height",
+      "start": 6.594285714285713,
+      "end": 7.114285714285714
+    },
+    {
+      "word": "of",
+      "start": 7.114285714285714,
+      "end": 7.337142857142857
+    },
+    {
+      "word": "your",
+      "start": 7.337142857142857,
+      "end": 7.708571428571429
+    },
+    {
+      "word": "instrument.",
+      "start": 7.708571428571429,
+      "end": 8.6
+    },
+    {
+      "word": "Use",
+      "start": 8.6,
+      "end": 8.881132075471697
+    },
+    {
+      "word": "the",
+      "start": 8.881132075471697,
+      "end": 9.162264150943397
+    },
+    {
+      "word": "great",
+      "start": 9.162264150943397,
+      "end": 9.583962264150944
+    },
+    {
+      "word": "lever",
+      "start": 9.583962264150944,
+      "end": 10.00566037735849
+    },
+    {
+      "word": "to",
+      "start": 10.00566037735849,
+      "end": 10.216509433962264
+    },
+    {
+      "word": "start",
+      "start": 10.216509433962264,
+      "end": 10.638207547169811
+    },
+    {
+      "word": "the",
+      "start": 10.638207547169811,
+      "end": 10.919339622641509
+    },
+    {
+      "word": "works,",
+      "start": 10.919339622641509,
+      "end": 11.41132075471698
+    },
+    {
+      "word": "then",
+      "start": 11.41132075471698,
+      "end": 11.762735849056604
+    },
+    {
+      "word": "return.",
+      "start": 11.762735849056604,
+      "end": 12.012735849056604
+    }
+  ]
+}
