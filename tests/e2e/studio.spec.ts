@@ -706,12 +706,15 @@ test('Course Studio: turn an idea into an edited, playable course and reopen its
     await page.locator('.steps button').nth(3).click();
     await button('Dialogue').click();
     await expect(dialogue).toHaveValue(edited);
+    if (process.env.CI) await page.setViewportSize({ width: 800, height: 450 });
     await page.goto(process.env.CI ? '/?courses=all&forceGpu&webgl&tier=lite' : '/?courses=all');
+    // The file input mounts before the title has finished rendering its warm-up frames.
+    await expect(page.locator('#loading')).toHaveCount(0, { timeout: 120_000 });
     const upload = page.getByLabel('Course pack ZIP');
     await upload.waitFor({ state: 'attached', timeout: 120000 });
     await upload.setInputFiles(zip);
     await expect(page.locator('#ci-course-url-status')).toContainText('Imported Trigonometry at Sea', {
-      timeout: 30000,
+      timeout: process.env.CI ? 120_000 : 30_000,
     });
     const imported = page
       .locator('.ci-course-card')
@@ -720,6 +723,7 @@ test('Course Studio: turn an idea into an edited, playable course and reopen its
       .filter({ hasText: course.brief.title });
     await expect(imported).toHaveCount(1);
     await page.reload();
+    await expect(page.locator('#loading')).toHaveCount(0, { timeout: 120_000 });
     await expect(imported).toBeVisible({ timeout: 120000 });
     await imported.click();
     await expect(button(/New Voyage/)).toBeVisible();
