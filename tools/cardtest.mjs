@@ -58,6 +58,7 @@ const BATTLE_PANELS = [
   '.hud-subtitle',
   '.ci-purse',
   '.hud-chart',
+  '.tc-stick',
 ];
 
 /** Chapter 00's quests, done before the battle (it's on the Seal of Anchorage's passage). */
@@ -260,7 +261,9 @@ for (const view of VIEWS) {
         .waitForSelector('.bh-brief', { timeout: 10_000 })
         .catch(() => fails.push(`${view.name}: no briefing`));
       await checkCard(page, view, 'battle briefing');
-      await page.keyboard.press('Enter');
+      // By finger on a touch view, so the stick shows too (the keys that sailed her out put it away).
+      if (view.touch) await page.locator('.bh-brief-go').tap();
+      else await page.keyboard.press('Enter');
       // The fight: the wave banner, the lookout's calls, the gun rows, the helm hint.
       // A voiced line over the wave's banner (battle 3's crew speak through the fight): a two-line one.
       await page.evaluate(() => {

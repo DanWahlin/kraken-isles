@@ -212,9 +212,9 @@ body.ci-battle .tc-keys,
 .hud.sailing .tc-look {
   display: none;
 }
-/* In a sea battle the guns have the bottom of the screen: the stick rests over them, and only Menu stays. */
-body.ci-battle .tc-stick:not(.held) {
-  bottom: 13rem;
+/* In a sea battle the stick steers, and the guns have the buttons' corner: only Menu stays. */
+body:has(.bh.briefing, .bh-card.show:not(.slim)) .tc-stick {
+  visibility: hidden;
 }
 body.ci-battle .tc-key.chart {
   display: none;
@@ -306,6 +306,21 @@ body.ci-battle .tc-key.chart {
   :root:not(.touch) .ci-tracker {
     top: 0.6rem;
   }
+  .tc {
+    --tc-b: max(0.8rem, env(safe-area-inset-bottom));
+  }
+  .tc-stick {
+    bottom: var(--tc-b);
+  }
+  /* In the ring, under the knob: the room over it is the task's or the chart label's. */
+  .tc-hint {
+    top: auto;
+    bottom: 0.4rem;
+    font-size: 0.72rem;
+  }
+  :root.touch .ci-tracker {
+    top: max(4.4rem, calc(env(safe-area-inset-top) + 4.2rem));
+  }
   .hud-compass {
     top: 0.7rem;
   }
@@ -323,5 +338,14 @@ body.ci-battle .tc-key.chart {
     bottom: auto;
     right: calc(max(1.1rem, env(safe-area-inset-right)) + 5.5rem);
     top: 3.9rem;
+  }
+}
+/* The smallest phones sideways: the compass (a fixed width in hud.ts) fits between Chart and the purse. */
+@media (max-height: 560px) and (min-width: 561px) and (max-width: 760px) {
+  .hud-compass-window {
+    scale: 0.84;
+  }
+  :root.touch .hud-sail {
+    top: 4.8rem;
   }
 }

@@ -814,22 +814,80 @@ body:has(.bh.show) .hud.has-label .hud-subtitle.show {
     white-space: normal;
     text-align: center;
   }
+  /* The hull in one row and the wave with its bonuses in the next: the room below is for the rest. */
+  .bh-top {
+    top: 0.6rem;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.2rem 0.7rem;
+    padding: 0.35rem 0.9rem 0.4rem;
+  }
+  .bh-hull,
+  .bh-wave:has(+ .bh-bonus:empty) {
+    grid-column: 1 / -1;
+  }
+  .bh-bonus:empty {
+    display: none;
+  }
+  .bh-bonus {
+    max-width: 24vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .bh-captions {
     bottom: auto;
-    top: 6.1rem;
+    top: 4.2rem;
     transform: none;
     justify-items: start;
     width: auto;
   }
   .bh-card.banner {
     left: 73%;
-    top: 7.8rem;
+    top: 6.2rem;
     width: 50vw;
+  }
+  .bh-card.slim:not(.banner) {
+    top: 6.2rem;
+    transform: translate(-50%, 0);
+  }
+  .bh-card.show:not(.slim):not(.banner) {
+    top: calc(50% + 2rem);
+    max-height: calc(100% - 5rem);
+    padding: 0.8rem 1.2rem;
+  }
+  .bh-brief {
+    width: min(54rem, 94vw);
+    padding: 0.8rem 1.1rem;
+  }
+  .bh-brief h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+  .bh-brief-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1.1rem;
+  }
+  .bh-brief-row {
+    grid-template-columns: 2.8rem 1fr;
+    gap: 0.7rem;
+    align-items: start;
+  }
+  .bh-brief-art svg {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+  .bh-brief-text span {
+    font-size: 0.82rem;
+  }
+  .bh-brief-foot {
+    margin-top: 0.6rem;
   }
   :root:has(.bh.show) .hud-chart {
     --lt-room: 44vw;
     left: max(0.8rem, env(safe-area-inset-left));
-    top: 7.2rem;
+    top: 5rem;
     translate: none;
   }
   body:has(.bh.show) .hud-subtitle {
@@ -846,5 +904,60 @@ body:has(.bh.show) .hud.has-label .hud-subtitle.show {
   body:has(.bh.show) .hud-subtitle,
   body:has(.bh.show) .hud.has-label .hud-subtitle.show {
     transform: none;
+  }
+}
+
+/* ---- By touch ---- */
+:root.touch .bh kbd {
+  display: none;
+}
+:root.touch .bh :is(.bh-side, .bh-fire, .bh-assist, .bh-skip-event) {
+  /* A quick second tap fires again; it doesn't zoom the page. */
+  touch-action: none;
+}
+:root.touch .bh :is(.bh-side, .bh-fire, .bh-assist):active {
+  border-color: #fff0c8;
+}
+/* The words keep clear of the stick, and a thumb that lands on them steers. */
+:root.touch body.ci-battle .hud-subtitle.show {
+  pointer-events: none;
+}
+/* A tablet: the guns and the helm under the right thumb, and the chart label over the stick. */
+@media (min-width: 761px) and (min-height: 561px) {
+  :root.touch :is(.bh-guns, .bh-helm, .bh-captions) {
+    left: auto;
+    right: max(1.4rem, env(safe-area-inset-right));
+    transform: none;
+  }
+  :root.touch .bh-captions {
+    justify-items: end;
+  }
+  :root.touch:has(.bh.show) .hud-chart {
+    --lt-room: 27rem;
+    bottom: 11.5rem;
+  }
+}
+@media (max-height: 560px) and (min-width: 600px) {
+  :root.touch body:has(.bh.show) .hud-subtitle {
+    left: calc(max(1.4rem, env(safe-area-inset-left)) + 7.6rem);
+    max-width: calc(
+      100vw - max(1.4rem, env(safe-area-inset-left)) - max(0.8rem, env(safe-area-inset-right)) - 31.6rem
+    );
+  }
+}
+/* The smallest phones sideways: no room between the stick and the guns, so the crew speak above the helm. */
+@media (max-height: 560px) and (min-width: 600px) and (max-width: 760px) {
+  .bh-plank {
+    width: 1rem;
+  }
+  .bh-caption:not(:last-child) {
+    display: none;
+  }
+  :root.touch body:has(.bh.show) .hud-subtitle {
+    left: auto;
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: auto;
+    top: 5.9rem;
+    max-width: 48vw;
   }
 }
