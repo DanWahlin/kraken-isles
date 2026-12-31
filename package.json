@@ -97,5 +97,8 @@
     "@donmccurdy/caporal": {
       "glob": "^15.0.20"
     }
+  },
+  "allowScripts": {
+    "onnxruntime-node": false
   }
 }
