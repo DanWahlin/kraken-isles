@@ -79,12 +79,23 @@
     "kokoro-js": "1.2.1",
     "microsoft-cognitiveservices-speech-sdk": "^1.51.0",
     "prettier": "^3.9.9",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^8.3.0",
     "vitest": "^5.0.1",
     "zod": "4.6.7"
+  },
+  "overrides": {
+    "@huggingface/transformers": {
+      "sharp": "$sharp"
+    },
+    "onnxruntime-node": {
+      "tar": "^8.2.3"
+    },
+    "@donmccurdy/caporal": {
+      "glob": "^15.0.20"
+    }
   }
 }
