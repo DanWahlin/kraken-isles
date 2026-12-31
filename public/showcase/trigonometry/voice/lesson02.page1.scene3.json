@@ -1,0 +1,187 @@
+{
+  "id": "lesson02.page1.scene3",
+  "speaker": "Wingman",
+  "text": "Theta stands for our angle. Put thirty-six point eight seven degrees in its place. The adjacent side is x and the cable is five meters. So the cosine of our angle equals x divided by five.",
+  "words": [
+    {
+      "word": "Theta",
+      "start": 0,
+      "end": 0.4982142857142857
+    },
+    {
+      "word": "stands",
+      "start": 0.4982142857142857,
+      "end": 1.0794642857142858
+    },
+    {
+      "word": "for",
+      "start": 1.0794642857142858,
+      "end": 1.4116071428571428
+    },
+    {
+      "word": "our",
+      "start": 1.4116071428571428,
+      "end": 1.74375
+    },
+    {
+      "word": "angle.",
+      "start": 1.74375,
+      "end": 2.325
+    },
+    {
+      "word": "Put",
+      "start": 2.325,
+      "end": 2.605
+    },
+    {
+      "word": "thirty-six",
+      "start": 2.605,
+      "end": 3.375
+    },
+    {
+      "word": "point",
+      "start": 3.375,
+      "end": 3.795
+    },
+    {
+      "word": "eight",
+      "start": 3.795,
+      "end": 4.215
+    },
+    {
+      "word": "seven",
+      "start": 4.215,
+      "end": 4.635
+    },
+    {
+      "word": "degrees",
+      "start": 4.635,
+      "end": 5.195
+    },
+    {
+      "word": "in",
+      "start": 5.195,
+      "end": 5.405
+    },
+    {
+      "word": "its",
+      "start": 5.405,
+      "end": 5.685
+    },
+    {
+      "word": "place.",
+      "start": 5.685,
+      "end": 6.175
+    },
+    {
+      "word": "The",
+      "start": 6.175,
+      "end": 6.490094339622642
+    },
+    {
+      "word": "adjacent",
+      "start": 6.490094339622642,
+      "end": 7.199056603773585
+    },
+    {
+      "word": "side",
+      "start": 7.199056603773585,
+      "end": 7.592924528301888
+    },
+    {
+      "word": "is",
+      "start": 7.592924528301888,
+      "end": 7.829245283018868
+    },
+    {
+      "word": "x",
+      "start": 7.829245283018868,
+      "end": 7.986792452830188
+    },
+    {
+      "word": "and",
+      "start": 7.986792452830188,
+      "end": 8.30188679245283
+    },
+    {
+      "word": "the",
+      "start": 8.30188679245283,
+      "end": 8.616981132075471
+    },
+    {
+      "word": "cable",
+      "start": 8.616981132075471,
+      "end": 9.089622641509434
+    },
+    {
+      "word": "is",
+      "start": 9.089622641509434,
+      "end": 9.325943396226416
+    },
+    {
+      "word": "five",
+      "start": 9.325943396226416,
+      "end": 9.719811320754717
+    },
+    {
+      "word": "meters.",
+      "start": 9.719811320754717,
+      "end": 10.35
+    },
+    {
+      "word": "So",
+      "start": 10.35,
+      "end": 10.584905660377359
+    },
+    {
+      "word": "the",
+      "start": 10.584905660377359,
+      "end": 10.89811320754717
+    },
+    {
+      "word": "cosine",
+      "start": 10.89811320754717,
+      "end": 11.44622641509434
+    },
+    {
+      "word": "of",
+      "start": 11.44622641509434,
+      "end": 11.681132075471696
+    },
+    {
+      "word": "our",
+      "start": 11.681132075471696,
+      "end": 11.994339622641508
+    },
+    {
+      "word": "angle",
+      "start": 11.994339622641508,
+      "end": 12.464150943396227
+    },
+    {
+      "word": "equals",
+      "start": 12.464150943396227,
+      "end": 13.012264150943397
+    },
+    {
+      "word": "x",
+      "start": 13.012264150943397,
+      "end": 13.168867924528303
+    },
+    {
+      "word": "divided",
+      "start": 13.168867924528303,
+      "end": 13.795283018867924
+    },
+    {
+      "word": "by",
+      "start": 13.795283018867924,
+      "end": 14.030188679245283
+    },
+    {
+      "word": "five.",
+      "start": 14.030188679245283,
+      "end": 14.280188679245283
+    }
+  ]
+}

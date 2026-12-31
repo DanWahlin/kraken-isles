@@ -36,7 +36,7 @@
           },
           "tts": {
             "description": "The speech service (default Azure).",
-            "enum": ["azure", "elevenlabs"]
+            "enum": ["azure", "elevenlabs", "kokoro"]
           },
           "model": {
             "description": "ElevenLabs model id (default eleven_v3).",

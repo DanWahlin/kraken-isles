@@ -1,0 +1,62 @@
+{
+  "id": "lesson07.3.return",
+  "speaker": "Greta",
+  "text": "Nicely done. Wheelwright Ansel Roe has the next job for you.",
+  "words": [
+    {
+      "word": "Nicely",
+      "start": 0,
+      "end": 0.9557692307692308
+    },
+    {
+      "word": "done.",
+      "start": 0.9557692307692308,
+      "end": 1.775
+    },
+    {
+      "word": "Wheelwright",
+      "start": 1.775,
+      "end": 2.6125
+    },
+    {
+      "word": "Ansel",
+      "start": 2.6125,
+      "end": 3.03125
+    },
+    {
+      "word": "Roe",
+      "start": 3.03125,
+      "end": 3.310416666666667
+    },
+    {
+      "word": "has",
+      "start": 3.310416666666667,
+      "end": 3.589583333333333
+    },
+    {
+      "word": "the",
+      "start": 3.589583333333333,
+      "end": 3.86875
+    },
+    {
+      "word": "next",
+      "start": 3.86875,
+      "end": 4.217708333333333
+    },
+    {
+      "word": "job",
+      "start": 4.217708333333333,
+      "end": 4.496875
+    },
+    {
+      "word": "for",
+      "start": 4.496875,
+      "end": 4.776041666666667
+    },
+    {
+      "word": "you.",
+      "start": 4.776041666666667,
+      "end": 5.026041666666667
+    }
+  ]
+}

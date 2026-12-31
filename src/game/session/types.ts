@@ -175,6 +175,8 @@ export interface GameSession {
     targets(
       ids: readonly string[],
     ): { id: string; x: number; y: number; z: number; radius: number; on: boolean }[];
+    /** Start a currently available interaction in the Studio preview. */
+    interact(id: string): boolean;
     /** The event log after `since` (a `seq`): quest steps and island changes (tests; empty without `?debug`). */
     events(since?: number): SessionEvent[];
     /**

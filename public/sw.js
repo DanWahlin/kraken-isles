@@ -5,6 +5,8 @@ const COURSE_CACHE = `kraken-isles-course-${VERSION}`;
 // Activate deletes every other version of these caches. The game was "Copilot Isles" until 2026-10-26:
 // its caches (`copilot-isles-*`, on this origin under the old Pages path) go too, so nothing stale stays.
 const CACHE_PREFIXES = ['kraken-isles-', 'copilot-isles-'];
+const IMPORTS_ONLY = new URL(self.location.href).searchParams.has('imports');
+const IMPORTS = new URL('__course_zip__/', self.registration.scope).href;
 const MANIFEST_RE = /\/packs\/manifest\.json$/;
 // Live course content (PLAN §8.2, §13.6): each course pack's repository on raw.githubusercontent.com
 // only. The build writes this list from the packs' `course.json` → `source.repo` (vite.config.ts,
@@ -22,6 +24,8 @@ self.addEventListener('install', () => {
 });
 
 self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+  if (IMPORTS_ONLY) return;
   event.waitUntil(
     caches
       .keys()
@@ -44,6 +48,17 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  // Imported packs are private to this browser. Never fall back to the network for missing files.
+  if (request.url.startsWith(IMPORTS)) {
+    const id = request.url.slice(IMPORTS.length).split('/')[0];
+    event.respondWith(
+      caches
+        .match(request, { cacheName: IMPORTS + id + '/' })
+        .then((file) => file ?? new Response(null, { status: 404 })),
+    );
+    return;
+  }
+  if (IMPORTS_ONLY) return;
   // Media streams (the music's <audio> elements, Range requests) go straight to the network: the
   // Cache API can't store a partial (206) response, and answering a Range request with a whole
   // cached file breaks streaming. Music and voice aren't under the cached paths anyway.

@@ -1,26 +1,349 @@
 {
   "brief": {
-    "id": "trigonometry-at-sea",
-    "version": 2,
-    "title": "Trigonometry at Sea",
-    "tagline": "Measure a light you cannot reach.",
-    "description": "Light the beacon at Anchorage Cay, then operate the wheel works and set the tide clock at Tidewheel Caldera.",
-    "why": "Surveyors, sailors and builders use the tangent to measure heights and distances they can't reach. With one angle and one distance, you can find the height of a lighthouse from the shore.",
-    "audience": "First-time surveyors who can multiply decimals and use a calculator in degree mode.",
+    "version": 4,
     "language": "en",
-    "license": "MIT",
     "copyright": "Kraken Isles contributors",
+    "license": "MIT",
+    "id": "trigonometry-at-sea",
+    "title": "Trigonometry at Sea",
+    "tagline": "Measure a gap, survey a beacon and predict a tide.",
+    "description": "Start with a rope and a quarter turn. Try a 3D surveying instrument, change a triangle and follow a wave. Use what you learn to calculate the height of a beacon above moving water.",
+    "why": "You can measure a height you cannot reach. The same ideas explain how a wheel turns and why a wave repeats.",
+    "audience": "You can add, subtract, multiply and divide. No algebra or trigonometry required. Bring paper and a scientific calculator with sin, cos and tan keys.",
     "route": [
       {
         "island": "anchorage",
         "goals": [
           {
-            "id": "ratio",
-            "objective": "Choose the ratio for a vertical rise and a horizontal distance.",
+            "id": "measure",
             "npc": "nell",
+            "objective": "Measure a length in equal units.",
+            "activity": "mc",
+            "guidance": "Teach count the gaps with a worked example. The first three meters are outside this stretch. Subtract the start from the end."
+          },
+          {
+            "id": "fraction",
+            "npc": "nell",
+            "objective": "Read a fraction as part of a length.",
+            "activity": "numeric",
+            "guidance": "Teach shares of a rope with a worked example. Divide 12 by 4 to get one share, then take three shares."
+          },
+          {
+            "id": "turn",
+            "npc": "merchant",
+            "objective": "Recognize a right angle as a quarter turn.",
+            "activity": "multi",
+            "guidance": "Teach turn at the quay with a worked example. The size of the turn matters, not left or right."
+          },
+          {
+            "id": "rise",
+            "npc": "suri",
+            "objective": "Distinguish horizontal distance from vertical rise.",
+            "activity": "matching",
+            "guidance": "Teach draw what you see with a worked example. Find the square corner. The sloping line does not touch it."
+          },
+          {
+            "id": "ratio",
+            "npc": "nell",
+            "objective": "Compare rise with horizontal distance.",
+            "activity": "mc",
+            "guidance": "Teach a lighthouse ratio with a worked example. Put the rise first. A smaller rise than run gives a ratio below one.",
             "site": "lighthouse",
-            "puzzle": { "mechanic": "choice", "difficulty": "guided" },
-            "activity": "mc"
+            "puzzle": {
+              "mechanic": "choice",
+              "difficulty": "guided"
+            }
+          }
+        ]
+      },
+      {
+        "island": "meridian",
+        "goals": [
+          {
+            "id": "sides",
+            "npc": "tobias",
+            "objective": "Identify the three sides of a right triangle.",
+            "activity": "multi",
+            "guidance": "Teach meet the hypotenuse with a worked example. The legs can have different lengths. Look across from the right angle."
+          },
+          {
+            "id": "angles",
+            "npc": "tobias",
+            "objective": "Calculate the other acute angle.",
+            "activity": "numeric",
+            "guidance": "Teach a triangle’s angle budget with a worked example. Do not subtract from 180° without accounting for the right angle."
+          },
+          {
+            "id": "squares",
+            "npc": "mina",
+            "objective": "Square a length and reverse the operation.",
+            "activity": "matching",
+            "guidance": "Teach a square and its root with a worked example. Squaring multiplies a number by itself. Doubling adds it to itself."
+          },
+          {
+            "id": "pythagoras",
+            "npc": "mina",
+            "objective": "Find a missing diagonal from two legs.",
+            "activity": "numeric",
+            "guidance": "Teach the diagonal brace with a worked example. 6² + 8² gives the square of the length, not the length."
+          },
+          {
+            "id": "leg",
+            "npc": "admiral",
+            "objective": "Find a missing leg and check a right angle.",
+            "activity": "mc",
+            "guidance": "Teach check the harbor frame with a worked example. Compare the sum of the smaller squares with the largest square.",
+            "site": "mole-light",
+            "puzzle": {
+              "mechanic": "choice",
+              "difficulty": "guided"
+            }
+          }
+        ]
+      },
+      {
+        "island": "thousand-bough",
+        "goals": [
+          {
+            "id": "scale",
+            "npc": "tamsin",
+            "objective": "Scale a triangle without changing its shape.",
+            "activity": "numeric",
+            "guidance": "Teach small model, tall tree with a worked example. Find the multiplier, not the number of centimeters added."
+          },
+          {
+            "id": "reference",
+            "npc": "tamsin",
+            "objective": "Name the opposite and adjacent legs.",
+            "activity": "matching",
+            "guidance": "Teach choose your angle with a worked example. Exclude the hypotenuse before identifying the adjacent leg."
+          },
+          {
+            "id": "sine",
+            "npc": "saffi",
+            "objective": "Use sine to compare rise and slope length.",
+            "activity": "mc",
+            "guidance": "Teach sine: how much is vertical? with a worked example. Sine divides the opposite leg by the longest side."
+          },
+          {
+            "id": "cosine",
+            "npc": "saffi",
+            "objective": "Use cosine to compare the base and the slope.",
+            "activity": "numeric",
+            "guidance": "Teach cosine: how much is horizontal? with a worked example. The horizontal span is the adjacent leg."
+          },
+          {
+            "id": "tan",
+            "npc": "oak",
+            "objective": "Select sine, cosine or tangent for a measurement.",
+            "activity": "matching",
+            "guidance": "Teach tangent: compare the legs with a worked example. Tangent is the only one that does not use the hypotenuse.",
+            "site": "flag-hoist",
+            "puzzle": {
+              "mechanic": "match",
+              "difficulty": "guided"
+            }
+          }
+        ]
+      },
+      {
+        "island": "keelhaven",
+        "goals": [
+          {
+            "id": "calculator",
+            "npc": "hester",
+            "objective": "Set up a calculator and round a result.",
+            "activity": "ordering",
+            "guidance": "Teach check the mode first with a worked example. The calculator must know the angle unit before it evaluates the cosine."
+          },
+          {
+            "id": "find-leg",
+            "npc": "hester",
+            "objective": "Use sine or cosine to find a missing leg.",
+            "activity": "numeric",
+            "guidance": "Teach the shipyard ladder with a worked example. Multiply the hypotenuse by the sine. The rise must be shorter than the ladder."
+          },
+          {
+            "id": "divide",
+            "npc": "cass",
+            "objective": "Divide by cosine to find a sloping length.",
+            "activity": "numeric",
+            "guidance": "Teach a cable for the drydock with a worked example. Use degree mode. Divide the horizontal span by the cosine of the angle.",
+            "site": "drydock-ring",
+            "puzzle": {
+              "mechanic": "measurement",
+              "difficulty": "guided",
+              "rule": "cable-length",
+              "variants": [
+                {
+                  "distance": 12,
+                  "angle": 30
+                },
+                {
+                  "distance": 16,
+                  "angle": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "inverse",
+            "npc": "dory",
+            "objective": "Find an angle from two measured sides.",
+            "activity": "numeric",
+            "guidance": "Teach run the ratio backward with a worked example. Enter atan(5 ÷ 12), not tan(5 ÷ 12)."
+          },
+          {
+            "id": "solve",
+            "npc": "stroud",
+            "objective": "Check a complete triangle solution.",
+            "activity": "multi",
+            "guidance": "Teach check before you cut with a worked example. Add the squares, not the lengths.",
+            "site": "lock-flight",
+            "puzzle": {
+              "mechanic": "classify",
+              "difficulty": "guided"
+            }
+          }
+        ]
+      },
+      {
+        "island": "guildcrest",
+        "goals": [
+          {
+            "id": "coordinates",
+            "npc": "elspeth",
+            "objective": "Locate a point using two coordinates.",
+            "activity": "matching",
+            "guidance": "Teach read a pair with a worked example. The sign belongs to the number that follows it."
+          },
+          {
+            "id": "radians",
+            "npc": "elspeth",
+            "objective": "Relate degrees to radians.",
+            "activity": "mc",
+            "guidance": "Teach measure a turn by its arc with a worked example. A full turn is 2π, so divide by two."
+          },
+          {
+            "id": "convert",
+            "npc": "aidan",
+            "objective": "Convert angles between degrees and radians.",
+            "activity": "matching",
+            "guidance": "Teach switch angle units with a worked example. Count quarter turns. Each is half of π radians."
+          },
+          {
+            "id": "circle",
+            "npc": "brigid",
+            "objective": "Read cosine and sine as coordinates.",
+            "activity": "matching",
+            "guidance": "Teach walk the unit circle with a worked example. Begin at the right edge, not at compass north."
+          },
+          {
+            "id": "special",
+            "npc": "fergus",
+            "objective": "Recognize common first-quadrant values.",
+            "activity": "multi",
+            "guidance": "Teach a triangle inside the circle with a worked example. At 60° the point is higher than it is far to the right.",
+            "site": "toolbelt",
+            "puzzle": {
+              "mechanic": "classify",
+              "difficulty": "guided"
+            }
+          }
+        ]
+      },
+      {
+        "island": "sunspire",
+        "goals": [
+          {
+            "id": "signs",
+            "npc": "zahra",
+            "objective": "Determine the signs of sine and cosine.",
+            "activity": "mc",
+            "guidance": "Teach four quadrants with a worked example. 210° is between 180° and 270°."
+          },
+          {
+            "id": "reference-angle",
+            "npc": "zahra",
+            "objective": "Use a reference angle to recover a value.",
+            "activity": "mc",
+            "guidance": "Teach reflect a familiar angle with a worked example. 330° is 30° below the positive horizontal axis. Reflect the height of the 30° point."
+          },
+          {
+            "id": "identity",
+            "npc": "idris",
+            "objective": "Use the unit circle identity to find a missing coordinate.",
+            "activity": "numeric",
+            "guidance": "Teach the squares still add up with a worked example. Compute √(1 − 0.6²) and check whether the point lies below the axis."
+          },
+          {
+            "id": "undefined",
+            "npc": "idris",
+            "objective": "Identify when tangent is undefined.",
+            "activity": "multi",
+            "guidance": "Teach a vertical sight line with a worked example. Look for a zero horizontal coordinate, not a zero height."
+          },
+          {
+            "id": "bearing",
+            "npc": "samir",
+            "objective": "Translate a compass bearing to a math angle.",
+            "activity": "mc",
+            "guidance": "Teach a compass is different with a worked example. Compute 90 − 150, then add one full turn.",
+            "site": "sealed-crate",
+            "puzzle": {
+              "mechanic": "choice",
+              "difficulty": "guided"
+            }
+          }
+        ]
+      },
+      {
+        "island": "inkwell",
+        "goals": [
+          {
+            "id": "label",
+            "npc": "thea",
+            "objective": "Match angles to opposite sides in any triangle.",
+            "activity": "matching",
+            "guidance": "Teach label the survey with a worked example. An opposite side does not touch its angle."
+          },
+          {
+            "id": "sine-rule",
+            "npc": "thea",
+            "objective": "Use the sine rule with a known opposite pair.",
+            "activity": "numeric",
+            "guidance": "Teach a baseline and two angles with a worked example. Keep 8 paired with sin(30°). Multiply by sin(45°) and divide by sin(30°)."
+          },
+          {
+            "id": "cosine-rule",
+            "npc": "calla",
+            "objective": "Find a side between two known routes.",
+            "activity": "mc",
+            "guidance": "Teach two sides and the angle between with a worked example. Subtract 2 × 6 × 10 × cos(60°) before taking the square root.",
+            "site": "borrowed-board",
+            "puzzle": {
+              "mechanic": "choice",
+              "difficulty": "guided"
+            }
+          },
+          {
+            "id": "ambiguous",
+            "npc": "petra",
+            "objective": "Recognize when more than one triangle fits.",
+            "activity": "multi",
+            "guidance": "Teach two possible sightings with a worked example. Sine agrees for B and 180° − B. Each must leave a positive third angle."
+          },
+          {
+            "id": "triangulate",
+            "npc": "doran",
+            "objective": "Choose the right method for a shoreline survey.",
+            "activity": "ordering",
+            "guidance": "Teach locate the buoy with a worked example. The missing angle must be known before the baseline forms a complete pair.",
+            "site": "shared-chart",
+            "puzzle": {
+              "mechanic": "sequence",
+              "difficulty": "guided"
+            }
           }
         ]
       },
@@ -29,107 +352,2431 @@
         "goals": [
           {
             "id": "height",
-            "objective": "Calculate the height of a beacon above level ground.",
             "npc": "ansel",
+            "objective": "Measure a beacon from level ground.",
+            "activity": "numeric",
+            "guidance": "Teach rise is not total height with a worked example. In DEG mode multiply distance by tangent of elevation. Then add eye height.",
             "site": "the-lever",
             "puzzle": {
               "mechanic": "measurement",
+              "difficulty": "guided",
               "rule": "height-from-elevation",
-              "difficulty": "standard",
               "variants": [
-                { "distance": 30, "angle": 35, "reference": 2 },
-                { "distance": 45, "angle": 28, "reference": 1.5 }
+                {
+                  "distance": 30,
+                  "angle": 35,
+                  "reference": 2
+                },
+                {
+                  "distance": 45,
+                  "angle": 28,
+                  "reference": 1.5
+                }
               ]
-            },
-            "activity": "numeric"
+            }
           },
           {
-            "id": "period",
-            "objective": "Use the period of a tide model to predict the next high tide.",
+            "id": "cycle",
             "npc": "greta",
+            "objective": "Read a repeating wave and find its period.",
+            "activity": "mc",
+            "guidance": "Teach a circle becomes a graph with a worked example. The full graph shows two repeats. Measure just one."
+          },
+          {
+            "id": "amplitude",
+            "npc": "greta",
+            "objective": "Find the midline and amplitude from a graph.",
+            "activity": "matching",
+            "guidance": "Teach how high does the water move? with a worked example. Average the extremes for the midline. Halve their difference for amplitude."
+          },
+          {
+            "id": "predict",
+            "npc": "greta",
+            "objective": "Predict a water level from elapsed time.",
+            "activity": "mc",
+            "guidance": "Teach set the tide clock with a worked example. Two hours take you to midnight. Count the rest into the morning.",
             "site": "gears-and-bells",
-            "puzzle": { "mechanic": "dial", "difficulty": "standard" },
-            "activity": "mc"
+            "puzzle": {
+              "mechanic": "dial",
+              "difficulty": "guided"
+            }
+          },
+          {
+            "id": "report",
+            "npc": "ansel",
+            "objective": "Combine a beacon survey with a tide prediction.",
+            "activity": "scenario",
+            "guidance": "Teach the captain’s final report with a worked example. Add the eye height first. Then subtract the high water level."
           }
         ]
       }
     ]
   },
-  "briefing": "Welcome aboard! We’ll measure a lighthouse without climbing it. Start with Nell at Anchorage Cay.",
+  "briefing": "Welcome aboard, Captain! You don’t need to know any trigonometry yet. Talk to Nell on the first island. She’ll start with a length of rope. Your Logbook has a worked example for each skill.",
   "lessons": [
     {
       "island": "anchorage",
-      "title": "Choose a ratio",
-      "minutes": 5,
-      "welcome": "Talk to Nell about the light above the harbour.",
+      "title": "Ropes, turns and triangles",
+      "minutes": 14,
+      "welcome": "Meet Nell at the harbor office. Start with the marks on a rope.",
       "sections": [
         {
-          "title": "The sight line",
-          "text": "Look from the instrument to the light. The sight line is the longest side of a right triangle."
+          "title": "Count the gaps",
+          "plot": "ruler",
+          "text": "A **meter** (m) is a unit of length. One meter contains 100 centimeters (cm). Marks on a ruler show positions. The gaps show lengths. Start at 2 and stop at 7. Count the five gaps: 7 − 2 = 5 m. Move the end one mark. Why are there still more marks than gaps?"
         },
         {
-          "title": "Elevation",
-          "text": "Measure the angle upwards from the horizontal at your eye. Set the calculator to degrees."
+          "title": "Shares of a rope",
+          "plot": "fraction",
+          "text": "Cut 8 m into four equal pieces. Division shares a total equally: 8 ÷ 4 = 2 m per piece. **3/4** means three of those four pieces: 3 × 2 = 6 m. The slash also means division. On a calculator, 3 ÷ 4 = 0.75. This decimal means 75 hundredths. Two quarters make half: 2/4 = 0.5."
         },
         {
-          "title": "Two legs",
-          "text": "The horizontal distance is the adjacent leg. The rise from eye level to the light is the opposite leg."
+          "title": "Turn at the quay",
+          "plot": "turn",
+          "text": "An **angle** measures a turn between two directions. Start pointing right (east). Turn a quarter turn to point up (north). These directions meet at 90 degrees (90°), a **right angle**. We call them perpendicular. A smaller positive angle is acute. Predict where two quarter turns will take you, then try it. Half a turn is 180°. A full turn is 360°."
         },
         {
-          "title": "Tangent",
-          "text": "Use [[math:tan θ = rise / distance|the tangent of the angle equals rise divided by horizontal distance]]. Try both stations. The farther station sees the same light at a smaller angle.",
+          "title": "Draw what you see",
+          "text": "A **triangle** has three straight sides. Look straight ahead along a level (horizontal) line. Draw the rise straight up (vertical) to the light, then join the light to your eye at A. The little square marks 90°. The angle up from horizontal is the **angle of elevation**.",
           "figure": {
-            "alt": "A right triangle runs from the instrument to the beacon. Its vertical leg is the rise above eye level.",
-            "distance": 40,
-            "angle": 45,
-            "station": 80,
-            "reference": 1.5
+            "alt": "From A, the horizontal leg runs to the base of the vertical rise. The sloping line joins A to the light.",
+            "distance": 10,
+            "angle": 30,
+            "reference": 0
           }
         },
         {
-          "title": "Equal legs",
-          "text": "A rise of 20 m over a horizontal distance of 20 m gives a ratio of 1. The angle is 45°."
+          "title": "A lighthouse ratio",
+          "plot": "slope",
+          "text": "A **ratio** compares two amounts by division. The horizontal distance is the **run**. The slope is rise ÷ run. Here, 3 m ÷ 6 m = 0.5. The meters cancel. For every meter across, you climb half a meter. To find the rise, multiply the run by the slope. Try a run of 10 m: 10 × 0.5 = 5 m. Double the original run to 12 m. Does the slope change?"
         }
       ],
       "glossary": [
         {
-          "term": "Tangent",
-          "definition": "For an acute angle in a right triangle, the opposite leg divided by the adjacent leg."
+          "term": "Meter",
+          "definition": "A unit of length, written m. One meter is 100 centimeters."
+        },
+        {
+          "term": "Fraction",
+          "definition": "A count of equal parts. In 3/4, take three of four equal parts."
+        },
+        {
+          "term": "Degree",
+          "definition": "One of 360 equal parts of a complete turn. Written °."
+        },
+        {
+          "term": "Ratio",
+          "definition": "A comparison by division. The order of the quantities matters."
         }
       ],
       "tasks": [
         {
-          "goal": "ratio",
-          "section": 4,
-          "dialogue": "At the lighthouse door, choose the ratio for the rise and the horizontal distance. That’ll light the beacon. Then come back to me.",
+          "goal": "measure",
+          "section": 1,
+          "dialogue": "Our rope starts at zero, Captain. Count the spaces between marks, not the marks themselves. Try it on the next stretch.",
           "practice": {
             "type": "mc",
-            "prompt": "Which ratio gives the tangent of the angle of elevation?",
+            "prompt": "A rope runs from the 3 m mark to the 9 m mark. How long is it?",
             "options": [
-              { "id": "a", "text": "Rise divided by horizontal distance" },
-              { "id": "b", "text": "Rise divided by sight line length" },
-              { "id": "c", "text": "Horizontal distance divided by rise" }
+              {
+                "id": "o0",
+                "text": "9 m"
+              },
+              {
+                "id": "o1",
+                "text": "6 m"
+              },
+              {
+                "id": "o2",
+                "text": "7 m"
+              }
             ],
-            "answer": "a",
-            "hints": ["Find the right angle.", "Use the two legs.", "Divide rise by horizontal distance."],
+            "answer": "o1",
             "explain": {
-              "correct": "The rise is opposite the angle. The horizontal distance is adjacent.",
-              "wrong": "The sight line is the hypotenuse. Tangent uses the two shorter sides."
+              "correct": "9 − 3 = 6 m. You measured six gaps.",
+              "wrong": "The first three meters are outside this stretch. Subtract the start from the end."
+            },
+            "hints": ["Find the start mark.", "Count from 3 up to 9.", "Subtract 3 from 9."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A plank starts at the 4 m mark and ends at 12 m. Find its length.",
+            "answer": 8,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "12 − 4 = 8 m.",
+              "wrong": "Subtract the smaller reading from the larger one."
             }
+          }
+        },
+        {
+          "goal": "fraction",
+          "section": 2,
+          "dialogue": "A quarter means one of four equal parts. Find one part first, then count how many you need.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "How long is 3/4 of a 12 m rope?",
+            "answer": 9,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "12 ÷ 4 = 3 m. Three shares are 3 × 3 = 9 m.",
+              "wrong": "Divide 12 by 4 to get one share, then take three shares."
+            },
+            "hints": ["How many equal pieces?", "One quarter is 12 ÷ 4.", "Take three pieces of 3 m each."]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Which pair describes half of a 10 m rope?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "0.5 of the rope, or 5 m"
+              },
+              {
+                "id": "o1",
+                "text": "0.2 of the rope, or 2 m"
+              },
+              {
+                "id": "o2",
+                "text": "0.5 of the rope, or 0.5 m"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "1 ÷ 2 = 0.5, and 10 × 0.5 = 5 m.",
+              "wrong": "A fraction tells you the share, not its length in meters."
+            }
+          }
+        },
+        {
+          "goal": "turn",
+          "section": 3,
+          "dialogue": "Imagine looking along the pier and turning to face straight across it. That square corner is your first right angle.",
+          "practice": {
+            "type": "multi",
+            "prompt": "Which turns are right angles?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "A quarter turn left"
+              },
+              {
+                "id": "o1",
+                "text": "A half turn"
+              },
+              {
+                "id": "o2",
+                "text": "A 90° turn right"
+              },
+              {
+                "id": "o3",
+                "text": "A full turn"
+              }
+            ],
+            "answers": ["o0", "o2"],
+            "explain": {
+              "correct": "A quarter of 360° is 90° in either direction.",
+              "wrong": "The size of the turn matters, not left or right."
+            },
+            "hints": [
+              "Picture a square corner.",
+              "Divide 360 by four.",
+              "Select both the quarter turn and 90°."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "How many degrees are in three quarter turns in the same direction?",
+            "answer": 270,
+            "unit": "°",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "3 × 90° = 270°.",
+              "wrong": "Add three equal turns of 90° each."
+            }
+          }
+        },
+        {
+          "goal": "rise",
+          "section": 4,
+          "dialogue": "Start at your eye, not your feet. Look level, then tilt up to the light. Try changing the angle and watch the rise.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match each part of the survey sketch.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "Horizontal"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "Level across"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "Vertical"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "Straight up or down"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "Sight line"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "From eye to light"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "The level distance and the rise meet at a right angle.",
+              "wrong": "Find the square corner. The sloping line does not touch it."
+            },
+            "hints": [
+              "Trace from A.",
+              "The sight line slopes.",
+              "Horizontal means level. Vertical means upright."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Where does an angle of elevation start?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "At a vertical line"
+              },
+              {
+                "id": "o1",
+                "text": "At the top of the tower"
+              },
+              {
+                "id": "o2",
+                "text": "At a horizontal line through your eye"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "Elevation measures the upward turn from horizontal.",
+              "wrong": "Start by looking straight ahead, not straight up."
+            }
+          }
+        },
+        {
+          "goal": "ratio",
+          "section": 5,
+          "dialogue": "We need a fair way to compare slopes. Divide the rise by the horizontal distance, in that order. Try it at the lighthouse door, then come back.",
+          "practice": {
+            "type": "mc",
+            "prompt": "The light rises 4 m over 8 m horizontally. Which is rise divided by distance?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "8/4 = 2"
+              },
+              {
+                "id": "o1",
+                "text": "4/8 = 0.5"
+              },
+              {
+                "id": "o2",
+                "text": "4 + 8 = 12"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "4 ÷ 8 = 0.5. The light is on!",
+              "wrong": "Put the rise first. A smaller rise than run gives a ratio below one."
+            },
+            "hints": ["Which length goes on top?", "Use 4 as the first number.", "Find 4 divided by 8."]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Which ramp has the same slope as 2 m up over 5 m across?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "4 up over 5 across"
+              },
+              {
+                "id": "o1",
+                "text": "5 up over 2 across"
+              },
+              {
+                "id": "o2",
+                "text": "6 up over 15 across"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "Tripling both gives 6/15 = 2/5.",
+              "wrong": "Scale both lengths by the same number."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "meridian",
+      "title": "The sailmaker’s square",
+      "minutes": 16,
+      "welcome": "Find Tobias by the harbor. A sail needs a diagonal brace.",
+      "sections": [
+        {
+          "title": "Meet the hypotenuse",
+          "plot": "diagonal",
+          "text": "Each letter names a corner. Two letters name the side joining them. Trace **AC**, then **CB**. These two legs meet at the square corner C. That little square means 90°, so this is a **right triangle**. Which side never touches C? It’s **AB**, the hypotenuse. It’s always the longest side, even when you turn the drawing."
+        },
+        {
+          "title": "A triangle’s angle budget",
+          "plot": "corners",
+          "text": "The three inside angles of a flat triangle add to 180°. The square corner uses 90°, leaving 90° for A and B together. If A is 35°, then B is 90° − 35° = 55°. Check: 35 + 55 + 90 = 180. Increase A by 5°. Predict how B must change to keep the total the same."
+        },
+        {
+          "title": "A square and its root",
+          "plot": "square",
+          "text": "A letter can stand for a number. If a square has side length a, then **a²** means a × a, not 2 × a. Count the tiles in one row. Five rows of five make 25 square units. The **square root** reverses that operation: √25 = 5. Try six tiles per row. Check that the √ key takes you back from the area to the side."
+        },
+        {
+          "title": "The diagonal brace",
+          "plot": "diagonal",
+          "text": "A rectangle has four right angles. Its diagonal AB splits it into two right triangles. Walk the edges: 4 + 3 = 7 m. How much shorter is the diagonal? Call the two legs a and b, and the diagonal c. The **Pythagorean theorem** gives a² + b² = c². Select **Next step** to add 9 and 16. Take the square root: c = √25 = 5 m. That saves 2 m."
+        },
+        {
+          "title": "Check the harbor frame",
+          "plot": "leg",
+          "text": "This time the longest side is 13 m. One leg is 5 m. Call the missing leg b. Write 5² + b² = 13², or 25 + b² = 169. Think of the equals sign as a balance. Subtract 25 from **both** sides so they stay equal. Now b² = 144. Take the square root to get 12 m. Check the corner: 5² + 12² = 13², so it’s a right angle."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Hypotenuse",
+          "definition": "The longest side of a right triangle, across from 90°."
+        },
+        {
+          "term": "Leg",
+          "definition": "Either side that forms the right angle."
+        },
+        {
+          "term": "Square root",
+          "definition": "The nonnegative number whose square is the given value."
+        },
+        {
+          "term": "Complementary",
+          "definition": "Two angles whose measures add to 90°."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "sides",
+          "section": 1,
+          "dialogue": "Find the little square. The side that never touches it is the hypotenuse. Say it slowly with me: hypotenuse.",
+          "practice": {
+            "type": "multi",
+            "prompt": "Which statements are true for every right triangle?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "The legs meet at 90°."
+              },
+              {
+                "id": "o1",
+                "text": "The hypotenuse is longest."
+              },
+              {
+                "id": "o2",
+                "text": "Both legs are equal."
+              },
+              {
+                "id": "o3",
+                "text": "The hypotenuse touches the right angle."
+              }
+            ],
+            "answers": ["o0", "o1"],
+            "explain": {
+              "correct": "The two legs make the corner. The hypotenuse faces it.",
+              "wrong": "The legs can have different lengths. Look across from the right angle."
+            },
+            "hints": [
+              "Look for 90°.",
+              "The longest side faces the square.",
+              "Select the two facts about the legs meeting and the hypotenuse being longest."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A right triangle has sides 8, 15 and 17 m. Which side faces 90°?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "17 m"
+              },
+              {
+                "id": "o1",
+                "text": "15 m"
+              },
+              {
+                "id": "o2",
+                "text": "8 m"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "17 m is the longest, so it is the hypotenuse.",
+              "wrong": "Look for the longest side."
+            }
+          }
+        },
+        {
+          "goal": "angles",
+          "section": 2,
+          "dialogue": "Our sail has three corners. The square corner uses half the total, so the two sharp corners must share what remains.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "One acute angle is 28°. Find the other acute angle in this right triangle.",
+            "answer": 62,
+            "unit": "°",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "90° − 28° = 62°.",
+              "wrong": "Do not subtract from 180° without accounting for the right angle."
+            },
+            "hints": ["Start with 180°.", "Remove 90° for the square corner.", "Subtract 28 from 90."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A right triangle has a 72° angle. How large is its smallest angle?",
+            "answer": 18,
+            "unit": "°",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "90° − 72° = 18°, smaller than both other angles.",
+              "wrong": "The two angles other than 90° must total 90°."
+            }
+          }
+        },
+        {
+          "goal": "squares",
+          "section": 3,
+          "dialogue": "A five by five patch of canvas covers twenty-five little squares. The square root takes you back from the area to one edge.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match each expression to its value.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "6²"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "36"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "√49"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "7"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "2 × 6"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "12"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "6 × 6 = 36, 7 × 7 = 49 and 6 + 6 = 12.",
+              "wrong": "Squaring multiplies a number by itself. Doubling adds it to itself."
+            },
+            "hints": [
+              "Read 6² as six squared.",
+              "Look for the number that squares to 49.",
+              "6² = 36 and √49 = 7."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A square sail has an area of 81 square meters. Find one edge.",
+            "answer": 9,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "√81 = 9 m because 9 × 9 = 81.",
+              "wrong": "Which positive length times itself gives 81?"
+            }
+          }
+        },
+        {
+          "goal": "pythagoras",
+          "section": 4,
+          "dialogue": "Our brace cuts diagonally across the frame. Square each leg, add the squares, then take the square root.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "A rectangular sail is 6 m by 8 m. Find its diagonal.",
+            "answer": 10,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "√(36 + 64) = √100 = 10 m.",
+              "wrong": "6² + 8² gives the square of the length, not the length."
+            },
+            "hints": ["Draw the diagonal.", "The squares are 36 and 64.", "Take √100."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A boat travels 5 km east, then 12 km north. How far is it from its start in a straight line?",
+            "answer": 13,
+            "unit": "km",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "√(25 + 144) = 13 km.",
+              "wrong": "East and north are perpendicular. The 17 km traveled is not the direct distance."
+            }
+          }
+        },
+        {
+          "goal": "leg",
+          "section": 5,
+          "dialogue": "The lookout needs a square frame. Test the longest piece against the two shorter ones at the harbor beacon. Come back when it lights.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Which three lengths make a right triangle?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "3, 4, 6"
+              },
+              {
+                "id": "o1",
+                "text": "6, 8, 12"
+              },
+              {
+                "id": "o2",
+                "text": "8, 15, 17"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "64 + 225 = 289 = 17².",
+              "wrong": "Compare the sum of the smaller squares with the largest square."
+            },
+            "hints": ["Start with the largest length in each set.", "Test 8² + 15².", "Compare 289 with 17²."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A 10 m cable is the hypotenuse. One leg is 6 m. Find the other leg.",
+            "answer": 8,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "√(100 − 36) = 8 m.",
+              "wrong": "The longest side is known. Subtract the smaller square before taking the root."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "thousand-bough",
+      "title": "Three ratios in the canopy",
+      "minutes": 18,
+      "welcome": "Find Tamsin. Two platforms can teach you how a triangle grows.",
+      "sections": [
+        {
+          "title": "Small model, tall tree",
+          "plot": "scale",
+          "text": "Two triangles with two matching angles have the same third angle. They’re **similar**: the same shape, but not necessarily the same size. Change the size from 1× to 4× to match the dashed outline. Both sides grow by the same factor. Now imagine a model. If its 2 cm base represents 8 m, divide 8 by 2. Each model centimeter represents 4 real meters. So a 3 cm tree represents 3 × 4 = 12 m. The slope stays the same: 3 ÷ 2 = 12 ÷ 8."
+        },
+        {
+          "title": "Choose your angle",
+          "text": "The Greek letter **θ** (theta) marks the angle you choose. At A, the leg across from you is **opposite**. The leg touching your angle is **adjacent**. Leave out the hypotenuse. Open the 3D table and select **Watch** to see how to find the gap. Then try **Measure**. In **Explore**, switch from A to B. Which two sides trade names?",
+          "explorer": {
+            "model": "cable",
+            "title": "The Canopy Cable Challenge",
+            "run": 4,
+            "rise": 3,
+            "unknown": "adjacent",
+            "steps": [
+              {
+                "title": "How wide is the gap?",
+                "focus": "problem",
+                "origin": "Given: the crew measured the cable. We still need its angle above level ground.",
+                "say": "The lookout needs supplies. We have a five-meter cable, but we need a level walkway, too. How far across is it? Let’s find out without crossing the gap."
+              },
+              {
+                "title": "Measure the angle at A",
+                "focus": "measure",
+                "beats": [
+                  "Stand at A",
+                  "Aim it along",
+                  "It reads",
+                  "The level side",
+                  "That’s the adjacent",
+                  "Let’s call"
+                ],
+                "say": "Stand at A. An inclinometer measures the angle above level ground. Aim it along the cable. It reads thirty-six point eight seven degrees. We’ll call this angle theta. The level side touches that angle. That’s the adjacent leg. Let’s call its unknown length x."
+              },
+              {
+                "title": "Which ratio can help?",
+                "focus": "choose",
+                "cue": "cosine",
+                "say": "The cable is across from the square corner. It’s the hypotenuse. We need a ratio that connects adjacent and hypotenuse. That’s cosine. Cosine tells us what fraction of the cable’s length reaches across."
+              },
+              {
+                "title": "Put the clues in place",
+                "focus": "substitute",
+                "cue": "x divided by five",
+                "say": "Theta stands for our angle. Put thirty-six point eight seven degrees in its place. The adjacent side is x and the cable is five meters. So the cosine of our angle equals x divided by five."
+              },
+              {
+                "title": "Get x on its own",
+                "focus": "isolate",
+                "cue": "multiply both sides",
+                "say": "How do we undo division by five? We multiply both sides by five. On the right, dividing by five and multiplying by five cancel. That leaves x. On the left, we have five times the cosine of our angle."
+              },
+              {
+                "title": "Try the calculator",
+                "focus": "calculate",
+                "cue": "five times",
+                "beats": ["five times", "times", "thirty-six", "Tap cosine", "then equals"],
+                "say": "Our calculator uses degrees. Enter five times, then thirty-six point eight seven. Tap cosine, then equals. The cosine is about zero point eight, so we need about eight tenths of the cable length."
+              },
+              {
+                "title": "Will the walkway fit?",
+                "focus": "answer",
+                "cue": "four meters",
+                "say": "Five times zero point eight gives us about four meters. That makes sense. The level walkway has to be shorter than the sloping cable. Now you know how to measure a gap you can’t cross."
+              },
+              {
+                "title": "Stand on the other platform",
+                "focus": "swap",
+                "cue": "move to B",
+                "say": "The crew measures the vertical rise. It’s three meters. At A, that rise is opposite you. Now move to B. The run is opposite you instead. The cable is still the hypotenuse. Switch ends and check for yourself.",
+                "hold": true
+              },
+              {
+                "title": "Sine compares rise with cable",
+                "focus": "sin",
+                "cue": "three divided by five",
+                "say": "Back at A, the rise is the opposite leg. The rise divided by the cable is three divided by five, or zero point six. This is sine."
+              },
+              {
+                "title": "Double the distances",
+                "focus": "scale",
+                "cue": "double every length",
+                "say": "Will the sine change if we double every length? Six divided by ten is still zero point six. The angle stayed the same. Try a different size.",
+                "hold": true
+              },
+              {
+                "title": "Cosine looks across",
+                "focus": "cos",
+                "cue": "four divided by five",
+                "say": "Now compare the adjacent leg with the cable. That’s four divided by five, or zero point eight. This ratio is called cosine."
+              },
+              {
+                "title": "Tangent leaves out the cable",
+                "focus": "tan",
+                "cue": "three divided by four",
+                "say": "Compare the rise with the run. That’s three divided by four, or zero point seven five. We call it tangent. Could we work backward from those two lengths to find an angle?"
+              },
+              {
+                "title": "A new crossing without an instrument",
+                "focus": "problem",
+                "unknown": "angle",
+                "origin": "Given: the survey map shows a 3 m rise and a 4 m run. The angle is unknown.",
+                "say": "This time we have a survey map, not an inclinometer. The map shows a rise of three meters and a run of four meters. We know both legs before we start. Can we find theta, the angle at A?"
+              },
+              {
+                "title": "Which ratio uses both legs?",
+                "focus": "choose",
+                "cue": "Use tangent",
+                "say": "At A, the rise is opposite and the run is adjacent. Use tangent because it compares these two legs. We don’t need the cable length."
+              },
+              {
+                "title": "Divide rise by run",
+                "focus": "substitute",
+                "cue": "Divide three",
+                "say": "Replace the opposite length with three and the adjacent length with four. Divide three by four. The meters cancel. Zero point seven five is a ratio, not an angle."
+              },
+              {
+                "title": "Undo tangent",
+                "focus": "isolate",
+                "cue": "inverse tangent",
+                "say": "Tangent takes an angle and gives us a ratio. We need the reverse. Apply inverse tangent to both sides. On the left it undoes tangent, leaving theta. On the right it gives the angle whose tangent is zero point seven five. The raised minus one means inverse here, not one divided by tangent."
+              },
+              {
+                "title": "Turn the ratio into degrees",
+                "focus": "calculate",
+                "cue": "Enter three",
+                "beats": ["Enter three", "divided by", "four", "then equals", "Tap inverse tangent"],
+                "say": "Set the calculator to degrees. Enter three divided by four, then equals. The display shows zero point seven five. Tap inverse tangent to turn that ratio into an angle."
+              },
+              {
+                "title": "Check the angle",
+                "focus": "answer",
+                "cue": "thirty-six",
+                "say": "Rounded to the nearest hundredth, theta is thirty-six point eight seven degrees. That’s less than forty-five degrees, which makes sense because the rise is shorter than the run. Remember, use an instrument when you don’t know the lengths, or inverse tangent when you know both legs.",
+                "hold": true
+              }
+            ],
+            "checks": [
+              {
+                "prompt": "Stand at A. Which side is opposite your angle?",
+                "target": "opposite",
+                "hint": "Look across the triangle for the side that doesn’t touch A.",
+                "explain": "The vertical rise is across from A. The run and the cable both touch A."
+              },
+              {
+                "prompt": "Now stand at B. Which leg is adjacent to your angle?",
+                "upper": true,
+                "target": "adjacent",
+                "hint": "Find the leg that touches B. Leave out the cable.",
+                "explain": "The rise touches B. The same side that was opposite at A is now adjacent."
+              },
+              {
+                "prompt": "A new cable is 14 m long at 60° above level ground. How wide is the gap?",
+                "target": "find-adjacent",
+                "angle": 60,
+                "cable": 14,
+                "hint": "The walkway is adjacent to the angle at A. The cable is the hypotenuse.",
+                "explain": "Cosine of 60° is 0.5. The gap is half the cable length: 14 × 0.5 = 7 m."
+              },
+              {
+                "prompt": "The survey gives a rise of 3 m and a run of 4 m. What’s the angle at B to the nearest tenth of a degree?",
+                "target": "find-angle",
+                "upper": true,
+                "hint": "At B, the horizontal run is opposite and the rise is adjacent. Use inverse tangent.",
+                "explain": "At B, the opposite leg is 4 m and the adjacent leg is 3 m. Inverse tangent of 4 ÷ 3 gives about 53.1°."
+              },
+              {
+                "prompt": "The original 5 m cable is twice as long now, at the same angle. Which calculation gives the sine at A?",
+                "scale": 2,
+                "target": "sin",
+                "hint": "Sine compares the opposite side with the hypotenuse.",
+                "explain": "Six divided by ten is 0.6. Doubling the lengths didn’t change the sine."
+              },
+              {
+                "prompt": "The crew needs the slope from A. Which calculation gives the tangent?",
+                "scale": 3,
+                "target": "tan",
+                "hint": "Compare the rise with the horizontal distance. You don’t need the cable.",
+                "explain": "Nine divided by twelve gives 0.75. You used the two legs, not the cable."
+              },
+              {
+                "prompt": "A new survey gives you both legs. What’s the angle at A to the nearest tenth of a degree?",
+                "target": "find-angle",
+                "angle": 40,
+                "cable": 10,
+                "hint": "Divide the rise by the run. Which key converts that ratio to an angle?",
+                "explain": "The rise is shorter than the run, so the angle is less than 45°. Inverse tangent of the rise divided by the run gives about 40°."
+              },
+              {
+                "prompt": "The last crossing has an 18 m cable at 50°. How long should the level walkway be?",
+                "target": "find-adjacent",
+                "angle": 50,
+                "cable": 18,
+                "hint": "Choose the ratio that uses the horizontal leg and the cable.",
+                "explain": "18 × cos(50°) ≈ 11.6 m. The walkway is shorter than the cable. Send the supplies!"
+              }
+            ]
+          },
+          "figure": {
+            "alt": "From A, the horizontal leg runs to the base of the vertical rise. The sloping line joins A to the light.",
+            "distance": 4,
+            "angle": 36.87,
+            "reference": 0
+          }
+        },
+        {
+          "title": "Sine: how much is vertical?",
+          "plot": "sine",
+          "text": "A **function** gives one output for an input. Give sine an angle and it returns a ratio: **sin θ = opposite ÷ hypotenuse**. At A, the rise is 3 and the slope length is 5. Sine is 3 ÷ 5 = 0.6. Switch to B. Which length replaces 3? To round a ratio to two decimal places, check the third digit. For 0 to 4 keep the first two places. For 5 to 9 round up. So 0.627 becomes 0.63."
+        },
+        {
+          "title": "Cosine: how much is horizontal?",
+          "plot": "cosine",
+          "text": "Read “cos” as “cosine.” **cos θ = adjacent ÷ hypotenuse**. At A, the run is 4 and the slope length is 5, so cosine is 4 ÷ 5 = 0.8. Switch to B. Compare its cosine with the sine at A. Both use the same leg. For an acute angle, each ratio is between 0 and 1 because a leg is shorter than the hypotenuse."
+        },
+        {
+          "title": "Tangent: compare the legs",
+          "plot": "tangent",
+          "text": "**tan θ = opposite ÷ adjacent**. At A that’s the slope: 3 ÷ 4 = 0.75. At B the legs swap, so tangent is 4 ÷ 3, about 1.33. To choose a ratio, name the two sides you know or need. Use **SOH CAH TOA**: Sine Opposite Hypotenuse, Cosine Adjacent Hypotenuse, Tangent Opposite Adjacent."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Similar",
+          "definition": "Same shape, possibly a different size. Matching angles are equal."
+        },
+        {
+          "term": "Opposite",
+          "definition": "The side across from the angle you chose."
+        },
+        {
+          "term": "Adjacent",
+          "definition": "The leg touching your chosen acute angle."
+        },
+        {
+          "term": "Scale factor",
+          "definition": "The multiplier that takes an original length to its matching new length."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "scale",
+          "section": 1,
+          "dialogue": "Enlarge the whole drawing, not just its height. The lengths change, but the angle and the ratio stay put.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "A model’s 3 cm base becomes 9 cm. Its 4 cm height becomes how many centimeters?",
+            "answer": 12,
+            "unit": "cm",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "The multiplier is 9 ÷ 3 = 3. The new height is 3 × 4 = 12 cm.",
+              "wrong": "Find the multiplier, not the number of centimeters added."
+            },
+            "hints": ["Compare the bases.", "9 ÷ 3 gives the scale factor.", "Multiply 4 by 3."]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Which pair must be similar?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Two right triangles with a 40° angle each"
+              },
+              {
+                "id": "o1",
+                "text": "Any two right triangles"
+              },
+              {
+                "id": "o2",
+                "text": "Any triangles with one equal side"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "Both have 90°, 40° and 50° angles.",
+              "wrong": "One common angle alone does not set the shape."
+            }
+          }
+        },
+        {
+          "goal": "reference",
+          "section": 2,
+          "dialogue": "Stand at the angle you care about. The opposite leg is across from you. The adjacent leg is beside you, but it is not the longest side.",
+          "practice": {
+            "type": "matching",
+            "prompt": "From the angle at the observer, match the sides.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "Rise"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "Opposite"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "Horizontal run"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "Adjacent"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "Sloping sight line"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "Hypotenuse"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "The run touches the observer’s angle. The rise is across from it.",
+              "wrong": "Exclude the hypotenuse before identifying the adjacent leg."
+            },
+            "hints": [
+              "Start at A.",
+              "Follow the horizontal line from A.",
+              "Run is adjacent, rise is opposite."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "You change your reference to the other acute angle. What changes?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "The longest side"
+              },
+              {
+                "id": "o1",
+                "text": "The opposite and adjacent legs swap names"
+              },
+              {
+                "id": "o2",
+                "text": "The right angle"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "The two legs exchange roles, but the hypotenuse stays opposite 90°.",
+              "wrong": "No length changes when you pick a new angle."
+            }
+          }
+        },
+        {
+          "goal": "sine",
+          "section": 3,
+          "dialogue": "How much of the cable length becomes height? Sine compares the rise with the sloping cable, not with the ground.",
+          "practice": {
+            "type": "mc",
+            "prompt": "A 10 m rope rises 6 m and runs 8 m horizontally. What is the sine of its angle above level?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "6/8"
+              },
+              {
+                "id": "o1",
+                "text": "8/10"
+              },
+              {
+                "id": "o2",
+                "text": "6/10"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "6/10 = 0.6.",
+              "wrong": "Sine divides the opposite leg by the longest side."
+            },
+            "hints": [
+              "Find the opposite side.",
+              "Identify the hypotenuse.",
+              "Divide the rise of 6 by the rope length of 10."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A 13 m cable rises 5 m. Find the sine of its elevation angle to two decimal places.",
+            "answer": 0.38,
+            "unit": "ratio",
+            "decimals": 2,
+            "tolerance": 0,
+            "explain": {
+              "correct": "5/13 = 0.3846… The third decimal is 4, so keep 0.38.",
+              "wrong": "Divide 5 by 13, not by the horizontal distance."
+            }
+          }
+        },
+        {
+          "goal": "cosine",
+          "section": 4,
+          "dialogue": "Keep the same cable. Now look along the floor. Cosine tells us what fraction of the cable length reaches across the gap.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "A 10 m cable spans 8 m horizontally. Find the cosine to one decimal place.",
+            "answer": 0.8,
+            "unit": "ratio",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "8 ÷ 10 = 0.8.",
+              "wrong": "The horizontal span is the adjacent leg."
+            },
+            "hints": [
+              "Cosine uses the leg next to the angle.",
+              "The cable is the hypotenuse.",
+              "Compute 8 ÷ 10."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A 5 m ladder stands 3 m from a tree and reaches 4 m up. What is the cosine at the ground?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "4/5"
+              },
+              {
+                "id": "o1",
+                "text": "3/5"
+              },
+              {
+                "id": "o2",
+                "text": "3/4"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "Adjacent ÷ hypotenuse = 3/5.",
+              "wrong": "Use the ground distance, not the rise."
+            }
+          }
+        },
+        {
+          "goal": "tan",
+          "section": 5,
+          "dialogue": "We have three ratios now. Circle the two sides you know or need. Match those letters at the signal mast, then return to me.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match each ratio to the sides it uses.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "Sine"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "Opposite / hypotenuse"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "Cosine"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "Adjacent / hypotenuse"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "Tangent"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "Opposite / adjacent"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "SOH, CAH, TOA give the numerator first, then the denominator.",
+              "wrong": "Tangent is the only one that does not use the hypotenuse."
+            },
+            "hints": [
+              "Which ratio uses only legs?",
+              "Sine uses the opposite and the slope.",
+              "Sine is O/H, cosine A/H and tangent O/A."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "You know an elevation angle and the horizontal distance. Which ratio finds the rise directly?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Tangent"
+              },
+              {
+                "id": "o1",
+                "text": "Cosine"
+              },
+              {
+                "id": "o2",
+                "text": "Sine"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "Tangent connects the opposite and adjacent legs.",
+              "wrong": "You have no sloping distance. Choose the ratio of the legs."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "keelhaven",
+      "title": "Find a side or an angle",
+      "minutes": 20,
+      "welcome": "Hester has a ladder problem at the shipyard. Bring a calculator.",
+      "sections": [
+        {
+          "title": "Check the mode first",
+          "plot": "rounding",
+          "text": "Choose **DEG** for degrees. Test sin(30°). If the result isn’t 0.5, check the mode. Now try sin(60°). Keep the full result until the last step. Tenths, hundredths and thousandths mean one, two and three decimal places. Look one digit farther. For 0 to 4 keep the last digit. For 5 to 9 increase it by one. Change the precision below: 0.8660… becomes 0.9, 0.87 or 0.866."
+        },
+        {
+          "title": "The shipyard ladder",
+          "text": "A 10 m ladder leans at 30° above level ground. Let h be the rise. We know the hypotenuse and want the opposite leg. Use sine: sin(30°) = h/10. Multiply both sides by 10 to undo the division: **h = 10 × sin(30°) = 5 m**. The run is adjacent, so it’s 10 × cos(30°) ≈ 8.66 m. The symbol ≈ means “approximately.” The diagram keeps that run fixed. Increase the angle. Would the original ladder still reach?",
+          "figure": {
+            "alt": "A ladder reaches from A to the top of a vertical wall. The base stays 8.66 meters from the wall.",
+            "distance": 8.66,
+            "angle": 30,
+            "reference": 0
+          }
+        },
+        {
+          "title": "A cable for the drydock",
+          "figure": {
+            "alt": "A cable slopes up from A. Its horizontal span is 9 m. Compare its length with the span.",
+            "distance": 9,
+            "angle": 60
+          },
+          "text": "A cable reaches 9 m horizontally at 60°. If L is its length, cos(60°) = 9/L. Multiply by L: L × 0.5 = 9. Divide both sides by 0.5: **L = 9 ÷ 0.5 = 18 m**. Multiplying the run by 0.5 would give a cable shorter than its span."
+        },
+        {
+          "title": "Run the ratio backward",
+          "plot": "tangent",
+          "text": "You know two lengths, not the angle. At A, divide rise by run: 3 ÷ 4 = 0.75. Tangent takes an angle and returns a ratio. **Inverse tangent** goes backward. In DEG mode use tan⁻¹ (often SHIFT then tan) on 0.75 to get about 36.87°. It’s not 1 ÷ tan. If you know a leg and the hypotenuse, use sin⁻¹ for opposite ÷ hypotenuse or cos⁻¹ for adjacent ÷ hypotenuse."
+        },
+        {
+          "title": "Check before you cut",
+          "figure": {
+            "alt": "A right triangle with the angle at A. Compare the two legs with the sloping length.",
+            "distance": 8.66,
+            "angle": 30
+          },
+          "text": "To **solve** a triangle, find all missing sides and angles. With a 10 m hypotenuse and a 30° angle, the other acute angle is 60°. The legs are 5 m and about 8.66 m. Check 5² + 8.66² ≈ 100. A small difference is normal after rounding."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Degree mode",
+          "definition": "The DEG setting makes the calculator read and return angles in degrees."
+        },
+        {
+          "term": "Inverse tangent",
+          "definition": "The angle whose tangent is a given ratio. Use atan or tan⁻¹."
+        },
+        {
+          "term": "Rounding",
+          "definition": "Keeping only the requested places. Look at the next digit: 5 or more rounds a positive number up."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "calculator",
+          "section": 1,
+          "dialogue": "A calculator can read angles two ways. Check for degrees before you touch the sine key. Then round only your final result.",
+          "practice": {
+            "type": "ordering",
+            "prompt": "Put the calculator steps in order for 12 × cos(30°).",
+            "items": [
+              {
+                "id": "i0",
+                "text": "Select DEG"
+              },
+              {
+                "id": "i1",
+                "text": "Enter 12 × cos(30)"
+              },
+              {
+                "id": "i2",
+                "text": "Read the full result"
+              },
+              {
+                "id": "i3",
+                "text": "Round the final answer"
+              }
+            ],
+            "explain": {
+              "correct": "Degree mode first. The result is 10.392… or 10.4 to one decimal place.",
+              "wrong": "The calculator must know the angle unit before it evaluates the cosine."
+            },
+            "hints": [
+              "Begin with the angle unit.",
+              "Enter the expression next.",
+              "Read the full result before rounding."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "Your calculator shows sin(40°) = 0.642787… Round to two decimal places.",
+            "answer": 0.64,
+            "unit": "ratio",
+            "decimals": 2,
+            "tolerance": 0,
+            "explain": {
+              "correct": "The third digit is 2, so the hundredths digit stays 4.",
+              "wrong": "The third decimal digit decides whether to increase the second."
+            }
+          }
+        },
+        {
+          "goal": "find-leg",
+          "section": 2,
+          "dialogue": "The ladder is the longest side. Multiply its length by the sine of the ground angle to get the height. What would you use for the horizontal distance?",
+          "practice": {
+            "type": "numeric",
+            "prompt": "A 16 m ladder makes a 30° angle with the ground. Find the rise. Use sin(30°) = 0.5.",
+            "answer": 8,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "16 × 0.5 = 8 m.",
+              "wrong": "Multiply the hypotenuse by the sine. The rise must be shorter than the ladder."
+            },
+            "hints": ["The ladder is the hypotenuse.", "Rise is opposite.", "Find half of 16."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A straight 19 m ramp slopes at 38° above level ground. How much horizontal floor space does it need in meters? Round to one decimal place.",
+            "answer": 15,
+            "unit": "m",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "19 × cos(38°) ≈ 14.9722 m. To one decimal place, that’s 15.0 m.",
+              "wrong": "The ramp is the hypotenuse. The floor touches the angle, so it’s adjacent. Use cosine in degree mode and round only at the end."
+            }
+          }
+        },
+        {
+          "goal": "divide",
+          "section": 3,
+          "dialogue": "The cable is our missing hypotenuse. It must be longer than the distance across. Try a survey at the drydock lookout, then return.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "Find the straight cable length in meters to one decimal place. Ignore sag.",
+            "answer": 11.3,
+            "unit": "m",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "The sloping length is the horizontal distance divided by cosine:",
+              "wrong": "Use degree mode. Divide the horizontal span by the cosine of the angle."
+            },
+            "figure": {
+              "alt": "From A, the horizontal leg runs to the base of the vertical rise. The sloping line joins A to the light.",
+              "distance": 8,
+              "angle": 45,
+              "reference": 0
+            },
+            "hints": [
+              "The cable is the hypotenuse.",
+              "Cosine equals horizontal distance divided by cable length.",
+              "Use horizontal distance ÷ cos(angle), then round."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A cable spans 15 m horizontally at 60°. How long is the taut cable? Use cos(60°) = 0.5.",
+            "answer": 30,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "15 ÷ 0.5 = 30 m.",
+              "wrong": "The 15 m span is half the cable, not twice the cable."
+            }
+          }
+        },
+        {
+          "goal": "inverse",
+          "section": 4,
+          "dialogue": "We just found a side. Now try the reverse. Use the inverse key to turn a ratio back into an angle.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "With rise 5 m and run 12 m, find the elevation angle to one decimal place.",
+            "answer": 22.6,
+            "unit": "°",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "atan(5/12) ≈ 22.6199°, which rounds to 22.6°.",
+              "wrong": "Enter atan(5 ÷ 12), not tan(5 ÷ 12)."
+            },
+            "hints": [
+              "You know both legs.",
+              "Calculate rise divided by run.",
+              "Use inverse tangent in DEG mode."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A ramp rises 4 m along a slope of 10 m. Which gives its angle above horizontal?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "tan⁻¹(4/10)"
+              },
+              {
+                "id": "o1",
+                "text": "sin⁻¹(4/10)"
+              },
+              {
+                "id": "o2",
+                "text": "cos⁻¹(10/4)"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "Opposite divided by hypotenuse gives sine. Invert it to find the angle.",
+              "wrong": "The 10 m is a slope length, not a run."
+            }
+          }
+        },
+        {
+          "goal": "solve",
+          "section": 5,
+          "dialogue": "Before cutting rope, ask two questions. Do the angles add up? Do the lengths fit? Use both checks at the lock gate, then come back.",
+          "practice": {
+            "type": "multi",
+            "prompt": "Select the two valid checks for a right triangle.",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Its acute angles add to 90°."
+              },
+              {
+                "id": "o1",
+                "text": "The two shorter lengths add to the longest."
+              },
+              {
+                "id": "o2",
+                "text": "The squares of its legs add to the square of its hypotenuse."
+              }
+            ],
+            "answers": ["o0", "o2"],
+            "explain": {
+              "correct": "Both the angle check and the squared length check must hold.",
+              "wrong": "Add the squares, not the lengths."
+            },
+            "hints": [
+              "The right angle uses 90°.",
+              "Recall the diagonal brace.",
+              "Use the angle sum and the squares of the legs."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A right triangle has legs 9 m and 12 m. Which report is possible?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "15 m hypotenuse, acute angles about 37° and 53°"
+              },
+              {
+                "id": "o1",
+                "text": "21 m hypotenuse, acute angles 45° and 45°"
+              },
+              {
+                "id": "o2",
+                "text": "15 m hypotenuse, acute angles 37° and 63°"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "81 + 144 = 225 = 15². The acute angles total 90°, and atan(9/12) ≈ 37°.",
+              "wrong": "Check the squares and the sum of the acute angles."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "guildcrest",
+      "title": "Turn around a circle",
+      "minutes": 18,
+      "welcome": "Find Elspeth at Guildcrest. The guild needs a chart for every direction.",
+      "sections": [
+        {
+          "title": "Read a pair",
+          "plot": "coordinates",
+          "text": "Start where two number lines cross: the origin (0, 0). In **(x, y)**, move horizontally first: positive right, negative left. Then move vertically: positive up, negative down. So (−3, 2) is three left and two up. Zero means no movement along that axis."
+        },
+        {
+          "title": "Measure a turn by its arc",
+          "plot": "arc",
+          "text": "A **radius** goes from the center to the rim. Lay a string one radius long along the rim. That curved length is an **arc**. It marks a turn of one radian. Radians = arc length ÷ radius. When a wheel rolls without slipping, the arc that touches the ground equals the distance traveled. A full turn is 2π radians, about 6.28. Half a turn is π (pi) radians or 180°. Add one radian at a time. Why does six fall just short of a turn?"
+        },
+        {
+          "title": "Switch angle units",
+          "text": "Because 180° and π radians are the same turn, each degree is π/180 radians. Multiply 60 by π/180. Cancel the factor 60 from 60/180 to get π/3. Reverse the fraction to go back: (π/4) × 180/π = 45°. Select RAD for radians and DEG for degrees. Move the pointer to 60°. Compare its radian reading with π ÷ 3.",
+          "plot": "unit-circle"
+        },
+        {
+          "title": "Walk the unit circle",
+          "text": "Draw a circle of radius 1 around (0, 0). Start at the right edge. Turn counterclockwise for a positive angle. The point is **(cos θ, sin θ)**. In the first quarter this follows from dividing each leg by 1. At 0° the point is (1, 0). At 90° it is (0, 1). Try 180° and 270°.",
+          "plot": "unit-circle"
+        },
+        {
+          "title": "A triangle inside the circle",
+          "text": "At 45° the two legs are equal. Each square must be half of 1, so each length is √0.5 ≈ 0.707. At 30°, sine is 0.5 and cosine is √0.75 ≈ 0.866. At 60° the values swap. Try all three angles. **cos** is always the first coordinate.",
+          "plot": "unit-circle"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Coordinate",
+          "definition": "One number in a position. In (x, y), x is horizontal and y is vertical."
+        },
+        {
+          "term": "Radius",
+          "definition": "Distance from the center of a circle to its edge."
+        },
+        {
+          "term": "Radian",
+          "definition": "The angle at the center that cuts off an arc as long as the radius."
+        },
+        {
+          "term": "Unit circle",
+          "definition": "A circle of radius 1 centered at (0, 0)."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "coordinates",
+          "section": 1,
+          "dialogue": "Our chart needs two numbers. Read across first, then up or down. A minus sign sends you in the opposite direction.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match each position to its movement from the origin.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "(2, 3)"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "Right 2, up 3"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "(−2, 3)"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "Left 2, up 3"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "(3, −2)"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "Right 3, down 2"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "The first coordinate is horizontal. The second is vertical.",
+              "wrong": "The sign belongs to the number that follows it."
+            },
+            "hints": [
+              "Look at x first.",
+              "A negative x points left.",
+              "Only the last point is below the horizontal axis."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A buoy is 4 units left and 1 unit down. What is its position?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "(−1, −4)"
+              },
+              {
+                "id": "o1",
+                "text": "(4, −1)"
+              },
+              {
+                "id": "o2",
+                "text": "(−4, −1)"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "Left gives x = −4. Down gives y = −1.",
+              "wrong": "Both directions are negative. Put the left movement first."
+            }
+          }
+        },
+        {
+          "goal": "radians",
+          "section": 2,
+          "dialogue": "Wrap a piece of string around a wheel. Count how many radius lengths fit around it. That is another way to measure a turn.",
+          "practice": {
+            "type": "mc",
+            "prompt": "What angle is half a turn?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "π radians"
+              },
+              {
+                "id": "o1",
+                "text": "2π radians"
+              },
+              {
+                "id": "o2",
+                "text": "π/2 radians"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "180° and π radians name the same angle.",
+              "wrong": "A full turn is 2π, so divide by two."
+            },
+            "hints": ["Start at 360°.", "A half turn is 180°.", "Halve 2π."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A wheel has radius 3 m. An arc is 6 m long. Find the angle in radians.",
+            "answer": 2,
+            "unit": "rad",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "6 ÷ 3 = 2 radians.",
+              "wrong": "Use the arc length divided by the radius, in the same units."
+            }
+          }
+        },
+        {
+          "goal": "convert",
+          "section": 3,
+          "dialogue": "A quarter turn is half of a half turn. That makes it half of pi radians. Compare the degree and radian readings as you turn the pointer.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match the angles.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "90°"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "π/2"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "180°"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "π"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "270°"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "3π/2"
+                }
+              },
+              {
+                "left": {
+                  "id": "l3",
+                  "text": "360°"
+                },
+                "right": {
+                  "id": "r3",
+                  "text": "2π"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "One, two, three and four quarter turns give π/2, π, 3π/2 and 2π.",
+              "wrong": "Count quarter turns. Each is half of π radians."
+            },
+            "hints": ["Find the half turn first.", "90° is half of 180°.", "270° is three quarter turns."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "Convert 2π/3 radians to degrees.",
+            "answer": 120,
+            "unit": "°",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "Two thirds of 180° is 120°.",
+              "wrong": "Multiply by 180/π. The two π factors cancel."
+            }
+          }
+        },
+        {
+          "goal": "circle",
+          "section": 4,
+          "dialogue": "Cosine tells you how far right you are. Sine tells you how far up. Watch the signs as the pointer passes each axis.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match the angle to its point on the unit circle.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "0°"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "(1, 0)"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "90°"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "(0, 1)"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "180°"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "(−1, 0)"
+                }
+              },
+              {
+                "left": {
+                  "id": "l3",
+                  "text": "270°"
+                },
+                "right": {
+                  "id": "r3",
+                  "text": "(0, −1)"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "Move counterclockwise: right, up, left, down.",
+              "wrong": "Begin at the right edge, not at compass north."
+            },
+            "hints": [
+              "Start at (1, 0).",
+              "A quarter turn goes up.",
+              "Half a turn goes left. Three quarters goes down."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "At 270°, what are cosine and sine, in that order?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "−1 and 0"
+              },
+              {
+                "id": "o1",
+                "text": "0 and −1"
+              },
+              {
+                "id": "o2",
+                "text": "0 and 1"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "The bottom point is (0, −1).",
+              "wrong": "The bottom point has no horizontal displacement."
+            }
+          }
+        },
+        {
+          "goal": "special",
+          "section": 5,
+          "dialogue": "Test the three angles on the chart. At the tool board, choose both true statements about a sixty degree turn. Then report back.",
+          "practice": {
+            "type": "multi",
+            "prompt": "At 60°, which two statements are true?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Cosine is about 0.866."
+              },
+              {
+                "id": "o1",
+                "text": "Sine is about 0.866."
+              },
+              {
+                "id": "o2",
+                "text": "Cosine is 0.5."
+              },
+              {
+                "id": "o3",
+                "text": "Sine is 0.5."
+              }
+            ],
+            "answers": ["o1", "o2"],
+            "explain": {
+              "correct": "The point is about (0.5, 0.866).",
+              "wrong": "At 60° the point is higher than it is far to the right."
+            },
+            "hints": [
+              "The point is in the upper right.",
+              "Sine is the larger coordinate.",
+              "The point is about (0.5, 0.866)."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "What is cos(45°) to three decimal places?",
+            "answer": 0.707,
+            "unit": "ratio",
+            "decimals": 3,
+            "tolerance": 0,
+            "explain": {
+              "correct": "√0.5 ≈ 0.707106…, so enter 0.707.",
+              "wrong": "Both legs are equal. Take the square root of one half."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "sunspire",
+      "title": "Signs, identities and bearings",
+      "minutes": 19,
+      "welcome": "Meet Zahra near the bazaar. Learn to aim a signal in any direction.",
+      "sections": [
+        {
+          "title": "Four quadrants",
+          "text": "Count quadrants counterclockwise from the upper right: I, II, III, IV. Write the signs of (cos θ, sin θ) in that order: **(+,+), (−,+), (−,−), (+,−)**. At 120° the point is left and up, so cosine is negative and sine is positive. Points on the axes are not inside any quadrant.",
+          "plot": "unit-circle"
+        },
+        {
+          "title": "Reflect a familiar angle",
+          "text": "At 150°, the angle to the left horizontal axis is 180° − 150° = 30°. The point mirrors the 30° point: the height stays positive and x changes sign. So sin(150°) = 0.5 and cos(150°) ≈ −0.866. At 330° the 30° point reflects across the horizontal axis instead.",
+          "plot": "unit-circle"
+        },
+        {
+          "title": "The squares still add up",
+          "text": "The radius is 1, so Pythagoras gives **cos² θ + sin² θ = 1**. Here sin² θ means (sin θ)². If sine is 0.6, cosine squared is 1 − 0.36 = 0.64. Cosine could be 0.8 or −0.8. In quadrant II choose −0.8 because the point is left of center.",
+          "plot": "unit-circle"
+        },
+        {
+          "title": "A vertical sight line",
+          "text": "Divide sine by cosine: **tan θ = sin θ / cos θ = y / x** when x is not zero. At 45° the two coordinates are equal, so tangent is 1. At 90° or 270°, x = 0. No number times zero gives 1 or −1, so tangent is undefined there. Near 90° is not the same as exactly 90°.",
+          "plot": "unit-circle"
+        },
+        {
+          "title": "A compass is different",
+          "text": "A bearing starts at north and turns clockwise (CW). A math angle starts at east and turns counterclockwise. North is 90° in math. Turning clockwise subtracts from 90°, so use **90° − bearing**. Add a full turn if the result is negative. A bearing of 120° becomes −30°, the same direction as 330°. Trace that southeast direction, then find due west.",
+          "plot": "bearing"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Quadrant",
+          "definition": "One of the four regions between the coordinate axes."
+        },
+        {
+          "term": "Reference angle",
+          "definition": "The acute angle from the terminal ray to the nearest horizontal axis, for a ray not on an axis."
+        },
+        {
+          "term": "Identity",
+          "definition": "An equation that holds for every input where both sides are defined."
+        },
+        {
+          "term": "Bearing",
+          "definition": "Here, a clockwise angle measured from north."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "signs",
+          "section": 1,
+          "dialogue": "Look at the pointer. Is it left of center? Then cosine is negative. Is it below the horizontal line? Then sine is negative. Try a direction where both are negative.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Which signs describe (cos 210°, sin 210°)?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Positive, negative"
+              },
+              {
+                "id": "o1",
+                "text": "Negative, negative"
+              },
+              {
+                "id": "o2",
+                "text": "Negative, positive"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "Quadrant III is left and down. Both coordinates are negative.",
+              "wrong": "210° is between 180° and 270°."
+            },
+            "hints": ["Locate 180°.", "Move 30° counterclockwise.", "The pointer is left and down."]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Sine is negative and cosine is positive. Where is the point?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Quadrant IV"
+              },
+              {
+                "id": "o1",
+                "text": "Quadrant I"
+              },
+              {
+                "id": "o2",
+                "text": "Quadrant II"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "Positive x and negative y place the point in IV.",
+              "wrong": "Find the lower half first. Then choose the right side."
+            }
+          }
+        },
+        {
+          "goal": "reference-angle",
+          "section": 2,
+          "dialogue": "A reflection changes a sign without changing a length. Compare thirty degrees with one hundred fifty degrees, then with three hundred thirty.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Find sin(330°).",
+            "options": [
+              {
+                "id": "o0",
+                "text": "0.5"
+              },
+              {
+                "id": "o1",
+                "text": "−0.866"
+              },
+              {
+                "id": "o2",
+                "text": "−0.5"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "The reference sine is 0.5. Below the axis it becomes −0.5.",
+              "wrong": "330° is 30° below the positive horizontal axis. Reflect the height of the 30° point."
+            },
+            "hints": ["Subtract 330 from 360.", "Look at the vertical coordinate.", "Negate the sine of 30°."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "Find cos(120°) to one decimal place.",
+            "answer": -0.5,
+            "unit": "ratio",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "cos(60°) = 0.5. Reflection makes it −0.5.",
+              "wrong": "Use the 60° reference angle and the sign on the left."
+            }
+          }
+        },
+        {
+          "goal": "identity",
+          "section": 3,
+          "dialogue": "A square hides a sign. Once you take the square root, check the quadrant before choosing the positive or negative coordinate.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "In quadrant IV, cosine is 0.6. Find sine to one decimal place.",
+            "answer": -0.8,
+            "unit": "ratio",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "The magnitude is 0.8. In quadrant IV sine is negative.",
+              "wrong": "Compute √(1 − 0.6²) and check whether the point lies below the axis."
+            },
+            "hints": [
+              "Square 0.6.",
+              "Subtract 0.36 from 1, then take the root.",
+              "Choose the negative root of 0.64."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "If sine is 0.8 and no quadrant is given, what can you say about cosine?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "It must be 0.6."
+              },
+              {
+                "id": "o1",
+                "text": "It can be 0.6 or −0.6."
+              },
+              {
+                "id": "o2",
+                "text": "It must be −0.6."
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "cos² θ = 1 − 0.64 = 0.36. Both signs fit.",
+              "wrong": "A positive height is possible on the left or the right."
+            }
+          }
+        },
+        {
+          "goal": "undefined",
+          "section": 4,
+          "dialogue": "Try a vertical direction. There is rise but no horizontal run. You cannot divide by zero. Which directions must the crew leave off its slope chart?",
+          "practice": {
+            "type": "multi",
+            "prompt": "At which angles is tangent undefined?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "0°"
+              },
+              {
+                "id": "o1",
+                "text": "90°"
+              },
+              {
+                "id": "o2",
+                "text": "180°"
+              },
+              {
+                "id": "o3",
+                "text": "270°"
+              }
+            ],
+            "answers": ["o1", "o3"],
+            "explain": {
+              "correct": "At both vertical directions, cosine is zero.",
+              "wrong": "Look for a zero horizontal coordinate, not a zero height."
+            },
+            "hints": ["Check the denominator.", "Cosine is x.", "Find both points on the vertical axis."]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "What is tan(135°)?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Undefined"
+              },
+              {
+                "id": "o1",
+                "text": "1"
+              },
+              {
+                "id": "o2",
+                "text": "−1"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "Positive y divided by negative x gives −1.",
+              "wrong": "The magnitudes of x and y match but their signs differ."
+            }
+          }
+        },
+        {
+          "goal": "bearing",
+          "section": 5,
+          "dialogue": "Our signal crew reads bearings clockwise from north. Convert the bearing at the crate bench to unlock the chart, then come back.",
+          "practice": {
+            "type": "mc",
+            "prompt": "A bearing of 150° equals which math angle between 0° and 360°?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "300°"
+              },
+              {
+                "id": "o1",
+                "text": "150°"
+              },
+              {
+                "id": "o2",
+                "text": "240°"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "−60° + 360° = 300°. Both directions are in quadrant IV.",
+              "wrong": "Compute 90 − 150, then add one full turn."
+            },
+            "hints": ["North corresponds to 90° in math.", "Subtract the bearing.", "Add 360° to −60°."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "Convert a due-west bearing of 270° to a math angle from 0° up to, but not including, 360°.",
+            "answer": 180,
+            "unit": "°",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "90° − 270° = −180°. Add 360° to get 180°.",
+              "wrong": "West is the negative horizontal axis."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "inkwell",
+      "title": "Survey beyond a right angle",
+      "minutes": 22,
+      "welcome": "Find Thea. The harbor survey needs a triangle without a square corner.",
+      "sections": [
+        {
+          "title": "Label the survey",
+          "plot": "survey",
+          "text": "Choose a corner and trace the side that doesn’t touch it. Corner A faces side BC, so we also call that side lowercase **a**. Select **Next pair**. Notice how B faces AC (b), and C faces AB (c). The largest angle faces the longest side. You don’t need a right angle for this rule."
+        },
+        {
+          "title": "A baseline and two angles",
+          "plot": "sine-rule",
+          "text": "Use the **sine rule** when you know a side and the angle across from it. Each side divided by the sine of its opposite angle gives the same number: a / sin A = b / sin B. Here a = 10 m, A = 30° and B = 60°. Multiply both sides by sin B to leave b alone. Follow the steps: b = 10 × sin(60°) ÷ sin(30°) ≈ 17.32 m. The larger angle faces the longer side."
+        },
+        {
+          "title": "Two sides and the angle between",
+          "plot": "cosine-rule",
+          "text": "When you know two sides and the angle between them, use the **cosine rule**: c² = a² + b² − 2ab cos C. The two arms of lengths 5 m and 7 m meet at C. The product 2ab is 2 × 5 × 7 = 70. At 60°, c² = 25 + 49 − 70 × 0.5 = 39. Take √39 to get 6.24 m. Open the arms to 90°. The cosine becomes zero, so only Pythagoras remains. At 120° it’s negative: subtracting a negative adds its magnitude."
+        },
+        {
+          "title": "Two possible sightings",
+          "plot": "ambiguous",
+          "text": "Your calculator gives sin⁻¹(0.5) = 30°. A second angle can have the same sine: subtract 30° from 180° to get 150°. If A = 20°, both values of B leave room for C. If A = 40°, then 40° + 150° is more than 180°, so only 30° fits. Check the angle sum and any other clues."
+        },
+        {
+          "title": "Locate the buoy",
+          "plot": "baseline",
+          "text": "Measure a 100 m shore baseline AB. The interior angles to buoy C are A = 50° and B = 70°. Then C = 180° − 50° − 70° = 60°. Now c = 100 pairs with C. The distance BC is a = 100 × sin(50°) ÷ sin(60°) ≈ 88.5 m. No right angle was assumed."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Opposite pair",
+          "definition": "An angle and the side across from it, such as A and a."
+        },
+        {
+          "term": "Included angle",
+          "definition": "The angle between two specified sides."
+        },
+        {
+          "term": "Obtuse angle",
+          "definition": "An angle larger than 90° and smaller than 180°."
+        },
+        {
+          "term": "Triangulation",
+          "definition": "Locating a point using a measured baseline and sight directions from its ends."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "label",
+          "section": 1,
+          "dialogue": "A line across the water is hard to measure. Mark two points on shore and a third on the far bank. The side opposite each letter takes the same name.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match the angle to the side across from it.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "A"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "BC"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "B"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "AC"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "C"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "AB"
+                }
+              }
+            ],
+            "explain": {
+              "correct": "The missing letter in a side’s two endpoints names its opposite angle.",
+              "wrong": "An opposite side does not touch its angle."
+            },
+            "hints": [
+              "Draw three labeled points.",
+              "Cross out every side that touches A.",
+              "The side opposite A joins B to C."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A = 110°, B = 40° and C = 30°. Which side is longest?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "AB"
+              },
+              {
+                "id": "o1",
+                "text": "AC"
+              },
+              {
+                "id": "o2",
+                "text": "BC"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "BC faces 110°, the largest angle.",
+              "wrong": "Find the largest angle, then the side that does not touch it."
+            }
+          }
+        },
+        {
+          "goal": "sine-rule",
+          "section": 2,
+          "dialogue": "Pair each length with the sine of the angle across from it. Start from one complete pair, then find the side facing the other angle.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "A = 30°, B = 45° and a = 8 m. Find b to one decimal place.",
+            "answer": 11.3,
+            "unit": "m",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "8 × sin(45°) ÷ 0.5 ≈ 11.314 m, or 11.3 m.",
+              "wrong": "Keep 8 paired with sin(30°). Multiply by sin(45°) and divide by sin(30°)."
+            },
+            "hints": [
+              "Write a/sin A = b/sin B.",
+              "Multiply both sides by sin B.",
+              "Enter 8 × sin(45) ÷ sin(30) in DEG mode."
+            ]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A = 60°, B = 30° and a = 12 km. Find b to one decimal place.",
+            "answer": 6.9,
+            "unit": "km",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "12 × sin(30°) ÷ sin(60°) ≈ 6.928 km, or 6.9 km.",
+              "wrong": "The answer must be shorter than 12 km because it faces a smaller angle."
+            }
+          }
+        },
+        {
+          "goal": "cosine-rule",
+          "section": 3,
+          "dialogue": "Two boats leave the same dock in different directions. You know how far each went and the angle between them. Find their separation at the notice board, then return.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Two routes of 6 km and 10 km enclose 60°. How far apart are their endpoints?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "11.7 km"
+              },
+              {
+                "id": "o1",
+                "text": "8.7 km"
+              },
+              {
+                "id": "o2",
+                "text": "76 km"
+              }
+            ],
+            "answer": "o1",
+            "explain": {
+              "correct": "√(36 + 100 − 60) = √76 ≈ 8.7 km.",
+              "wrong": "Subtract 2 × 6 × 10 × cos(60°) before taking the square root."
+            },
+            "hints": ["Use the included angle.", "cos(60°) is one half.", "Find √76."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "Two 5 m poles meet at 120°. Find the distance between their free ends to one decimal place. Use cos(120°) = −0.5.",
+            "answer": 8.7,
+            "unit": "m",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "c² = 25 + 25 − 50 × (−0.5) = 75. The distance is about 8.7 m.",
+              "wrong": "Subtracting a negative number adds its magnitude."
+            }
+          }
+        },
+        {
+          "goal": "ambiguous",
+          "section": 4,
+          "dialogue": "A single reading can point to two places. Before we promise the crew a location, check whether the second angle fits as well.",
+          "practice": {
+            "type": "multi",
+            "prompt": "A = 40° and sin B = 0.866025… Which values of B fit to the nearest degree?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "60°"
+              },
+              {
+                "id": "o1",
+                "text": "120°"
+              },
+              {
+                "id": "o2",
+                "text": "150°"
+              }
+            ],
+            "answers": ["o0", "o1"],
+            "explain": {
+              "correct": "Both 60° and 120° have sine about 0.866, and both leave room after 40°.",
+              "wrong": "Sine agrees for B and 180° − B. Each must leave a positive third angle."
+            },
+            "hints": [
+              "Try the reference angle.",
+              "Reflect it across the vertical axis.",
+              "Check both 60° and 120° with A = 40°."
+            ]
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A = 80° and sin B = 0.5. Which angle B fits?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "Only 30°"
+              },
+              {
+                "id": "o1",
+                "text": "Only 150°"
+              },
+              {
+                "id": "o2",
+                "text": "Both 30° and 150°"
+              }
+            ],
+            "answer": "o0",
+            "explain": {
+              "correct": "80° + 150° exceeds 180°. Only 30° fits.",
+              "wrong": "Reject an angle if the sum would exceed 180°."
+            }
+          }
+        },
+        {
+          "goal": "triangulate",
+          "section": 5,
+          "dialogue": "Our measured shore is opposite the angle at the buoy. Work out that angle first. Put the survey steps in order at the soundings desk, then see me.",
+          "practice": {
+            "type": "ordering",
+            "prompt": "Arrange the steps for finding BC from baseline AB and angles A and B.",
+            "items": [
+              {
+                "id": "i0",
+                "text": "Find angle C using the angle sum"
+              },
+              {
+                "id": "i1",
+                "text": "Pair AB with sin C"
+              },
+              {
+                "id": "i2",
+                "text": "Multiply AB by sin A and divide by sin C"
+              },
+              {
+                "id": "i3",
+                "text": "Round BC and check the units"
+              }
+            ],
+            "explain": {
+              "correct": "First find C. Then use a/sin A = c/sin C. Round at the end.",
+              "wrong": "The missing angle must be known before the baseline forms a complete pair."
+            },
+            "hints": [
+              "What angle faces AB?",
+              "Find C before using the sine rule.",
+              "Pair AB with sin C, solve, then round."
+            ]
           },
           "trial": {
             "type": "scenario",
-            "situation": "A lookout sees a flag 12 m above eye level and 30 m away horizontally.",
-            "prompt": "Which calculation gives the tangent of the lookout’s angle?",
+            "situation": "The chart gives two sides of 9 km and 11 km and the 40° angle between them.",
+            "prompt": "Which method finds the missing side directly?",
             "options": [
-              { "id": "a", "text": "30 / 12" },
-              { "id": "b", "text": "12 / 30" },
-              { "id": "c", "text": "12 + 30" }
+              {
+                "id": "o0",
+                "text": "Sine rule"
+              },
+              {
+                "id": "o1",
+                "text": "Cosine rule"
+              },
+              {
+                "id": "o2",
+                "text": "Pythagoras"
+              }
             ],
-            "answer": "b",
+            "answer": "o1",
             "explain": {
-              "correct": "The tangent is 12 / 30, or 0.4.",
-              "wrong": "Divide the vertical rise by the horizontal distance."
+              "correct": "Two sides with their included angle call for the cosine rule.",
+              "wrong": "There is no known opposite pair and no 90° angle."
             }
           }
         }
@@ -137,126 +2784,307 @@
     },
     {
       "island": "tidewheel",
-      "title": "Survey the beacon",
-      "minutes": 9,
-      "welcome": "Find Ansel at the works. He needs the height of the light.",
+      "title": "Predict the harbor tide",
+      "minutes": 22,
+      "welcome": "Find Ansel at the works. A final beacon survey and a model tide await.",
       "sections": [
         {
-          "title": "Level ground",
-          "text": "Use two stations on level ground at the same elevation as the base of the beacon."
-        },
-        {
-          "title": "Reference height",
-          "text": "The instrument sits above the ground. Its height is the reference height."
-        },
-        {
-          "title": "Rise",
-          "text": "Multiply the horizontal distance by the tangent of the angle. This gives the rise above the instrument."
-        },
-        {
-          "title": "Beacon height",
-          "text": "Add the reference height to the rise. At 40 m and 45°, the rise is 40 m. With the instrument at 1.5 m, the light is 41.5 m high.",
+          "title": "Rise is not total height",
+          "text": "Set the instrument on ground level with the beacon base. For horizontal distance d, elevation θ and eye height e, **height = d × tan θ + e**. At 40 m, 45° and 1.5 m, the rise is 40 × 1 = 40 m. The light is 41.5 m high. Compare A and B: a longer run gives a smaller angle to the same light.",
           "figure": {
-            "alt": "The beacon extends below the instrument’s horizontal line by the reference height.",
+            "alt": "From A, the horizontal leg runs to the base of the vertical rise. The sloping line joins A to the light.",
             "distance": 40,
             "angle": 45,
-            "station": 60,
-            "reference": 1.5
+            "reference": 1.5,
+            "station": 80
           }
         },
         {
-          "title": "Check the result",
-          "text": "Move to the second station. The angle changes but the beacon height stays the same. Round only the final result."
+          "title": "A circle becomes a graph",
+          "text": "The **period** is the time for one complete repeat. Time runs to the right on this graph. Move from one peak to the next: 12 hours. Try moving from one low point to the next. The time is the same. One cycle matches one turn of a circle. Cosine starts at 1, falls to 0 after a quarter turn, reaches −1 halfway and returns to 1 after a full turn.",
+          "plot": "tide"
         },
         {
-          "title": "The tide clock",
-          "text": "Our model tide follows a repeating wave. The period is the time between two high tides. If the period is 12 hours and one high tide is at 8 p.m., the next is at 8 a.m. Real tides don’t follow this exact schedule."
+          "title": "How high does the water move?",
+          "text": "The graph peaks at 5 m and drops to 1 m. The dashed line halfway between them is the **midline**: (5 + 1) ÷ 2 = 3 m. The **amplitude** is half the range: (5 − 1) ÷ 2 = 2 m. What if the low point is below zero? From −1 to 5, count one step to zero and five more. The range is 5 − (−1) = 6 m. Half of that is 3 m.",
+          "plot": "tide"
+        },
+        {
+          "title": "Set the tide clock",
+          "text": "Let t be hours after high tide. Start with the midline, 3 m. Add the amplitude, 2 m, times cosine. One cycle takes 12 hours, so multiply t/12 by 360° to get the angle. **Height = 3 + 2 × cos(360° × t/12)**. At 3 h, the angle is 90°: 3 + 2 × 0 = 3 m. At 6 h, 3 + 2 × (−1) = 1 m. Try 9 h. Real tides vary. Never use this model for navigation.",
+          "plot": "tide"
+        },
+        {
+          "title": "The captain’s final report",
+          "plot": "clearance",
+          "text": "Use the same zero for the instrument and the water. From 30 m away, the angle is 45°. Rise = 30 × tan(45°) = 30 m. Add 2 m for eye height. The light stays 32 m above zero. At high tide the water is 5 m above zero, so **clearance = 32 − 5 = 27 m**. Move the clock to 6 hours. Why does the gap grow even though the light hasn’t moved?"
         }
       ],
       "glossary": [
         {
           "term": "Reference height",
-          "definition": "Height of the instrument above the level ground at the base of the beacon."
+          "definition": "The instrument’s height above the chosen level ground."
+        },
+        {
+          "term": "Midline",
+          "definition": "The level halfway between the highest and lowest values."
+        },
+        {
+          "term": "Amplitude",
+          "definition": "The distance from the midline to a peak. Half the full range."
+        },
+        {
+          "term": "Period",
+          "definition": "The time for one complete repeat, such as high tide to the next high tide."
         }
       ],
       "tasks": [
         {
           "goal": "height",
-          "section": 4,
-          "dialogue": "Take the survey readings at the great lever. Add the instrument height to the rise. Set the right height to start the works, then come back.",
+          "section": 1,
+          "dialogue": "Remember our first slope? Multiply the horizontal distance by the tangent. Add the height of your instrument. Use the great lever to start the works, then return.",
           "practice": {
             "type": "numeric",
-            "prompt": "How high is the light above level ground? Use these readings.",
+            "prompt": "Find the light’s height above level ground in meters. Round to one decimal place.",
+            "answer": 26.5,
+            "unit": "m",
+            "decimals": 1,
+            "tolerance": 0,
+            "explain": {
+              "correct": "The light’s height is the rise plus the instrument height:",
+              "wrong": "In DEG mode multiply distance by tangent of elevation. Then add eye height."
+            },
             "figure": {
-              "alt": "A sight line from station A to the light. The vertical leg shows rise from eye level.",
+              "alt": "From A, the horizontal leg runs to the base of the vertical rise. The sloping line joins A to the light.",
               "distance": 25,
               "angle": 45,
               "reference": 1.5
             },
-            "answer": 26.5,
-            "decimals": 1,
-            "tolerance": 0,
-            "unit": "m",
             "hints": [
-              "Separate the rise from the total height.",
-              "Use the tangent of the elevation angle in degrees.",
-              "Multiply the distance by the tangent, then add the eye height."
-            ],
-            "explain": {
-              "correct": "The works are running! The rise plus eye height gives the beacon height:",
-              "wrong": "Multiply by the tangent, then add the instrument height."
-            }
+              "Find the rise above the instrument first.",
+              "Use tangent, not sine.",
+              "Enter distance × tan(angle) + eye height. Round at the end."
+            ]
           },
           "trial": {
             "type": "numeric",
-            "prompt": "From level ground 60 m away horizontally, your instrument reads 30°. It stands 2 m above ground. How high is the light to the nearest tenth of a metre?",
+            "prompt": "The instrument is 60 m horizontally from a beacon on level ground. The elevation angle is 30° and eye height is 2 m. Find the total height to one decimal place.",
             "answer": 36.6,
+            "unit": "m",
             "decimals": 1,
             "tolerance": 0,
-            "unit": "m",
             "explain": {
-              "correct": "60 × tan 30° + 2 is about 36.641 m. That rounds to 36.6 m.",
-              "wrong": "Use degree mode. Add the 2 m reference height before rounding."
+              "correct": "60 × tan(30°) + 2 ≈ 36.641 m. Round to 36.6 m.",
+              "wrong": "The tangent gives a ratio, not a length. Multiply by 60 before adding 2."
             }
           }
         },
         {
-          "goal": "period",
-          "section": 6,
-          "dialogue": "Turn the clock crank to the next high tide in our model. Then come back for your Trial.",
+          "goal": "cycle",
+          "section": 2,
+          "dialogue": "Imagine a dot on the rim of a turning wheel. Watch just its distance to the right or left of center. Plot that position over time and you’ll see a wave.",
           "practice": {
             "type": "mc",
-            "prompt": "The last high tide was at 10 p.m. The model has a 12-hour period. Set the lighthouse clock to the next high tide.",
+            "prompt": "Peaks occur at hours 0, 12 and 24. What is the period?",
             "options": [
-              { "id": "8", "text": "8 a.m." },
-              { "id": "9", "text": "9 a.m." },
-              { "id": "10", "text": "10 a.m." },
-              { "id": "11", "text": "11 a.m." },
-              { "id": "12", "text": "Noon" }
+              {
+                "id": "o0",
+                "text": "6 h"
+              },
+              {
+                "id": "o1",
+                "text": "24 h"
+              },
+              {
+                "id": "o2",
+                "text": "12 h"
+              }
             ],
-            "answer": "10",
-            "hints": [
-              "Find the time to midnight.",
-              "Two hours take you to midnight.",
-              "Count ten more hours after midnight."
+            "answer": "o2",
+            "explain": {
+              "correct": "12 − 0 = 12 hours, also 24 − 12.",
+              "wrong": "The full graph shows two repeats. Measure just one."
+            },
+            "hints": ["Read time horizontally.", "Find consecutive peaks.", "Subtract 0 from 12."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A different wave reaches consecutive peaks at hour 3 and hour 11. What is its period?",
+            "answer": 8,
+            "unit": "h",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "11 − 3 = 8 hours.",
+              "wrong": "Use the difference between adjacent peaks."
+            }
+          }
+        },
+        {
+          "goal": "amplitude",
+          "section": 3,
+          "dialogue": "The full change from low to high is twice the amplitude. Find the halfway level, then measure from there to the peak.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match each quantity for the 1 m to 5 m model.",
+            "pairs": [
+              {
+                "left": {
+                  "id": "l0",
+                  "text": "Midline"
+                },
+                "right": {
+                  "id": "r0",
+                  "text": "3 m"
+                }
+              },
+              {
+                "left": {
+                  "id": "l1",
+                  "text": "Amplitude"
+                },
+                "right": {
+                  "id": "r1",
+                  "text": "2 m"
+                }
+              },
+              {
+                "left": {
+                  "id": "l2",
+                  "text": "Full range"
+                },
+                "right": {
+                  "id": "r2",
+                  "text": "4 m"
+                }
+              }
             ],
             "explain": {
-              "correct": "The clock is set. Twelve hours after 10 p.m. is 10 a.m.",
-              "wrong": "Count the hours before and after midnight. They must add up to twelve."
-            }
+              "correct": "The graph is centered on 3 m and moves 2 m above and below.",
+              "wrong": "Average the extremes for the midline. Halve their difference for amplitude."
+            },
+            "hints": [
+              "Start with 5 minus 1.",
+              "Halve the range for amplitude.",
+              "The average is 3 and the half-range is 2."
+            ]
           },
           "trial": {
             "type": "mc",
-            "prompt": "A wave reaches a peak at 3 a.m. and again at 11 a.m. There’s no peak between them. What’s its period?",
+            "prompt": "A tide model ranges from 2 m to 8 m. Which description fits?",
             "options": [
-              { "id": "six", "text": "6 hours" },
-              { "id": "eight", "text": "8 hours" },
-              { "id": "twelve", "text": "12 hours" }
+              {
+                "id": "o0",
+                "text": "Midline 5 m, amplitude 3 m"
+              },
+              {
+                "id": "o1",
+                "text": "Midline 3 m, amplitude 5 m"
+              },
+              {
+                "id": "o2",
+                "text": "Midline 5 m, amplitude 6 m"
+              }
             ],
-            "answer": "eight",
+            "answer": "o0",
             "explain": {
-              "correct": "The peaks are eight hours apart.",
-              "wrong": "Subtract the first peak time from the next peak time."
+              "correct": "(8 + 2)/2 = 5 and (8 − 2)/2 = 3.",
+              "wrong": "Check which center plus and minus the amplitude gives 8 and 2."
+            }
+          }
+        },
+        {
+          "goal": "predict",
+          "section": 4,
+          "dialogue": "The clock starts at high tide. A quarter of a cycle later, the water crosses its middle level. Set the clock crank to the next peak, then come back.",
+          "practice": {
+            "type": "mc",
+            "prompt": "High tide was at 10 p.m. The model repeats every 12 hours. Set the clock for the next high tide.",
+            "options": [
+              {
+                "id": "8",
+                "text": "8 a.m."
+              },
+              {
+                "id": "9",
+                "text": "9 a.m."
+              },
+              {
+                "id": "10",
+                "text": "10 a.m."
+              },
+              {
+                "id": "11",
+                "text": "11 a.m."
+              },
+              {
+                "id": "12",
+                "text": "Noon"
+              }
+            ],
+            "answer": "10",
+            "hints": [
+              "The period is high tide to high tide.",
+              "Count two hours to midnight.",
+              "The remaining ten hours end at 10 a.m."
+            ],
+            "explain": {
+              "wrong": "Two hours take you to midnight. Count the rest into the morning.",
+              "correct": "10 p.m. plus 12 hours is 10 a.m. The clock is set."
+            }
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "For h = 3 + 2 × cos(360° × t/12), what is the height 9 hours after high tide? Use a whole number.",
+            "answer": 3,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "cos(270°) = 0, so h = 3 m.",
+              "wrong": "Nine hours is three quarters of a cycle. Use cos(270°)."
+            }
+          }
+        },
+        {
+          "goal": "report",
+          "section": 5,
+          "dialogue": "The beacon stays put while the water moves. Find each height from the same zero. Subtract the water level. Then give me your final report, Captain.",
+          "practice": {
+            "type": "scenario",
+            "situation": "Your instrument is 2 m above zero, 18 m horizontally from the light at 45°. The water is 4 m above zero.",
+            "prompt": "Which report gives the correct height above water?",
+            "options": [
+              {
+                "id": "o0",
+                "text": "21 m"
+              },
+              {
+                "id": "o1",
+                "text": "20 m"
+              },
+              {
+                "id": "o2",
+                "text": "16 m"
+              }
+            ],
+            "answer": "o2",
+            "explain": {
+              "correct": "The light is 18 × 1 + 2 = 20 m above zero. Subtract 4 m of water to get 16 m.",
+              "wrong": "Add the eye height first. Then subtract the high water level."
+            },
+            "hints": ["Draw a common zero line.", "The rise equals the run at 45°.", "Use 18 + 2 − 4."]
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "Survey: 40 m across, 45° up, eye 2 m above zero. Water: 3 + 2 × cos(360° × t/12) m above zero. At t = 6 hours after high tide, how far above water is the light?",
+            "answer": 41,
+            "unit": "m",
+            "decimals": 0,
+            "tolerance": 0,
+            "explain": {
+              "correct": "The light is 42 m above zero. Water is 3 − 2 = 1 m above zero. The gap is 41 m. Your survey and tide model agree.",
+              "wrong": "Use tan(45°) = 1. At half a cycle, cos(180°) = −1. Subtract the water level, not the amplitude."
             }
           }
         }

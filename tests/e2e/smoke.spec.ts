@@ -19,8 +19,9 @@ async function expectTitleRenders(page: Page, url: string) {
   await page.goto(url);
   await expect(page.locator('#loadTitle')).toHaveText('KRAKEN ISLES');
   await page.waitForFunction(() => Boolean(window.__isles), null, { timeout: BOOT_MS });
-  await expect(page.getByRole('heading', { name: 'KRAKEN ISLES' })).toBeVisible();
   await expect(page.locator('#loading')).toHaveCount(0, { timeout: FADE_MS });
+  await page.locator('[data-course="copilot-app"]').click();
+  await expect(page.getByRole('heading', { name: 'KRAKEN ISLES' })).toBeVisible();
 
   const info = await page.evaluate(() => window.__isles!.info());
   expect(info.drawCalls).toBeGreaterThan(0);
@@ -62,6 +63,7 @@ test('Captain’s Chart: the islands draw above the paper', async ({ page }) => 
   await page.goto(`/?debug&webgl${force}`);
   await page.waitForFunction(() => Boolean(window.__isles), null, { timeout: BOOT_MS });
   await expect(page.locator('#loading')).toHaveCount(0, { timeout: FADE_MS });
+  await page.locator('[data-course="copilot-app"]').click();
   await page.getByRole('button', { name: 'Chart' }).click();
   const island = page.locator('.ci-arch-island').first();
   await expect(island).toBeVisible();

@@ -1,0 +1,142 @@
+{
+  "id": "lesson02.page1.scene9",
+  "speaker": "Wingman",
+  "text": "Will the sine change if we double every length? Six divided by ten is still zero point six. The angle stayed the same. Try a different size.",
+  "words": [
+    {
+      "word": "Will",
+      "start": 0,
+      "end": 0.3411458333333333
+    },
+    {
+      "word": "the",
+      "start": 0.3411458333333333,
+      "end": 0.6140625
+    },
+    {
+      "word": "sine",
+      "start": 0.6140625,
+      "end": 0.9552083333333333
+    },
+    {
+      "word": "change",
+      "start": 0.9552083333333333,
+      "end": 1.4328125
+    },
+    {
+      "word": "if",
+      "start": 1.4328125,
+      "end": 1.6375
+    },
+    {
+      "word": "we",
+      "start": 1.6375,
+      "end": 1.8421875
+    },
+    {
+      "word": "double",
+      "start": 1.8421875,
+      "end": 2.3197916666666667
+    },
+    {
+      "word": "every",
+      "start": 2.3197916666666667,
+      "end": 2.7291666666666665
+    },
+    {
+      "word": "length?",
+      "start": 2.7291666666666665,
+      "end": 3.275
+    },
+    {
+      "word": "Six",
+      "start": 3.275,
+      "end": 3.6227272727272726
+    },
+    {
+      "word": "divided",
+      "start": 3.6227272727272726,
+      "end": 4.318181818181818
+    },
+    {
+      "word": "by",
+      "start": 4.318181818181818,
+      "end": 4.578977272727273
+    },
+    {
+      "word": "ten",
+      "start": 4.578977272727273,
+      "end": 4.9267045454545455
+    },
+    {
+      "word": "is",
+      "start": 4.9267045454545455,
+      "end": 5.1875
+    },
+    {
+      "word": "still",
+      "start": 5.1875,
+      "end": 5.709090909090909
+    },
+    {
+      "word": "zero",
+      "start": 5.709090909090909,
+      "end": 6.14375
+    },
+    {
+      "word": "point",
+      "start": 6.14375,
+      "end": 6.66534090909091
+    },
+    {
+      "word": "six.",
+      "start": 6.66534090909091,
+      "end": 7.1
+    },
+    {
+      "word": "The",
+      "start": 7.1,
+      "end": 7.440740740740741
+    },
+    {
+      "word": "angle",
+      "start": 7.440740740740741,
+      "end": 7.951851851851852
+    },
+    {
+      "word": "stayed",
+      "start": 7.951851851851852,
+      "end": 8.54814814814815
+    },
+    {
+      "word": "the",
+      "start": 8.54814814814815,
+      "end": 8.88888888888889
+    },
+    {
+      "word": "same.",
+      "start": 8.88888888888889,
+      "end": 9.4
+    },
+    {
+      "word": "Try",
+      "start": 9.4,
+      "end": 9.786363636363635
+    },
+    {
+      "word": "a",
+      "start": 9.786363636363635,
+      "end": 9.979545454545455
+    },
+    {
+      "word": "different",
+      "start": 9.979545454545455,
+      "end": 10.945454545454544
+    },
+    {
+      "word": "size.",
+      "start": 10.945454545454544,
+      "end": 11.195454545454544
+    }
+  ]
+}

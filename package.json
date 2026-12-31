@@ -13,6 +13,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "playtest": "tsx tools/playtest/run.ts",
+    "course:benchmark": "tsx tools/topic/benchmark/cli.ts",
     "explore": "node tools/explorer.mjs",
     "explore:report": "node tools/explorer-report.mjs",
     "lint": "eslint .",
@@ -31,6 +32,8 @@
     "check:perf": "node tools/perftest.mjs",
     "course:sync": "node tools/course/sync.mjs",
     "topic": "tsx tools/topic/cli.ts",
+    "course:agent": "tsx tools/topic/agent/cli.ts",
+    "course:mcp": "tsx tools/topic/agent/mcp.ts",
     "course:drift": "tsx tools/course/drift.ts",
     "course:refs": "node tools/course/refs.mjs",
     "course:node-lts": "tsx tools/course/node-lts.ts",
@@ -48,6 +51,7 @@
     "shots:compare": "node tools/visual-compare.mjs --base=tests/visual/baseline --candidate=test-results/visual"
   },
   "dependencies": {
+    "fflate": "0.8.3",
     "meshoptimizer": "~1.2.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
@@ -55,10 +59,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@elevenlabs/elevenlabs-js": "2.86.0",
     "@gltf-transform/cli": "^4.5.0",
     "@gltf-transform/core": "^4.5.0",
     "@gltf-transform/extensions": "^4.5.0",
     "@gltf-transform/functions": "^4.5.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@napi-rs/keyring": "2.1.3",
     "@playwright/test": "^1.63.0",
     "@types/react": "^19.3.0",
@@ -70,6 +76,7 @@
     "eslint": "^10.11.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.12.0",
+    "kokoro-js": "1.2.1",
     "microsoft-cognitiveservices-speech-sdk": "^1.51.0",
     "prettier": "^3.9.9",
     "sharp": "^0.35.4",
@@ -77,6 +84,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^8.3.0",
-    "vitest": "^5.0.1"
+    "vitest": "^5.0.1",
+    "zod": "4.6.7"
   }
 }

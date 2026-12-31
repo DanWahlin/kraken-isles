@@ -405,7 +405,19 @@ GitHub-hosted runners have no GPU. Real WebGPU runs need the Mac.
 A built topic package (docs/adding-a-course.md) plays the same way. Serve it with
 `npm run topic -- preview <folder>`, then run `npm run playtest -- --package=<folder>`. The runner reads the
 package's files, loads the game with `?package=/__lesson/` (`--package-url=` changes the path) and gives a later
-island the seals of the islands before it. `--journey` and `--gamepad` need a bundled course.
+island the seals of the islands before it. To test the passages and earned progress instead, add
+`--journey=all`. The journey starts a new voyage at the package's dedicated title, checks its
+course ID and version, walks and sails the route without fixtures, and checks the final seals.
+`--journey=N` stops after N islands; bare `--journey` plays up to two. Missing coverage fails
+a package journey. `--gamepad` still needs the bundled course picker.
+
+For a package, `--journey=all --layer=1` starts on the play page and takes movement shortcuts.
+Unlike separate island runs, it keeps one save and grants no quests or seals. Each island must
+unlock the next. Use this for course edits, not for navigation, the title or the opening.
+
+Journey players use the course's answers. A passing journey shows that the game can be finished,
+not that a beginner can learn the subject. Run the [separate assessment](../adding-a-course.md#evaluate-a-course)
+to compare first attempts with independent problems. Test optional Explorers separately.
 
 ## 12. Game-side changes (small, debug only)
 

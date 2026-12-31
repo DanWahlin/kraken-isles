@@ -1,8 +1,8 @@
 import { STORAGE_PREFIX } from './storage-rename';
 
 /**
- * The course packages a player added by URL ("Add a course", docs/specs/COURSE-PACKS.md §8). The
- * browser keeps only the URLs: the packages' files stay on their hosts and load from there each visit.
+ * The course packages a player added ("Add a course", docs/specs/COURSE-PACKS.md §8).
+ * Hosted files stay on their hosts. An imported ZIP's folder URL points to the browser cache.
  * It reads only storage, so boot can ask before the course catalog loads.
  */
 export const OWN_PACKAGES_KEY = `${STORAGE_PREFIX}packages.v1`;

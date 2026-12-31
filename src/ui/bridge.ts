@@ -223,8 +223,8 @@ export interface GameBridge {
   continueCourse(id: string): void;
   /** Title → captain select. */
   chooseCaptain(): void;
-  /** "Add a course": lists the package at a URL the player typed; only the URL is kept. */
-  addCourse?(url: string): Promise<AddCourseResult>;
+  /** A hosted package URL or a local ZIP from Course Studio. */
+  addCourse?(source: string | File): Promise<AddCourseResult>;
   /** Takes a course the player added off the list (by its package URL); its saves stay. */
   removeCourse?(url: string): void;
   resume(): void;

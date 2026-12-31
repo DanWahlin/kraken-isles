@@ -2,7 +2,7 @@ import { createReadStream, existsSync, realpathSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';
 
 /** Serves the game with one built package at /__lesson/. Returns the course list's URL. */
-export async function startPreview(directory: string, port = 5301) {
+export async function startPreview(directory: string, port = 5301, mount = '/__lesson/') {
   const root = realpathSync(directory);
   for (const file of ['course.json', 'core.json', 'voice/manifest.json']) statSync(join(root, file));
   const { createServer } = await import('vite');
@@ -11,13 +11,24 @@ export async function startPreview(directory: string, port = 5301) {
     plugins: [
       {
         name: 'topic-preview',
+        transformIndexHtml() {
+          return mount.startsWith('/__studio__/')
+            ? [
+                {
+                  tag: 'script',
+                  attrs: { type: 'module', src: '/src/dev/studio-toolbar.ts' },
+                  injectTo: 'body',
+                },
+              ]
+            : [];
+        },
         configureServer(s) {
           // The site's catalog lists the package, so the course list shows it beside the built-in courses.
           s.middlewares.use('/catalog.json', (_req, res) => {
             res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ packages: [{ url: '/__lesson/' }] }));
+            res.end(JSON.stringify({ packages: [{ url: mount }] }));
           });
-          s.middlewares.use('/__lesson', (req, res) => {
+          s.middlewares.use(mount.slice(0, -1), (req, res) => {
             const path = req.url?.split('?')[0] ?? '';
             const mime: Record<string, string> = {
               json: 'application/json',
@@ -32,6 +43,7 @@ export async function startPreview(directory: string, port = 5301) {
             if (
               !/^\/(?:[\w-]+\/)*[\w.-]+$/.test(path) ||
               !type ||
+              path === '/topic.json' ||
               !existsSync(file) ||
               !realpathSync(file).startsWith(root + sep) ||
               !statSync(file).isFile()

@@ -11,6 +11,7 @@ import type { ChapterContent, SourceRef } from '../../src/learn/types';
 import type { Objective } from '../../src/learn/learning';
 import type { LinesFile, VoiceLineDefinition } from '../voice/lines';
 import { atlas, hash, type Draft } from './topic';
+import { explorerLine } from '../../src/learn/explorer';
 
 export function write(path: string, data: unknown) {
   mkdirSync(dirname(path), { recursive: true });
@@ -18,7 +19,7 @@ export function write(path: string, data: unknown) {
 }
 
 /** Juno's line about the chart: how many islands, in order, and what finishing one earns. */
-export function routeLine(names: readonly string[]): string {
+function routeLine(names: readonly string[]): string {
   const order =
     names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')}, then ${names[names.length - 1]}`;
   const count = names.length === 1 ? "There's one island" : `There are ${names.length} islands`;
@@ -26,10 +27,12 @@ export function routeLine(names: readonly string[]): string {
 }
 
 /** Generate only game-owned wiring. Lesson words, assessment keys and the route come from the review. */
-export function compile(draft: Draft, dir: string) {
+export function compile(draft: Draft, dir?: string) {
   const { brief, lessons, briefing } = draft;
   const { id, version, title, description, why, audience, tagline, language, license, copyright } = brief;
-  const save = (path: string, data: unknown) => write(join(dir, path), data);
+  const save = (path: string, data: unknown) => {
+    if (dir) write(join(dir, path), data);
+  };
   const lines: VoiceLineDefinition[] = [];
   function say(id: string, speaker: string, text: string) {
     lines.push({ id, speaker, text });
@@ -121,7 +124,8 @@ export function compile(draft: Draft, dir: string) {
       sections
         .map((s, j) => {
           const aims = tasks.flatMap((t, k) => (t.section === j + 1 ? [goals[k].objective] : []));
-          return `## ${s.title}\n\n${[...aims, s.text].join('\n\n')}\n`;
+          const story = s.explorer?.steps.map((step) => `${step.title}: ${step.say}`) ?? [];
+          return `## ${s.title}\n\n${[...aims, s.text, ...story].join('\n\n')}\n`;
         })
         .join('\n');
     save(`public/course/${short}/README.md`, markdown);
@@ -134,16 +138,23 @@ export function compile(draft: Draft, dir: string) {
       anchor: anchors[j],
       hash: doc.sections[anchors[j]].hash,
     });
-    const pages = sections.map(({ title, text, figure }, j) => ({
+    const pages = sections.map(({ title, text, figure, plot, explorer }, j) => ({
       id: `${prefix}.page${j}`,
       title,
       caption: text,
       figure,
+      plot,
+      explorer,
       source: source(j),
     }));
     const terms = lesson.glossary.map((g, j) => ({ ...g, id: `term${num}-${j}` }));
     const trial = `${prefix}.trial`;
     const voiced: Record<string, SourceRef> = {};
+    for (const page of pages)
+      page.explorer?.steps.forEach((step, index) => {
+        const line = say(explorerLine(page.id, index), 'Wingman', step.say);
+        voiced[line] = page.source;
+      });
     const welcome = say(`${prefix}.welcome`, 'Wingman', lesson.welcome);
     hooks[island] = { welcome: [welcome, '@nav', '@starfish'], tips };
     voiced[welcome] = source(0);
@@ -166,7 +177,7 @@ export function compile(draft: Draft, dir: string) {
       const ref = source(task.section - 1);
       const practice = `${quest}.practice`;
       const test = `${quest}.test`;
-      const line = say(`${quest}.teach`, speakerFor(npc, instructor.name), task.dialogue);
+      const line = say(`${quest}.teach`, instructor.speaker, task.dialogue);
       voiced[line] = ref;
       objectives.push({
         id,
@@ -199,7 +210,7 @@ export function compile(draft: Draft, dir: string) {
         const nextName = after && place.instructors.find((n) => n.id === after.npc)!.name;
         const back = say(
           `${quest}.return`,
-          speakerFor(npc, instructor.name),
+          instructor.speaker,
           !after
             ? 'Nicely done. Now for the Trial.'
             : after.npc === npc
@@ -348,29 +359,4 @@ export function compile(draft: Draft, dir: string) {
   save('lock.json', lock);
   save('voice/lines.json', { set: id, lines } satisfies LinesFile);
   return { meta, lines };
-}
-
-function speakerFor(npc: string, name: string) {
-  const names: Record<string, string> = {
-    rhea: 'Rhea',
-    oak: 'Oak',
-    elder: 'Maren',
-    stroud: 'Stroud',
-    elspeth: 'Elspeth',
-    aidan: 'Aidan',
-    brigid: 'Brigid',
-    ewan: 'Ewan',
-    fergus: 'Fergus',
-    seren: 'Seren',
-    noor: 'Noor',
-    paloma: 'Paloma',
-    calla: 'Calla',
-    doran: 'Doran',
-    iris: 'Iris',
-    agnes: 'Agnes',
-    ansel: 'Ansel',
-    greta: 'Greta',
-    silas: 'Silas',
-  };
-  return names[npc] ?? name.split(' ')[0];
 }

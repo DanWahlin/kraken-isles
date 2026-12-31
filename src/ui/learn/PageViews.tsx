@@ -7,11 +7,13 @@ import {
   type ReactNode,
   type WheelEvent,
 } from 'react';
-import { COURSE } from '../../course/catalog';
+import { COURSE, courseVoiceBase, courseVoiced } from '../../course/catalog';
+import { ExplorerLaunch } from '../explorer/Launch';
 import { courseStarfish, StarfishLog } from './Starfish';
 import { SongbookView, type SongSource } from './Songbook';
 import { songbook } from '../../learn/songbook';
 import { SightTriangle } from './SightTriangle';
+import { FunctionPlot } from './FunctionPlot';
 import {
   CHAPTERS,
   GLOSSARY,
@@ -88,7 +90,15 @@ function PageBody({ page, onImage }: { page: Page; onImage?: (id: string) => voi
       <p className="ci-page-caption">
         <Rich text={page.caption} />
       </p>
+      {page.explorer && (
+        <ExplorerLaunch
+          lesson={page.explorer}
+          pageId={page.id}
+          base={courseVoiced() ? courseVoiceBase() : undefined}
+        />
+      )}
       {page.figure && <SightTriangle key={page.id} figure={page.figure} practice />}
+      {page.plot && <FunctionPlot key={page.id} plot={page.plot} />}
       {page.code && (
         <pre className="ci-page-code">
           <code>{page.code}</code>
@@ -96,7 +106,8 @@ function PageBody({ page, onImage }: { page: Page; onImage?: (id: string) => voi
       )}
       <ForkLinks places={page.fork} />
       <SetupNotes kinds={page.setup} />
-      <FromTheCourse source={page.source} />
+      {/* Studio uses the lesson text itself as the caption. */}
+      {COURSE.source.kind === 'github' && <FromTheCourse source={page.source} />}
       <CourseLink source={page.source} fallback={courseUrl(page.source)} />
     </>
   );

@@ -1,5 +1,21 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { Port } from './model';
+
+export function Working({ children }: { children: ReactNode }) {
+  const [seconds, tick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div className="good">
+      <span role="status">{children}</span>{' '}
+      <small aria-hidden="true">
+        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} elapsed
+      </small>
+    </div>
+  );
+}
 
 // Positions in the two contact sheets, independent of registry order.
 const scenes = [
@@ -47,13 +63,25 @@ export function Modal({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const label = useId();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!;
+    const origin = document.activeElement;
     dialog.showModal();
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      if (origin instanceof HTMLElement && origin.isConnected) origin.focus({ preventScroll: true });
+    };
   }, []);
   return (
-    <dialog aria-labelledby={label} ref={ref} className={wide ? 'wide' : ''} onCancel={close}>
+    <dialog
+      aria-labelledby={label}
+      ref={ref}
+      className={wide ? 'wide' : ''}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+    >
       <div className="line">
         <h2 id={label}>{title}</h2>
         <button className="quiet square" aria-label="Close" onClick={close}>

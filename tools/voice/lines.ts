@@ -14,10 +14,9 @@ export interface VoiceLineDefinition {
   readonly speaker: string;
   readonly text: string;
   /**
-   * The speech service (default Azure). ElevenLabs lines take a voice ID in `voice` and call the
-   * `elevenlabs` CLI, which uses its own sign-in (`elevenlabs auth login`), so no key is read here.
+   * The speech service (default Azure). For ElevenLabs and Kokoro, `voice` is the voice ID.
    */
-  readonly tts?: 'azure' | 'elevenlabs';
+  readonly tts?: 'azure' | 'elevenlabs' | 'kokoro';
   /** ElevenLabs model ID (default `eleven_v3`). */
   readonly model?: string;
   readonly voice?: string;
@@ -85,8 +84,9 @@ export function lineHash(line: VoiceLineDefinition, voice: string): string {
         prosody: line.prosody ?? {},
         fx: line.fx ?? '',
         ...(line.sub ? { sub: line.sub } : {}),
-        // Only ElevenLabs lines add these, so Azure lines keep their cached hashes.
+        // Azure lines keep their cached hashes.
         ...(line.tts === 'elevenlabs' ? { tts: line.tts, model: line.model ?? ELEVENLABS_MODEL } : {}),
+        ...(line.tts === 'kokoro' ? { tts: 'kokoro', model: '82M-v1.0-q8' } : {}),
       }),
     )
     .digest('hex')

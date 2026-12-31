@@ -1,0 +1,122 @@
+{
+  "id": "lesson04.3.teach",
+  "speaker": "Brigid",
+  "text": "Cosine tells you how far right you are. Sine tells you how far up. Watch the signs as the pointer passes each axis.",
+  "words": [
+    {
+      "word": "Cosine",
+      "start": 0,
+      "end": 0.525
+    },
+    {
+      "word": "tells",
+      "start": 0.525,
+      "end": 0.975
+    },
+    {
+      "word": "you",
+      "start": 0.975,
+      "end": 1.275
+    },
+    {
+      "word": "how",
+      "start": 1.275,
+      "end": 1.575
+    },
+    {
+      "word": "far",
+      "start": 1.575,
+      "end": 1.875
+    },
+    {
+      "word": "right",
+      "start": 1.875,
+      "end": 2.325
+    },
+    {
+      "word": "you",
+      "start": 2.325,
+      "end": 2.625
+    },
+    {
+      "word": "are.",
+      "start": 2.625,
+      "end": 3
+    },
+    {
+      "word": "Sine",
+      "start": 3,
+      "end": 3.4490740740740744
+    },
+    {
+      "word": "tells",
+      "start": 3.4490740740740744,
+      "end": 3.9879629629629627
+    },
+    {
+      "word": "you",
+      "start": 3.9879629629629627,
+      "end": 4.347222222222222
+    },
+    {
+      "word": "how",
+      "start": 4.347222222222222,
+      "end": 4.7064814814814815
+    },
+    {
+      "word": "far",
+      "start": 4.7064814814814815,
+      "end": 5.065740740740741
+    },
+    {
+      "word": "up.",
+      "start": 5.065740740740741,
+      "end": 5.425
+    },
+    {
+      "word": "Watch",
+      "start": 5.425,
+      "end": 5.899489795918368
+    },
+    {
+      "word": "the",
+      "start": 5.899489795918368,
+      "end": 6.215816326530613
+    },
+    {
+      "word": "signs",
+      "start": 6.215816326530613,
+      "end": 6.6903061224489795
+    },
+    {
+      "word": "as",
+      "start": 6.6903061224489795,
+      "end": 6.927551020408163
+    },
+    {
+      "word": "the",
+      "start": 6.927551020408163,
+      "end": 7.243877551020408
+    },
+    {
+      "word": "pointer",
+      "start": 7.243877551020408,
+      "end": 7.876530612244897
+    },
+    {
+      "word": "passes",
+      "start": 7.876530612244897,
+      "end": 8.430102040816326
+    },
+    {
+      "word": "each",
+      "start": 8.430102040816326,
+      "end": 8.825510204081633
+    },
+    {
+      "word": "axis.",
+      "start": 8.825510204081633,
+      "end": 9.075510204081633
+    }
+  ]
+}

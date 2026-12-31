@@ -3,7 +3,8 @@
  * (`index.html?debug`) with a fresh profile, New Voyage, the captain, the opening, then each island in
  * voyage order played with real input only, the passage between them sailed with the helm (and its
  * battle fought), and a chart jump at the end. No teleports, no travel, no quest writes: a shortcut
- * anywhere is a failure (`Game.shortcut`).
+ * anywhere is a failure (`Game.shortcut`). The optional L1 course run skips the title and fast-travels
+ * between unlocked quays, but uses the same progression and completion checks.
  */
 import type { CourseModel } from './course-model';
 import { playBattle, type BattlePlan } from './battle';
@@ -26,7 +27,14 @@ const flowState = <T>(g: Game, expr: string) => g.js<T>(`((f) => ${expr})(window
 /** The course (Change course on the title, when it shows another), New Voyage, the captain and Set sail. */
 async function newVoyage(g: Game, course: string): Promise<void> {
   const page = g.page;
-  if ((await flowState<string>(g, 'f.getState().course')) !== course) {
+  if (g.opts.package) {
+    // Dedicated packages have a URL-scoped save ID and no course picker.
+    const selected = await flowState<string>(g, 'f.getState().course');
+    const packageId = /^external-[a-f0-9]{24}-(.+)$/.exec(selected)?.[1];
+    if (packageId !== `${course}-v${g.opts.packageVersion}`)
+      throw new Error(`Expected the dedicated ${course} package, but the title selected ${selected}`);
+    course = selected;
+  } else if ((await flowState<string>(g, 'f.getState().course')) !== course) {
     g.act('click', { button: 'Change course' });
     await page.getByRole('button', { name: 'Change course' }).click();
     await page.waitForFunction("window.__flow.getState().screen === 'course'", null, { timeout: 15_000 });
@@ -127,23 +135,25 @@ export async function journey(
 ): Promise<void> {
   const { report } = g;
   const label = `${persona.id} journey`;
-  report.begin('title', label);
-  try {
-    await newVoyage(g, model.id);
-    await opening(g);
-    await g.ready();
-    if ((await g.island()) !== model.islands[0]!.id)
-      report.fail('title', `the voyage began on ${await g.island()}, not ${model.islands[0]!.id}`);
-  } catch (e) {
-    report.fail('title', `the title and the opening threw: ${e instanceof Error ? e.message : e}`);
+  if (g.real) {
+    report.begin('title', label);
+    try {
+      await newVoyage(g, model.id);
+      await opening(g);
+      await g.ready();
+      if ((await g.island()) !== model.islands[0]!.id)
+        report.fail('title', `the voyage began on ${await g.island()}, not ${model.islands[0]!.id}`);
+    } catch (e) {
+      report.fail('title', `the title and the opening threw: ${e instanceof Error ? e.message : e}`);
+      report.end();
+      return;
+    }
     report.end();
-    return;
   }
-  report.end();
   const islands = model.islands.slice(0, opts.islands);
   for (let i = 0; i < islands.length; i++) {
     const isle = islands[i]!;
-    if (i > 0) {
+    if (g.real && i > 0) {
       const from = islands[i - 1]!;
       report.begin(`${from.id} → ${isle.id}`, label);
       try {
@@ -171,6 +181,14 @@ export async function journey(
       if ((await g.island()) !== isle.id) return;
     }
     await playIsland(g, model, isle, persona, cfg, { fixture: false, label });
+    if (!g.real && (await g.island()) !== isle.id) return;
+  }
+  if (g.opts.package && islands.length === model.islands.length) {
+    report.begin('completion', label);
+    const completed = await g.js<boolean>('window.__dev.learn.courseComplete()');
+    report.trace('course-complete', { completed });
+    if (!completed) report.fail('journey', 'The player reached the last island without all required seals.');
+    report.end();
   }
   if (opts.chart && islands.length > 1) {
     report.begin('chart', label);

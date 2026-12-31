@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
-import { COURSE } from '../../course/catalog';
+import { COURSE, courseVoiceBase, courseVoiced } from '../../course/catalog';
+import { PAGES } from '../../learn/content/index';
+import { ExplorerLaunch } from '../explorer/Launch';
 import { usePadFocus } from '../hooks/pad-focus';
 import { dialTurn } from '../../game/puzzles/circuit/logic';
 import { courseUrl } from '../../learn/content/index';
@@ -28,6 +30,11 @@ const TYPE_LABEL = {
 
 export function QuizPanel({ store, active }: { store: LearnStore; active: ActiveQuiz }) {
   const { quiz, last, trial, recap } = active;
+  const lesson =
+    !trial &&
+    Array.from(PAGES.values()).find(
+      (p) => p.explorer && p.source.chapter === quiz.source.chapter && p.source.anchor === quiz.source.anchor,
+    );
   const root = useRef<HTMLElement>(null);
   const reading = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -165,6 +172,14 @@ export function QuizPanel({ store, active }: { store: LearnStore; active: Active
           </h2>
 
           <div className="ci-quiz-body">
+            {lesson && lesson.explorer && (
+              <ExplorerLaunch
+                lesson={lesson.explorer}
+                pageId={lesson.id}
+                base={courseVoiced() ? courseVoiceBase() : undefined}
+                label="Show me again"
+              />
+            )}
             {quiz.figure && <SightTriangle figure={quiz.figure} />}
             {quiz.type === 'numeric' && <NumericBody quiz={quiz} locked={!!last} onChange={setPending} />}
             {dial && quiz.type === 'mc' && (

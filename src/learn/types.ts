@@ -142,6 +142,8 @@ export interface Page {
   title: string;
   image?: string;
   figure?: SightFigure;
+  plot?: import('./plots').Plot;
+  explorer?: import('./explorer').Explorer;
   /** 1-3 plain sentences. `**bold**` marks UI labels. */
   caption: string;
   /** Optional code block (e.g. the setup commands page). */

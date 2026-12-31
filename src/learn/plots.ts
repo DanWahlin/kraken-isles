@@ -1,0 +1,28 @@
+/** Small interactive models available to any lesson page. */
+export const plots = {
+  ruler: 'Measure between marks',
+  fraction: 'Equal shares',
+  turn: 'Quarter turns',
+  slope: 'Rise and run at a fixed slope',
+  corners: 'Angles in a right triangle',
+  square: 'Square area and root',
+  diagonal: 'Pythagoras · find the diagonal',
+  leg: 'Pythagoras · find a leg',
+  scale: 'Similar triangles',
+  sine: 'Sine · opposite and hypotenuse',
+  cosine: 'Cosine · adjacent and hypotenuse',
+  tangent: 'Tangent · opposite and adjacent',
+  rounding: 'Calculator precision',
+  coordinates: 'Coordinate grid',
+  arc: 'Arc length in radii',
+  'unit-circle': 'Unit circle',
+  bearing: 'Compass and math angles',
+  survey: 'Opposite sides and angles',
+  'sine-rule': 'Law of sines',
+  'cosine-rule': 'Law of cosines',
+  ambiguous: 'Two angles with one sine',
+  baseline: 'Triangulation from a baseline',
+  tide: 'Model tide · 1 to 5 m, 12-hour period',
+  clearance: 'Height above changing water',
+};
+export type Plot = keyof typeof plots;

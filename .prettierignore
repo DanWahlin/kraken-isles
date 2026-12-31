@@ -7,5 +7,7 @@ docs/
 package-lock.json
 THIRD_PARTY_NOTICES.md
 courses/*/public/course/**/*.md
+# Generated Course Studio player files, including chapter text with source hashes.
+public/showcase/
 # The Basis Universal transcoder, copied unchanged from three.js (THIRD_PARTY_NOTICES.md).
 public/basis/

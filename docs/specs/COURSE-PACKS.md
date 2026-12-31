@@ -331,7 +331,8 @@ Step 1 changes no save key.
   has its own **Continue voyage** button, and its card starts a new voyage (after the overwrite
   warning). So a player can go back to any course without losing its place.
 - **The site's catalog** (`public/catalog.json`, served at `<base>catalog.json`) adds published
-  packages to the list, after the built-in courses: `{ "packages": [{ "url": "./beacons/" }] }`.
+  packages to the list, after the built-in courses. The site includes **Trigonometry at Sea**
+  at `./showcase/trigonometry/`. Its editable source is `examples/trigonometry/topic.json`.
   Each `url` resolves against the catalog's URL, and must pass the same checks as `?package=` (HTTPS
   or this origin, no credentials, query or fragment). Boot reads the catalog (at most 16 entries)
   beside the backend probe, then reads every package's `course.json` (the catalog's and the
@@ -343,7 +344,7 @@ Step 1 changes no save key.
   it. `?package=` still opens one package on its own and skips the catalog. `npm run topic --
   preview` serves a catalog with its package, so its first URL shows both courses.
 - **Add a course** (the course list's form) lets a player play a package that isn't on the site's
-  catalog. The player pastes the package folder's `https://` URL; the game reads its `course.json`
+  catalog. For a hosted package, the player pastes the package folder's `https://` URL; the game reads its `course.json`
   with the same checks as `?package=` and lists it. The browser keeps **only the URL**
   (`kraken-isles.packages.v1`, at most 16, `src/game/own-packages.ts`): nothing is uploaded, the site
   stays static, and the package's files load from their host each visit, so that host must allow
@@ -353,6 +354,12 @@ Step 1 changes no save key.
   listed (by the site or the player) is refused, and each course the player added shows the host it
   came from (two hosts can serve the same package). A `?package=` link opens one package on its own:
   no course list, no **Change course** or **Add a course** on the title, and no added courses.
+- **Import course ZIP** accepts a portable Studio build without a package host. The browser checks
+  file paths, file count, size, the route, core, every chapter part and the presence of the voice
+  files before listing it. `src/course/import-zip.ts` stores files in a separate Cache Storage cache
+  under `<base>__course_zip__/<SHA-256 of ZIP>/`. `public/sw.js` serves only the local files for
+  those URLs. The normal package and save code uses that folder URL. Removing the package clears
+  the cache but keeps the save. ZIP imports and hosted packages share the 16-entry limit.
 - A course still being written has `"listed": false` in `course.json` (copilot-cli, for now): it's in
   the build, but the course list and Continue leave it out (`PLAYABLE_COURSES` in
   `src/course/catalog.ts`). Credits still names it: its snapshot ships in the build, so its license
@@ -555,7 +562,7 @@ the packs, and a test checks it.
 **Proof.** The step-2 dump runs on `92c6a04` and on this tree for copilot-app. Two sections differ, both
 on purpose: `credits` (both courses are attributed) and `saveKeys` (new; the old commit records the
 legacy keys). Every other section is byte-identical. `src/course/copilot-cli.test.ts`, the content check
-(`--course=copilot-cli`), `tests/e2e/courses.spec.ts` (New Voyage straight to the Copilot app course, the CLI course from the course list with `?courses=all`, and Change course) and
+(`--course=copilot-cli`), `tests/e2e/courses.spec.ts` (the Copilot app and trigonometry courses in the picker, the CLI preview with `?courses=all`, and Change course) and
 `tools/clitest.mjs` (the CLI quests end to end) cover the new pack.
 
 ### Still course-specific in code after step 3

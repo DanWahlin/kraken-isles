@@ -24,9 +24,16 @@ export function moveFocus(root: HTMLElement, step: 1 | -1): void {
  * card doesn't count (the first look only notes what's held). The arrow keys move focus too, so the
  * keyboard and the pad move the same way.
  */
-export function usePadFocus(root: RefObject<HTMLElement | null>, back: () => void, arrows = true): void {
+export function usePadFocus(
+  root: RefObject<HTMLElement | null>,
+  back: () => void,
+  arrows = true,
+  analog?: (pad: Gamepad, seconds: number) => void,
+): void {
   const backRef = useRef(back);
   backRef.current = back;
+  const analogRef = useRef(analog);
+  analogRef.current = analog;
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const el = root.current;
@@ -49,11 +56,17 @@ export function usePadFocus(root: RefObject<HTMLElement | null>, back: () => voi
     const edges = new PadEdges();
     edges.arm();
     let raf = 0;
-    const tick = () => {
+    let last = performance.now();
+    const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
+      const seconds = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
       const gp = standardPad();
       const el = root.current;
-      if (!gp || !edges.look(gp, !el) || !el) return;
+      if (!gp) return;
+      const modal = document.querySelector('dialog:modal');
+      if (!edges.look(gp, !el || (!!modal && modal !== el && !modal.contains(el))) || !el) return;
+      analogRef.current?.(gp, seconds);
       const edge = (i: number) => edges.edge(gp, i);
       if (edge(DOWN) || edge(RIGHT)) moveFocus(el, 1);
       if (edge(UP) || edge(LEFT)) moveFocus(el, -1);

@@ -1,8 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Course packs (docs/specs/COURSE-PACKS.md §8): with one listed course, the title opens on it and New
-// Voyage goes straight to captain select; `?courses=all` lists the unlisted CLI course too, so a first
-// visit opens on the course list (the gate) and the title's Change course switches later. Each
+// A first visit opens on the course list (the gate). `?courses=all` adds the CLI preview.
+// The title's Change course switches later. Each
 // course's voyage reaches Anchorage Cay with its own quest line, chapter and save. Locally this runs on WebGPU;
 // CI's Chromium has no WebGPU, so it forces the WebGL2 backend on SwiftShader (slow: a whole voyage).
 const CI = Boolean(process.env.CI);
@@ -34,11 +33,12 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   });
   await expect(page.locator('#loading')).toHaveCount(0, { timeout: CI ? 20_000 : 8_000 });
 
-  if (all) {
-    await expect(page.getByRole('heading', { name: 'Choose your course' })).toBeVisible();
-    await expect(page.locator('[data-course]')).toHaveCount(2);
-    await page.click(`[data-course="${course}"]`);
-  }
+  await expect(page.getByRole('heading', { name: 'Choose your course' })).toBeVisible();
+  await expect(page.locator('[data-course="copilot-cli"]')).toHaveCount(all ? 1 : 0);
+  await expect(
+    page.locator('[data-course^="external-"]').filter({ hasText: 'Trigonometry at Sea' }),
+  ).toBeVisible();
+  await page.click(`[data-course="${course}"]`);
   await page.getByRole('button', { name: /New Voyage/ }).click();
   await expect(page.getByRole('heading', { name: 'Choose your captain' })).toBeVisible();
   expect((await flow(page)).course).toBe(course);
@@ -124,9 +124,31 @@ async function voyage(page: Page, course: string, chapter: string, all = false) 
   expect(errors).toEqual([]);
 }
 
-test('New Voyage: the Copilot app course (the only listed one) reaches Anchorage Cay', async ({ page }) => {
+test('New Voyage: the Copilot app course reaches Anchorage Cay', async ({ page }) => {
   test.setTimeout(CI ? 1_200_000 : 180_000);
   await voyage(page, 'copilot-app', 'Chapter 00 · Setup');
+});
+
+test('The showcase loads just the manifest at the picker and starts the voiced trigonometry course', async ({
+  page,
+}) => {
+  test.setTimeout(CI ? 180_000 : 60_000);
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.includes('/showcase/trigonometry/')) requests.push(path);
+  });
+  await page.goto(query);
+  const trig = page.locator('[data-course^="external-"]').filter({ hasText: 'Trigonometry at Sea' });
+  await expect(trig).toBeVisible({ timeout: CI ? 120_000 : 45_000 });
+  await expect(trig).toContainText('8 chapters');
+  await expect(trig).toContainText('voiced');
+  expect(requests).toEqual(['/showcase/trigonometry/course.json']);
+  const id = await trig.getAttribute('data-course');
+  await trig.click();
+  await page.getByRole('button', { name: /New Voyage/ }).click();
+  expect((await flow(page)).course).toBe(id);
+  await expect(page.getByRole('heading', { name: 'Choose your captain' })).toBeVisible();
 });
 
 test('course list (?courses=all): the unlisted Copilot CLI course reaches Anchorage Cay', async ({

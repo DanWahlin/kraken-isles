@@ -1569,6 +1569,12 @@ export async function createSession(o: SessionOptions): Promise<GameSession> {
         return { x: out.x, z: out.z, length: out.length };
       },
       targets: (ids) => interactions.matching(ids),
+      interact(id) {
+        const target = interactions.nearest([id], player.x, player.z);
+        if (!target || target.id !== id || target.enabled?.() === false) return false;
+        target.onInteract();
+        return true;
+      },
       events: (since) => events.list(since),
       liftSpots: () =>
         (contentHook('liftSpots')?.() ?? null) as ReturnType<GameSession['debug']['liftSpots']>,

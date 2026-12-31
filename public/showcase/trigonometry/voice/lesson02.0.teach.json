@@ -1,0 +1,102 @@
+{
+  "id": "lesson02.0.teach",
+  "speaker": "Tamsin",
+  "text": "Enlarge the whole drawing, not just its height. The lengths change, but the angle and the ratio stay put.",
+  "words": [
+    {
+      "word": "Enlarge",
+      "start": 0,
+      "end": 0.525
+    },
+    {
+      "word": "the",
+      "start": 0.525,
+      "end": 0.7875
+    },
+    {
+      "word": "whole",
+      "start": 0.7875,
+      "end": 1.18125
+    },
+    {
+      "word": "drawing,",
+      "start": 1.18125,
+      "end": 1.771875
+    },
+    {
+      "word": "not",
+      "start": 1.771875,
+      "end": 2.034375
+    },
+    {
+      "word": "just",
+      "start": 2.034375,
+      "end": 2.3625
+    },
+    {
+      "word": "its",
+      "start": 2.3625,
+      "end": 2.625
+    },
+    {
+      "word": "height.",
+      "start": 2.625,
+      "end": 3.15
+    },
+    {
+      "word": "The",
+      "start": 3.15,
+      "end": 3.422413793103448
+    },
+    {
+      "word": "lengths",
+      "start": 3.422413793103448,
+      "end": 3.967241379310345
+    },
+    {
+      "word": "change,",
+      "start": 3.967241379310345,
+      "end": 4.5120689655172415
+    },
+    {
+      "word": "but",
+      "start": 4.5120689655172415,
+      "end": 4.7844827586206895
+    },
+    {
+      "word": "the",
+      "start": 4.7844827586206895,
+      "end": 5.0568965517241375
+    },
+    {
+      "word": "angle",
+      "start": 5.0568965517241375,
+      "end": 5.4655172413793105
+    },
+    {
+      "word": "and",
+      "start": 5.4655172413793105,
+      "end": 5.7379310344827585
+    },
+    {
+      "word": "the",
+      "start": 5.7379310344827585,
+      "end": 6.0103448275862075
+    },
+    {
+      "word": "ratio",
+      "start": 6.0103448275862075,
+      "end": 6.4189655172413795
+    },
+    {
+      "word": "stay",
+      "start": 6.4189655172413795,
+      "end": 6.75948275862069
+    },
+    {
+      "word": "put.",
+      "start": 6.75948275862069,
+      "end": 7.00948275862069
+    }
+  ]
+}

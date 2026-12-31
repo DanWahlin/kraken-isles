@@ -1,0 +1,177 @@
+{
+  "id": "intro",
+  "speaker": "Juno",
+  "text": "Welcome aboard, Captain! You don’t need to know any trigonometry yet. Talk to Nell on the first island. She’ll start with a length of rope. Your Logbook has a worked example for each skill.",
+  "words": [
+    {
+      "word": "Welcome",
+      "start": 0,
+      "end": 0.768
+    },
+    {
+      "word": "aboard,",
+      "start": 0.768,
+      "end": 1.536
+    },
+    {
+      "word": "Captain!",
+      "start": 1.536,
+      "end": 2.4
+    },
+    {
+      "word": "You",
+      "start": 2.4,
+      "end": 2.6777777777777776
+    },
+    {
+      "word": "don’t",
+      "start": 2.6777777777777776,
+      "end": 3.0944444444444446
+    },
+    {
+      "word": "need",
+      "start": 3.0944444444444446,
+      "end": 3.441666666666667
+    },
+    {
+      "word": "to",
+      "start": 3.441666666666667,
+      "end": 3.65
+    },
+    {
+      "word": "know",
+      "start": 3.65,
+      "end": 3.9972222222222227
+    },
+    {
+      "word": "any",
+      "start": 3.9972222222222227,
+      "end": 4.275
+    },
+    {
+      "word": "trigonometry",
+      "start": 4.275,
+      "end": 5.177777777777778
+    },
+    {
+      "word": "yet.",
+      "start": 5.177777777777778,
+      "end": 5.525
+    },
+    {
+      "word": "Talk",
+      "start": 5.525,
+      "end": 5.933088235294118
+    },
+    {
+      "word": "to",
+      "start": 5.933088235294118,
+      "end": 6.177941176470589
+    },
+    {
+      "word": "Nell",
+      "start": 6.177941176470589,
+      "end": 6.586029411764707
+    },
+    {
+      "word": "on",
+      "start": 6.586029411764707,
+      "end": 6.830882352941176
+    },
+    {
+      "word": "the",
+      "start": 6.830882352941176,
+      "end": 7.1573529411764705
+    },
+    {
+      "word": "first",
+      "start": 7.1573529411764705,
+      "end": 7.647058823529411
+    },
+    {
+      "word": "island.",
+      "start": 7.647058823529411,
+      "end": 8.3
+    },
+    {
+      "word": "She’ll",
+      "start": 8.3,
+      "end": 8.805555555555555
+    },
+    {
+      "word": "start",
+      "start": 8.805555555555555,
+      "end": 9.238888888888889
+    },
+    {
+      "word": "with",
+      "start": 9.238888888888889,
+      "end": 9.6
+    },
+    {
+      "word": "a",
+      "start": 9.6,
+      "end": 9.744444444444444
+    },
+    {
+      "word": "length",
+      "start": 9.744444444444444,
+      "end": 10.25
+    },
+    {
+      "word": "of",
+      "start": 10.25,
+      "end": 10.466666666666667
+    },
+    {
+      "word": "rope.",
+      "start": 10.466666666666667,
+      "end": 10.9
+    },
+    {
+      "word": "Your",
+      "start": 10.9,
+      "end": 11.2425
+    },
+    {
+      "word": "Logbook",
+      "start": 11.2425,
+      "end": 11.7905
+    },
+    {
+      "word": "has",
+      "start": 11.7905,
+      "end": 12.0645
+    },
+    {
+      "word": "a",
+      "start": 12.0645,
+      "end": 12.2015
+    },
+    {
+      "word": "worked",
+      "start": 12.2015,
+      "end": 12.681
+    },
+    {
+      "word": "example",
+      "start": 12.681,
+      "end": 13.229
+    },
+    {
+      "word": "for",
+      "start": 13.229,
+      "end": 13.503
+    },
+    {
+      "word": "each",
+      "start": 13.503,
+      "end": 13.8455
+    },
+    {
+      "word": "skill.",
+      "start": 13.8455,
+      "end": 14.0955
+    }
+  ]
+}

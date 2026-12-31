@@ -123,8 +123,8 @@ export function CreditsScreen({ bridge }: { bridge: GameBridge }) {
           “Bamboo Tide”, “Island Reveal”, “Brass of the Storm”, “Misty Jungle Dusk”, “Salty Sway”, “Harp’s
           Return”, “Sunspire Crossing”, “Inkwell Waltz”, “Tidewheel Lullaby” and “The Long Light”, made for
           Kraken Isles with Suno. “Medieval: The Bard’s Tale” by RandomMind and “Sunset Plains” by Yoiyami,
-          both CC0 on OpenGameArt. The character voices are AI-generated with Azure AI Speech and ElevenLabs.
-          They aren’t real people.
+          both CC0 on OpenGameArt. The game uses AI-generated voices from Azure AI Speech and ElevenLabs.
+          Custom courses can also use Kokoro voices. They aren’t real people.
         </p>
         <p>Seagull models by Poly by Google, CC BY 3.0 (poly.pizza).</p>
         <h3>About this project</h3>

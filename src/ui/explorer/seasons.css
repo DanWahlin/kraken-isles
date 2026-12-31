@@ -1,0 +1,146 @@
+.cx .ss-sky {
+  background:
+    radial-gradient(ellipse at 50% 50%, #3485b9 0%, #153957 29%, transparent 50%),
+    radial-gradient(circle at 0% 50%, #7f381f, transparent 30%),
+    radial-gradient(#d7eeff99 0.6px, transparent 1px) 7px 2px / 47px 29px,
+    radial-gradient(#b9d4ff66 0.5px, transparent 1px) 19px 6px / 29px 43px,
+    linear-gradient(140deg, #081124, #0e2641 60%, #090d22);
+  color: #fff5d6;
+  font: 700 22px system-ui;
+  text-anchor: middle;
+}
+.ss-sky .ss-orbit {
+  fill: #d6ecff;
+  font-size: 19px;
+}
+.ss-sky .ss-orbit text:first-child {
+  letter-spacing: 0.1em;
+  fill: #ffda8c;
+}
+.ss-ports {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #071c29;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid var(--line);
+  border-top-color: #c8a467;
+}
+.ss-port {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 8px;
+  align-items: center;
+  padding: 12px 16px;
+  font: 600 14px system-ui;
+  color: #daedf6;
+  font-variant-numeric: tabular-nums;
+}
+.ss-port b {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ss-badge {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  width: 24px;
+  height: 24px;
+  font: 800 13px/1 system-ui;
+  color: #061525;
+}
+.ss-badge::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--run);
+  border-radius: 50%;
+}
+.ss-south .ss-badge::before {
+  inset: 2px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--rise);
+}
+.ss-north b {
+  color: var(--run);
+}
+.ss-south {
+  border-left: 1px solid var(--line);
+}
+.ss-south b {
+  color: var(--rise);
+}
+.ss-day {
+  grid-column: 1/-1;
+  grid-row: 2;
+  height: 9px;
+  border-radius: 5px;
+  background: #293e5a;
+  position: relative;
+}
+.ss-day i {
+  display: block;
+  background: linear-gradient(90deg, #ee9947, #ffe399, #ee9947);
+  margin: auto;
+  height: 100%;
+  border-radius: 5px;
+}
+.ss-day span {
+  position: absolute;
+  top: -3px;
+  height: 15px;
+  width: 3px;
+  background: white;
+  box-shadow: 0 0 0 2px #061525;
+}
+.ss-port > span:last-child {
+  grid-column: 2;
+  grid-row: 1;
+}
+.ss-port > span:first-of-type {
+  grid-row: 3;
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+}
+.ss-port em {
+  color: #ffda8c;
+  font-style: normal;
+  font-weight: 700;
+}
+.cx .ss-note {
+  font-size: 14px;
+  color: #c2dbe4;
+}
+.cx:has(.ss-sky) nav {
+  display: flex;
+}
+.cx:has(.ss-sky) .cx-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cx:has(.ss-sky) input[type='range']:enabled {
+  min-height: 44px;
+}
+@container (max-width:580px) {
+  .ss-port {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    font-size: 12px;
+    gap: 4px;
+    padding: 8px;
+  }
+  @container (max-width:340px) {
+    .ss-port > span:first-of-type {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+  }
+  .ss-port b {
+    font-size: 14px;
+  }
+}

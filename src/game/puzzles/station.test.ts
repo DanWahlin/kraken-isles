@@ -119,7 +119,7 @@ describe('the portable puzzle factory', () => {
   });
 
   it('computes the solution for every reading and refuses an incorrect author key', () => {
-    const quiz = pack.chapters[1].quizzes[0];
+    const quiz = pack.chapters.at(-1)!.quizzes[0];
     const spec = pack.quests.tidewheel.quests[0].challenge!;
     if (quiz.type !== 'numeric') throw new Error('Missing numeric question');
     for (const [i, value] of ['26.5', '23.0', '25.4'].entries()) {
@@ -137,7 +137,7 @@ describe('the portable puzzle factory', () => {
 
   it('does not advance on a miss or exit, awards once and restores without replaying the task', async () => {
     const { learn, host, adapter, view, undo, use } = fixture();
-    const quest = pack.quests.anchorage.quests[0].id;
+    const quest = pack.quests.anchorage.quests.find((q) => q.challenge?.site === 'lighthouse')!.id;
     const create = () => stationPuzzles(host, view, 'anchorage', 'lighthouse', () => adapter)[0];
     const p = create();
     expect(use()).toBe(false);
@@ -145,7 +145,7 @@ describe('the portable puzzle factory', () => {
     expect(use()).toBe(true);
     expect(view.frame).toHaveBeenLastCalledWith(adapter.shot);
     expect(learn.getState().quiz?.hint).toBeTruthy();
-    learn.submit({ type: 'mc', option: 'b' });
+    learn.submit({ type: 'mc', option: 'o0' });
     expect(adapter.fail).toHaveBeenCalledWith(false);
     expect(adapter.solve).not.toHaveBeenCalled();
     learn.closeQuiz();
@@ -156,8 +156,8 @@ describe('the portable puzzle factory', () => {
     view.reducedMotion.mockReturnValue(true);
     view.frame.mockClear();
     expect(use()).toBe(true);
-    learn.submit({ type: 'mc', option: 'a' });
-    learn.submit({ type: 'mc', option: 'a' });
+    learn.submit({ type: 'mc', option: 'o1' });
+    learn.submit({ type: 'mc', option: 'o1' });
     expect(adapter.solve).toHaveBeenCalledExactlyOnceWith({ restore: false, snap: true, position: -1 });
     expect(view.frame).not.toHaveBeenCalled();
     expect(host.quests()[quest]).toBe('solved');
@@ -175,9 +175,9 @@ describe('the portable puzzle factory', () => {
 
   it('starts off target, rejects incompatible sites and drops dial callbacks on unload', async () => {
     const { host, adapter, view, learn, use } = fixture();
-    const q = pack.quests.tidewheel.quests[1];
+    const q = pack.quests.tidewheel.quests.find((q) => q.challenge?.site === 'gears-and-bells')!;
     const spec = q.challenge!;
-    const dial = pack.chapters[1].quizzes.find((x) => x.id === spec.quiz)!;
+    const dial = pack.chapters.at(-1)!.quizzes.find((x) => x.id === spec.quiz)!;
     if (dial.type !== 'mc') throw new Error('Missing dial');
     expect(() => checkChallenge('tidewheel', { ...spec, site: 'the-lever' }, dial)).toThrow('no dial');
     expect(() => checkChallenge('tidewheel', spec, { ...dial, options: dial.options.slice(1) })).toThrow(
@@ -216,7 +216,7 @@ describe('the portable puzzle factory', () => {
   });
 
   it('refuses a fixed reading in the words when each voyage gets its own', () => {
-    const quiz = pack.chapters[1].quizzes[0];
+    const quiz = pack.chapters.at(-1)!.quizzes[0];
     const spec = pack.quests.tidewheel.quests[0].challenge!;
     if (quiz.type !== 'numeric' || !quiz.figure) throw new Error('Missing numeric question');
     const { distance, angle } = quiz.figure;

@@ -1,0 +1,72 @@
+{
+  "id": "lesson00.welcome",
+  "speaker": "Wingman",
+  "text": "Meet Nell at the harbor office. Start with the marks on a rope.",
+  "words": [
+    {
+      "word": "Meet",
+      "start": 0,
+      "end": 0.40234375
+    },
+    {
+      "word": "Nell",
+      "start": 0.40234375,
+      "end": 0.8046875
+    },
+    {
+      "word": "at",
+      "start": 0.8046875,
+      "end": 1.04609375
+    },
+    {
+      "word": "the",
+      "start": 1.04609375,
+      "end": 1.36796875
+    },
+    {
+      "word": "harbor",
+      "start": 1.36796875,
+      "end": 1.93125
+    },
+    {
+      "word": "office.",
+      "start": 1.93125,
+      "end": 2.575
+    },
+    {
+      "word": "Start",
+      "start": 2.575,
+      "end": 3.0484375
+    },
+    {
+      "word": "with",
+      "start": 3.0484375,
+      "end": 3.44296875
+    },
+    {
+      "word": "the",
+      "start": 3.44296875,
+      "end": 3.75859375
+    },
+    {
+      "word": "marks",
+      "start": 3.75859375,
+      "end": 4.23203125
+    },
+    {
+      "word": "on",
+      "start": 4.23203125,
+      "end": 4.46875
+    },
+    {
+      "word": "a",
+      "start": 4.46875,
+      "end": 4.6265625
+    },
+    {
+      "word": "rope.",
+      "start": 4.6265625,
+      "end": 4.8765625
+    }
+  ]
+}

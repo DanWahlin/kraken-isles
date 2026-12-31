@@ -2,12 +2,21 @@ import { CHALLENGE_TYPES, type ChallengeSpec } from '../../../src/course/challen
 import type { Brief, Draft, Lesson, atlas } from '../topic';
 import type { ProjectState } from '../projects';
 import type { Job } from '../studio';
+import type { speechConnection } from '../credentials';
+import type { Proposal } from '../agent/changes';
 
 declare global {
   const studio: { token: string } | null;
-  const courseData: { atlas: typeof atlas; draft: Draft | null };
+  const courseData: {
+    atlas: typeof atlas;
+    draft: Draft | null;
+    explorers: import('../../../src/learn/explorer').Explorer[];
+  };
 }
 export type State = ProjectState & {
+  agent: Proposal | null;
+  agentVersion: number;
+  speech: ReturnType<ReturnType<typeof speechConnection>['info']>;
   ai: { endpoint: string; model: string } | null;
   remembered: boolean;
   scope: string;
@@ -58,10 +67,10 @@ export function unique(prefix: string, used: string[]) {
   while (used.includes(`${prefix}-${n}`)) n++;
   return `${prefix}-${n}`;
 }
-export function newGoal(brief: Brief, place: Port, copy?: Goal): Goal {
+export function newGoal(brief: Brief, place: Port, copy?: Goal, previous?: Brief): Goal {
   const id = unique(
     'goal',
-    brief.route.flatMap((stop) => stop.goals.map((g) => g.id)),
+    [...brief.route, ...(previous?.route ?? [])].flatMap((stop) => stop.goals.map((g) => g.id)),
   );
   return {
     id,
@@ -71,10 +80,10 @@ export function newGoal(brief: Brief, place: Port, copy?: Goal): Goal {
     activity: copy?.activity ?? 'mc',
   };
 }
-export function addStop(brief: Brief, place: Port, copy?: Stop) {
+export function addStop(brief: Brief, place: Port, copy?: Stop, previous?: Brief) {
   const stop: Stop = { island: place.island, goals: [] };
   brief.route.push(stop);
-  for (const g of copy?.goals ?? [undefined]) stop.goals.push(newGoal(brief, place, g));
+  for (const g of copy?.goals ?? [undefined]) stop.goals.push(newGoal(brief, place, g, previous));
 }
 export function blank(): Brief {
   const brief: Brief = {
@@ -90,18 +99,6 @@ export function blank(): Brief {
     route: [],
   };
   return brief;
-}
-export function slug(title: string) {
-  return (
-    title
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^[^a-z]+/, '')
-      .slice(0, 50)
-      .replace(/-$/, '') || 'course'
-  );
 }
 export function move<T>(list: T[], from: number, to: number) {
   list.splice(to, 0, ...list.splice(from, 1));
@@ -148,6 +145,7 @@ export function goalProblem(b: Brief, g: Goal) {
 }
 
 function complete(q: Question) {
+  if (q.type === 'scenario' && !q.situation?.trim()) return false;
   if (!q.prompt.trim() || !q.explain.correct.trim() || !q.explain.wrong.trim()) return false;
   if (
     q.figure &&
@@ -214,7 +212,7 @@ export function makeQuestion(type: Question['type'], stop?: Stop, g?: Goal): Que
     explain: { correct: '', wrong: '' },
     ...(g?.puzzle?.difficulty === 'guided' ? { hints: ['', '', ''] as const } : {}),
   };
-  const dial = stop && g ? stationFor(stop, g) : undefined;
+  const dial = stop && g?.puzzle?.mechanic === 'dial' ? stationFor(stop, g) : undefined;
   const options = (dial?.positions ?? ['a', 'b']).map((id) => ({ id, text: '' }));
   switch (type) {
     case 'mc':
@@ -253,6 +251,7 @@ export function makeQuestion(type: Question['type'], stop?: Stop, g?: Goal): Que
 export function manualDraft(brief: Brief, old: Draft | null): Draft {
   return {
     brief: structuredClone(brief),
+    ...(old?.voices ? { voices: old.voices } : {}),
     briefing: old?.briefing ?? '',
     lessons: brief.route.map((stop) => {
       const lesson = old?.lessons.find((l) => l.island === stop.island);
@@ -272,6 +271,7 @@ export function manualDraft(brief: Brief, old: Draft | null): Draft {
             t &&
             before?.site === g.site &&
             before?.puzzle?.mechanic === g.puzzle?.mechanic &&
+            before?.puzzle?.rule === g.puzzle?.rule &&
             t.practice.type === g.activity;
           return {
             goal: g.id,
@@ -286,11 +286,12 @@ export function manualDraft(brief: Brief, old: Draft | null): Draft {
   };
 }
 export function download(data: unknown, filename: string) {
+  downloadFile(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }), filename);
+}
+export function downloadFile(file: Blob, filename: string) {
   const a = document.createElement('a');
   a.download = filename;
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
-  );
+  a.href = URL.createObjectURL(file);
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

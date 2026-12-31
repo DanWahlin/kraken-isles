@@ -1,0 +1,77 @@
+{
+  "id": "lesson07.welcome",
+  "speaker": "Wingman",
+  "text": "Find Ansel at the works. A final beacon survey and a model tide await.",
+  "words": [
+    {
+      "word": "Find",
+      "start": 0,
+      "end": 0.47
+    },
+    {
+      "word": "Ansel",
+      "start": 0.47,
+      "end": 1.034
+    },
+    {
+      "word": "at",
+      "start": 1.034,
+      "end": 1.316
+    },
+    {
+      "word": "the",
+      "start": 1.316,
+      "end": 1.692
+    },
+    {
+      "word": "works.",
+      "start": 1.692,
+      "end": 2.35
+    },
+    {
+      "word": "A",
+      "start": 2.35,
+      "end": 2.508695652173913
+    },
+    {
+      "word": "final",
+      "start": 2.508695652173913,
+      "end": 2.984782608695652
+    },
+    {
+      "word": "beacon",
+      "start": 2.984782608695652,
+      "end": 3.540217391304348
+    },
+    {
+      "word": "survey",
+      "start": 3.540217391304348,
+      "end": 4.095652173913043
+    },
+    {
+      "word": "and",
+      "start": 4.095652173913043,
+      "end": 4.413043478260869
+    },
+    {
+      "word": "a",
+      "start": 4.413043478260869,
+      "end": 4.571739130434783
+    },
+    {
+      "word": "model",
+      "start": 4.571739130434783,
+      "end": 5.047826086956522
+    },
+    {
+      "word": "tide",
+      "start": 5.047826086956522,
+      "end": 5.444565217391305
+    },
+    {
+      "word": "await.",
+      "start": 5.444565217391305,
+      "end": 5.694565217391305
+    }
+  ]
+}

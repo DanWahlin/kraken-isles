@@ -17,54 +17,290 @@ npm run topic -- studio              # workspace tmp/studio, http://127.0.0.1:53
 npm run topic -- studio my-course --port=5320
 ```
 
-Select **Continue editing** for a saved project. To create a separate project, choose **Start with
-an idea**, **Trigonometry at Sea** (a complete editable copy) or **Build It Yourself** → **Start from scratch**.
+#### Use your AI agent
 
-1. **Course.** Describe the subject and audience. The course card updates as you type. Use the
+Open this repository in your AI agent. Keep Course Studio running. Select **Use my agent** in
+the library to create a course, or in the editor to work on the current activity. Describe the
+task, select **Copy prompt for my agent**, and paste the prompt into your agent. For example:
+
+> Teach astronomy to a complete beginner on five islands. Include worked examples, puzzles,
+> and a final assessment. Let me review the course before you build it with free voices.
+
+Your agent writes the course. You do not need an additional Studio AI key. Use only a trusted
+agent: it can read the courses and private notes in the selected workspace. To isolate a course,
+start Studio with a separate workspace and port. Do not expose Studio to the network.
+
+The [course author skill](../.github/skills/kraken-course-author/SKILL.md) works with the
+command-line interface (CLI) or a local Model Context Protocol (MCP) client. To use the CLI,
+run these commands from the repository root after `npm install`:
+
+```bash
+npm run --silent course:agent -- help
+npm run --silent course:agent -- list --port=5310
+```
+
+The second command must return `ok: true` and the correct Studio URL. For an MCP client, add a
+local **stdio** server with the repository root as the working directory, `npm` as the command
+and `["run", "--silent", "course:mcp", "--", "--port=5310"]` as the arguments. Use your Studio
+port in both cases. Verify that `course_list` returns your courses. No MCP configuration is
+necessary if your agent can run the CLI.
+
+New courses appear in the library. For an existing course, select **Review changes**. Compare
+the old and new content. Check one or more groups and select **Preview selected in game** to
+try them without saving. **Accept selected** leaves the other groups for later. **Discard**
+removes all remaining suggestions. If the saved course changed, discard the old proposal and
+ask your agent to read the course again. Accepted edits enter the normal version history.
+
+After you approve a revision, your agent can build with captions or free Kokoro voices, run
+scripted players and export a local ZIP. A sample link expires after five minutes or when you
+request another sample. Use Studio for paid ElevenLabs generation. The agent tools do not
+expose credentials, accept proposals, delete courses or publish files.
+
+#### Evaluate a course
+
+Keep three questions separate. Do not combine them into one quality score.
+
+1. **Can an author deliver it?** Create a separate project. Validate, review, build and
+   export the same revision. `npm test -- src/course/studio.test.ts -t "builds the full example"`
+   runs this path with the complete trigonometry draft, captions and an isolated workspace.
+   It does not test how well an AI writes a new course from a blank brief.
+2. **Can a player finish it?** Call `course_playtest` with the saved `project`, build `name`,
+   `journey: true` and `persona: "speedrunner"` for the required route. Omit `layer` and `island`.
+   Poll `course_status` until it finishes. Inspect `report.passed`, coverage and failures.
+   The player uses the answer key, even during a continuous voyage with real controls.
+   Alternatively, serve the build with `npm run topic -- preview <folder>` and run
+   `npm run playtest -- --package=<folder> --journey=all --persona=speedrunner` in another terminal.
+   For a faster check during editing, add `--layer=1` (or `layer: 1` with `journey: true`).
+   This run skips the title, moves directly to tasks and travels between unlocked quays.
+   It must earn every seal on one save. It does not test walking or sailing.
+3. **Can a learner apply it?** Use an independent set of problems. Give a new learner or
+   agent only the generated student packet. Do not provide the ZIP, repository, benchmark,
+   answer key or earlier attempts. Keep the first response before showing feedback.
+
+From the repository root, with the exported ZIP at `tmp/course.zip`:
+
+```bash
+npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=examples/trigonometry/benchmark.json > tmp/student.json
+# Save the learner's response as tmp/responses.json, using the format in student.json.
+npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=examples/trigonometry/benchmark.json --responses=tmp/responses.json > tmp/instructor.json
+```
+
+For a browser report, add `--html` to the second command before `>` and redirect the output
+to `tmp/instructor.html`. Both instructor formats contain solutions. Do not give them to the learner.
+
+The [applied trigonometry benchmark](../examples/trigonometry/benchmark.json) covers the eight-island
+introductory route, not a full high school syllabus. It maps each objective to a new problem
+and a related OpenStax section. The questions and scoring rules are local, not an OpenStax exam.
+Each row contains a unique objective ID, reference key, new prompt, expected response and method.
+Keep these independent of the course's own answer key. Keep the same benchmark for comparisons.
+For another subject, create a separate benchmark. Do not include it in the player ZIP.
+
+The packet includes page text, glossary, instructor lines and Explorer narration. It does not
+simulate the visuals, practice feedback or player navigation. Trials must be numeric or single
+choice without a figure. Use the displayed decimal places and exact choice text. New problems
+use short answers, ignoring case and accepting either minus sign. Missing responses count against
+the total. An incomplete submission, a different assessment ID or an unmapped objective fails the command.
+
+Review `trialCorrect` and `transferCorrect` separately. Inspect `review` for wrong, missing or
+weakly supported answers. Verify the learner's explanation against the lesson and the independent
+method. `support` is a self-report, not a grade. Repeated measurements are a prompt to investigate,
+not proof of a defect. Check whether an issue is in the lesson, the question or the test packet.
+A model may already know the subject. To measure learning, compare equivalent unseen tasks before
+and after instruction with real beginners, then check retention later.
+
+#### Work in Studio
+
+The library shows the duration, completed and reviewed islands, and the latest build. Select **Play**
+to open that build. **Continue editing** resumes the last step, island, objective, tab and page in
+this browser. **Open course** accepts a plan (`brief.json`), draft (`draft.json`), Studio backup,
+`topic.json` or Studio player ZIP. It creates a separate project. A player ZIP restores the public
+lessons and activities, not private notes or recordings. The game's `course.json` is a manifest.
+
+To start a new project, choose **Start with an idea**, **Trigonometry at Sea** (an editable copy
+of all eight islands) or **Build It Yourself** → **Start from scratch**. For a new blank project,
+enter a title and select **Create course**. Canceling does not create a project.
+
+1. **Course details.** Describe the subject and audience. The course card updates as you type. Use the
    information buttons for examples. **Advanced settings** contains the ID, version, language and rights.
-2. **Islands.** Choose an island from the gallery. Each island is one chapter. Add a learning
+2. **Plan islands.** Choose an island from the gallery. Each island is one chapter. Add a learning
    objective for each skill, select an instructor and decide how the player practices. Each
    objective has its own practice question and a separate final question (the Trial).
    Use the route list or the mobile selector to change islands. **Island options** lets you copy goals
    to an unused island. Choose new locations and puzzles there.
-3. **Draft.** Select **Write lessons myself** or **Generate lessons**. Review a suggestion before
-   you apply it. If the plan changes later, **Update existing lessons** keeps compatible work
+3. **Create lessons.** Select **Write lessons myself** or **Generate lessons**. Review a suggestion before
+   you apply it. Changes to the title and descriptions carry through automatically. If you change
+   the route or activity structure, **Update existing lessons** keeps compatible work
    and creates blank questions where needed. Alternatively, generate a new draft.
-4. **Review.** Edit one island at a time. Add at least five lesson pages and a glossary entry,
+4. **Edit & test.** Edit one island at a time. Add at least five lesson pages and a glossary entry,
    edit dialogue and choose the supporting page for each objective. Edit the practice and Trial
-   answers and feedback. **Player preview** lets you try the questions and diagrams without a build.
-5. **Build & Play.** Confirm the current content and rights, then select **Build course**.
-   Choose **Start preview** for the version you want, then **Play this course**. The game uses
+   answers and feedback. Select **Next incomplete item** or expand the list and choose **Fix**.
+   Mark each island as reviewed after checking its content. Editing its lesson clears that mark.
+5. **Build & share.** Check the release summary. Review marks are reminders, not automatic proof of accuracy.
+   Select [course audio](#choose-course-audio). Confirm the current content and rights, then select **Build course**.
+   Under **Playable versions**, select **Play course** for the version you want. The game uses
    `http://127.0.0.1:5311/`. Building does not publish anything.
 
 The Studio saves changes after a short pause. Wait for **Saved** before closing the tab.
-**Undo** reverses recent edits. Under **Project options** (•••), duplicate a course, restore
-one of the last 50 saves or import/export JSON. If another tab changed the project, download
+**Undo** reverses recent edits. Under **Project options** (•••), select **Download editable project**
+to keep the plan, lessons, private guidance, review marks and voice choices, even before you finish.
+You can reopen an incomplete backup and correct it before building. The file does not include audio or
+API keys. You can also duplicate a course or restore one of the last 50 saves. If another tab changed the project, download
 your edits or save a separate copy before reloading.
 
-Existing courses stay at the workspace root. New courses live in `projects/<project-id>/`.
+#### Try the draft in the game
+
+Select **Preview** to check the current page or activity inside Studio. Select **Play this page**,
+**Play this activity**, **Play this island** or **From beginning** to open the game. To start
+elsewhere, select **Choose another location**.
+The plan must have a compatible draft. If you changed the route, update the lessons first.
+
+1. Choose **Beginning of the course** for the title and opening. Or choose **Island arrival** and an island.
+2. To go directly to an activity, select **Lesson page**, **Instructor dialogue**, **Practice or puzzle**,
+   **Full island Trial** or **Trial question**. Select the page or objective. Puzzle entries include the station name.
+3. Select **Open game preview**. Allow pop-ups from Studio. The game opens in a new tab.
+
+Studio uses the current edits and temporary captions. It does not create a release, generate voices
+or change your normal voyage. A jump gives you the earlier Seals in memory. If other lessons are
+unfinished, Studio can run the selected complete island alone. In the preview tab, **Restart** repeats
+the current starting point. **Next activity** advances. Leave the editor tab open, make changes there,
+then select **Reload edits** in the game. **← Studio** closes the preview tab. The minus button hides the toolbar.
+Only one version runs at a time. Starting a different version replaces the previous preview.
+
+#### Create a narrated 3D lesson
+
+In **Edit & test**, select **Lesson** and open a page. Select **Add 3D lesson** or expand
+**Concept Explorer** on an existing page. Select a template that fits the learning objective.
+Both templates share narration, captions, camera controls, guided checks and independent practice.
+
+**Seasons.** Open the [astronomy example](../examples/astronomy/topic.json) at Port Meridian,
+page 5, “Compare two ports.” Set one latitude for both hemispheres. The model compares ideal
+daylight hours and the Sun's angle above the horizon at local noon. It assumes a circular orbit,
+a 24-hour day and no atmospheric refraction. It does not predict temperature.
+
+1. Select a storyboard step. Choose the orbit position, axial tilt and visual action. Set the
+   cue to words in the narration. For a spin, the globe makes one turn from the cue to the end.
+2. In **Explore**, compare June and December. Select **No tilt** and repeat. The small map keeps
+   the axis pointed in one direction. The close-up keeps the Sun on the left in **Front view**.
+   Use **Daily spin** to move both ports. Select **Noon light** to compare the ground each beam covers.
+3. For each challenge, ask which port has more daylight or a higher Sun at noon. The player
+   calculates the answer. Use a different tilt or date in **Prove it**. Check that the explanation
+   still matches the readings after an edit.
+
+**Canopy cable.** The [trigonometry example](../examples/trigonometry/topic.json) has a complete
+storyboard on Thousand-Bough Isle, page 2, “Choose your angle.”
+
+1. Set the horizontal run and vertical rise in meters. Use different lengths for ratio questions.
+   The table calculates the cable length, reference angles and ratios. Check the numbers in the
+   narration and feedback after you change the lengths.
+2. Select a storyboard step. Set its visual action, narration and optional cue phrase. Use words
+   from the narration for the cue. **Camera at cue** defaults to **Automatic**. The lesson opens
+   straight on. A platform switch turns toward B. The next explanation returns to the front.
+   To direct a shot, select **Front view**, **3D view**, **From the left** or **From the right**.
+   Select **Wait for the learner** to pause between steps.
+3. Select **Preview 3D**. **Play story** uses the free English Kokoro voice assigned to Wingman,
+   not the paid service. On other languages or offline review pages, use captions. Select a step
+   to start there. Use **Still steps** for the final view of each action without animation.
+4. In **Measure**, use the slider or the 1° buttons to aim from A at B.
+   The inclinometer snaps to the cable within half a degree. Select **Record angle and solve**.
+   Use the recorded angle and the known cable length to calculate the gap.
+5. In **Explore**, switch between A and B. Change the size and the angle separately. In **Solve**,
+   select a missing side or angle. Pick the ratio, enter the answer in tenths, or select
+   **Walk me through it**. On the degree calculator, enter the angle before the function.
+   For example, press `14 × 60 cos`, then select **= Calculate** or press Enter.
+   Select **Use result to 1 decimal place** to fill in the answer before you select **Check**. In **Try it**,
+   the first half of the challenges show hints. **Prove it** shows help after an incorrect answer.
+   These exercises do not change Trial scores. The final success sends the cargo up the cable.
+6. In **Preview** → **Choose another location**, select **3D lesson** to open the captioned
+   demonstration without loading the island. Close it and select **Open this page on the island**
+   to see the lesson in the game. To hear the packaged narration, build the course with voices. A player can open the
+   demonstration from its Logbook page or select **Show me again** in a linked practice question.
+
+**Camera controls.** Use **Front view** to see true angles and lengths in proportion. Use **3D view**
+to see depth. Drag to rotate and use the wheel, pinch or +/− buttons to zoom. With the scene in focus,
+use the arrow keys, +/− and Home. On a gamepad, use the right stick and triggers. Rotation stops
+before the triangle turns edge-on. The measurements do not change. **Reset view** restores the view
+for the current point in the narration or the front view in practice. Each new step or problem clears
+manual camera changes.
+
+Each page can contain one `explorer` object. Both `cable` and `seasons` support 1–20 steps and
+2–12 challenges. The [chapter schema](../courses/schemas/chapter.schema.json) lists the allowed
+actions. The player supplies the rendering and controls. Course files contain no executable code.
+
+For each worked example, start with **Hide the unknown**. Set **Missing value for this example**
+and explain where each given, measured or calculated value comes from. Use the six visual actions
+through **Reveal the result** in order. To measure an angle for a missing adjacent side,
+insert **Measure the angle at A** immediately after **Hide the unknown**. Enter six distinct
+phrases from the narration in order. These cues highlight A, trace the angle, show the reading,
+highlight the level side, name the adjacent leg and label it x. In **Demonstrate calculator keys**,
+select **Match each key to a spoken phrase**. Kokoro estimates word timing within each sentence.
+
+Do not calculate an input from the missing value. For a second example, start another
+**Hide the unknown** step, select **angle** and give both leg lengths from a survey.
+Now the learner can use inverse tangent without knowing the angle first. For an independent task, choose
+a **Calculate** target with a new cable length and angle. The player computes the answer from
+the displayed givens. The [Concept Explorer skill](../.github/skills/concept-explorer/SKILL.md)
+includes a teaching and review checklist for any subject. Agents that do not discover repository
+skills can read the file directly. The Studio agent review flags missing steps and practice gaps.
+
+#### Share a course ZIP
+
+1. In **Build & share**, find the correct version and audio under **Playable versions**.
+2. Select **Download course pack (ZIP)**. To inspect the files instead, select **Open package folder**.
+   The ZIP excludes `topic.json`, private guidance and review marks. It contains public lesson data,
+   recorded voices and the answer data the game needs for offline grading. It is not a secure exam format.
+3. In the main game, open **Add a course** or **Change course**. Select **Import course ZIP** and choose
+   the ZIP without extracting it. Select the imported course in the list. A dedicated `?package=` link
+   does not show the course list.
+
+The game must run on HTTPS or localhost with browser storage and service workers enabled. The course
+does not need its own server. The browser keeps the imported files on this device. **Remove** deletes
+those files, not your voyage. Import the same ZIP to resume. A different ZIP has separate saves.
+For packages over 64 MiB (compressed or expanded) or 2,048 files, use a hosted folder instead.
+
+#### Manage saved courses
+
+On **Courses**, select **•••** beside a course. Select **Rename** to change the title in the plan
+and draft. **Play** still opens the last build. If its title differs, the card shows **Plays as**
+and the title you will see in the game. Build again in **Build & share** to use the new title.
+Select **Duplicate** to edit a separate copy without
+copying the original history or builds.
+
+Select **Move to trash** to stop the course preview and remove the course from the library.
+The plan, draft, history and builds stay together in `.trash/`. Open **Trash** to restore a course.
+**Delete permanently** removes the selected local copy, including its generated audio, after
+confirmation. It does not delete exported files or published copies.
+
+The original workspace course stays at the workspace root until you move it to Trash.
+New and restored courses live in `projects/<project-id>/`.
 Each course keeps `brief.json`, `draft.json`, `draft.previous.json`, `draft.approved.json`,
 earlier saves in `history/` and built versions in `packages/`. Back up this folder separately.
 
 #### Start with an idea (optional)
 
-1. Select **AI settings** (the gear on a small screen). Enter an OpenAI-compatible API base URL
+If you already use the signed-in Copilot CLI, select **Start with an idea** → **Use Copilot CLI instead**
+and start at step 2. Otherwise, configure an endpoint:
+
+1. Select **Settings** → **Course writer** (the gear on a small screen). Enter an OpenAI-compatible API base URL
    (for example, `https://api.openai.com/v1`) or a full `/chat/completions` URL, the API key
    and the model ID. Use HTTPS except for a local server on the loopback address. Select **Save settings**.
-2. In **Start with an idea**, describe the topic, audience and objectives. Select **Generate course plan**.
+2. In **Start with an idea**, describe your topic or choose an example prompt. Optionally specify
+   the audience, difficulty, total minutes and number of islands. Select **Generate course plan**.
    The local server sends the idea and the course format and island guide to the selected provider.
-   It uses Bearer authentication. The provider can charge for the request. This initial step does not
+   An API endpoint uses Bearer authentication. The provider can charge for the request. This initial step does not
    send an existing course.
 3. Check the route, instructors, puzzles, copyright and license. Select **Use suggestion** to create
    a project. You can edit every field before you generate lessons.
 
-Optional AI actions in an existing project send the plan to the provider. On **Islands**, ask
-for an improved objective, an activity, a difficulty adjustment or another island. On **Draft**,
-check for gaps or generate lessons. On **Review**, regenerate one island from its plan.
+On **Plan islands**, ask for an improved objective, activity, difficulty adjustment or another island.
+On **Create lessons**, check a plan for gaps or generate lessons. **Review course quality** sends the
+full draft to the writer to check facts, prerequisites, progression, calculations and unclear questions.
+On **Edit & test**, regenerate one island or request suggestions for just the selected dialogue,
+question, explanation or hints. Field requests send the objective, notes, linked page and task.
+Compare **Before** and **After**, including answers and feedback, before replacing your work.
 Generation uses your configured model or the signed-in Copilot CLI. Check generated material for
 accuracy. A suggestion does not replace your work until you accept it.
 
-With **Remember on this device** selected, the browser stores only the endpoint and model ID in
+With **Remember on this device** selected, the browser stores the endpoint and model ID in
 `localStorage`. The local Studio server stores the key for that endpoint in macOS Keychain,
 Windows Credential Manager or Linux Secret Service (for example, GNOME Keyring). Use the same
 browser profile, Studio URL and workspace to reconnect after a restart. A different endpoint
@@ -75,18 +311,42 @@ the stored key and browser preferences. For session-only use, clear **Remember o
 before saving. This also works on systems without a persistent credential store, such as headless
 Linux. You can edit courses without a key.
 
-Limits:
+#### Choose course audio
+
+1. In **Edit & test**, edit the introduction, island arrivals and **Dialogue**. For English dialogue,
+   select **Preview free with Kokoro** to hear a line. The first use downloads the model.
+2. In **Build & share**, select **Course audio**. **Captions only** is the default. **Free voices · Kokoro** generates English speech
+   locally, without a key. Choose Heart, Emma or Daniel for each speaker.
+3. For either voice option, select a speaker and a line. **Full script** includes the directions
+   and replies that the game adds. **Lines to record** excludes cached and repeated recordings.
+4. For paid speech, select **Configure ElevenLabs** or **Settings** → **Voices**. Enter an ElevenLabs API key and select
+   **Save voice settings**. Clear **Remember in the system credential store** for session-only use.
+   The browser stores only a preference to reconnect. The key is separate from the course writer's key.
+5. Select **Premium voices · ElevenLabs** and choose the voices. Check the new character count
+   and adjust the rate under **How the estimate works** to match your plan. The estimate is not
+   a quote or account balance. The free sample still uses
+   Kokoro. Only an explicitly authorized paid build sends the script to ElevenLabs and uses credits.
+   If the voice settings change in another tab, reload Studio and approve the build again.
+   Review the voice license before distribution.
+
+Each audio option produces a separate package. A voice build can take several minutes.
+Unchanged recordings are cached locally. Kokoro word times are estimates. Rhubarb uses the
+actual recordings for mouth movements.
+
+#### Requirements and limits
 
 - To use Copilot CLI (`copilot`), install it and sign in first.
-- Speech needs `ffmpeg`, `ffprobe`, Rhubarb and access to the configured voices. Without speech, the course shows captions.
+- Voice builds need `ffmpeg`, `ffprobe` and Rhubarb (`npm run toolchain`). A free line preview does not.
 - The studio only answers pages on this computer (`127.0.0.1`). Each start makes a new session
   token, so reload the page after you restart the studio.
 - It builds and plays a package. To publish one, follow [Build, preview and publish](#build-preview-and-publish).
 
 ### Plan the route and draft the lessons
 
-Start with [Trigonometry at Sea](../examples/trigonometry/topic.json). This is a complete editable
-draft. To start a different course, copy its `brief` object into a new JSON file. `prompt` and `draft`
+Use [Trigonometry at Sea](../examples/trigonometry/topic.json) for the full eight-island course. It starts with
+lengths and turns and ends with a beacon survey and a tide model. Each of the 40 objectives has
+a practice question and a separate Trial question.
+To start a different course, copy its `brief` object into a new JSON file. `prompt` and `draft`
 accept either a brief or a full draft. They use **only the brief**, not previous lesson edits.
 
 ```bash
@@ -206,9 +466,12 @@ section hashes identify the source text, not its accuracy.
 
 Use `[[math:tan θ|tangent of theta]]` for readable notation with a spoken equivalent. This is not
 a formula evaluator. For an interactive sight, add `figure` to a section or a question. Supply
-`alt`, `distance` in metres and `angle` in degrees between 0 and 90. Optionally set `station` to the
-second horizontal distance and `reference` to the instrument height in metres. Only lesson pages
-display the calculated rise and height.
+`alt`, `distance` in meters and `angle` in degrees between 0 and 90. Optionally set `station` to the
+second horizontal distance and `reference` to the instrument height in meters. Only lesson pages
+display the calculated rise and height. For other interactive diagrams, select a section's
+`plot` from the [plot list](../src/learn/plots.ts). For example, `slope` changes the run at a
+fixed slope. `scale` changes both legs of a triangle by the same factor. `tide` shows a
+12-hour cycle from 1 to 5 m, starting at high tide. Match the values in the text to the diagram.
 
 ### Build, preview and publish
 
@@ -223,14 +486,16 @@ npm run topic -- preview tmp/beacons
 
 The preview prints two URLs. The first shows the course list with the built-in courses and your
 package. The second opens only your package. Both use the same saves. Press Ctrl+C to stop the preview. By default the build makes timed captions.
-For speech, first configure the [voice tools](voices.md), FFmpeg, Rhubarb and the cast's speech
+For local English speech, install FFmpeg and Rhubarb and add `--kokoro` to `build`.
+For the original game cast, first configure the [voice tools](voices.md), FFmpeg, Rhubarb and the cast's speech
 providers. Add `--speech` to `build` only after approval. This can use paid Azure Speech and
 ElevenLabs services. It uses the existing character cast and audio cache, creates WebM and M4A
 audio, word timings and mouth cues, and checks the manifest. Failures stop the build before it
 installs the output folder.
 
-Publish the **contents** of the output folder on a static HTTPS host. All files are public, including
-`topic.json` with the brief, guidance and answer keys. Do not put credentials or private notes in it.
+Publish the **contents** of the output folder on a static HTTPS host. Omit `topic.json`:
+the player does not need it, and older builds can include author notes in it.
+All hosted files are public. Do not put credentials or private notes in them.
 `course.json` loads at the title, `core.json` with the voyage, and `parts/` as lessons open.
 `course/` holds the source documents and `voice/` holds captions and audio. For a different host,
 allow cross-origin GET requests from the game origin on all these files. Use the final folder URL,
@@ -249,6 +514,12 @@ built-in courses, the game's site owner adds the folder URL to the site's `catal
 
 A relative URL resolves against `catalog.json`. The list can hold 16 packages. If a package does not
 load, the list leaves it out and the other courses still show.
+
+The site's **Trigonometry at Sea** showcase uses this path. To update it, edit
+`examples/trigonometry/topic.json`, build with Kokoro and evaluate the exported player ZIP.
+Replace the contents of `public/showcase/trigonometry/` with the extracted player files.
+Keep the benchmark and instructor report outside `public/`. Run
+`npm test -- src/course/studio.test.ts` to compare the shipped lessons with the editable source.
 
 A player can also add your course without the site owner. On the course list (the first screen on a
 first visit, or **Change course** or **Add a course** on the title), the player pastes the folder URL

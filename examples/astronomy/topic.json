@@ -1,0 +1,742 @@
+{
+  "voices": { "kokoro": { "Wingman": "af_heart" } },
+  "brief": {
+    "id": "sky-watch",
+    "version": 1,
+    "title": "The Night Watch",
+    "tagline": "Read the sky from a ship at sea.",
+    "description": "Join five island crews to explain day and night, seasons, Moon phases, orbits and the time it takes light to reach us.",
+    "why": "The sky is a clock you can read. You can even work out how far into the past you’re looking.",
+    "audience": "First-time sky watchers. No astronomy or telescope needed. The last stop uses simple subtraction.",
+    "language": "en",
+    "copyright": "Kraken Isles contributors",
+    "license": "MIT",
+    "route": [
+      {
+        "island": "anchorage",
+        "goals": [
+          {
+            "id": "horizon",
+            "objective": "Identify the horizon and the direction overhead.",
+            "npc": "suri",
+            "activity": "mc"
+          },
+          {
+            "id": "day",
+            "objective": "Explain why a fixed harbor sees daylight and darkness.",
+            "npc": "nell",
+            "site": "lighthouse",
+            "activity": "mc",
+            "puzzle": { "mechanic": "choice", "difficulty": "guided" }
+          }
+        ]
+      },
+      {
+        "island": "meridian",
+        "goals": [
+          {
+            "id": "tilt",
+            "objective": "Distinguish Earth's daily spin from its yearly orbit.",
+            "npc": "tobias",
+            "activity": "mc"
+          },
+          {
+            "id": "summer",
+            "objective": "Predict which half of Earth has longer summer days.",
+            "npc": "admiral",
+            "site": "mole-light",
+            "activity": "multi",
+            "puzzle": { "mechanic": "classify", "difficulty": "guided" }
+          }
+        ]
+      },
+      {
+        "island": "thousand-bough",
+        "goals": [
+          {
+            "id": "moonlight",
+            "objective": "Identify the source of moonlight.",
+            "npc": "tamsin",
+            "activity": "mc"
+          },
+          {
+            "id": "phases",
+            "objective": "Put four Moon phases in order.",
+            "npc": "oak",
+            "site": "flag-hoist",
+            "activity": "ordering",
+            "puzzle": { "mechanic": "sequence", "difficulty": "guided" }
+          }
+        ]
+      },
+      {
+        "island": "keelhaven",
+        "goals": [
+          {
+            "id": "gravity",
+            "objective": "Explain how gravity bends a moving object's path.",
+            "npc": "hester",
+            "activity": "mc"
+          },
+          {
+            "id": "orbits",
+            "objective": "Distinguish a natural satellite, a planet and a star.",
+            "npc": "cass",
+            "site": "drydock-ring",
+            "activity": "matching",
+            "puzzle": { "mechanic": "match", "difficulty": "guided" }
+          }
+        ]
+      },
+      {
+        "island": "guildcrest",
+        "goals": [
+          {
+            "id": "delay",
+            "objective": "Calculate when a light signal left a distant object.",
+            "npc": "aidan",
+            "activity": "numeric"
+          },
+          {
+            "id": "lookback",
+            "objective": "Compare observations using light travel time.",
+            "npc": "brigid",
+            "site": "pattern-book",
+            "activity": "mc",
+            "puzzle": { "mechanic": "choice", "difficulty": "guided" }
+          }
+        ]
+      }
+    ]
+  },
+  "briefing": "Welcome to the night watch! I’m Juno. Find Suri at Anchorage Cay. She’ll help you describe the sky before you explain what moves.",
+  "lessons": [
+    {
+      "island": "anchorage",
+      "title": "A sky that seems to turn",
+      "minutes": 9,
+      "welcome": "Start with Suri at the quay. Look out to sea and then straight up.",
+      "sections": [
+        {
+          "title": "The edge of the sea",
+          "text": "The **horizon** is where the sky appears to meet the sea. It isn’t a wall. Sail toward it and you’ll see a new horizon."
+        },
+        {
+          "title": "A point overhead",
+          "text": "The **zenith** is the point straight above you. Imagine an arc from the horizon to the zenith. It spans a quarter turn, or 90 degrees."
+        },
+        {
+          "title": "Map a sighting",
+          "text": "A star halfway along that arc is 45 degrees above the horizon. Add a direction, such as east, and another sailor can look in the same place."
+        },
+        {
+          "title": "Make a model",
+          "text": "Imagine a lamp and a ball with a dot for your port. The lamp lights half the ball. Turn the ball in place. The dot moves from light to darkness even though the lamp stays put."
+        },
+        {
+          "title": "One day",
+          "text": "Earth spins eastward around an imaginary line through its poles. This **rotation** makes the Sun appear to move westward. About 24 hours pass from one local noon to the next. Never look directly at the Sun."
+        }
+      ],
+      "glossary": [
+        { "term": "Zenith", "definition": "The point in the sky directly overhead." },
+        { "term": "Rotation", "definition": "Spinning around an axis." }
+      ],
+      "tasks": [
+        {
+          "goal": "horizon",
+          "section": 2,
+          "dialogue": "Look straight up in your imagination. Now trace an arc down to the sea. Where would you tell a friend to look for a star directly overhead?",
+          "practice": {
+            "type": "mc",
+            "prompt": "A star is directly above the mast of your upright ship. Which point is it near?",
+            "options": [
+              { "id": "a", "text": "The horizon" },
+              { "id": "b", "text": "The zenith" },
+              { "id": "c", "text": "The north pole" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "The zenith is straight up from your position.",
+              "wrong": "Follow the mast upward, not the line where sea meets sky."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A sailor sees a star just above the line where sea meets sky. What is the star near?",
+            "options": [
+              { "id": "a", "text": "The horizon" },
+              { "id": "b", "text": "The zenith" },
+              { "id": "c", "text": "The center of Earth" }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "The apparent sea and sky boundary is the horizon.",
+              "wrong": "Use the direction out to sea, not straight up."
+            }
+          }
+        },
+        {
+          "goal": "day",
+          "section": 4,
+          "dialogue": "Picture our port as a dot on a turning ball. Take that model to the point lighthouse. Light the beacon, then come back.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Your dot turns away from the lamp. What does the dark part of the turn represent?",
+            "options": [
+              { "id": "a", "text": "A year" },
+              { "id": "b", "text": "Night at the port" },
+              { "id": "c", "text": "The lamp switching off" }
+            ],
+            "answer": "b",
+            "hints": ["Track the dot.", "The lamp stays on.", "The ground faces away from the light."],
+            "explain": {
+              "correct": "The port turns out of sunlight. That is night.",
+              "wrong": "The lamp is still shining on the other side of the ball."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Why does the Sun appear to cross the sky each day?",
+            "options": [
+              { "id": "a", "text": "Earth rotates eastward" },
+              { "id": "b", "text": "The Sun circles Earth daily" },
+              { "id": "c", "text": "The Moon pushes the Sun" }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "Our viewpoint turns east, so the Sun appears to move west.",
+              "wrong": "Imagine the observer riding on a spinning globe."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "meridian",
+      "title": "The long days of summer",
+      "minutes": 10,
+      "welcome": "Meet Tobias at Port Meridian. He’s comparing the ship’s daily log with its yearly calendar.",
+      "sections": [
+        {
+          "title": "Two motions",
+          "text": "A spinning top can also move around a table. Earth spins on its axis and travels around the Sun. Its path around the Sun is an **orbit**. One trip takes a year."
+        },
+        {
+          "title": "Two halves",
+          "text": "The equator divides Earth into northern and southern halves called **hemispheres**. Earth's axis leans about 23.5 degrees from the upright direction relative to its orbit."
+        },
+        {
+          "title": "Keep the tilt",
+          "text": "Imagine carrying a tilted globe around a lamp. Keep the north end aimed toward the same distant wall. For part of the trip the north leans toward the lamp. Half a trip later it leans away."
+        },
+        {
+          "title": "Sharing the light",
+          "text": "When a hemisphere tilts toward the Sun, most places there get longer days and a higher midday Sun. More direct rays spread the light over less ground. Both effects help warm the surface."
+        },
+        {
+          "title": "Compare two ports",
+          "text": "In June a port at 40 degrees north gets more daylight than a port at 40 degrees south. In December the pattern reverses. Both ports are almost the same distance from the Sun, so distance cannot explain opposite seasons. In the model, compare the two ports. Then remove the tilt. What changes?",
+          "explorer": {
+            "model": "seasons",
+            "title": "Why Do We Have Seasons?",
+            "latitude": 40,
+            "steps": [
+              {
+                "title": "Two ports, one Sun",
+                "say": "Our two ports are the same distance from the equator. The circle marks the port at forty degrees north. The diamond marks the port at forty degrees south. They share one planet. So how can it be summer at one port and winter at the other?",
+                "focus": "axis",
+                "phase": 0,
+                "tilt": 23.5,
+                "cue": "The circle"
+              },
+              {
+                "title": "Follow one day",
+                "say": "Watch the circle and the diamond as Earth spins once. The northern port follows the solid line. The southern port follows the dashed line. The longer a port stays in sunlight, the longer its day. At the March equinox, each gets about twelve hours of daylight.",
+                "focus": "spin",
+                "phase": 0,
+                "tilt": 23.5,
+                "cue": "Earth spins"
+              },
+              {
+                "title": "A tilt that stays put",
+                "say": "Earth spins around an imaginary line called its axis. It leans about twenty-three and a half degrees from upright. Watch the small orbit map as Earth moves to June. The axis keeps pointing the same way in space. In the close-up, we keep the sunlight coming from the left.",
+                "focus": "orbit",
+                "phase": 90,
+                "tilt": 23.5,
+                "cue": "Earth moves"
+              },
+              {
+                "title": "Why June warms the north",
+                "say": "Now the north leans toward the Sun. Follow the circle on the northern port’s path. That port spends about fifteen hours in sunlight, but the southern port gets only about nine. More hours of sunlight give the ground more time to warm up.",
+                "focus": "spin",
+                "phase": 90,
+                "tilt": 23.5,
+                "cue": "Follow the circle"
+              },
+              {
+                "title": "The same light, less ground",
+                "say": "Compare the Sun’s height at noon. At the northern port the Sun is higher in the sky. The same beam covers a smaller patch of ground. More energy reaches each square meter. Longer days and more direct light work together. Predict what will happen in December.",
+                "focus": "sunlight",
+                "phase": 90,
+                "tilt": 23.5,
+                "cue": "smaller patch",
+                "hold": true
+              },
+              {
+                "title": "Half an orbit later",
+                "say": "Move half a year to December. The north now leans away. The south gets longer days and more direct sunlight. That’s why Australia has summer when Canada has winter. Changing the distance to the Sun alone couldn’t give the two halves opposite seasons.",
+                "focus": "orbit",
+                "phase": 270,
+                "tilt": 23.5,
+                "cue": "December"
+              },
+              {
+                "title": "What if Earth stood upright?",
+                "say": "Keep Earth in December, but remove the tilt. Both ports get twelve hours of daylight. In this circular orbit, neither port would have a seasonal change in daylight or noon Sun height. The planet still spins, so we still have day and night.",
+                "focus": "axis",
+                "phase": 270,
+                "tilt": 0,
+                "cue": "remove the tilt"
+              },
+              {
+                "title": "Test your explanation",
+                "say": "Put the tilt back. In Explore, compare June and December, then try the same trip with no tilt. Can you explain the difference using both the length of the day and the height of the noon Sun?",
+                "focus": "axis",
+                "phase": 270,
+                "tilt": 23.5,
+                "cue": "tilt back",
+                "hold": true
+              }
+            ],
+            "checks": [
+              {
+                "target": "daylight",
+                "phase": 90,
+                "tilt": 23.5,
+                "prompt": "At the June solstice, which port gets more daylight?",
+                "hint": "Find the north end of the axis. Does it lean toward the light or away from it?",
+                "explain": "The north leans toward the Sun. More of the northern port’s daily path is in sunlight."
+              },
+              {
+                "target": "noon",
+                "phase": 270,
+                "tilt": 23.5,
+                "prompt": "Half a year later, which port sees a higher Sun at noon?",
+                "hint": "Follow the south end of the axis. A higher Sun shines more directly on the ground.",
+                "explain": "In December the south leans toward the Sun. The noon Sun is higher at the southern port."
+              },
+              {
+                "target": "daylight",
+                "phase": 270,
+                "tilt": 0,
+                "prompt": "Imagine a planet with no tilt. In December, which port gets more daylight?",
+                "hint": "Check whether either end of the axis leans toward the Sun.",
+                "explain": "Neither half leans toward the Sun. Each port spends half of every spin in sunlight."
+              },
+              {
+                "target": "daylight",
+                "phase": 270,
+                "tilt": 15,
+                "prompt": "The tilt is now only 15°. At the December solstice, which port gets more daylight?",
+                "hint": "A smaller tilt reduces the difference. It doesn’t reverse the lean.",
+                "explain": "The south still leans toward the Sun. Its days are longer, but the difference is smaller than on Earth."
+              }
+            ]
+          }
+        }
+      ],
+      "glossary": [
+        { "term": "Orbit", "definition": "The path of one body around another under gravity." },
+        { "term": "Hemisphere", "definition": "Half of a globe." }
+      ],
+      "tasks": [
+        {
+          "goal": "tilt",
+          "section": 1,
+          "dialogue": "A day and a year measure different motions. Think of a spinning top traveling around a table.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Which motion takes about one year?",
+            "options": [
+              { "id": "a", "text": "Earth turning once on its axis" },
+              { "id": "b", "text": "Earth traveling once around the Sun" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "One trip around the Sun is a year.",
+              "wrong": "A spin gives a day. A trip around the Sun takes much longer."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "After roughly half a year, which change would you expect?",
+            "options": [
+              { "id": "a", "text": "Earth has moved to the other side of the Sun" },
+              { "id": "b", "text": "Earth has made only half a spin" }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "Half a year is about half an orbit.",
+              "wrong": "Earth completes many daily turns in six months."
+            }
+          }
+        },
+        {
+          "goal": "summer",
+          "section": 5,
+          "dialogue": "Our two ports sit equally far from the equator. Pick the June observations at the harbor lookout, then return to me.",
+          "practice": {
+            "type": "multi",
+            "prompt": "In June, compare ports at 40° north and 40° south. Select both true statements.",
+            "options": [
+              { "id": "a", "text": "The northern port has more daylight" },
+              { "id": "b", "text": "The southern port has the higher midday Sun" },
+              { "id": "c", "text": "The northern hemisphere tilts toward the Sun" }
+            ],
+            "answers": ["a", "c"],
+            "hints": [
+              "Picture the tilted globe.",
+              "June is summer in the north.",
+              "Find the longer day and the tilt that causes it."
+            ],
+            "explain": {
+              "correct": "The northern tilt gives longer days at the northern port.",
+              "wrong": "The hemisphere leaning toward the Sun gets the longer day here."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Which port gets more daylight in December?",
+            "options": [
+              { "id": "a", "text": "40° north" },
+              { "id": "b", "text": "40° south" },
+              { "id": "c", "text": "Both always get 12 hours" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "The southern hemisphere now tilts toward the Sun.",
+              "wrong": "December reverses the June pattern."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "thousand-bough",
+      "title": "The Moon keeps a calendar",
+      "minutes": 10,
+      "welcome": "Find Tamsin in the trees and compare the Moon with a lantern.",
+      "sections": [
+        {
+          "title": "Borrowed light",
+          "text": "The Sun is a star. It makes light. The Moon is a rocky body that reflects sunlight. Light travels from the Sun to the Moon and then to your eyes."
+        },
+        {
+          "title": "A changing view",
+          "text": "Normally the Sun lights half the Moon. As the Moon travels around Earth, we see different amounts of that bright half. The visible shape is a **phase**."
+        },
+        {
+          "title": "From new to full",
+          "text": "At new Moon the bright side faces mostly away from us. At first quarter half the visible disk looks bright. At full Moon we see nearly all of the bright side."
+        },
+        {
+          "title": "Back to new",
+          "text": "The bright fraction grows when the Moon is **waxing** and shrinks when it is **waning**. After full Moon comes last quarter, then new Moon. The cycle takes about 29.5 days."
+        },
+        {
+          "title": "Not an eclipse",
+          "text": "If half the disk is lit and more is bright each night, it is first quarter. Earth's shadow causes a lunar eclipse only when the alignment is right, not the ordinary monthly phases."
+        }
+      ],
+      "glossary": [
+        { "term": "Phase", "definition": "The shape of the sunlit part of the Moon that we see." },
+        { "term": "Waning", "definition": "Showing a decreasing fraction of the bright side." }
+      ],
+      "tasks": [
+        {
+          "goal": "moonlight",
+          "section": 1,
+          "dialogue": "A lantern produces light. A pale sail reflects it. Which one works more like the Moon?",
+          "practice": {
+            "type": "mc",
+            "prompt": "What makes the Moon bright in the night sky?",
+            "options": [
+              { "id": "a", "text": "Sunlight reflected by its surface" },
+              { "id": "b", "text": "A fire inside the Moon" }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "Moonlight is reflected sunlight.",
+              "wrong": "The Moon behaves like the lit sail, not the lantern."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Why is a new Moon hard to see?",
+            "options": [
+              { "id": "a", "text": "It stops receiving sunlight" },
+              { "id": "b", "text": "Its bright side faces mostly away from Earth" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "The lit half is mostly out of view.",
+              "wrong": "We change our view of the illuminated half."
+            }
+          }
+        },
+        {
+          "goal": "phases",
+          "section": 4,
+          "dialogue": "Start with a new Moon. Put the four signals in order at the signal mast to raise the flag. Then report back.",
+          "practice": {
+            "type": "ordering",
+            "prompt": "Order the four phases, starting with new Moon.",
+            "items": [
+              { "id": "a", "text": "New Moon" },
+              { "id": "b", "text": "First quarter" },
+              { "id": "c", "text": "Full Moon" },
+              { "id": "d", "text": "Last quarter" }
+            ],
+            "hints": [
+              "Start with the least visible light.",
+              "Grow to full, then shrink.",
+              "First quarter comes before full Moon."
+            ],
+            "explain": {
+              "correct": "New, first quarter, full and last quarter make one cycle.",
+              "wrong": "Find full Moon between the two quarter phases."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Half the disk is bright tonight. Tomorrow even less is bright. Which phase is it tonight?",
+            "options": [
+              { "id": "a", "text": "First quarter" },
+              { "id": "b", "text": "Last quarter" },
+              { "id": "c", "text": "Full Moon" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "The visible bright area is shrinking after full Moon.",
+              "wrong": "First quarter grows toward full. This Moon is waning."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "keelhaven",
+      "title": "Why the Moon stays up",
+      "minutes": 9,
+      "welcome": "Ask Hester at the shipyard why a moving Moon doesn't fly away.",
+      "sections": [
+        {
+          "title": "Motion without a push",
+          "text": "A moving object keeps going straight at a steady speed unless a force changes its motion. On Earth, friction and air often hide this pattern."
+        },
+        {
+          "title": "A pull called gravity",
+          "text": "Objects with mass attract each other. This pull is **gravity**. Earth's gravity reaches the Moon and constantly changes the direction of the Moon's motion."
+        },
+        {
+          "title": "Falling around Earth",
+          "text": "Imagine a ball moving sideways high above Earth, with no air. Gravity pulls it inward. At the right speed the surface curves away beneath it as it falls, so the ball keeps missing the ground."
+        },
+        {
+          "title": "Who orbits whom",
+          "text": "The Moon orbits Earth. Earth and the other planets orbit the Sun. A **satellite** is a body in orbit around another body. The Moon is a natural satellite of Earth."
+        },
+        {
+          "title": "Predict a path",
+          "text": "Imagine that gravity suddenly vanished and no other forces acted. The Moon would continue in the direction it was moving at that instant. It would not stay on a curved path."
+        }
+      ],
+      "glossary": [
+        { "term": "Gravity", "definition": "The attraction between objects with mass." },
+        { "term": "Satellite", "definition": "A body that orbits another body." }
+      ],
+      "tasks": [
+        {
+          "goal": "gravity",
+          "section": 3,
+          "dialogue": "The Moon moves sideways while Earth pulls it inward. Picture a fall that keeps missing the ground.",
+          "practice": {
+            "type": "mc",
+            "prompt": "What continually bends the Moon's path around Earth?",
+            "options": [
+              { "id": "a", "text": "Earth's gravity" },
+              { "id": "b", "text": "Wind from the oceans" }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "Gravity changes the direction of the Moon's motion.",
+              "wrong": "An orbit needs an inward pull, not wind."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "Imagine all forces on a moving satellite vanish. What happens next?",
+            "options": [
+              { "id": "a", "text": "It stops immediately" },
+              { "id": "b", "text": "It keeps moving in a straight line" }
+            ],
+            "answer": "b",
+            "explain": {
+              "correct": "Without a force its velocity stays constant.",
+              "wrong": "A force is needed to turn or stop a moving body."
+            }
+          }
+        },
+        {
+          "goal": "orbits",
+          "section": 4,
+          "dialogue": "Three objects have three different roles. Match them at the drydock lookout. When the lamp lights, come back.",
+          "practice": {
+            "type": "matching",
+            "prompt": "Match each object to its role in our sky.",
+            "pairs": [
+              {
+                "left": { "id": "a", "text": "Moon" },
+                "right": { "id": "x", "text": "Natural satellite of Earth" }
+              },
+              {
+                "left": { "id": "b", "text": "Earth" },
+                "right": { "id": "y", "text": "Planet that orbits the Sun" }
+              },
+              {
+                "left": { "id": "c", "text": "Sun" },
+                "right": { "id": "z", "text": "Star that lights the Moon" }
+              }
+            ],
+            "hints": ["Start with the star.", "Earth is a planet.", "The Moon is Earth's natural satellite."],
+            "explain": {
+              "correct": "The Sun lights the Moon, which orbits our planet.",
+              "wrong": "Separate the source of light from the objects that reflect it."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A small natural body travels around a distant planet. What is it to that planet?",
+            "options": [
+              { "id": "a", "text": "A satellite" },
+              { "id": "b", "text": "A season" },
+              { "id": "c", "text": "A phase" }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "A natural satellite orbits a larger body.",
+              "wrong": "Look at what the object travels around."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "island": "guildcrest",
+      "title": "Postcards from the past",
+      "minutes": 11,
+      "welcome": "Find Brother Aidan. A message has arrived, but when did it leave?",
+      "sections": [
+        {
+          "title": "A signal takes time",
+          "text": "A ship's message arrives after it leaves. Light takes time too. It travels about 300,000 kilometres in one second in empty space."
+        },
+        {
+          "title": "A clock example",
+          "text": "If light takes 8 minutes to travel and arrives at 12:20, subtract 8 minutes. It left at 12:12. Sunlight takes about 8 minutes and 20 seconds to reach Earth."
+        },
+        {
+          "title": "Measure distance with light",
+          "text": "A **light-year** is the distance light travels in one year. It measures distance, not time. A star 4 light-years away sends us light that takes about 4 years to arrive."
+        },
+        {
+          "title": "Read two postcards",
+          "text": "Imagine receiving light from two stars today. One is 3 light-years away and one is 10 light-years away. You see the second star as it was 7 years earlier than the first: 10 − 3 = 7."
+        },
+        {
+          "title": "Your watch report",
+          "text": "To compare two views, first ask what makes the light. Then ask how far it traveled. Moonlight takes about 1.3 seconds from the Moon to Earth. Light from a star several light-years away shows a much older scene."
+        }
+      ],
+      "glossary": [
+        { "term": "Light-year", "definition": "The distance light travels in empty space in one year." },
+        {
+          "term": "Light travel time",
+          "definition": "The interval between light leaving an object and reaching the observer."
+        }
+      ],
+      "tasks": [
+        {
+          "goal": "delay",
+          "section": 2,
+          "dialogue": "Your clock tells you when a signal arrives. Subtract its travel time to find out when it left.",
+          "practice": {
+            "type": "numeric",
+            "prompt": "A signal arrives at 12:30 after traveling for 8 minutes. How many minutes after noon did it leave?",
+            "answer": 22,
+            "decimals": 0,
+            "unit": "min",
+            "tolerance": 0,
+            "explain": {
+              "correct": "30 − 8 = 22. It left at 12:22.",
+              "wrong": "Count back eight minutes from the arrival time."
+            }
+          },
+          "trial": {
+            "type": "numeric",
+            "prompt": "A signal arrives 40 minutes after noon. It traveled for 15 minutes. How many minutes after noon did it leave?",
+            "answer": 25,
+            "decimals": 0,
+            "unit": "min",
+            "tolerance": 0,
+            "explain": {
+              "correct": "40 − 15 = 25 minutes after noon.",
+              "wrong": "Subtract the time in transit from the arrival time."
+            }
+          }
+        },
+        {
+          "goal": "lookback",
+          "section": 4,
+          "dialogue": "Two stellar postcards arrived today. Choose the older view at the copy desk, then return for your final watch report.",
+          "practice": {
+            "type": "mc",
+            "prompt": "Light from two stars reaches you now. Which star do you see further in the past?",
+            "options": [
+              { "id": "a", "text": "The star 2 light-years away" },
+              { "id": "b", "text": "The star 9 light-years away" }
+            ],
+            "answer": "b",
+            "hints": [
+              "Compare the distances.",
+              "Light takes longer to cross more space.",
+              "Nine years is longer than two."
+            ],
+            "explain": {
+              "correct": "The more distant light left seven years earlier.",
+              "wrong": "The arrival is simultaneous, not the departure."
+            }
+          },
+          "trial": {
+            "type": "mc",
+            "prompt": "A new watch officer says the Moon makes its own light and a star 6 light-years away appears as it is now. Which correction is right?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Moonlight is reflected sunlight. The star appears as it was about 6 years ago."
+              },
+              { "id": "b", "text": "The Moon is a star. A light-year measures a year of time." },
+              { "id": "c", "text": "Both objects appear exactly as they are now." }
+            ],
+            "answer": "a",
+            "explain": {
+              "correct": "You identified the source of moonlight and accounted for light travel time.",
+              "wrong": "Think about the lit sail and the travel time of a stellar postcard."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

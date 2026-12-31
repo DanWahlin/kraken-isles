@@ -31,6 +31,7 @@ import { HOME_ISLAND, ISLAND_LIST, ISLAND_REGISTRY, isIslandId } from '../island
 import type { GameSession, StreamedIsland } from './session';
 import { LearnStore } from '../learn/store';
 import { activateCourse } from '../course/load';
+import { importedBase } from '../course/archive';
 import {
   COURSE,
   DEFAULT_COURSE_ID,
@@ -318,11 +319,8 @@ export class GameFlow implements GameBridge {
     this.set({ screen: 'title', returnTo: 'title', courseGate: false });
   }
 
-  /**
-   * "Add a course": reads the package at `url` and lists its course. Only the URL is kept in this
-   * browser; the package's files load from its host each visit. The player's message on failure.
-   */
-  async addCourse(url: string): Promise<AddCourseResult> {
+  /** Both hosted and imported courses use a stable package URL for the list and saves. */
+  async addCourse(source: string | File): Promise<AddCourseResult> {
     if (isDedicatedCourse(this.course))
       return { ok: false, message: "This page plays one course. Open the game's main page to add one." };
     const storage = safeStorage();
@@ -330,7 +328,10 @@ export class GameFlow implements GameBridge {
       return { ok: false, message: `You can add up to ${OWN_PACKAGES_MAX} courses. Remove one first.` };
     const { addPackage, AddCourseError } = await import('../course/published');
     try {
-      const { base, course } = await addPackage(url);
+      const { base, course } =
+        typeof source === 'string'
+          ? await addPackage(source)
+          : await (await import('../course/import-zip')).importCourseZip(source);
       // Read the list after the wait: a course removed meanwhile must not come back.
       const kept = readOwnPackageUrls(storage).filter((u) => u !== base);
       const remembered = writeOwnPackageUrls(storage, [...kept, base]);
@@ -338,7 +339,11 @@ export class GameFlow implements GameBridge {
       return {
         ok: true,
         course: course.id,
-        note: remembered ? undefined : "This browser won't keep it, so add it again on your next visit.",
+        note: remembered
+          ? typeof source === 'string'
+            ? undefined
+            : `Imported ${course.title}. Choose it from the list above.`
+          : "This browser won't keep it, so add it again on your next visit.",
       };
     } catch (error) {
       if (error instanceof AddCourseError) return { ok: false, message: error.message };
@@ -349,6 +354,10 @@ export class GameFlow implements GameBridge {
 
   /** Takes a course the player added off the list. Its saves stay, so adding it again resumes them. */
   removeCourse(url: string): void {
+    if (importedBase(url) && window.caches && ownPackages().some((p) => p.url === url))
+      void caches
+        .delete(url)
+        .catch((error) => console.warn('Could not clear the imported course files.', error));
     const id = ownPackages().find((p) => p.url === url)?.id ?? null;
     removeOwnPackage(url);
     const storage = safeStorage();

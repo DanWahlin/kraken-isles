@@ -1,0 +1,157 @@
+{
+  "id": "route",
+  "speaker": "Juno",
+  "text": "There are 8 islands on our chart: Anchorage Cay, Port Meridian, Thousand-Bough Isle, Keelhaven, Guildcrest, Sunspire Sands, Inkwell Bluffs, then Tidewheel Caldera. Finish an island's quests to earn its Seal.",
+  "words": [
+    {
+      "word": "There",
+      "start": 0,
+      "end": 0.38414634146341464
+    },
+    {
+      "word": "are",
+      "start": 0.38414634146341464,
+      "end": 0.6402439024390244
+    },
+    {
+      "word": "8",
+      "start": 0.6402439024390244,
+      "end": 0.7682926829268293
+    },
+    {
+      "word": "islands",
+      "start": 0.7682926829268293,
+      "end": 1.2804878048780488
+    },
+    {
+      "word": "on",
+      "start": 1.2804878048780488,
+      "end": 1.4725609756097562
+    },
+    {
+      "word": "our",
+      "start": 1.4725609756097562,
+      "end": 1.728658536585366
+    },
+    {
+      "word": "chart:",
+      "start": 1.728658536585366,
+      "end": 2.176829268292683
+    },
+    {
+      "word": "Anchorage",
+      "start": 2.176829268292683,
+      "end": 2.8170731707317076
+    },
+    {
+      "word": "Cay,",
+      "start": 2.8170731707317076,
+      "end": 3.1371951219512195
+    },
+    {
+      "word": "Port",
+      "start": 3.1371951219512195,
+      "end": 3.457317073170732
+    },
+    {
+      "word": "Meridian,",
+      "start": 3.457317073170732,
+      "end": 4.097560975609756
+    },
+    {
+      "word": "Thousand-Bough",
+      "start": 4.097560975609756,
+      "end": 5.057926829268292
+    },
+    {
+      "word": "Isle,",
+      "start": 5.057926829268292,
+      "end": 5.442073170731708
+    },
+    {
+      "word": "Keelhaven,",
+      "start": 5.442073170731708,
+      "end": 6.146341463414634
+    },
+    {
+      "word": "Guildcrest,",
+      "start": 6.146341463414634,
+      "end": 6.914634146341464
+    },
+    {
+      "word": "Sunspire",
+      "start": 6.914634146341464,
+      "end": 7.490853658536585
+    },
+    {
+      "word": "Sands,",
+      "start": 7.490853658536585,
+      "end": 7.939024390243902
+    },
+    {
+      "word": "Inkwell",
+      "start": 7.939024390243902,
+      "end": 8.451219512195122
+    },
+    {
+      "word": "Bluffs,",
+      "start": 8.451219512195122,
+      "end": 8.963414634146343
+    },
+    {
+      "word": "then",
+      "start": 8.963414634146343,
+      "end": 9.283536585365853
+    },
+    {
+      "word": "Tidewheel",
+      "start": 9.283536585365853,
+      "end": 9.923780487804878
+    },
+    {
+      "word": "Caldera.",
+      "start": 9.923780487804878,
+      "end": 10.5
+    },
+    {
+      "word": "Finish",
+      "start": 10.5,
+      "end": 10.98125
+    },
+    {
+      "word": "an",
+      "start": 10.98125,
+      "end": 11.1875
+    },
+    {
+      "word": "island's",
+      "start": 11.1875,
+      "end": 11.80625
+    },
+    {
+      "word": "quests",
+      "start": 11.80625,
+      "end": 12.2875
+    },
+    {
+      "word": "to",
+      "start": 12.2875,
+      "end": 12.49375
+    },
+    {
+      "word": "earn",
+      "start": 12.49375,
+      "end": 12.8375
+    },
+    {
+      "word": "its",
+      "start": 12.8375,
+      "end": 13.1125
+    },
+    {
+      "word": "Seal.",
+      "start": 13.1125,
+      "end": 13.3625
+    }
+  ]
+}

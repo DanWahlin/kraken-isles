@@ -20,9 +20,9 @@ import {
 } from './model';
 
 export type ChangePlan = (update: (b: Brief) => void) => void;
-export type Assist = (action: string, index?: number) => void;
+type Assist = (action: string, index?: number) => void;
 
-export function IslandGallery({
+function IslandGallery({
   brief,
   choose,
   close,
@@ -325,19 +325,24 @@ function Activity({ stop, g, change }: { stop: Stop; g: Goal; change: (fn: (g: G
 
 export function Islands({
   brief,
+  previous,
+  expanded,
+  setExpanded,
   index,
   select,
   change,
   assist,
 }: {
   brief: Brief;
+  previous?: Brief;
+  expanded: number;
+  setExpanded: (goal: number) => void;
   index: number;
   select: (i: number) => void;
   change: ChangePlan;
   assist?: Assist;
 }) {
   const [gallery, setGallery] = useState<'add' | 'copy' | 'replace' | null>(null);
-  const [expanded, setExpanded] = useState(0);
   const stop = brief.route[index];
   const full = brief.route.length === courseData.atlas.length;
   const open = (i: number) => {
@@ -362,7 +367,7 @@ export function Islands({
         }
       });
     } else {
-      change((b) => addStop(b, p, gallery === 'copy' ? stop : undefined));
+      change((b) => addStop(b, p, gallery === 'copy' ? stop : undefined, previous));
       open(brief.route.length);
     }
     setGallery(null);
@@ -378,7 +383,7 @@ export function Islands({
     );
   const edit = (f: (s: Stop, b: Brief) => void) => change((b) => f(b.route[index], b));
   function add(g?: Goal) {
-    edit((s, b) => s.goals.push(newGoal(b, port(s.island), g)));
+    edit((s, b) => s.goals.push(newGoal(b, port(s.island), g, previous)));
     setExpanded(stop.goals.length);
     requestAnimationFrame(() => document.querySelector<HTMLElement>('.objective textarea')?.focus());
   }
@@ -404,10 +409,22 @@ export function Islands({
       }
     >
       {gallery && <IslandGallery brief={brief} choose={choose} close={() => setGallery(null)} />}
-      <div className="line">
+      <div className="line island-tools">
         <strong>
           {issues.filter((x) => !x).length} of {issues.length} ready
         </strong>
+        <div className="island-navigation">
+          <button className="text" disabled={!index} onClick={() => open(index - 1)}>
+            ← Previous island
+          </button>
+          <button
+            className="text"
+            disabled={index === brief.route.length - 1}
+            onClick={() => open(index + 1)}
+          >
+            Next island →
+          </button>
+        </div>
         <Order
           label="island"
           i={index}

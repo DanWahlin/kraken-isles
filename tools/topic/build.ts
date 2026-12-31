@@ -18,6 +18,7 @@ import { coursePaths, ROOT } from '../course-pack/read';
 import type { CastEntry } from '../voice/lines';
 import { compile, write } from './compile';
 import { checkDraft, hash, type Draft } from './topic';
+import { selectedVoice, supportsKokoro, type VoiceProvider } from './voices';
 
 export function revision(draft: Draft) {
   return hash(JSON.stringify(draft)).slice(0, 16);
@@ -45,7 +46,13 @@ function validateMedia(dir: string, spoken: boolean) {
   }
 }
 
-export function buildPackage(draft: Draft, destination: string, approval: string, speech: boolean) {
+export function buildPackage(
+  draft: Draft,
+  destination: string,
+  approval: string,
+  speech: boolean | VoiceProvider,
+  apiKey?: string,
+) {
   checkDraft(draft);
   if (approval !== revision(draft))
     throw new Error('Review the current draft and supply its --approve value.');
@@ -62,7 +69,13 @@ export function buildPackage(draft: Draft, destination: string, approval: string
       execFileSync(
         process.execPath,
         ['--import', 'tsx', `tools/voice/${script}.ts`, '--course', id, ...args],
-        { cwd: ROOT, env: { ...process.env, KRAKEN_PACK_ROOT: root }, stdio: 'inherit' },
+        {
+          cwd: ROOT,
+          env: { ...process.env, KRAKEN_PACK_ROOT: root },
+          ...(args.includes('--eleven-key-stdin')
+            ? { input: apiKey, stdio: ['pipe', 'inherit', 'inherit'] as ['pipe', 'inherit', 'inherit'] }
+            : { stdio: 'inherit' }),
+        },
       );
     const check = () => {
       const issues = checkContent(root, {}, id);
@@ -82,33 +95,42 @@ export function buildPackage(draft: Draft, destination: string, approval: string
     for (const [chapter, part] of Object.entries(parts)) emit(`parts/${chapter}.json`, part, 28);
     if (Buffer.byteLength(JSON.stringify(meta)) > 65536) throw new Error('course.json exceeds 64 KiB');
     if (speech) {
-      const cast: Record<string, CastEntry> = JSON.parse(
-        readFileSync(join(coursePaths().dir, 'voice/cast.json'), 'utf8'),
-      ).speakers;
+      if (speech === 'elevenlabs' && !apiKey) throw new Error('Set your ElevenLabs API key before building.');
+      if (speech === 'kokoro' && !supportsKokoro(draft.brief.language))
+        throw new Error('These Kokoro voices support English courses only.');
+      const cast: Record<string, CastEntry> =
+        speech === true
+          ? JSON.parse(readFileSync(join(coursePaths().dir, 'voice/cast.json'), 'utf8')).speakers
+          : {};
       const speakers = Object.fromEntries(
         lines.map(({ speaker }) => {
+          if (typeof speech === 'string')
+            return [speaker, { tts: speech, voice: selectedVoice(draft.voices, speech, speaker) }];
           if (!cast[speaker]) throw new Error(`Missing voice for ${speaker}`);
           return [speaker, cast[speaker]];
         }),
       );
-      if (!existsSync(join(ROOT, '.tools/rhubarb/rhubarb')))
+      if (!existsSync(join(ROOT, '.tools/rhubarb', process.platform === 'win32' ? 'rhubarb.exe' : 'rhubarb')))
         throw new Error('Run npm run toolchain for Rhubarb first.');
       for (const command of ['ffmpeg', 'ffprobe']) execFileSync(command, ['-version'], { stdio: 'ignore' });
-      if (Object.values(speakers).some((s) => s.tts === 'elevenlabs')) {
+      if (speech === true && Object.values(speakers).some((s) => s.tts === 'elevenlabs')) {
         execFileSync('elevenlabs', ['--version'], { stdio: 'ignore' });
         execFileSync('elevenlabs', ['auth', 'status'], { stdio: 'ignore' });
       }
       meta.voice = true;
       write(paths.course, meta);
       write(join(paths.dir, 'voice/cast.json'), { speakers });
-      voice('generate');
+      voice('generate', ...(speech === 'elevenlabs' ? ['--eleven-key-stdin'] : []));
       voice('lipsync');
       check();
     }
     voice('generate', '--check');
-    validateMedia(paths.voice, speech);
+    validateMedia(paths.voice, !!speech);
     write(join(paths.public, 'course.json'), meta);
-    write(join(paths.public, 'topic.json'), draft);
+    // Compatibility for authors who open topic.json directly. Never publish private writing guidance.
+    const portable = structuredClone(draft);
+    for (const stop of portable.brief.route) for (const goal of stop.goals) delete goal.guidance;
+    write(join(paths.public, 'topic.json'), portable);
     renameSync(paths.public, out);
   } finally {
     rmSync(root, { recursive: true, force: true });

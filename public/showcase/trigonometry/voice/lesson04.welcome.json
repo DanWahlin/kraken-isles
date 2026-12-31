@@ -1,0 +1,67 @@
+{
+  "id": "lesson04.welcome",
+  "speaker": "Wingman",
+  "text": "Find Elspeth at Guildcrest. The guild needs a chart for every direction.",
+  "words": [
+    {
+      "word": "Find",
+      "start": 0,
+      "end": 0.46875
+    },
+    {
+      "word": "Elspeth",
+      "start": 0.46875,
+      "end": 1.21875
+    },
+    {
+      "word": "at",
+      "start": 1.21875,
+      "end": 1.5
+    },
+    {
+      "word": "Guildcrest.",
+      "start": 1.5,
+      "end": 2.625
+    },
+    {
+      "word": "The",
+      "start": 2.625,
+      "end": 2.9138888888888888
+    },
+    {
+      "word": "guild",
+      "start": 2.9138888888888888,
+      "end": 3.347222222222222
+    },
+    {
+      "word": "needs",
+      "start": 3.347222222222222,
+      "end": 3.7805555555555554
+    },
+    {
+      "word": "a",
+      "start": 3.7805555555555554,
+      "end": 3.925
+    },
+    {
+      "word": "chart",
+      "start": 3.925,
+      "end": 4.358333333333333
+    },
+    {
+      "word": "for",
+      "start": 4.358333333333333,
+      "end": 4.647222222222223
+    },
+    {
+      "word": "every",
+      "start": 4.647222222222223,
+      "end": 5.080555555555556
+    },
+    {
+      "word": "direction.",
+      "start": 5.080555555555556,
+      "end": 5.330555555555556
+    }
+  ]
+}

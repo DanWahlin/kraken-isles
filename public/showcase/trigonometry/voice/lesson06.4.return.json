@@ -1,0 +1,37 @@
+{
+  "id": "lesson06.4.return",
+  "speaker": "Doran",
+  "text": "Nicely done. Now for the Trial.",
+  "words": [
+    {
+      "word": "Nicely",
+      "start": 0,
+      "end": 0.9288461538461538
+    },
+    {
+      "word": "done.",
+      "start": 0.9288461538461538,
+      "end": 1.725
+    },
+    {
+      "word": "Now",
+      "start": 1.725,
+      "end": 2.1407894736842104
+    },
+    {
+      "word": "for",
+      "start": 2.1407894736842104,
+      "end": 2.556578947368421
+    },
+    {
+      "word": "the",
+      "start": 2.556578947368421,
+      "end": 2.9723684210526318
+    },
+    {
+      "word": "Trial.",
+      "start": 2.9723684210526318,
+      "end": 3.2223684210526318
+    }
+  ]
+}

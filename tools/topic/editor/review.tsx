@@ -2,11 +2,18 @@ import { useState } from 'react';
 import { CourseAbout } from '../../../src/ui/components/CourseAbout';
 import { Rich } from '../../../src/ui/components/Rich';
 import { SightTriangle } from '../../../src/ui/learn/SightTriangle';
-import type { Brief, Draft, Lesson } from '../topic';
+import { FunctionPlot } from '../../../src/ui/learn/FunctionPlot';
+import { plots, type Plot } from '../../../src/learn/plots';
+import type { Brief, Draft, Lesson, DraftIssue } from '../topic';
+import { tabs, type Position } from './navigation';
 import { Face, Field, Help, Modal, Scene, Select } from './controls';
 import { Route, Readings } from './islands';
 import { checklist, port, stationFor, questions, type Goal, type Stop, type Task } from './model';
 import { Figure, QuestionEditor, TryQuestion } from './questions';
+import { Listen } from './speech';
+import { selectedVoice, supportsKokoro } from '../voices';
+import { PlayDraft } from './play';
+import { StoryEditor, StoryPreview } from './explorer';
 
 export function CourseCard({ brief, compact = false }: { brief: Brief; compact?: boolean }) {
   const learn = [
@@ -35,6 +42,7 @@ export function Preview({
   index,
   goal,
   initial,
+  pageIndex = 0,
   close,
 }: {
   brief: Brief;
@@ -42,12 +50,15 @@ export function Preview({
   index: number;
   goal: number;
   initial: View;
+  pageIndex?: number;
   close: () => void;
 }) {
   const [page, setPage] = useState<View>(initial);
   const [i, pick] = useState(index);
-  const [j, select] = useState(goal);
-  const [n, section] = useState(0);
+  const [j, select] = useState(Math.min(goal, (brief.route[index]?.goals.length ?? 1) - 1));
+  const [n, section] = useState(
+    Math.max(0, Math.min(pageIndex, (draft?.lessons[index]?.sections.length ?? 1) - 1)),
+  );
   const s = brief.route[i];
   const l = draft?.lessons[i];
   const t = l?.tasks[j];
@@ -55,9 +66,28 @@ export function Preview({
   const lesson = l?.sections[n];
   const person = s && port(s.island).instructors.find((a) => a.id === g?.npc);
   return (
-    <Modal title="Player preview" close={close}>
+    <Modal title="Preview" close={close}>
+      {draft && (
+        <PlayDraft
+          draft={draft}
+          index={i}
+          page={n}
+          goal={j}
+          initial={
+            page === 'Lesson'
+              ? 'page'
+              : page === 'Dialogue'
+                ? 'talk'
+                : page === 'Practice'
+                  ? 'practice'
+                  : page === 'Trial'
+                    ? 'question'
+                    : 'beginning'
+          }
+        />
+      )}
       <Select
-        label="Preview"
+        label="Quick preview"
         options={views.slice(0, draft ? 6 : 2).map((v) => [v, v])}
         value={page}
         change={setPage}
@@ -101,6 +131,10 @@ export function Preview({
                     <Rich text={lesson.text} />
                   </p>
                   {lesson.figure && <SightTriangle key={`${i}-${n}`} figure={lesson.figure} practice />}
+                  {lesson.plot && <FunctionPlot key={`${i}-${n}`} plot={lesson.plot} />}
+                  {lesson.explorer && (
+                    <StoryPreview lesson={lesson.explorer} voices={draft?.voices} language={brief.language} />
+                  )}
                 </div>
               </>
             ) : (
@@ -139,7 +173,19 @@ export function Preview({
 }
 
 type Change = (fn: (d: Draft) => void) => void;
-function LessonPages({ lesson, update }: { lesson: Lesson; update: (fn: (l: Lesson) => void) => void }) {
+function LessonPages({
+  lesson,
+  draft,
+  update,
+  page,
+  select,
+}: {
+  lesson: Lesson;
+  draft: Draft;
+  update: (fn: (l: Lesson) => void) => void;
+  page: number;
+  select: (n: number) => void;
+}) {
   return (
     <>
       <div className="grid">
@@ -179,8 +225,13 @@ function LessonPages({ lesson, update }: { lesson: Lesson; update: (fn: (l: Less
         Write at least five short pages, including a worked example. Use a different title for each page.
       </p>
       {lesson.sections.map((s, i) => (
-        <details key={i} className="sheet">
-          <summary>
+        <details key={i} className="sheet" data-page={i} open={page === i}>
+          <summary
+            onClick={(event) => {
+              event.preventDefault();
+              select(page === i ? -1 : i);
+            }}
+          >
             {i + 1}. {s.title || 'Untitled page'}
           </summary>
           <Field
@@ -199,6 +250,30 @@ function LessonPages({ lesson, update }: { lesson: Lesson; update: (fn: (l: Less
             change={(v) =>
               update((l) => {
                 l.sections[i].text = v;
+              })
+            }
+          />
+          <Select<Plot | ''>
+            label="Interactive plot"
+            value={s.plot ?? ''}
+            options={[
+              ['', 'None'],
+              ...Object.entries(plots).map(([id, title]) => [id as Plot, title] as const),
+            ]}
+            change={(v) =>
+              update((l) => {
+                l.sections[i].plot = v || undefined;
+              })
+            }
+          />
+          {s.plot && <FunctionPlot key={s.plot} plot={s.plot} />}
+          <StoryEditor
+            lesson={s.explorer}
+            voices={draft.voices}
+            language={draft.brief.language}
+            change={(value) =>
+              update((l) => {
+                l.sections[i].explorer = value;
               })
             }
           />
@@ -226,10 +301,16 @@ function LessonPages({ lesson, update }: { lesson: Lesson; update: (fn: (l: Less
           )}
         </details>
       ))}
-      <button className="quiet" onClick={() => update((l) => l.sections.push({ title: '', text: '' }))}>
+      <button
+        className="quiet"
+        onClick={() => {
+          select(lesson.sections.length);
+          update((l) => l.sections.push({ title: '', text: '' }));
+        }}
+      >
         + Add page
       </button>
-      <details className="sheet">
+      <details className="sheet" data-glossary>
         <summary>Glossary · {lesson.glossary.length}</summary>
         {lesson.glossary.map((g, i) => (
           <div className="grid" key={i}>
@@ -382,21 +463,39 @@ export function Review({
   select,
   change,
   regenerate,
+  position,
+  locate,
+  issues,
+  checking,
+  reviewed,
+  mark,
+  assist,
 }: {
   draft: Draft;
   index: number;
   select: (i: number) => void;
   change: Change;
   regenerate?: () => void;
+  position: Position;
+  locate: (p: Position) => void;
+  issues: DraftIssue[];
+  checking: boolean;
+  reviewed: string[];
+  mark?: () => void;
+  assist?: (action: string, goal: number) => void;
 }) {
-  const [tab, setTab] = useState<'Lesson' | 'Dialogue' | 'Practice' | 'Trial'>('Lesson');
-  const [j, setGoal] = useState(0);
-  const [preview, show] = useState(false);
+  const { tab, goal: j, page } = position;
+  const setGoal = (goal: number) =>
+    locate({ ...position, goal, page: draft.lessons[index].tasks[goal].section - 1 });
   const [intro, setIntro] = useState(!draft.briefing);
   const lesson = draft.lessons[index];
-  const progress = draft.lessons.map((_, i) => checklist(draft, i));
+  const progress = draft.lessons.map((_, i) =>
+    studio
+      ? Object.fromEntries(tabs.map((t) => [t, !issues.some((x) => x.island === i && x.tab === t)]))
+      : checklist(draft, i),
+  );
   const stop = draft.brief.route[index];
-  const selected = Math.min(j, stop.goals.length - 1);
+  const selected = Math.max(0, Math.min(j, stop.goals.length - 1));
   const g = stop.goals[selected];
   const task = lesson.tasks[selected];
   const update = (fn: (g: Goal, t: Task) => void) =>
@@ -404,24 +503,46 @@ export function Review({
   const kind = tab === 'Trial' ? 'trial' : 'practice';
   return (
     <Route
-      review={progress.map((item) => {
+      review={progress.map((item, i) => {
+        if (checking) return 'Checking…';
         const count = Object.values(item).filter(Boolean).length;
-        return count === 4 ? '✓ All sections filled' : `${count} of 4 sections filled`;
+        return count === 4
+          ? reviewed.includes(draft.lessons[i].island)
+            ? '✓ Reviewed'
+            : 'Ready for review'
+          : `${count} of 4 sections filled`;
       })}
       brief={draft.brief}
       index={index}
-      select={(i) => {
-        setGoal(0);
-        select(i);
-      }}
+      select={select}
     >
-      <div className="line">
+      <div className="lesson-heading">
         <strong>
           {lesson.title} · {lesson.minutes} min
         </strong>
-        <button className="quiet" onClick={() => show(true)}>
-          Player preview
-        </button>
+        <div className="line">
+          <button className="text" disabled={!index} onClick={() => select(index - 1)}>
+            ← Previous island
+          </button>
+          <button
+            className="text"
+            disabled={index === draft.lessons.length - 1}
+            onClick={() => select(index + 1)}
+          >
+            Next island →
+          </button>
+        </div>
+        {mark && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={reviewed.includes(lesson.island)}
+              disabled={checking || issues.some((x) => x.island === index)}
+              onChange={mark}
+            />
+            I’ve reviewed this island · {reviewed.length} of {draft.lessons.length}
+          </label>
+        )}
       </div>
       {index === 0 && (
         <details className="sheet" open={intro} onToggle={(e) => setIntro(e.currentTarget.open)}>
@@ -439,25 +560,79 @@ export function Review({
         </details>
       )}
       <div className="tabs">
-        {(['Lesson', 'Dialogue', 'Practice', 'Trial'] as const).map((v) => (
-          <button key={v} aria-pressed={v === tab} onClick={() => setTab(v)}>
-            {progress[index][v] && <span aria-hidden="true">✓ </span>}
+        {tabs.map((v) => (
+          <button key={v} aria-pressed={v === tab} onClick={() => locate({ ...position, tab: v })}>
+            {!checking && progress[index][v] && <span aria-hidden="true">✓ </span>}
             {v}
           </button>
         ))}
       </div>
-      {tab !== 'Lesson' && (
+      <div className="objective-nav">
+        <button
+          className="quiet square"
+          aria-label="Previous objective"
+          disabled={!selected}
+          onClick={() => setGoal(selected - 1)}
+        >
+          ‹
+        </button>
         <Select
           label="Learning objective"
           value={String(selected)}
           change={(v) => setGoal(Number(v))}
           options={stop.goals.map((x, i) => [String(i), `${i + 1}. ${x.objective}`])}
         />
-      )}
+        <button
+          className="quiet square"
+          aria-label="Next objective"
+          disabled={selected === stop.goals.length - 1}
+          onClick={() => setGoal(selected + 1)}
+        >
+          ›
+        </button>
+      </div>
+      <p className="note">
+        Objective {selected + 1} of {stop.goals.length} ·{' '}
+        {port(stop.island).instructors.find((n) => n.id === g.npc)?.name} ·{' '}
+        {stationFor(stop, g)?.label ?? 'Conversation'}
+      </p>
+      {issues
+        .filter(
+          (x) =>
+            x.island === index &&
+            x.tab === tab &&
+            (x.goal === undefined || x.goal === selected) &&
+            (x.page === undefined || x.page === page),
+        )
+        .slice(0, 2)
+        .map((x, i) => (
+          <p className="error" key={i}>
+            {x.message}
+          </p>
+        ))}
       {tab === 'Lesson' ? (
-        <LessonPages lesson={lesson} update={(fn) => change((d) => fn(d.lessons[index]))} />
+        <LessonPages
+          lesson={lesson}
+          draft={draft}
+          page={page}
+          select={(n) => locate({ ...position, page: n })}
+          update={(fn) => change((d) => fn(d.lessons[index]))}
+        />
       ) : tab === 'Dialogue' ? (
-        <Dialogue s={stop} g={g} task={task} lesson={lesson} update={update} />
+        <>
+          <Dialogue s={stop} g={g} task={task} lesson={lesson} update={update} />
+          {studio && supportsKokoro(draft.brief.language) && (
+            <Listen
+              key={`${g.npc}-${task.dialogue}`}
+              text={task.dialogue}
+              voice={selectedVoice(
+                draft.voices,
+                'kokoro',
+                port(stop.island).instructors.find((n) => n.id === g.npc)!.speaker,
+              )}
+            />
+          )}
+        </>
       ) : (
         <>
           <div className="caption">
@@ -481,20 +656,29 @@ export function Review({
           />
         </>
       )}
+      {assist && (
+        <div className="row">
+          {tab === 'Dialogue' ? (
+            <button className="text" onClick={() => assist('dialogue', selected)}>
+              ✧ Suggest dialogue
+            </button>
+          ) : tab === 'Lesson' ? (
+            <button className="text" onClick={() => assist('quality', selected)}>
+              ✧ Review course quality
+            </button>
+          ) : (
+            ['question', 'explanation', 'hints'].map((action) => (
+              <button key={action} className="text" onClick={() => assist(action, selected)}>
+                ✧ Suggest {action}
+              </button>
+            ))
+          )}
+        </div>
+      )}
       {regenerate && (
         <button className="text" onClick={regenerate}>
           ✧ Regenerate this lesson
         </button>
-      )}
-      {preview && (
-        <Preview
-          brief={draft.brief}
-          draft={draft}
-          initial={tab}
-          index={index}
-          goal={selected}
-          close={() => show(false)}
-        />
       )}
     </Route>
   );

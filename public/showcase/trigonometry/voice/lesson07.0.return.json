@@ -1,0 +1,62 @@
+{
+  "id": "lesson07.0.return",
+  "speaker": "Ansel",
+  "text": "Nicely done. Bellmaster Greta Hale has the next job for you.",
+  "words": [
+    {
+      "word": "Nicely",
+      "start": 0,
+      "end": 0.9288461538461538
+    },
+    {
+      "word": "done.",
+      "start": 0.9288461538461538,
+      "end": 1.725
+    },
+    {
+      "word": "Bellmaster",
+      "start": 1.725,
+      "end": 2.504166666666667
+    },
+    {
+      "word": "Greta",
+      "start": 2.504166666666667,
+      "end": 2.9291666666666667
+    },
+    {
+      "word": "Hale",
+      "start": 2.9291666666666667,
+      "end": 3.283333333333333
+    },
+    {
+      "word": "has",
+      "start": 3.283333333333333,
+      "end": 3.566666666666667
+    },
+    {
+      "word": "the",
+      "start": 3.566666666666667,
+      "end": 3.85
+    },
+    {
+      "word": "next",
+      "start": 3.85,
+      "end": 4.204166666666667
+    },
+    {
+      "word": "job",
+      "start": 4.204166666666667,
+      "end": 4.4875
+    },
+    {
+      "word": "for",
+      "start": 4.4875,
+      "end": 4.770833333333333
+    },
+    {
+      "word": "you.",
+      "start": 4.770833333333333,
+      "end": 5.020833333333333
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { CHAPTERS } from '../../learn/content/index';
 import { loadGlossary, prefetchChapter } from '../../learn/course/source';
 import { chartedIslands, type LearnState, type LearnStore } from '../../learn/store';
 import { usePadFocus } from '../hooks/pad-focus';
+import { ExplorerSettings } from '../explorer/Launch';
 import { SoundButton } from '../SoundButton';
 import { IslandSeal } from '../components/IslandSeal';
 import { CourseBoardPanel } from './CourseBoard';
@@ -33,6 +34,8 @@ export interface PlayingSource {
 export interface SoundSource {
   subscribe(fn: () => void): () => void;
   muted(): boolean;
+  volume?(): number;
+  reduced?(): boolean;
   toggle(): void;
 }
 
@@ -56,6 +59,8 @@ function LearnLayer({
   const s = useSyncExternalStore(store.subscribe, store.getState);
   const visible = useSyncExternalStore(playing.subscribe, playing.get);
   const muted = useSyncExternalStore(sound.subscribe, sound.muted);
+  const volume = useSyncExternalStore(sound.subscribe, sound.volume ?? (() => 1));
+  const reduced = useSyncExternalStore(sound.subscribe, sound.reduced ?? (() => false));
   const setup = useMemo(() => ({ setup: s.setup, detected: s.osDetected }), [s.setup, s.osDetected]);
 
   // Fetch the course text once play starts (PLAN §8.2), so pages and excerpts open without a wait.
@@ -136,10 +141,12 @@ function LearnLayer({
         {s.spyglass && !s.spyglass.full && !s.quiz && !s.logbook.open && !s.appTask && (
           <Spyglass store={store} spy={s.spyglass} />
         )}
-        {s.quiz && <QuizPanel key={`${s.quiz.quiz.id}:${s.quiz.seed}`} store={store} active={s.quiz} />}
-        {s.palette && !s.quiz && !s.reveal && <ThemePicker store={store} selected={s.palette.selected} />}
-        {s.reveal && !s.quiz && <PageReveal store={store} reveal={s.reveal} firstTime={!s.logbookOpened} />}
-        {s.logbook.open && !s.quiz && !s.reveal && <Logbook store={store} state={s} songs={songs} />}
+        <ExplorerSettings.Provider value={{ volume: muted || !visible ? 0 : volume, reduced }}>
+          {s.quiz && <QuizPanel key={`${s.quiz.quiz.id}:${s.quiz.seed}`} store={store} active={s.quiz} />}
+          {s.palette && !s.quiz && !s.reveal && <ThemePicker store={store} selected={s.palette.selected} />}
+          {s.reveal && !s.quiz && <PageReveal store={store} reveal={s.reveal} firstTime={!s.logbookOpened} />}
+          {s.logbook.open && !s.quiz && !s.reveal && <Logbook store={store} state={s} songs={songs} />}
+        </ExplorerSettings.Provider>
         {s.banner && !s.quiz && <SealBanner store={store} banner={s.banner} />}
         {s.forkForm && !s.quiz && !s.reveal && (
           <ForkForm store={store} from={s.forkForm.from} fork={s.fork} />

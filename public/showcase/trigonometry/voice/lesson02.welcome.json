@@ -1,0 +1,62 @@
+{
+  "id": "lesson02.welcome",
+  "speaker": "Wingman",
+  "text": "Find Tamsin. Two platforms can teach you how a triangle grows.",
+  "words": [
+    {
+      "word": "Find",
+      "start": 0,
+      "end": 0.7211538461538461
+    },
+    {
+      "word": "Tamsin.",
+      "start": 0.7211538461538461,
+      "end": 1.875
+    },
+    {
+      "word": "Two",
+      "start": 1.875,
+      "end": 2.173
+    },
+    {
+      "word": "platforms",
+      "start": 2.173,
+      "end": 2.918
+    },
+    {
+      "word": "can",
+      "start": 2.918,
+      "end": 3.216
+    },
+    {
+      "word": "teach",
+      "start": 3.216,
+      "end": 3.663
+    },
+    {
+      "word": "you",
+      "start": 3.663,
+      "end": 3.961
+    },
+    {
+      "word": "how",
+      "start": 3.961,
+      "end": 4.259
+    },
+    {
+      "word": "a",
+      "start": 4.259,
+      "end": 4.408
+    },
+    {
+      "word": "triangle",
+      "start": 4.408,
+      "end": 5.0785
+    },
+    {
+      "word": "grows.",
+      "start": 5.0785,
+      "end": 5.3285
+    }
+  ]
+}

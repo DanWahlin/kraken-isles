@@ -1,21 +1,41 @@
 import type { Document } from '../projects';
 import type { State } from './model';
+import { keepReviewed } from '../document';
 
-export const projectId = new URLSearchParams(location.search).get('project') ?? 'home';
-export async function api<T>(path: string, body?: unknown, method = body ? 'POST' : 'GET'): Promise<T> {
+export function loadState() {
+  const editing = location.pathname === '/review' || new URLSearchParams(location.search).has('project');
+  return api<State>(editing ? 'state?view=editor' : 'state?view=library');
+}
+
+async function request(
+  path: string,
+  body?: unknown,
+  method = body ? 'POST' : 'GET',
+  projectId = new URLSearchParams(location.search).get('project') ?? 'home',
+): Promise<Response> {
   if (!studio) throw new Error('Open Course Studio to use this feature.');
-  const res = await fetch(`/api/${path}?project=${encodeURIComponent(projectId)}`, {
+  const url = new URL(`/api/${path}`, location.origin);
+  url.searchParams.set('project', projectId);
+  const res = await fetch(url, {
     method,
     headers: { 'X-Studio-Token': studio.token, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? `Studio request failed (${res.status}).`);
-  return data;
+  if (!res.ok) throw new Error((await res.json()).error ?? `Studio request failed (${res.status}).`);
+  return res;
+}
+
+export async function api<T>(...args: Parameters<typeof request>): Promise<T> {
+  return (await request(...args)).json();
+}
+export async function downloadPackage(name: string) {
+  const query = new URLSearchParams({ name });
+  return (await request(`download?${query}`)).blob();
 }
 
 export const describe = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export type Connection = Pick<State, 'ai' | 'remembered'>;
+export const speechPreference = (scope: string) => `kraken-isles.studio.elevenlabs.${scope}`;
 const preferenceKey = (scope: string) => `kraken-isles.studio.ai.${scope}`;
 export function preferences(scope: string): State['ai'] {
   const item = localStorage.getItem(preferenceKey(scope));
@@ -30,16 +50,22 @@ export function rememberConnection(scope: string, { ai, remembered }: Connection
     localStorage.setItem(preferenceKey(scope), JSON.stringify({ endpoint: ai.endpoint, model: ai.model }));
   } else localStorage.removeItem(preferenceKey(scope));
 }
-export function openProject(id: string, step = 'Course') {
-  location.assign(`/?project=${encodeURIComponent(id)}#${step}`);
+export function openProject(id: string) {
+  location.assign(`/?project=${encodeURIComponent(id)}`);
 }
-export async function createProject(doc: Document | null) {
-  const result = await api<{ id: string }>('projects', doc ? { document: doc } : { kind: 'example' });
+export async function createProject(request: { kind: 'example' } | { document: unknown }) {
+  const result = await api<{ id: string }>('projects', request);
   openProject(result.id);
 }
 
 function content(state: State): Document | null {
-  return state.brief ? { brief: state.brief, draft: state.document } : null;
+  return state.brief
+    ? {
+        brief: state.brief,
+        draft: state.document,
+        ...(state.reviewed.length ? { reviewed: state.reviewed } : {}),
+      }
+    : null;
 }
 
 /** One writer per tab. An edit made during a save waits for that save's revision. */
@@ -73,6 +99,7 @@ export class Workspace {
     const prev = this.doc!;
     const next = structuredClone(prev);
     update(next);
+    keepReviewed(prev, next);
     this.undoStack.push(prev);
     if (this.undoStack.length > 60) this.undoStack.shift();
     this.change(next);
@@ -102,7 +129,12 @@ export class Workspace {
     try {
       while (this.dirty) {
         const sent = this.doc!;
-        this.state = await api<State>('document', { base: this.state!.stamp, ...sent }, 'PUT');
+        this.state = await api<State>(
+          'document',
+          { base: this.state!.stamp, ...sent },
+          'PUT',
+          this.state!.id,
+        );
         this.dirty = this.doc !== sent;
       }
     } catch (error) {
@@ -116,24 +148,38 @@ export class Workspace {
   async refresh() {
     if (!studio || this.dirty || this.saving) return;
     const state = this.state;
-    const latest = await api<State>('state');
+    const latest = await loadState();
     if (this.state !== state || this.dirty || this.saving) return;
-    if (state?.stamp !== latest.stamp) {
+    if (state?.id !== latest.id || state.stamp !== latest.stamp) {
       this.doc = content(latest);
       this.undoStack = [];
     }
     this.state = latest;
     this.notify();
   }
-  settings(connection: Connection) {
+  settings(connection: Connection | Pick<State, 'speech'>) {
     this.state = { ...this.state!, ...connection };
     this.notify();
   }
-  async restore(name: string) {
-    if (!(await this.flush())) return;
-    this.state = await api<State>('restore', { base: this.state!.stamp, name });
-    this.doc = content(this.state);
+  private async replace(action: 'restore' | 'agent-review', request: object) {
+    if (this.dirty || this.saving)
+      throw new Error('Wait for your edits to save before replacing the course.');
+    const source = this.doc;
+    const state = await api<State>(action, request, 'POST', this.state!.id);
+    if (this.dirty || this.saving || this.doc !== source) {
+      if (this.state?.stamp === state.stamp && !this.dirty && !this.saving) return;
+      throw new Error('The course changed during review. Check your local edits before reloading.');
+    }
+    this.state = state;
+    this.doc = content(state);
     this.undoStack = [];
     this.notify();
+  }
+  async restore(name: string) {
+    if (!(await this.flush())) throw new Error('Save the current edits before restoring a version.');
+    await this.replace('restore', { base: this.state!.stamp, name });
+  }
+  reviewAgent(proposal: string, selected: number[]) {
+    return this.replace('agent-review', { proposal, selected });
   }
 }
