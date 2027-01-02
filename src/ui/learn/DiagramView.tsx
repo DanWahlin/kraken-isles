@@ -1,5 +1,5 @@
-import { useId, useState } from 'react';
-import { layoutDiagram, VIEW, type Diagram, type Mark } from '../../learn/diagram';
+import { useId, useMemo, useState } from 'react';
+import { diagramProblem, layoutDiagram, VIEW, type Diagram, type Mark } from '../../learn/diagram';
 
 const ink = '#ebf7fa';
 const gold = '#ffda8c';
@@ -61,6 +61,14 @@ function draw(mark: Mark, i: number, hatch: string) {
 export function DiagramView({ diagram }: { diagram: Diagram }) {
   const [step, set] = useState(0);
   const hatch = `ci-hatch-${useId().replace(/:/g, '')}`;
+  // An unchecked diagram (a Studio draft) could throw or draw for ever; say why instead.
+  const problem = useMemo(() => diagramProblem(diagram), [diagram]);
+  if (problem)
+    return (
+      <figure className="ci-diagram">
+        <figcaption>This diagram can't be drawn: {problem}</figcaption>
+      </figure>
+    );
   const last = diagram.steps.length - 1;
   const caption = diagram.steps[Math.min(step, last)].caption;
   return (

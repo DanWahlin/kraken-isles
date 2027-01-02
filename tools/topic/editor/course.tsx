@@ -204,6 +204,12 @@ function LessonSummary({ lesson, compare }: { lesson: Lesson; compare?: Lesson }
                   · 3D lesson: {s.explorer.title} ({s.explorer.steps.length} steps)
                 </span>
               )}
+              {s.diagram && (
+                <span>
+                  {' '}
+                  · Diagram: {s.diagram.alt} ({s.diagram.steps.length} steps)
+                </span>
+              )}
             </p>
           ),
       )}

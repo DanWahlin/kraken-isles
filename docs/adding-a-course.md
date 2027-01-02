@@ -265,14 +265,60 @@ that case, rely on the audit.
 The trigonometry pilot rendered 119 pictures in about a minute. The whole run used 1.4 million
 tokens in about 6 minutes. Both learner models solved 96% or more with no lessons, so the learner
 results showed little. Two audit runs found 22 and 21 high-severity problems, and the main ones were the same. Examples:
-- The law of sines plot highlights side b and B = 60° while its text says "Match 10 m with 30°".
-- The measurement diagram rescales as the angle changes, so the fixed run seems to shrink.
-- At 1280×720, the 3D lesson's play and step buttons are below the screen on long steps.
-- The unit-circle plot shows sine, cosine and tangent on a page that teaches only degrees and
+- The law of sines plot highlighted side b and B = 60° while its text said "Match 10 m with 30°".
+- The measurement diagram rescaled as the angle changed, so the fixed run seemed to shrink.
+- At 1280×720, the 3D lesson's play and step buttons were below the screen on long steps.
+- The unit-circle plot showed sine, cosine and tangent on a page that teaches only degrees and
   radians.
+
+These defects are fixed in the shared components: each plot step now emphasizes the sides and
+angles that its text names, the measurement diagram keeps one scale for all angles, and the 3D
+lesson's text scrolls above its controls. The renderer also takes a second picture of a step whose
+text scrolls, so the audit sees the end of it.
 
 The audit is a model's judgement. Check each finding against its picture before you change the
 course.
+
+##### Add diagrams where a page needs one
+
+Add `--add` to design diagrams for the pages that need them. To use an earlier review instead of
+a new one, use `--review=<its folder>`:
+
+```bash
+npm run course:visuals -- --topic=examples/trigonometry/topic.json --audit-only --add
+npm run course:visuals -- --topic=examples/trigonometry/topic.json --review=tmp/visuals/<run>
+```
+
+1. **Pages.** A page is chosen when the audit says that one of its objectives needs a visual
+   (essential or helpful) that it doesn't get, or when it finds a high `off-objective` or
+   `misleading` problem in the page's plot. Essential needs come first, up to `--limit=8` pages.
+   A page with a 3D lesson keeps it and is skipped.
+2. **Design.** The author model designs a `diagram` from the page text, the earlier pages, the
+   terms introduced so far, the objectives and the audit's reasons. It never sees the
+   benchmark. A design is refused before it is drawn if it fails the schema or the diagram
+   checks, shows a number from the page's own practice question or Trial that the course hasn't
+   shown by that page, or repeats words or numbers that only the benchmark uses.
+3. **Check.** The game's component draws each step, and a separate audit looks at the pictures
+   with the page. It doesn't see why the page was chosen. It reports the same kinds of problem,
+   and says whether the diagram serves the objectives.
+4. **Revise.** The designer gets the problems and tries again, up to `--rounds=2` more times.
+5. **Keep or drop.** A diagram is kept only if the last check says that it serves the objectives
+   and finds no high problem, and no medium `mismatch`, `misleading`, `undefined`, `unreadable`
+   or `clutter` problem. If the audit found a high `off-objective` or `misleading` problem in the
+   page's plot, the diagram replaces the plot. Otherwise the plot stays and the diagram is added.
+
+The course with the kept diagrams is in `topic.json` in the output folder. The original doesn't
+change. With `--studio`, it's also saved as a new Studio project. The "New diagrams" section of
+`report.html` shows each page before, every design with its problems, and the verdict. Look at
+the kept diagrams before you use them. The check is a model's judgement, and the learners in this
+review can't show that students learn from a picture.
+
+The trigonometry pilot chose 8 pages from the earlier audit and kept all 8 diagrams after 12
+designs, with about 130,000 tokens. Five of them replaced plots that the audit found off the
+objective (for example, the ambiguous-case plot never showed the case where only one triangle
+fits). The other three were added next to their plots. The kept diagrams are in
+`examples/trigonometry/topic.json`. An earlier run kept two pages with crowded labels, because
+the check then allowed medium `unreadable` problems. That's why such problems now drop a design.
 
 #### Work in Studio
 
@@ -638,6 +684,32 @@ display the calculated rise and height. For other interactive diagrams, select a
 `plot` from the [plot list](../src/learn/plots.ts). For example, `slope` changes the run at a
 fixed slope. `scale` changes both legs of a triangle by the same factor. `tide` shows a
 12-hour cycle from 1 to 5 m, starting at high tide. Match the values in the text to the diagram.
+
+For a picture that no plot shows, give a section a `diagram` (any subject; see
+[`src/learn/diagram.ts`](../src/learn/diagram.ts)). It has an `alt` description, base `shapes` and
+1 to 8 `steps`. Shapes are `point`, `segment`, `polygon`, `angle` (set `right` for a square
+corner), `circle`, `arc`, `curve`, `axes`, `dimension` (a measurement line with its label) and
+`text`, with coordinates in the diagram's own units (x to the right, y up). Each step has a
+`caption` and can `focus` or `hide` base shapes by `id`, or add its own `shapes`. A focused shape
+has a thicker line and a bold label, so emphasis doesn't rely on color. Every step uses the same
+scale: `equal` keeps true proportions for geometry, and `fit` stretches a graph whose axes measure
+different things (the default for axes whose spans differ by more than 2 to 1). Labels move apart
+by themselves, but keep each step to about eight short labels.
+
+```json
+{
+  "alt": "A triangle with sides 5 m, 12 m and 13 m",
+  "shapes": [
+    { "type": "polygon", "points": [[0, 0], [12, 0], [12, 5]] },
+    { "type": "segment", "from": [0, 0], "to": [12, 5], "label": "13 m", "id": "long" },
+    { "type": "angle", "at": [12, 0], "from": [0, 0], "to": [12, 5], "right": true, "id": "square" }
+  ],
+  "steps": [
+    { "caption": "Three measured sides. Is the corner at C square?", "hide": ["square"] },
+    { "caption": "5² + 12² = 169 = 13², so it is.", "focus": ["long", "square"] }
+  ]
+}
+```
 
 ### Build, preview and publish
 

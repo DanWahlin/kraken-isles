@@ -52,7 +52,7 @@ function addedSection(attempts: Attempt[]) {
       }${rounds}</section>`;
     })
     .join('');
-  return `<h2>New diagrams</h2><p>Pages whose objectives need a visual they don't get, or whose plot doesn't serve them. Each design was drawn by the game's own component and checked by a separate audit that saw only the page and the pictures. A design is kept when that audit says it serves the objectives and finds no high problem and no medium mismatch, misleading or undefined problem.</p>${items || '<p>No page needed one.</p>'}`;
+  return `<h2>New diagrams</h2><p>Pages whose objectives need a visual they don't get, or whose plot doesn't serve them. Each design was drawn by the game's own component and checked by a separate audit that saw only the page and the pictures. A design is kept when that audit says it serves the objectives and finds no high problem and no medium mismatch, misleading, undefined, unreadable or clutter problem.</p>${items || '<p>No page needed one.</p>'}`;
 }
 
 export function visualReport(

@@ -25,7 +25,7 @@ export interface Candidate {
   goals: string[];
   /** Why the page gets a diagram: the audit's reasons and suggestions, and its findings on the plot. */
   reasons: string[];
-  /** The page's plot doesn't serve it, so a kept diagram takes its place. */
+  /** The audit found the page's plot off the objective or misleading, so a kept diagram takes its place. */
   replacePlot: boolean;
   essential: boolean;
 }
@@ -47,7 +47,7 @@ export interface Attempt extends Candidate {
   before: Frame[];
 }
 
-const SERIOUS = new Set<string>(['mismatch', 'misleading', 'undefined']);
+const SERIOUS = new Set<string>(['mismatch', 'misleading', 'undefined', 'unreadable', 'clutter']);
 
 /** Pages that need a diagram, essential needs first. A page with a 3D lesson keeps it and is skipped. */
 export function candidates(draft: Draft, review: Pick<VisualReview, 'needs' | 'findings' | 'frames'>) {
@@ -74,7 +74,6 @@ export function candidates(draft: Draft, review: Pick<VisualReview, 'needs' | 'f
     c.goals.push(need.goal);
     c.reasons.push(`${need.goal} (${need.need}): ${need.reason} Suggestion: ${need.suggestion}`);
     c.essential ||= need.need === 'essential';
-    if (draft.lessons[l].sections[task.section - 1].plot) c.replacePlot = true;
   }
   for (const f of review.findings) {
     if (f.severity !== 'high' || (f.kind !== 'off-objective' && f.kind !== 'misleading')) continue;
@@ -108,6 +107,7 @@ const SHAPES = `Coordinates are [x, y] in the diagram's own units, x to the righ
 - text: { type: "text", at, label }
 Every shape can also have "id" (so a step can focus or hide it) and "emphasis": "normal" | "focus" (thick highlighted line, bold label) | "faint" (thin dashed line).
 The diagram: { alt, scale?: "equal"|"fit", shapes: [...], steps: [{ caption, focus?: [ids], hide?: [ids], shapes?: [...] }] }. Steps are not cumulative: each step draws the base shapes (minus its hidden ones, with its focused ones emphasized) plus its own shapes. Use "equal" for geometry, so lengths and angles are true; "fit" for a graph whose axes measure different things.
+Every step uses the same scale, fitted to the shapes of all steps, so a shape far from the rest makes every step smaller. Keep the shapes of all steps close together.
 Limits: ${LIMITS.shapes} base shapes, ${LIMITS.steps} steps, ${LIMITS.stepShapes} added shapes for each step, labels of at most ${LIMITS.label} characters, captions of at most ${LIMITS.caption} characters.`;
 
 const DESIGN = `You design a step-by-step diagram for one lesson page. The learner knows nothing about the subject.
@@ -122,7 +122,7 @@ Return the diagram as a JSON string in "diagram", and in "notes" say in one sent
 const CHECK = `You check a new diagram for one lesson page, for learners who know nothing about the subject. Each picture is one step, with its caption below it.
 Report only real problems, each tied to a picture ID:
 - mismatch: a number, label, name or symbol in the picture or caption differs from the page text, or the caption describes something the picture does not show.
-- unreadable: a label is too small, cut off, hidden or overlapping another label or a line.
+- unreadable: a label is too small, cut off, hidden, or touches or crosses another label or a line. Judge the pictures at the size shown.
 - color-only: a meaning is shown only by color, with no label, shape or pattern.
 - undefined: the diagram uses a term, symbol or formula that the lesson has not introduced by this page.
 - misleading: the geometry, scale, direction or quantity shown is wrong or suggests a wrong idea.
@@ -144,22 +144,37 @@ function parseDiagram(text: string): { diagram: Diagram | null; invalid?: string
   return problem ? { diagram: null, invalid: problem } : { diagram: value as Diagram };
 }
 
-/** Words of a diagram a learner reads: its description, labels and captions. */
-export function diagramText(d: Diagram) {
+/** Words of a diagram a learner reads, by where they are: its description, labels and captions. */
+export function diagramParts(d: Diagram) {
   const labels = (shapes: Diagram['shapes']) =>
-    shapes.flatMap((s) => [
-      'label' in s ? (s.label ?? '') : '',
-      ...(s.type === 'axes' ? [s.names?.x ?? '', s.names?.y ?? ''] : []),
-    ]);
-  return [d.alt, ...labels(d.shapes), ...d.steps.flatMap((s) => [s.caption, ...labels(s.shapes ?? [])])].join(
-    ' ',
-  );
+    shapes
+      .flatMap((s) => [
+        'label' in s ? (s.label ?? '') : '',
+        ...(s.type === 'axes' ? [s.names?.x ?? '', s.names?.y ?? ''] : []),
+      ])
+      .join(' ');
+  return [
+    { where: 'the alt text', text: d.alt },
+    { where: 'the base labels', text: labels(d.shapes) },
+    ...d.steps.flatMap((s, k) => [
+      { where: `the caption of step ${k + 1}`, text: s.caption },
+      { where: `the labels of step ${k + 1}`, text: labels(s.shapes ?? []) },
+    ]),
+  ];
 }
 
-/** Numbers in the page's own questions that its text doesn't show: a diagram must not give them away. */
+export const diagramText = (d: Diagram) =>
+  diagramParts(d)
+    .map((p) => p.text)
+    .join(' ');
+
+/** Numbers in the page's own questions that the course hasn't shown by this page: a diagram must not give them away. */
 export function questionNumbers(draft: Draft, c: Candidate) {
   const lesson = draft.lessons[c.lesson];
-  const text = ` ${lesson.sections[c.section].text} `;
+  const text = ` ${[
+    ...draft.lessons.slice(0, c.lesson).flatMap((l) => l.sections.map((x) => x.text)),
+    ...lesson.sections.slice(0, c.section + 1).map((x) => x.text),
+  ].join(' ')} `;
   const found = new Set<string>();
   for (const t of lesson.tasks.filter((x) => x.section === c.section + 1))
     for (const v of JSON.stringify([t.practice, t.trial]).match(/\d+(?:\.\d+)?/g) ?? [])
@@ -241,7 +256,11 @@ export async function addVisuals(models: Models, draft: Draft, review: VisualRev
             ` ${words} `.match(new RegExp(`(?<![\\d.])${v.replace('.', '\\.')}(?![\\d]|\\.\\d)`)),
           );
           if (given) invalid = `It shows ${given}, a number from the page's practice question or Trial.`;
-          else if (leaks(words, guard)) invalid = 'It repeats words or numbers from the independent test.';
+          else if (leaks(words, guard)) {
+            // Say where, not what: the designer must not learn the test's words.
+            const where = diagramParts(diagram).find((p) => leaks(p.text, guard))?.where ?? 'its text';
+            invalid = `It repeats words or numbers from the independent test in ${where}. Reword that part with the page's own words and numbers.`;
+          }
           if (invalid) diagram = null;
         }
         if (!diagram) {

@@ -433,6 +433,19 @@ describe('the content checks report broken edits by entry', () => {
     expect(paths(issuesWith('chapters/00-setup.json', ch))).toEqual(['islands[0].island']);
   });
 
+  it('a diagram its schema allows but the diagram checks refuse', () => {
+    const ch = json<{ pages: Record<string, unknown>[] }>(`${PACK}/chapters/00-setup.json`);
+    ch.pages[0].diagram = {
+      alt: 'Ticks',
+      shapes: [{ type: 'axes', x: [0, 10], y: [0, 10], step: 0.001 }],
+      steps: [{ caption: 'Too many ticks.' }],
+    };
+    const issues = issuesWith('chapters/00-setup.json', ch).filter((i) => i.path.startsWith('pages'));
+    expect(issues.map((i) => `${i.path}: ${i.message}`)).toEqual([
+      'pages[0].diagram: Shape 1: use fewer ticks.',
+    ]);
+  });
+
   it('a board whose chapter has too few topics', () => {
     const b = boards();
     b.skip.titlePrefixes = [...b.skip.titlePrefixes, 'Learning', 'Key', 'Trouble', 'Tour', 'Why', 'Chats'];

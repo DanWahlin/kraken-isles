@@ -290,8 +290,11 @@ const lessonSchema = record({
   ),
 });
 
+/** A root for a schema that holds page fields: their `$ref`s point into the chapter schema's `$defs`. */
+const pageRoot = (schema: JsonSchema) => ({ ...(schema as object), $defs: chapterSchema.$defs }) as JsonSchema;
+
 function requireShape(schema: JsonSchema, value: unknown, path: string) {
-  const error = validate(schema, value)[0];
+  const error = validate(schema, value, pageRoot(schema))[0];
   if (error) throw new Error(`${path}.${error.path} ${error.message}`);
 }
 
@@ -486,7 +489,7 @@ export interface DraftIssue {
 /** One destination per problem, using the same schemas, grading and station checks as a build. */
 export function draftIssues(d: Draft): DraftIssue[] {
   const issues: DraftIssue[] = [];
-  for (const issue of validate(draftSchema, d)) {
+  for (const issue of validate(draftSchema, d, pageRoot(draftSchema))) {
     const [, i, page, j] =
       /^lessons\[(\d+)\](?:\.sections\[(\d+)\]|\.tasks\[(\d+)\])?/.exec(issue.path) ?? [];
     const field = issue.path.split('.').at(-1)!;

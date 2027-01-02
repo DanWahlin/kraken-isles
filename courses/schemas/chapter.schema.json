@@ -857,6 +857,7 @@
             },
             "points": {
               "type": "array",
+              "minItems": 3,
               "items": {
                 "$ref": "#/$defs/xy"
               }
@@ -991,6 +992,7 @@
             },
             "points": {
               "type": "array",
+              "minItems": 2,
               "items": {
                 "$ref": "#/$defs/xy"
               }

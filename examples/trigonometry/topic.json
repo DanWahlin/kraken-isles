@@ -736,8 +736,202 @@
       "sections": [
         {
           "title": "Meet the hypotenuse",
-          "plot": "diagonal",
-          "text": "Each letter names a corner. Two letters name the side joining them. Trace **AC**, then **CB**. These two legs meet at the square corner C. That little square means 90°, so this is a **right triangle**. Which side never touches C? It’s **AB**, the hypotenuse. It’s always the longest side, even when you turn the drawing."
+          "text": "Each letter names a corner. Two letters name the side joining them. Trace **AC**, then **CB**. These two legs meet at the square corner C. That little square means 90°, so this is a **right triangle**. Which side never touches C? It’s **AB**, the hypotenuse. It’s always the longest side, even when you turn the drawing.",
+          "diagram": {
+            "alt": "A right triangle with corners A, B and C. A small square marks the right angle at C. The two legs AC and CB are traced in turn, followed by the hypotenuse AB. The triangle is then turned upside down with all three sides still labeled.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "type": "segment",
+                "id": "ac",
+                "from": [0, 6],
+                "to": [0, 0]
+              },
+              {
+                "type": "segment",
+                "id": "cb",
+                "from": [0, 0],
+                "to": [8, 0]
+              },
+              {
+                "type": "segment",
+                "id": "ab",
+                "from": [0, 6],
+                "to": [8, 0]
+              },
+              {
+                "type": "point",
+                "id": "a",
+                "at": [0, 6],
+                "label": "A",
+                "place": "nw"
+              },
+              {
+                "type": "point",
+                "id": "b",
+                "at": [8, 0],
+                "label": "B",
+                "place": "se"
+              },
+              {
+                "type": "point",
+                "id": "c",
+                "at": [0, 0],
+                "label": "C",
+                "place": "sw"
+              },
+              {
+                "type": "angle",
+                "id": "square",
+                "at": [0, 0],
+                "from": [8, 0],
+                "to": [0, 6],
+                "right": true
+              }
+            ],
+            "steps": [
+              {
+                "caption": "Each letter names a corner of the triangle. Two letters together name the side joining those corners.",
+                "focus": ["a", "b", "c"]
+              },
+              {
+                "caption": "Trace from A to C. The side joining these two corners is AC. It’s one leg of the triangle.",
+                "focus": ["ac"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [-1.25, 3],
+                    "label": "AC · leg",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Now trace from C to B. This side is CB, the other leg. Both legs meet at C.",
+                "focus": ["cb"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [-1.25, 3],
+                    "label": "AC · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [4, -0.75],
+                    "label": "CB · leg",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "The little square at C means 90°. The two legs meet at this square corner, so this is a right triangle.",
+                "focus": ["ac", "cb", "square"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [-1.25, 3],
+                    "label": "AC · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [4, -0.75],
+                    "label": "CB · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [1.35, 1.25],
+                    "label": "90°",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "AB is the only side that never touches C. It sits opposite the square corner and is called the hypotenuse. It’s the longest side.",
+                "focus": ["ab"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [-1.25, 3],
+                    "label": "AC · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [4, -0.75],
+                    "label": "CB · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [5.35, 4.15],
+                    "label": "AB · hypotenuse",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Turn the triangle upside down. AC and CB still meet at the square corner C. AB is still opposite C, so it’s still the hypotenuse and the longest side.",
+                "hide": ["ac", "cb", "ab", "a", "b", "c", "square"],
+                "shapes": [
+                  {
+                    "type": "segment",
+                    "from": [8, 0],
+                    "to": [8, 6]
+                  },
+                  {
+                    "type": "segment",
+                    "from": [8, 6],
+                    "to": [0, 6]
+                  },
+                  {
+                    "type": "segment",
+                    "from": [8, 0],
+                    "to": [0, 6],
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "point",
+                    "at": [8, 0],
+                    "label": "A",
+                    "place": "se"
+                  },
+                  {
+                    "type": "point",
+                    "at": [0, 6],
+                    "label": "B",
+                    "place": "nw"
+                  },
+                  {
+                    "type": "point",
+                    "at": [8, 6],
+                    "label": "C",
+                    "place": "ne"
+                  },
+                  {
+                    "type": "angle",
+                    "at": [8, 6],
+                    "from": [0, 6],
+                    "to": [8, 0],
+                    "right": true
+                  },
+                  {
+                    "type": "text",
+                    "at": [9.25, 3],
+                    "label": "AC · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [4, 6.75],
+                    "label": "CB · leg"
+                  },
+                  {
+                    "type": "text",
+                    "at": [2.65, 1.85],
+                    "label": "AB · hypotenuse",
+                    "emphasis": "focus"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "A triangle’s angle budget",
@@ -757,7 +951,146 @@
         {
           "title": "Check the harbor frame",
           "plot": "leg",
-          "text": "This time the longest side is 13 m. One leg is 5 m. Call the missing leg b. Write 5² + b² = 13², or 25 + b² = 169. Think of the equals sign as a balance. Subtract 25 from **both** sides so they stay equal. Now b² = 144. Take the square root to get 12 m. Check the corner: 5² + 12² = 13², so it’s a right angle."
+          "text": "This time the longest side is 13 m. One leg is 5 m. Call the missing leg b. Write 5² + b² = 13², or 25 + b² = 169. Think of the equals sign as a balance. Subtract 25 from **both** sides so they stay equal. Now b² = 144. Take the square root to get 12 m. Check the corner: 5² + 12² = 13², so it’s a right angle.",
+          "diagram": {
+            "alt": "A triangular harbor frame has longest side AB of 13 m, leg BC of 5 m and missing leg AC. The steps find AC, then check the three lengths before marking the right angle at C.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "id": "AB",
+                "type": "segment",
+                "from": [0, 0],
+                "to": [12, 5],
+                "label": "13 m"
+              },
+              {
+                "id": "BC",
+                "type": "segment",
+                "from": [12, 5],
+                "to": [12, 0],
+                "label": "5 m"
+              },
+              {
+                "id": "AC",
+                "type": "segment",
+                "from": [0, 0],
+                "to": [12, 0]
+              },
+              {
+                "id": "A",
+                "type": "point",
+                "at": [0, 0],
+                "label": "A",
+                "place": "sw"
+              },
+              {
+                "id": "B",
+                "type": "point",
+                "at": [12, 5],
+                "label": "B",
+                "place": "ne"
+              },
+              {
+                "id": "C",
+                "type": "point",
+                "at": [12, 0],
+                "label": "C",
+                "place": "se"
+              },
+              {
+                "id": "unknown",
+                "type": "text",
+                "at": [6, -0.6],
+                "label": "b"
+              },
+              {
+                "id": "known",
+                "type": "text",
+                "at": [6, -0.6],
+                "label": "12 m"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "AB is the longest side at 13 m. BC is 5 m. We want a square corner at C. How long should the missing leg AC be? Call it b.",
+                "hide": ["known"],
+                "focus": ["AC", "unknown"]
+              },
+              {
+                "caption": "For a right triangle, the squares of the two legs add up to the square of the longest side. Put the known lengths into the Pythagorean theorem.",
+                "hide": ["known"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [6, -1.9],
+                    "label": "5² + b² = 13²",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Squaring gives 25 + b² = 169. Think of the equals sign as a balance. Subtract 25 from both sides to keep them equal.",
+                "hide": ["known"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [6, -1.9],
+                    "label": "25 + b² − 25 = 169 − 25",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Now b² = 144. Take the square root to find the length of AC. The missing leg is 12 m.",
+                "hide": ["unknown"],
+                "focus": ["AC", "known"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [6, -1.9],
+                    "label": "b = √144 = 12",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Now check the frame using all three lengths. There’s no square mark at C yet. Compare the sum of the squares of the two shorter sides with the square of the longest side.",
+                "hide": ["unknown"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [3, -1.9],
+                    "label": "5² + 12² = 169"
+                  },
+                  {
+                    "type": "text",
+                    "at": [9.5, -1.9],
+                    "label": "13² = 169"
+                  }
+                ]
+              },
+              {
+                "caption": "Both sides equal 169. Since 5² + 12² = 13², the angle opposite the longest side is a right angle. The square mark confirms it at C.",
+                "hide": ["unknown"],
+                "shapes": [
+                  {
+                    "type": "angle",
+                    "at": [12, 0],
+                    "from": [12, 5],
+                    "to": [0, 0],
+                    "right": true,
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [6, -1.9],
+                    "label": "5² + 12² = 13²",
+                    "emphasis": "focus"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
       "glossary": [
@@ -1228,7 +1561,151 @@
         {
           "title": "Tangent: compare the legs",
           "plot": "tangent",
-          "text": "**tan θ = opposite ÷ adjacent**. At A that’s the slope: 3 ÷ 4 = 0.75. At B the legs swap, so tangent is 4 ÷ 3, about 1.33. To choose a ratio, name the two sides you know or need. Use **SOH CAH TOA**: Sine Opposite Hypotenuse, Cosine Adjacent Hypotenuse, Tangent Opposite Adjacent."
+          "text": "**tan θ = opposite ÷ adjacent**. At A that’s the slope: 3 ÷ 4 = 0.75. At B the legs swap, so tangent is 4 ÷ 3, about 1.33. To choose a ratio, name the two sides you know or need. Use **SOH CAH TOA**: Sine Opposite Hypotenuse, Cosine Adjacent Hypotenuse, Tangent Opposite Adjacent.",
+          "diagram": {
+            "alt": "A 3–4–5 right triangle shows how opposite and adjacent switch when θ moves from A to B. Highlighted side pairs show when to use sine, cosine or tangent.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "type": "point",
+                "at": [0, 0],
+                "label": "A",
+                "place": "sw",
+                "id": "A"
+              },
+              {
+                "type": "point",
+                "at": [4, 3],
+                "label": "B",
+                "place": "ne",
+                "id": "B"
+              },
+              {
+                "type": "segment",
+                "from": [0, 0],
+                "to": [4, 0],
+                "label": "Adjacent 4",
+                "id": "adjA"
+              },
+              {
+                "type": "segment",
+                "from": [4, 0],
+                "to": [4, 3],
+                "label": "Opposite 3",
+                "id": "oppA"
+              },
+              {
+                "type": "segment",
+                "from": [0, 0],
+                "to": [4, 3],
+                "label": "Hypotenuse 5",
+                "id": "hyp"
+              },
+              {
+                "type": "angle",
+                "at": [4, 0],
+                "from": [4, 3],
+                "to": [0, 0],
+                "right": true
+              },
+              {
+                "type": "angle",
+                "at": [0, 0],
+                "from": [4, 0],
+                "to": [4, 3],
+                "label": "θ",
+                "id": "thetaA"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "Start at A. The leg across from θ is opposite, with length 3. The leg beside θ is adjacent, with length 4. The hypotenuse has length 5.",
+                "focus": ["thetaA"]
+              },
+              {
+                "caption": "Tangent compares the two highlighted legs. Divide opposite by adjacent. At A, tan θ = 3 ÷ 4 = 0.75.",
+                "focus": ["oppA", "adjA"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.95],
+                    "label": "tan θ = opposite ÷ adjacent",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Move θ to B. The same legs trade names. Now 4 is opposite and 3 is adjacent, so tan θ is 4 ÷ 3, about 1.33.",
+                "hide": ["thetaA", "oppA", "adjA"],
+                "shapes": [
+                  {
+                    "type": "angle",
+                    "at": [4, 3],
+                    "from": [0, 0],
+                    "to": [4, 0],
+                    "label": "θ",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "segment",
+                    "from": [0, 0],
+                    "to": [4, 0],
+                    "label": "Opposite 4",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "segment",
+                    "from": [4, 0],
+                    "to": [4, 3],
+                    "label": "Adjacent 3",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [2, -0.95],
+                    "label": "tan θ = opposite ÷ adjacent",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Back at A, name the two sides you know or need. If they are opposite and hypotenuse, choose sine. SOH helps you remember that pair.",
+                "focus": ["oppA", "hyp"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.95],
+                    "label": "SOH: sin θ = 3 ÷ 5",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Now the highlighted pair is adjacent and hypotenuse. Choose cosine for these two sides. Remember CAH.",
+                "focus": ["adjA", "hyp"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.95],
+                    "label": "CAH: cos θ = 4 ÷ 5",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "The highlighted pair is opposite and adjacent. Choose tangent when you need the two legs, without the hypotenuse. Remember TOA.",
+                "focus": ["oppA", "adjA"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.95],
+                    "label": "TOA: tan θ = 3 ÷ 4",
+                    "emphasis": "focus"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
       "glossary": [
@@ -1561,8 +2038,146 @@
         },
         {
           "title": "Run the ratio backward",
-          "plot": "tangent",
-          "text": "You know two lengths, not the angle. At A, divide rise by run: 3 ÷ 4 = 0.75. Tangent takes an angle and returns a ratio. **Inverse tangent** goes backward. In DEG mode use tan⁻¹ (often SHIFT then tan) on 0.75 to get about 36.87°. It’s not 1 ÷ tan. If you know a leg and the hypotenuse, use sin⁻¹ for opposite ÷ hypotenuse or cos⁻¹ for adjacent ÷ hypotenuse."
+          "text": "You know two lengths, not the angle. At A, divide rise by run: 3 ÷ 4 = 0.75. Tangent takes an angle and returns a ratio. **Inverse tangent** goes backward. In DEG mode use tan⁻¹ (often SHIFT then tan) on 0.75 to get about 36.87°. It’s not 1 ÷ tan. If you know a leg and the hypotenuse, use sin⁻¹ for opposite ÷ hypotenuse or cos⁻¹ for adjacent ÷ hypotenuse.",
+          "diagram": {
+            "alt": "A right triangle with a rise of 3 and a run of 4. The unknown angle at A is found by dividing the opposite leg by the adjacent leg, then using inverse tangent in DEG mode.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "type": "segment",
+                "id": "run",
+                "from": [0, 0],
+                "to": [4, 0]
+              },
+              {
+                "type": "segment",
+                "id": "rise",
+                "from": [4, 0],
+                "to": [4, 3]
+              },
+              {
+                "type": "segment",
+                "id": "hypotenuse",
+                "from": [0, 0],
+                "to": [4, 3]
+              },
+              {
+                "type": "angle",
+                "at": [4, 0],
+                "from": [4, 3],
+                "to": [0, 0],
+                "right": true
+              },
+              {
+                "type": "point",
+                "at": [0, 0],
+                "label": "A",
+                "place": "sw"
+              },
+              {
+                "type": "angle",
+                "id": "unknown",
+                "at": [0, 0],
+                "from": [4, 0],
+                "to": [4, 3],
+                "label": "?"
+              },
+              {
+                "type": "text",
+                "id": "runLabel",
+                "at": [2, -0.35],
+                "label": "Run 4"
+              },
+              {
+                "type": "text",
+                "id": "riseLabel",
+                "at": [4.75, 1.5],
+                "label": "Rise 3"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "The right triangle has a rise of 3 and a run of 4. The question mark shows the angle we want to find at A.",
+                "focus": ["unknown", "runLabel", "riseLabel"]
+              },
+              {
+                "caption": "Look from A. The rise of 3 is opposite the angle. The run of 4 is the adjacent leg. These are the two lengths we need for tangent.",
+                "focus": ["rise", "run"],
+                "hide": ["runLabel", "riseLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.35],
+                    "label": "Adjacent 4",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [5, 1.5],
+                    "label": "Opposite 3",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Divide the opposite leg by the adjacent leg. The result, 0.75, is the tangent ratio, not the angle.",
+                "hide": ["runLabel", "riseLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.35],
+                    "label": "Adjacent 4"
+                  },
+                  {
+                    "type": "text",
+                    "at": [5, 1.5],
+                    "label": "Opposite 3"
+                  },
+                  {
+                    "type": "text",
+                    "at": [2, 3.55],
+                    "label": "3 ÷ 4 = 0.75",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Inverse tangent goes backward from the ratio to the angle. In DEG mode, use tan⁻¹ on 0.75. The angle marked by the arc is about 36.87°.",
+                "hide": ["unknown", "runLabel", "riseLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [2, -0.35],
+                    "label": "Adjacent 4"
+                  },
+                  {
+                    "type": "text",
+                    "at": [5, 1.5],
+                    "label": "Opposite 3"
+                  },
+                  {
+                    "type": "angle",
+                    "at": [0, 0],
+                    "from": [4, 0],
+                    "to": [4, 3],
+                    "label": "36.87°",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [2, 4.05],
+                    "label": "DEG"
+                  },
+                  {
+                    "type": "text",
+                    "at": [2, 3.55],
+                    "label": "tan⁻¹(0.75) ≈ 36.87°",
+                    "emphasis": "focus"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Check before you cut",
@@ -1571,7 +2186,120 @@
             "distance": 8.66,
             "angle": 30
           },
-          "text": "To **solve** a triangle, find all missing sides and angles. With a 10 m hypotenuse and a 30° angle, the other acute angle is 60°. The legs are 5 m and about 8.66 m. Check 5² + 8.66² ≈ 100. A small difference is normal after rounding."
+          "text": "To **solve** a triangle, find all missing sides and angles. With a 10 m hypotenuse and a 30° angle, the other acute angle is 60°. The legs are 5 m and about 8.66 m. Check 5² + 8.66² ≈ 100. A small difference is normal after rounding.",
+          "diagram": {
+            "alt": "A right triangle with a 10 m hypotenuse and a 30° angle. Steps reveal the 60° angle and the legs of 5 m and about 8.66 m, then check the angles and side lengths.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "id": "run",
+                "type": "segment",
+                "from": [0, 0],
+                "to": [8.660254, 0]
+              },
+              {
+                "id": "rise",
+                "type": "segment",
+                "from": [8.660254, 0],
+                "to": [8.660254, 5]
+              },
+              {
+                "id": "hypotenuse",
+                "type": "segment",
+                "from": [0, 0],
+                "to": [8.660254, 5],
+                "label": "10 m"
+              },
+              {
+                "id": "right",
+                "type": "angle",
+                "at": [8.660254, 0],
+                "from": [8.660254, 5],
+                "to": [0, 0],
+                "right": true
+              },
+              {
+                "id": "knownAngle",
+                "type": "angle",
+                "at": [0, 0],
+                "from": [8.660254, 0],
+                "to": [8.660254, 5],
+                "label": "30°"
+              },
+              {
+                "id": "otherAngle",
+                "type": "angle",
+                "at": [8.660254, 5],
+                "from": [0, 0],
+                "to": [8.660254, 0],
+                "label": "60°"
+              },
+              {
+                "id": "riseLabel",
+                "type": "text",
+                "at": [9.35, 2.5],
+                "label": "5 m"
+              },
+              {
+                "id": "runLabel",
+                "type": "text",
+                "at": [4.33, -0.48],
+                "label": "≈ 8.66 m"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "Start with what you know. The hypotenuse is 10 m, and one acute angle is 30°. The square marks the right angle.",
+                "focus": ["hypotenuse", "knownAngle"],
+                "hide": ["otherAngle", "riseLabel", "runLabel"]
+              },
+              {
+                "caption": "The other acute angle is 60°. The two acute angles of a right triangle must add up to 90°.",
+                "focus": ["otherAngle"],
+                "hide": ["riseLabel", "runLabel"]
+              },
+              {
+                "caption": "The leg opposite 30° is 5 m. The adjacent leg is about 8.66 m. Now you know all three sides and all three angles.",
+                "focus": ["rise", "run", "riseLabel", "runLabel"]
+              },
+              {
+                "caption": "Check the two acute angles together. Their sum is 90°, just as it should be in a right triangle.",
+                "focus": ["knownAngle", "otherAngle"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [4.33, -1.25],
+                    "label": "30° + 60° = 90°",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Check the sides. Square each leg and add the results. The sum should match the square of the 10 m hypotenuse.",
+                "focus": ["run", "rise", "hypotenuse", "runLabel", "riseLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [4.33, -1.25],
+                    "label": "5² + 8.66² ≈ 100",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "The ≈ sign matters. The adjacent leg was rounded to 8.66 m, so the sum is close to 100 rather than exactly 100. A small difference is normal.",
+                "focus": ["run", "runLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [4.33, -1.25],
+                    "label": "5² + 8.66² ≈ 100",
+                    "emphasis": "focus"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
       "glossary": [
@@ -2191,12 +2919,454 @@
         {
           "title": "Reflect a familiar angle",
           "text": "At 150°, the angle to the left horizontal axis is 180° − 150° = 30°. The point mirrors the 30° point: the height stays positive and x changes sign. So sin(150°) = 0.5 and cos(150°) ≈ −0.866. At 330° the 30° point reflects across the horizontal axis instead.",
-          "plot": "unit-circle"
+          "diagram": {
+            "alt": "The 30° point on a unit circle reflects across the vertical axis to 150° and across the horizontal axis to 330°. Small arcs mark the 30° reference angles. Dashed guides show which coordinate stays the same in each reflection.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "type": "circle",
+                "center": [0, 0],
+                "radius": 1
+              },
+              {
+                "type": "segment",
+                "id": "horizontal",
+                "from": [-1.15, 0],
+                "to": [1.15, 0]
+              },
+              {
+                "type": "segment",
+                "id": "vertical",
+                "from": [0, -1.1],
+                "to": [0, 1.1]
+              },
+              {
+                "type": "text",
+                "at": [1.24, 0],
+                "label": "x"
+              },
+              {
+                "type": "text",
+                "at": [0, 1.2],
+                "label": "y"
+              },
+              {
+                "type": "point",
+                "at": [0, 0]
+              },
+              {
+                "type": "segment",
+                "id": "ray30",
+                "from": [0, 0],
+                "to": [0.8660254, 0.5]
+              },
+              {
+                "type": "point",
+                "id": "point30",
+                "at": [0.8660254, 0.5],
+                "label": "30°",
+                "place": "ne"
+              },
+              {
+                "type": "arc",
+                "id": "arc30",
+                "center": [0, 0],
+                "radius": 0.3,
+                "start": 0,
+                "end": 30
+              },
+              {
+                "type": "text",
+                "id": "label30",
+                "at": [0.56, 0.135],
+                "label": "30°"
+              },
+              {
+                "type": "segment",
+                "id": "ray150",
+                "from": [0, 0],
+                "to": [-0.8660254, 0.5]
+              },
+              {
+                "type": "point",
+                "id": "point150",
+                "at": [-0.8660254, 0.5],
+                "label": "150°",
+                "place": "nw"
+              },
+              {
+                "type": "arc",
+                "id": "arc150",
+                "center": [0, 0],
+                "radius": 0.3,
+                "start": 150,
+                "end": 180
+              },
+              {
+                "type": "text",
+                "id": "label150",
+                "at": [-0.56, 0.135],
+                "label": "30°"
+              },
+              {
+                "type": "segment",
+                "id": "heightGuide",
+                "from": [-0.8660254, 0.5],
+                "to": [0.8660254, 0.5],
+                "style": "dashed"
+              },
+              {
+                "type": "segment",
+                "id": "ray330",
+                "from": [0, 0],
+                "to": [0.8660254, -0.5]
+              },
+              {
+                "type": "point",
+                "id": "point330",
+                "at": [0.8660254, -0.5],
+                "label": "330°",
+                "place": "se"
+              },
+              {
+                "type": "arc",
+                "id": "arc330",
+                "center": [0, 0],
+                "radius": 0.3,
+                "start": 330,
+                "end": 360
+              },
+              {
+                "type": "text",
+                "id": "label330",
+                "at": [0.56, -0.135],
+                "label": "30°"
+              },
+              {
+                "type": "segment",
+                "id": "xGuide",
+                "from": [0.8660254, 0.5],
+                "to": [0.8660254, -0.5],
+                "style": "dashed"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "Start with the familiar 30° point on the unit circle. The small arc shows the angle between its ray and the horizontal axis on the right.",
+                "focus": ["ray30", "point30", "arc30", "label30"],
+                "hide": [
+                  "ray150",
+                  "point150",
+                  "arc150",
+                  "label150",
+                  "heightGuide",
+                  "ray330",
+                  "point330",
+                  "arc330",
+                  "label330",
+                  "xGuide"
+                ]
+              },
+              {
+                "caption": "At 150°, look at the small angle to the horizontal axis on the left. The reference angle is 180° − 150° = 30°. The two arcs show equal angles.",
+                "focus": ["ray150", "point150", "arc150", "label150"],
+                "hide": ["heightGuide", "ray330", "point330", "arc330", "label330", "xGuide"]
+              },
+              {
+                "caption": "Reflect the 30° point across the vertical axis to reach 150°. The dashed line shows that both points have the same height, 0.5. Moving from right to left changes the sign of x.",
+                "focus": ["vertical", "point30", "point150", "heightGuide"],
+                "hide": ["ray330", "point330", "arc330", "label330", "xGuide"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [0.4, 0.66],
+                    "label": "0.5"
+                  }
+                ]
+              },
+              {
+                "caption": "The height stays positive, so sin(150°) = 0.5. Follow the dotted line down to the horizontal axis. The point is left of the center, so cos(150°) ≈ −0.866.",
+                "focus": ["point150", "heightGuide"],
+                "hide": ["ray330", "point330", "arc330", "label330", "xGuide"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [-0.4, 0.66],
+                    "label": "0.5"
+                  },
+                  {
+                    "type": "segment",
+                    "from": [-0.8660254, 0.5],
+                    "to": [-0.8660254, 0],
+                    "style": "dotted"
+                  },
+                  {
+                    "type": "point",
+                    "at": [-0.8660254, 0]
+                  },
+                  {
+                    "type": "segment",
+                    "from": [-0.8660254, 0],
+                    "to": [-0.71, -0.17]
+                  },
+                  {
+                    "type": "text",
+                    "at": [-0.56, -0.29],
+                    "label": "−0.866"
+                  }
+                ]
+              },
+              {
+                "caption": "Now reflect the original 30° point across the horizontal axis instead. At 330°, the dashed line shows that x stays the same. The height changes from 0.5 to −0.5, but the reference angle is still 30°.",
+                "focus": ["horizontal", "point30", "point330", "arc330", "label330", "xGuide"],
+                "hide": ["ray150", "point150", "arc150", "label150", "heightGuide"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [0.4, 0.66],
+                    "label": "0.5"
+                  },
+                  {
+                    "type": "text",
+                    "at": [0.4, -0.66],
+                    "label": "−0.5"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "The squares still add up",
           "text": "The radius is 1, so Pythagoras gives **cos² θ + sin² θ = 1**. Here sin² θ means (sin θ)². If sine is 0.6, cosine squared is 1 − 0.36 = 0.64. Cosine could be 0.8 or −0.8. In quadrant II choose −0.8 because the point is left of center.",
-          "plot": "unit-circle"
+          "diagram": {
+            "alt": "A unit circle shows a right triangle with radius 1. When sine is 0.6, the two possible points have horizontal coordinates 0.8 and −0.8. The point in quadrant II has cosine −0.8.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "type": "axes",
+                "x": [-1.45, 1.45],
+                "y": [-1.15, 1.2],
+                "names": {
+                  "x": "x",
+                  "y": "y"
+                }
+              },
+              {
+                "type": "circle",
+                "center": [0, 0],
+                "radius": 1
+              },
+              {
+                "type": "point",
+                "at": [0, 0]
+              },
+              {
+                "id": "centerLabel",
+                "type": "text",
+                "at": [-0.34, -0.19],
+                "label": "Center"
+              },
+              {
+                "id": "radius",
+                "type": "segment",
+                "from": [0, 0],
+                "to": [0.8, 0.6]
+              },
+              {
+                "id": "radiusLabel",
+                "type": "text",
+                "at": [0.36, 0.55],
+                "label": "Radius 1"
+              },
+              {
+                "id": "pointR",
+                "type": "point",
+                "at": [0.8, 0.6]
+              },
+              {
+                "id": "horizontal",
+                "type": "segment",
+                "from": [0, 0],
+                "to": [0.8, 0]
+              },
+              {
+                "id": "vertical",
+                "type": "segment",
+                "from": [0.8, 0],
+                "to": [0.8, 0.6]
+              },
+              {
+                "id": "corner",
+                "type": "angle",
+                "at": [0.8, 0],
+                "from": [0.8, 0.6],
+                "to": [0, 0],
+                "right": true
+              },
+              {
+                "id": "cosLabel",
+                "type": "text",
+                "at": [0.4, -0.18],
+                "label": "cos θ"
+              },
+              {
+                "id": "sinLabel",
+                "type": "text",
+                "at": [1.17, 0.32],
+                "label": "sin θ"
+              },
+              {
+                "id": "height",
+                "type": "segment",
+                "from": [-0.8, 0.6],
+                "to": [0.8, 0.6],
+                "style": "dashed"
+              },
+              {
+                "id": "pointL",
+                "type": "point",
+                "at": [-0.8, 0.6]
+              },
+              {
+                "id": "leftLabel",
+                "type": "text",
+                "at": [-1.03, 0.9],
+                "label": "(−0.8, 0.6)"
+              },
+              {
+                "id": "rightLabel",
+                "type": "text",
+                "at": [1.03, 0.9],
+                "label": "(0.8, 0.6)"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "The point is on the unit circle. The segment from the center to the point is a radius, so its length is 1.",
+                "focus": ["radius", "radiusLabel", "pointR"],
+                "hide": [
+                  "horizontal",
+                  "vertical",
+                  "corner",
+                  "cosLabel",
+                  "sinLabel",
+                  "height",
+                  "pointL",
+                  "leftLabel",
+                  "rightLabel"
+                ]
+              },
+              {
+                "caption": "The horizontal and vertical legs form a right triangle with the radius. Pythagoras gives cos² θ + sin² θ = 1. Here sin² θ means (sin θ)².",
+                "focus": ["horizontal", "vertical", "corner"],
+                "hide": ["height", "pointL", "leftLabel", "rightLabel"]
+              },
+              {
+                "caption": "The vertical leg has length 0.6. Its square is 0.36. Subtract that from 1 to find the square of the horizontal leg: cos² θ = 1 − 0.36 = 0.64.",
+                "focus": ["vertical"],
+                "hide": ["sinLabel", "height", "pointL", "leftLabel", "rightLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [1.15, 0.33],
+                    "label": "0.6",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "The dashed line meets the circle at two points with the same height. Cosine could be 0.8 or −0.8 because both numbers give 0.64 when squared.",
+                "hide": [
+                  "radius",
+                  "radiusLabel",
+                  "horizontal",
+                  "vertical",
+                  "corner",
+                  "cosLabel",
+                  "sinLabel",
+                  "centerLabel"
+                ],
+                "focus": ["pointL", "pointR"],
+                "shapes": [
+                  {
+                    "type": "segment",
+                    "from": [-0.8, 0.6],
+                    "to": [-0.8, 0],
+                    "style": "dotted"
+                  },
+                  {
+                    "type": "segment",
+                    "from": [0.8, 0.6],
+                    "to": [0.8, 0],
+                    "style": "dotted"
+                  },
+                  {
+                    "type": "text",
+                    "at": [0.39, 0.4],
+                    "label": "sin θ = 0.6"
+                  }
+                ]
+              },
+              {
+                "caption": "In quadrant II, the point is left of the center. Its horizontal coordinate is negative, so choose cos θ = −0.8. The height is still 0.6.",
+                "hide": [
+                  "centerLabel",
+                  "radius",
+                  "radiusLabel",
+                  "horizontal",
+                  "vertical",
+                  "corner",
+                  "cosLabel",
+                  "sinLabel",
+                  "rightLabel"
+                ],
+                "focus": ["pointL", "leftLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [-0.39, 0.79],
+                    "label": "II"
+                  },
+                  {
+                    "type": "segment",
+                    "from": [0, 0],
+                    "to": [-0.8, 0.6]
+                  },
+                  {
+                    "type": "segment",
+                    "from": [-0.8, 0],
+                    "to": [-0.8, 0.6]
+                  },
+                  {
+                    "type": "angle",
+                    "at": [-0.8, 0],
+                    "from": [0, 0],
+                    "to": [-0.8, 0.6],
+                    "right": true
+                  },
+                  {
+                    "type": "segment",
+                    "from": [0, 0],
+                    "to": [-0.8, 0],
+                    "arrow": "end",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [-0.49, -0.2],
+                    "label": "cos θ = −0.8",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [0.42, 0.4],
+                    "label": "sin θ = 0.6"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "A vertical sight line",
@@ -2488,8 +3658,280 @@
         },
         {
           "title": "Two possible sightings",
-          "plot": "ambiguous",
-          "text": "Your calculator gives sin⁻¹(0.5) = 30°. A second angle can have the same sine: subtract 30° from 180° to get 150°. If A = 20°, both values of B leave room for C. If A = 40°, then 40° + 150° is more than 180°, so only 30° fits. Check the angle sum and any other clues."
+          "text": "Your calculator gives sin⁻¹(0.5) = 30°. A second angle can have the same sine: subtract 30° from 180° to get 150°. If A = 20°, both values of B leave room for C. If A = 40°, then 40° + 150° is more than 180°, so only 30° fits. Check the angle sum and any other clues.",
+          "diagram": {
+            "alt": "On a unit circle, 30° and 150° reach the same height of 0.5. When A is 20°, both choices of B form triangles. When A is 40°, only B = 30° forms a triangle.",
+            "scale": "equal",
+            "shapes": [
+              {
+                "type": "circle",
+                "center": [0, 0],
+                "radius": 3
+              },
+              {
+                "type": "segment",
+                "from": [-3.25, 0],
+                "to": [3.25, 0]
+              },
+              {
+                "type": "segment",
+                "from": [0, -3.25],
+                "to": [0, 3.25]
+              },
+              {
+                "type": "segment",
+                "from": [0, 0],
+                "to": [2.59808, 1.5],
+                "id": "firstRay"
+              },
+              {
+                "type": "point",
+                "at": [2.59808, 1.5],
+                "id": "firstPoint"
+              },
+              {
+                "type": "arc",
+                "center": [0, 0],
+                "radius": 1.35,
+                "start": 0,
+                "end": 30,
+                "id": "firstArc"
+              },
+              {
+                "type": "text",
+                "at": [3.08, 2.08],
+                "label": "30°",
+                "id": "firstLabel"
+              },
+              {
+                "type": "segment",
+                "from": [0, 1.5],
+                "to": [2.59808, 1.5],
+                "style": "dashed",
+                "id": "heightRight"
+              },
+              {
+                "type": "text",
+                "at": [-0.68, 1.96],
+                "label": "0.5",
+                "id": "heightLabel"
+              },
+              {
+                "type": "segment",
+                "from": [0, 0],
+                "to": [-2.59808, 1.5],
+                "id": "secondRay"
+              },
+              {
+                "type": "point",
+                "at": [-2.59808, 1.5],
+                "id": "secondPoint"
+              },
+              {
+                "type": "arc",
+                "center": [0, 0],
+                "radius": 0.85,
+                "start": 0,
+                "end": 150,
+                "id": "secondArc"
+              },
+              {
+                "type": "text",
+                "at": [-3.12, 2.08],
+                "label": "150°",
+                "id": "secondLabel"
+              },
+              {
+                "type": "segment",
+                "from": [-2.59808, 1.5],
+                "to": [0, 1.5],
+                "style": "dashed",
+                "id": "heightLeft"
+              }
+            ],
+            "steps": [
+              {
+                "caption": "We know sin B = 0.5. Your calculator gives sin⁻¹(0.5) = 30°. The dashed line shows that the point at 30° on the unit circle has height 0.5.",
+                "hide": ["secondRay", "secondPoint", "secondArc", "secondLabel", "heightLeft"],
+                "focus": ["firstRay", "firstPoint", "firstArc", "firstLabel", "heightRight", "heightLabel"],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [7.65, 0.65],
+                    "label": "sin B = 0.5"
+                  },
+                  {
+                    "type": "text",
+                    "at": [7.65, -0.45],
+                    "label": "sin⁻¹(0.5) = 30°",
+                    "emphasis": "focus"
+                  }
+                ]
+              },
+              {
+                "caption": "Follow the dashed line across the circle. The point at 150° has the same height, so it has the same sine. Subtract 30° from 180° to find this second angle.",
+                "focus": [
+                  "secondRay",
+                  "secondPoint",
+                  "secondArc",
+                  "secondLabel",
+                  "heightLeft",
+                  "heightRight",
+                  "heightLabel"
+                ],
+                "shapes": [
+                  {
+                    "type": "text",
+                    "at": [7.65, 0.65],
+                    "label": "180° − 30° = 150°",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [7.65, -0.45],
+                    "label": "sin 30° = sin 150° = 0.5"
+                  }
+                ]
+              },
+              {
+                "caption": "Try A = 20°. With B = 30°, the remaining angle C is 130°. With B = 150°, C is 10°. Both triangles fit because both choices leave room for C.",
+                "focus": ["heightRight", "heightLeft"],
+                "shapes": [
+                  {
+                    "type": "polygon",
+                    "points": [
+                      [4.5, 0.65],
+                      [10.62836, 0.65],
+                      [8.25877, 2.01808]
+                    ],
+                    "fill": "shade"
+                  },
+                  {
+                    "type": "point",
+                    "at": [4.5, 0.65],
+                    "label": "A = 20°",
+                    "place": "s"
+                  },
+                  {
+                    "type": "point",
+                    "at": [10.62836, 0.65],
+                    "label": "B = 30°",
+                    "place": "s"
+                  },
+                  {
+                    "type": "point",
+                    "at": [8.25877, 2.01808],
+                    "label": "C = 130°",
+                    "place": "n",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "arc",
+                    "center": [10.62836, 0.65],
+                    "radius": 0.52,
+                    "start": 150,
+                    "end": 180
+                  },
+                  {
+                    "type": "polygon",
+                    "points": [
+                      [4.5, -2.65],
+                      [5.88919, -2.65],
+                      [8.25877, -1.28192]
+                    ],
+                    "fill": "shade"
+                  },
+                  {
+                    "type": "point",
+                    "at": [4.5, -2.65],
+                    "label": "A = 20°",
+                    "place": "sw"
+                  },
+                  {
+                    "type": "point",
+                    "at": [5.88919, -2.65],
+                    "label": "B = 150°",
+                    "place": "se"
+                  },
+                  {
+                    "type": "point",
+                    "at": [8.25877, -1.28192],
+                    "label": "C = 10°",
+                    "place": "n",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "arc",
+                    "center": [5.88919, -2.65],
+                    "radius": 0.28,
+                    "start": 30,
+                    "end": 180
+                  }
+                ]
+              },
+              {
+                "caption": "Now try A = 40°. With B = 30°, C is 110°, so the triangle fits. But 40° + 150° = 190°. That is more than 180°, so the second triangle cannot form.",
+                "focus": ["firstLabel", "secondLabel"],
+                "shapes": [
+                  {
+                    "type": "polygon",
+                    "points": [
+                      [4.5, 0],
+                      [12.01754, 0],
+                      [7.56418, 2.57115]
+                    ],
+                    "fill": "shade"
+                  },
+                  {
+                    "type": "point",
+                    "at": [4.5, 0],
+                    "label": "A = 40°",
+                    "place": "s",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "point",
+                    "at": [12.01754, 0],
+                    "label": "B = 30°",
+                    "place": "s"
+                  },
+                  {
+                    "type": "point",
+                    "at": [7.56418, 2.57115],
+                    "label": "C = 110°",
+                    "place": "n"
+                  },
+                  {
+                    "type": "arc",
+                    "center": [4.5, 0],
+                    "radius": 0.55,
+                    "start": 0,
+                    "end": 40,
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "arc",
+                    "center": [12.01754, 0],
+                    "radius": 0.55,
+                    "start": 150,
+                    "end": 180
+                  },
+                  {
+                    "type": "text",
+                    "at": [8.25, -1.5],
+                    "label": "40° + 150° = 190°",
+                    "emphasis": "focus"
+                  },
+                  {
+                    "type": "text",
+                    "at": [8.25, -2.45],
+                    "label": "More than 180°: no triangle",
+                    "emphasis": "focus"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Locate the buoy",
