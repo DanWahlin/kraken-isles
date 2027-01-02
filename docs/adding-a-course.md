@@ -167,6 +167,63 @@ An AI learner's gain measures what the packet text teaches that model. It does n
 game, the visuals or a human student. To measure human learning, compare equivalent unseen tasks
 before and after instruction with real beginners, then check retention later.
 
+##### Improve a course automatically
+
+`npm run course:improve` runs the measure, diagnose, revise and measure-again loop without an
+agent session. It calls model deployments directly and never changes the original course.
+
+```bash
+npm run course:improve -- --topic=examples/astronomy/topic.json \
+  --benchmark=examples/astronomy/benchmark.json --rounds=2 --learners=3
+npm run course:improve -- --project=<key> --studio   # a Studio project and its saved benchmark
+```
+
+Set these in the environment, the project's `.env` or `~/.env`. Only `tools/` reads them.
+
+| Setting | Use |
+| --- | --- |
+| `AI_COURSE_ENDPOINT` | An OpenAI-compatible base URL with a Responses API (for Azure: `https://<name>.openai.azure.com/openai/v1`) |
+| `AI_COURSE_KEY` | The API key |
+| `AI_COURSE_AUTHOR_MODEL` | Writes form B, the fictional world, diagnoses and edits, checks facts and grades rubric answers. Use the strongest model |
+| `AI_COURSE_LEARNER_MODEL` | The learners |
+| `AI_COURSE_SMALL_MODEL` | Learners with less prior knowledge |
+
+**The learners.** Each learner starts with no memory, reads one packet and answers once. Three
+kinds of learner reduce the ceiling problem:
+
+- **Counterfactual:** the course and both forms are rewritten into a consistent fictional world,
+  with new names, places, units and numbers. Prior knowledge helps less, so the lessons must teach.
+- **Grounded:** the real course, but a correct answer counts only if the learner quotes the lesson
+  text that supports it.
+- **Small:** the counterfactual course with the small model.
+
+Choose them with `--methods=counterfactual,grounded,small` (all three by default).
+
+**A round.** Form A is the benchmark. The author model writes form B, a parallel held-out form,
+from the objectives and form A only (or supply one with `--form-b`). For the weakest objectives on
+form A (`--limit`, 4 by default), the author diagnoses the lesson from the learners' wrong answers
+and reasoning. Then it edits section text and glossary entries. The loop measures the edited course
+with new learners and keeps it only if form B rises by more than the noise and no objective falls
+by half or more. Otherwise it reverts. It stops after `--rounds` (3), after two rounds without a
+gain, when every learner solves every problem, or when `--budget` tokens (6 million) are spent.
+
+**Safeguards.** The reviser never sees a test problem or form B. Diagnoses and edits that repeat
+wording or numbers from any form are removed. The author model checks each edit for facts. A lesson
+can't grow past `--growth` times the original (1.3), and every draft must pass the course checks.
+
+**Results.** The output folder (`tmp/improve/<course>-<time>`, or `--out`) holds `report.html`,
+the final `topic.json`, `summary.json` and each round's measurements. The report shows each
+round, the room to learn for each kind of learner, the diagnoses, the kept and refused edits, and
+each changed section before and after. If a learner already solves 85% or more of form B before
+the lessons, the report marks a ceiling. With `--studio`, a kept revision becomes a new Studio
+project named "<title> (improved)". Review the changes before you use them: they are edits by a
+model, measured on model learners.
+
+The Night Watch pilot (2 rounds, 3 learners, 670,000 tokens, about 9 minutes) kept one edit that
+added a missing step to the "day" objective and reverted a second round whose gain was within the
+noise. Before the lessons, counterfactual learners solved 77% of form B and small-model learners
+67%; after, both solved 90%. On the real course, learners solved 93% before the lessons.
+
 #### Work in Studio
 
 The library shows the duration, completed and reviewed islands, and the latest build. Select **Play**
