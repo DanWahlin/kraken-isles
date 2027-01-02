@@ -64,11 +64,12 @@ export function readPlayerZip(data: Uint8Array): unknown {
         title: meta.source.chapters[i].title,
         minutes,
         welcome: arrival?.line,
-        sections: pages.map(({ title, caption, figure, plot, explorer }) => ({
+        sections: pages.map(({ title, caption, figure, plot, diagram, explorer }) => ({
           title,
           text: caption,
           figure,
           plot,
+          diagram,
           explorer,
         })),
         glossary: glossary.map(({ term, definition }) => ({ term, definition })),

@@ -495,6 +495,9 @@
           "figure": {
             "$ref": "#/$defs/figure"
           },
+          "diagram": {
+            "$ref": "#/$defs/diagram"
+          },
           "code": {
             "$ref": "#/$defs/text"
           },
@@ -762,6 +765,407 @@
           }
         }
       ]
+    },
+    "xy": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "at"],
+          "properties": {
+            "type": {
+              "const": "point"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "at": {
+              "$ref": "#/$defs/xy"
+            },
+            "place": {
+              "enum": ["n", "ne", "e", "se", "s", "sw", "w", "nw"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "from", "to"],
+          "properties": {
+            "type": {
+              "const": "segment"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "from": {
+              "$ref": "#/$defs/xy"
+            },
+            "to": {
+              "$ref": "#/$defs/xy"
+            },
+            "style": {
+              "enum": ["solid", "dashed", "dotted"]
+            },
+            "arrow": {
+              "enum": ["end", "both"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "points"],
+          "properties": {
+            "type": {
+              "const": "polygon"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "points": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/xy"
+              }
+            },
+            "style": {
+              "enum": ["solid", "dashed", "dotted"]
+            },
+            "fill": {
+              "enum": ["none", "shade", "hatch"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "at", "from", "to"],
+          "properties": {
+            "type": {
+              "const": "angle"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "at": {
+              "$ref": "#/$defs/xy"
+            },
+            "from": {
+              "$ref": "#/$defs/xy"
+            },
+            "to": {
+              "$ref": "#/$defs/xy"
+            },
+            "right": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "center", "radius"],
+          "properties": {
+            "type": {
+              "const": "circle"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "center": {
+              "$ref": "#/$defs/xy"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "style": {
+              "enum": ["solid", "dashed", "dotted"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "center", "radius", "start", "end"],
+          "properties": {
+            "type": {
+              "const": "arc"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "center": {
+              "$ref": "#/$defs/xy"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "style": {
+              "enum": ["solid", "dashed", "dotted"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "points"],
+          "properties": {
+            "type": {
+              "const": "curve"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/xy"
+              }
+            },
+            "style": {
+              "enum": ["solid", "dashed", "dotted"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "x", "y"],
+          "properties": {
+            "type": {
+              "const": "axes"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "x": {
+              "$ref": "#/$defs/xy"
+            },
+            "y": {
+              "$ref": "#/$defs/xy"
+            },
+            "step": {
+              "type": "number",
+              "minimum": 0
+            },
+            "grid": {
+              "type": "boolean"
+            },
+            "names": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "y": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "from", "to", "label"],
+          "properties": {
+            "type": {
+              "const": "dimension"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "from": {
+              "$ref": "#/$defs/xy"
+            },
+            "to": {
+              "$ref": "#/$defs/xy"
+            },
+            "side": {
+              "enum": ["left", "right"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "at", "label"],
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[\\w-]+$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "emphasis": {
+              "enum": ["normal", "focus", "faint"]
+            },
+            "at": {
+              "$ref": "#/$defs/xy"
+            }
+          }
+        }
+      ]
+    },
+    "diagram": {
+      "description": "A lesson diagram as data (src/learn/diagram.ts): base shapes, then steps that emphasize, hide or add shapes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alt", "shapes", "steps"],
+      "properties": {
+        "alt": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scale": {
+          "enum": ["equal", "fit"]
+        },
+        "shapes": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/shape"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["caption"],
+            "properties": {
+              "caption": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "focus": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[\\w-]+$"
+                },
+                "uniqueItems": true
+              },
+              "hide": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[\\w-]+$"
+                },
+                "uniqueItems": true
+              },
+              "shapes": {
+                "type": "array",
+                "maxItems": 15,
+                "items": {
+                  "$ref": "#/$defs/shape"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "figure": {
       "type": "object",

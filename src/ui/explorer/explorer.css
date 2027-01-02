@@ -162,6 +162,12 @@
   color: var(--accent);
   border-color: var(--accent);
 }
+.cx nav button:hover:enabled:not([aria-pressed='true']) {
+  background: #ffffff0a;
+  border-color: transparent;
+  border-bottom-color: #a4c4cc66;
+  color: #e3f1f1;
+}
 .cx-body {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(340px, 1fr);
@@ -484,8 +490,51 @@
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
+.cx-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
 .cx-transport {
   margin-top: auto;
+}
+/* On a wide screen the dialog fits the viewport: the story text scrolls, and the
+   transport and the step list stay in view. */
+@media (min-width: 851px) {
+  .cx[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cx .cx-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .cx .cx-body section {
+    min-height: 0;
+  }
+  .cx-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* While more text is below, its bottom edge fades so a learner knows to scroll. A scroll
+     timeline is inactive when nothing overflows, so short steps have no fade. */
+  .cx-scroll {
+    animation: cx-more linear both;
+    animation-timeline: scroll(self);
+  }
+  @keyframes cx-more {
+    0%,
+    96% {
+      mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+    }
+    100% {
+      mask-image: none;
+    }
+  }
 }
 .cx-transport > div {
   margin-top: 6px;

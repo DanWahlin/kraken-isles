@@ -173,3 +173,11 @@ every plot, diagram and 3D step, audits them against the text and narration, and
 learners with and without the pictures. Report the flagged objectives and the high-severity
 picture problems with their picture IDs. Open each picture to confirm a finding before you change
 the course. If the report marks a ceiling, say that the learner results show little.
+
+To add visuals where pages need them, add `--add` (or `--review=<folder>` to reuse a review). It
+designs a step-by-step `diagram` for each page whose objective needs a visual it doesn't get,
+draws it, has a separate audit check it, revises it up to twice, and keeps it only if it passes.
+It replaces a page's plot only when the audit found that plot off the objective or misleading.
+Report the kept and dropped pages with their verdicts, and the path of the new `topic.json`. Open
+each kept diagram's pictures before you apply it. To draw a diagram yourself, use a section's
+`diagram` field (docs/adding-a-course.md); prefer it to asking for a new plot type.

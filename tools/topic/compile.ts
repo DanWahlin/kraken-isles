@@ -138,12 +138,13 @@ export function compile(draft: Draft, dir?: string) {
       anchor: anchors[j],
       hash: doc.sections[anchors[j]].hash,
     });
-    const pages = sections.map(({ title, text, figure, plot, explorer }, j) => ({
+    const pages = sections.map(({ title, text, figure, plot, diagram, explorer }, j) => ({
       id: `${prefix}.page${j}`,
       title,
       caption: text,
       figure,
       plot,
+      diagram,
       explorer,
       source: source(j),
     }));

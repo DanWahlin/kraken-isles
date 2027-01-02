@@ -13,6 +13,7 @@ import { courseStarfish, StarfishLog } from './Starfish';
 import { SongbookView, type SongSource } from './Songbook';
 import { songbook } from '../../learn/songbook';
 import { SightTriangle } from './SightTriangle';
+import { DiagramView } from './DiagramView';
 import { FunctionPlot } from './FunctionPlot';
 import {
   CHAPTERS,
@@ -99,6 +100,7 @@ function PageBody({ page, onImage }: { page: Page; onImage?: (id: string) => voi
       )}
       {page.figure && <SightTriangle key={page.id} figure={page.figure} practice />}
       {page.plot && <FunctionPlot key={page.id} plot={page.plot} />}
+      {page.diagram && <DiagramView key={page.id} diagram={page.diagram} />}
       {page.code && (
         <pre className="ci-page-code">
           <code>{page.code}</code>

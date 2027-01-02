@@ -282,27 +282,29 @@ export function LessonFrame({
         <section>
           {watch ? (
             <>
-              <Progress
-                label={`Story · ${story.index + 1} of ${lesson.steps.length}`}
-                index={story.index}
-                total={lesson.steps.length}
-              />
-              <h2>{step.title}</h2>
-              <Caption
-                step={step}
-                beat={beat}
-                reveal={story.reveal}
-                preview={!story.length && !story.playing}
-              />
+              <div className="cx-scroll">
+                <Progress
+                  label={`Story · ${story.index + 1} of ${lesson.steps.length}`}
+                  index={story.index}
+                  total={lesson.steps.length}
+                />
+                <h2>{step.title}</h2>
+                <Caption
+                  step={step}
+                  beat={beat}
+                  reveal={story.reveal}
+                  preview={!story.length && !story.playing}
+                />
 
-              {children}
-              {story.ended && step.hold && (
-                <button className="cx-gold" onClick={advance}>
-                  {last ? 'Explore →' : 'Continue story →'}
-                </button>
-              )}
-              {story.error && <p role="status">{story.error}</p>}
-              {story.waiting && <p role="status">Preparing narration…</p>}
+                {children}
+                {story.ended && step.hold && (
+                  <button className="cx-gold" onClick={advance}>
+                    {last ? 'Explore →' : 'Continue story →'}
+                  </button>
+                )}
+                {story.error && <p role="status">{story.error}</p>}
+                {story.waiting && <p role="status">Preparing narration…</p>}
+              </div>
               <div className="cx-transport">
                 <input
                   type="range"
@@ -345,7 +347,7 @@ export function LessonFrame({
               </div>
             </>
           ) : (
-            children
+            <div className="cx-scroll">{children}</div>
           )}
         </section>
       </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CourseAbout } from '../../../src/ui/components/CourseAbout';
 import { Rich } from '../../../src/ui/components/Rich';
 import { SightTriangle } from '../../../src/ui/learn/SightTriangle';
+import { DiagramView } from '../../../src/ui/learn/DiagramView';
 import { FunctionPlot } from '../../../src/ui/learn/FunctionPlot';
 import { plots, type Plot } from '../../../src/learn/plots';
 import type { Brief, Draft, Lesson, DraftIssue } from '../topic';
@@ -132,6 +133,7 @@ export function Preview({
                   </p>
                   {lesson.figure && <SightTriangle key={`${i}-${n}`} figure={lesson.figure} practice />}
                   {lesson.plot && <FunctionPlot key={`${i}-${n}`} plot={lesson.plot} />}
+                  {lesson.diagram && <DiagramView key={`${i}-${n}`} diagram={lesson.diagram} />}
                   {lesson.explorer && (
                     <StoryPreview lesson={lesson.explorer} voices={draft?.voices} language={brief.language} />
                   )}
@@ -267,6 +269,7 @@ function LessonPages({
             }
           />
           {s.plot && <FunctionPlot key={s.plot} plot={s.plot} />}
+          {s.diagram && <DiagramView key={`${i}-diagram`} diagram={s.diagram} />}
           <StoryEditor
             lesson={s.explorer}
             voices={draft.voices}

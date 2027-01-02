@@ -72,6 +72,7 @@ import type { ChapterContent, SourceRef } from '../../src/learn/types';
 import { numericCorrect } from '../../src/learn/numeric';
 import { checkStations } from '../../src/course/challenges';
 import type { LearningFile } from '../../src/learn/learning';
+import { diagramProblem } from '../../src/learn/diagram';
 import { ARCHIPELAGO } from '../../src/ui/chart/archipelago';
 import { COURSE_BOARDS, type CourseBoardPlacement } from '../../src/world/islands/course-boards';
 import { loadChartIslands } from '../../src/opening/chart-map';
@@ -259,8 +260,13 @@ export function checkContent(
       }
       file = schema.replace('<mechanic>', m as string);
     }
-    for (const i of validate(JSON.parse(read(`courses/schemas/${file}`)) as JsonSchema, value))
-      issue(rel, i.path, `${i.message} (courses/schemas/${file})`);
+    const problems = validate(JSON.parse(read(`courses/schemas/${file}`)) as JsonSchema, value);
+    for (const i of problems) issue(rel, i.path, `${i.message} (courses/schemas/${file})`);
+    if (file === 'chapter.schema.json' && !problems.length)
+      (value as ChapterContent).pages.forEach((page, k) => {
+        const problem = page.diagram && diagramProblem(page.diagram);
+        if (problem) issue(rel, `pages[${k}].diagram`, problem);
+      });
   }
   // Semantic checks need files that passed their schema.
   const ok = (rel: string) => parsed.has(rel) && !issues.some((i) => i.file === fileOf(rel));

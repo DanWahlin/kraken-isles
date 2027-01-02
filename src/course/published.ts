@@ -9,6 +9,7 @@ import { isIslandId } from '../islands/registry';
 import { validate, type JsonSchema } from '../util/json-schema';
 import type { ChapterContent } from '../learn/types';
 import { explorerProblem } from '../learn/explorer';
+import { diagramProblem } from '../learn/diagram';
 import type { LearningFile } from '../learn/learning';
 import {
   addCatalogCourse,
@@ -276,11 +277,11 @@ export async function loadPublishedPart(
   const merged = mergePackPart(files, part);
   const { index, ...content } = merged[path] as ChapterContent & { index: ChapterIndex };
   check(chapterSchema, content, path);
-  for (const page of content.pages)
-    if (page.explorer) {
-      const issue = explorerProblem(page.explorer);
-      if (issue) throw new Error(`${page.id}: ${issue}`);
-    }
+  for (const page of content.pages) {
+    const issue =
+      (page.explorer && explorerProblem(page.explorer)) || (page.diagram && diagramProblem(page.diagram));
+    if (issue) throw new Error(`${page.id}: ${issue}`);
+  }
   const q = merged[quests];
   check<IslandQuestsFile>(questsSchema, q, quests);
   checkStations(q, content.quizzes);

@@ -17,6 +17,7 @@ import { exampleAnswer, grade } from '../../src/learn/grade';
 import { localVoices, paidVoices, type Casting } from './voices';
 import { explorerProblem, type Explorer } from '../../src/learn/explorer';
 import { plots, type Plot } from '../../src/learn/plots';
+import { diagramProblem, type Diagram } from '../../src/learn/diagram';
 
 // An instructor can introduce a station without running the original course-specific machinery.
 const hosts: Record<string, string> = {
@@ -158,6 +159,7 @@ export interface Lesson {
     text: string;
     figure?: SightFigure;
     plot?: Plot;
+    diagram?: Diagram;
     explorer?: Explorer;
   }[];
   glossary: { term: string; definition: string }[];
@@ -269,9 +271,10 @@ const lessonSchema = record({
         text,
         figure: { type: 'object' },
         plot: { enum: Object.keys(plots) },
+        diagram: chapterSchema.$defs.diagram,
         explorer: chapterSchema.$defs.explorer,
       },
-      ['figure', 'plot', 'explorer'],
+      ['figure', 'plot', 'diagram', 'explorer'],
     ),
     5,
   ),
@@ -287,8 +290,12 @@ const lessonSchema = record({
   ),
 });
 
+/** A root for a schema that holds page fields: their `$ref`s point into the chapter schema's `$defs`. */
+const pageRoot = (schema: JsonSchema) =>
+  ({ ...(schema as object), $defs: chapterSchema.$defs }) as JsonSchema;
+
 function requireShape(schema: JsonSchema, value: unknown, path: string) {
-  const error = validate(schema, value)[0];
+  const error = validate(schema, value, pageRoot(schema))[0];
   if (error) throw new Error(`${path}.${error.path} ${error.message}`);
 }
 
@@ -483,7 +490,7 @@ export interface DraftIssue {
 /** One destination per problem, using the same schemas, grading and station checks as a build. */
 export function draftIssues(d: Draft): DraftIssue[] {
   const issues: DraftIssue[] = [];
-  for (const issue of validate(draftSchema, d)) {
+  for (const issue of validate(draftSchema, d, pageRoot(draftSchema))) {
     const [, i, page, j] =
       /^lessons\[(\d+)\](?:\.sections\[(\d+)\]|\.tasks\[(\d+)\])?/.exec(issue.path) ?? [];
     const field = issue.path.split('.').at(-1)!;
@@ -512,6 +519,10 @@ export function draftIssues(d: Draft): DraftIssue[] {
       if (s.explorer) {
         const message = explorerProblem(s.explorer);
         if (message) issues.push({ island, page, tab: 'Lesson', field: 'explorer', message });
+      }
+      if (s.diagram) {
+        const message = diagramProblem(s.diagram);
+        if (message) issues.push({ island, page, tab: 'Lesson', field: 'diagram', message });
       }
       if (s.figure && validate(chapterSchema.$defs.figure, s.figure, chapterSchema).length)
         issues.push({
@@ -574,6 +585,10 @@ export function checkDraft(input: unknown): asserts input is Draft {
         const message = explorerProblem(section.explorer);
         if (message) throw new Error(`${island}.sections[${n}].explorer: ${message}`);
       }
+      if (section.diagram) {
+        const message = diagramProblem(section.diagram);
+        if (message) throw new Error(`${island}.sections[${n}].diagram: ${message}`);
+      }
       if (section.figure) {
         const issue = validate(chapterSchema.$defs.figure, section.figure, chapterSchema)[0];
         if (issue) throw new Error(`${island}.sections[${n}].figure.${issue.path} ${issue.message}`);
@@ -620,6 +635,11 @@ export function review(draft: Draft): string {
     );
     for (const [j, s] of lesson.sections.entries()) {
       lines.push(`  ${j + 1}. ${s.title}: ${s.text}${s.figure ? ` ${JSON.stringify(s.figure)}` : ''}`);
+      if (s.diagram)
+        lines.push(
+          `    Diagram: ${s.diagram.alt}`,
+          ...s.diagram.steps.map((d, k) => `      ${k + 1}. ${d.caption}`),
+        );
       if (s.explorer) {
         const explorer = s.explorer;
         if (explorer.model === 'seasons') {
