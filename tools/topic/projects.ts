@@ -193,6 +193,8 @@ function moveOriginal(root: string, destination: string) {
     'draft.previous.json',
     'reviewed.json',
     'agent-changes.json',
+    'benchmark.json',
+    'evaluations',
   ];
   const snapshots = join(root, 'history');
   if (lstatSync(snapshots, { throwIfNoEntry: false })?.isDirectory())
@@ -376,6 +378,7 @@ export function project(root: string, id: string) {
   }
   return {
     id,
+    workspace,
     packages,
     file,
     create,

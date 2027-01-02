@@ -126,6 +126,57 @@ const commands = {
   export: z
     .strictObject({ project, name })
     .describe('Export a player ZIP for a saved build into that project. Private author files are excluded.'),
+  benchmark: z
+    .strictObject({ project })
+    .describe(
+      'Get the objectives and instructions for an independent benchmark writer, and the saved benchmark status. Give the writer this result only, never the lessons.',
+    ),
+  save_benchmark: z
+    .strictObject({ project, content: data, replace: z.boolean().optional() })
+    .describe(
+      'Check a benchmark against the saved lessons and keep it privately in the project, outside builds. Set replace: true to change a saved one. New runs cannot be compared with runs of the old one.',
+    ),
+  packet: z
+    .strictObject({ project, name, condition: z.enum(['baseline', 'course']) })
+    .describe(
+      'Write a student packet for a saved build to a new private folder. baseline has the questions only; course adds the lessons. Give each packet file to a different fresh learner with no other files or tools.',
+    ),
+  score: z
+    .strictObject({
+      project,
+      name,
+      responses: data.describe("The learner's first JSON response, unedited."),
+      learner: z
+        .string()
+        .trim()
+        .min(1)
+        .max(120)
+        .optional()
+        .describe('Learner model or label, e.g. its model name.'),
+    })
+    .describe(
+      'Score a learner response for a build and keep the run. A course run is compared with the latest baseline of the same learner. Returns totals, review items, the gain and an instructor report path.',
+    ),
+  judge: z
+    .strictObject({
+      project,
+      run: z
+        .string()
+        .regex(/^\d+-[0-9a-f-]{36}$/)
+        .describe('Run ID from score or results.'),
+      judgements: z
+        .record(
+          z.string(),
+          z.strictObject({ correct: z.boolean(), reason: z.string().trim().min(1).max(600) }),
+        )
+        .describe("A separate grader's verdict for each rubric item, by question ID."),
+    })
+    .describe(
+      'Record verdicts on rubric answers from a separate grader that saw only the judge list from score. Replaces earlier verdicts for the run and rescores it.',
+    ),
+  results: z
+    .strictObject({ project })
+    .describe('List saved evaluation runs and the gain of the latest course run.'),
   backup: z
     .strictObject({ project })
     .describe(
@@ -134,7 +185,11 @@ const commands = {
 };
 type Command = keyof typeof commands;
 const names = Object.keys(commands) as Command[];
-type Request = { [K in Command]: { name: K; args: z.infer<(typeof commands)[K]> } }[Command];
+export type EvaluationCommand = Extract<
+  Command,
+  'benchmark' | 'save_benchmark' | 'packet' | 'score' | 'judge' | 'results'
+>;
+export type Request = { [K in Command]: { name: K; args: z.infer<(typeof commands)[K]> } }[Command];
 
 export function parseCommand(name: unknown, input: unknown): Request {
   if (typeof name !== 'string' || !Object.hasOwn(commands, name)) throw new Error('Unknown course tool.');

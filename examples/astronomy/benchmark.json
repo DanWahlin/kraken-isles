@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "scope": "Answer without a telescope or calculator. For choice items, reply with the exact text of one option. For the explanation item, answer in one or two plain sentences. For the time item, give a clock time in hours and minutes (for example 7:15 p.m.).",
+  "references": {
+    "skyAbove": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above",
+    "keepingTime": "https://openstax.org/books/astronomy-2e/pages/4-3-keeping-time",
+    "seasons": "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons",
+    "spacePlaceSeasons": "https://spaceplace.nasa.gov/seasons/en/",
+    "moonPhases": "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon",
+    "spacePlacePhases": "https://spaceplace.nasa.gov/moon-phases/en/",
+    "gravity": "https://spaceplace.nasa.gov/what-is-gravity/en/",
+    "tour": "https://openstax.org/books/astronomy-2e/pages/1-6-a-tour-of-the-universe",
+    "lightYear": "https://spaceplace.nasa.gov/light-year/en/"
+  },
+  "items": [
+    {
+      "objective": "horizon",
+      "reference": "skyAbove",
+      "prompt": "You're lying on your back in the middle of a flat, open desert at night. Which statement correctly describes both the horizon and the direction called overhead (sometimes called the zenith)? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "The horizon is the circle all around you where the sky seems to meet the ground; overhead is the point straight up above your head",
+          "The horizon is the highest point of the sky; overhead is the line where the sky meets the ground",
+          "The horizon is only the place where the Sun rises; overhead is wherever the brightest star is",
+          "The horizon is the direction of the North Star; overhead is due south"
+        ],
+        "correct": "The horizon is the circle all around you where the sky seems to meet the ground; overhead is the point straight up above your head"
+      },
+      "method": "The horizon is the boundary all the way around an observer where sky and ground appear to meet (altitude 0°). Overhead (the zenith) is the point directly above the observer (altitude 90°), the same for everyone at that spot regardless of which stars are up. Distractors swap the two, tie them to one object, or confuse them with compass directions."
+    },
+    {
+      "objective": "day",
+      "reference": "keepingTime",
+      "prompt": "A fishing village sits on a coast and never moves, yet every day it has hours of daylight followed by hours of darkness. In one or two sentences, explain why the village gets both day and night.",
+      "answer": {
+        "type": "rubric",
+        "criteria": [
+          {
+            "label": "Earth spins on its axis",
+            "any": [
+              "rotates",
+              "rotation",
+              "rotating",
+              "spins",
+              "spin",
+              "spinning",
+              "turns",
+              "turning",
+              "axis"
+            ]
+          },
+          {
+            "label": "The village is carried to face toward and then away from the Sun",
+            "any": [
+              "faces the sun",
+              "facing the sun",
+              "toward the sun",
+              "towards the sun",
+              "away from the sun",
+              "facing away",
+              "sunlit side",
+              "lit side",
+              "dark side",
+              "shadow side",
+              "night side",
+              "day side"
+            ]
+          }
+        ],
+        "pass": 2,
+        "reject": [
+          "sun orbits the earth",
+          "sun goes around the earth",
+          "sun moves around the earth",
+          "moon blocks",
+          "clouds block",
+          "sun turns off",
+          "sun goes to sleep"
+        ]
+      },
+      "method": "Earth spins on its axis about once every 24 hours. The Sun lights only the half of Earth facing it. As Earth turns, the village is carried onto the sunlit half (day), then around onto the half facing away from the Sun (night). The Sun does not orbit Earth, and nothing blocks the Sun at night."
+    },
+    {
+      "objective": "tilt",
+      "reference": "seasons",
+      "prompt": "Earth moves in two different ways at the same time. Which option correctly matches each motion with about how long it takes to finish once? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Spinning once on its own axis takes about a day; traveling once around the Sun takes about a year",
+          "Spinning once on its own axis takes about a year; traveling once around the Sun takes about a day",
+          "Spinning once on its own axis and traveling once around the Sun both take about a day",
+          "Spinning once on its own axis takes about a month; traveling once around the Sun takes about a day"
+        ],
+        "correct": "Spinning once on its own axis takes about a day; traveling once around the Sun takes about a year"
+      },
+      "method": "Rotation (spin on the axis) takes about 24 hours and causes day and night. Revolution (orbit around the Sun) takes about 365¼ days and, with the axis tilt, causes the seasons. Common errors swap the two or confuse the orbit with the Moon's month."
+    },
+    {
+      "objective": "summer",
+      "reference": "spacePlaceSeasons",
+      "prompt": "Earth's axis is tilted. In December, the southern end of Earth's axis leans toward the Sun. In December, which half of Earth has its summer, with days that are longer than nights? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "The Southern Hemisphere (the half south of the equator)",
+          "The Northern Hemisphere (the half north of the equator)",
+          "Both halves equally, because every place has 12-hour days all year",
+          "Neither half, because summer happens only when Earth is closest to the Sun"
+        ],
+        "correct": "The Southern Hemisphere (the half south of the equator)"
+      },
+      "method": "The hemisphere tilted toward the Sun gets sunlight more directly and spends more of each daily spin in sunlight, so it has summer and long days. In December the south is tilted toward the Sun, so the Southern Hemisphere has summer while the north has winter. Seasons are not caused by Earth's distance from the Sun (Earth is actually closest in early January)."
+    },
+    {
+      "objective": "moonlight",
+      "reference": "moonPhases",
+      "prompt": "On a clear night, a full Moon lights up a dark beach brightly enough to cast shadows. Where does that moonlight come from? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Sunlight that bounces (reflects) off the Moon's surface",
+          "Light the Moon makes itself, the way a fire glows",
+          "City lights from Earth reflecting off the Moon",
+          "Starlight collected by the Moon from distant stars"
+        ],
+        "correct": "Sunlight that bounces (reflects) off the Moon's surface"
+      },
+      "method": "The Moon makes no visible light of its own. We see it because it reflects sunlight; the lit part we see is the part of the Moon facing the Sun. Earth's lights and starlight are far too faint to make moonlight."
+    },
+    {
+      "objective": "phases",
+      "reference": "spacePlacePhases",
+      "prompt": "Starting from a new Moon (when the Moon's lit side faces away from us, so we see almost none of it), which list gives the next phases in the order they happen over about one month? A quarter Moon looks like a half-lit disk. Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "New Moon, first quarter, full Moon, third quarter",
+          "New Moon, full Moon, first quarter, third quarter",
+          "New Moon, third quarter, first quarter, full Moon",
+          "New Moon, first quarter, third quarter, full Moon"
+        ],
+        "correct": "New Moon, first quarter, full Moon, third quarter"
+      },
+      "method": "As the Moon orbits Earth in about 29.5 days, we see more of its sunlit half: new Moon, then first quarter (about a week later, half lit), then full Moon (about two weeks after new), then third (last) quarter (about three weeks after new), then back to new."
+    },
+    {
+      "objective": "gravity",
+      "reference": "gravity",
+      "prompt": "A comet is traveling in a nearly straight line through space. As it passes close to the Sun, its path curves around the Sun instead of continuing straight. What best explains the curve? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "The Sun's gravity pulls the comet toward the Sun while it keeps moving forward, so its path bends",
+          "The comet runs out of push and slows down, so it drifts sideways",
+          "There is no gravity in space, so the comet is steered by the wind from the Sun",
+          "Gravity only pulls on objects touching a surface, so the comet curves because it is spinning"
+        ],
+        "correct": "The Sun's gravity pulls the comet toward the Sun while it keeps moving forward, so its path bends"
+      },
+      "method": "A moving object keeps going in a straight line unless a force acts on it. Gravity pulls the comet sideways toward the Sun while its forward motion continues; combining the two bends the path into a curve. Gravity works across empty space, and objects in space don't need a push to keep moving."
+    },
+    {
+      "objective": "orbits",
+      "reference": "tour",
+      "prompt": "Which list correctly names, in this order: (1) a natural satellite, an object that circles a planet; (2) a planet, an object that circles a star and shines only by reflected light; (3) a star, an object that makes its own light? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "The Moon, Venus, the Sun",
+          "The Sun, the Moon, Venus",
+          "Venus, the Moon, the Sun",
+          "The Moon, the Sun, Venus"
+        ],
+        "correct": "The Moon, Venus, the Sun"
+      },
+      "method": "The Moon orbits Earth, so it is a natural satellite. Venus orbits the Sun and shines by reflected sunlight, so it is a planet (even though it looks like a bright 'star'). The Sun makes its own light by nuclear fusion, so it is a star. Common errors treat the Sun as a planet or Venus as a star."
+    },
+    {
+      "objective": "delay",
+      "reference": "lightYear",
+      "prompt": "A space probe far from Earth sends a radio message. Radio signals travel at the speed of light, and this one takes 42 minutes to reach Earth. The message arrives on Earth at 9:50 p.m. At what clock time did the probe send it? Give the time in hours and minutes, like 7:15 p.m.",
+      "answer": {
+        "type": "text",
+        "accept": ["9:08 p.m.", "9:08 pm", "9:08pm", "9:08 p.m", "9:08", "21:08"]
+      },
+      "method": "The signal left 42 minutes before it arrived: 9:50 p.m. − 42 minutes = 9:08 p.m."
+    },
+    {
+      "objective": "lookback",
+      "reference": "lightYear",
+      "prompt": "Tonight you see two stars. Light from Star A takes 8 years to reach you, and light from Star B takes 600 years. Which statement about the light you see tonight is correct? Reply with the exact text of one option.",
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Star B's light left its star 592 years earlier than Star A's, so you see Star B as it was longer ago",
+          "Star A's light left its star 592 years earlier than Star B's, so you see Star A as it was longer ago",
+          "Star B's light left its star 608 years earlier than Star A's, so you see Star B as it was longer ago",
+          "Both stars' light left tonight, so you see both stars as they are right now"
+        ],
+        "correct": "Star B's light left its star 592 years earlier than Star A's, so you see Star B as it was longer ago"
+      },
+      "method": "Light arriving tonight left Star A 8 years ago and Star B 600 years ago. The difference is 600 − 8 = 592 years, so Star B's light is older and shows Star B as it was 592 years further in the past than Star A. Adding the times (608) or assuming light arrives instantly are the common errors."
+    }
+  ]
+}

@@ -417,7 +417,7 @@ unlock the next. Use this for course edits, not for navigation, the title or the
 
 Journey players use the course's answers. A passing journey shows that the game can be finished,
 not that a beginner can learn the subject. Run the [separate assessment](../adding-a-course.md#evaluate-a-course)
-to compare first attempts with independent problems. Test optional Explorers separately.
+to compare fresh learners before and after the lessons on independent problems. Test optional Explorers separately.
 
 ## 12. Game-side changes (small, debug only)
 

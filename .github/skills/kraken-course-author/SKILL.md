@@ -139,7 +139,21 @@ Use the [Studio guide](../../../docs/adding-a-course.md#create-a-narrated-3d-les
 7. Call `course_export` with the tested project and build name. Return the ZIP path and Studio link.
    For a private editable copy, use `course_backup` only on request. Never distribute the backup.
 
-For a teaching evaluation, follow the [independent assessment procedure](../../../docs/adding-a-course.md#evaluate-a-course).
+## Evaluate learning
+
+Follow the [independent assessment procedure](../../../docs/adding-a-course.md#evaluate-a-course).
 Report authoring, playability and learning evidence separately. Scripted players know the answers.
-Give a fresh learner only the student packet. Review their explanation, including correct answers
-that required outside knowledge. Do not infer human learning from an AI score.
+
+1. Call `course_benchmark` with `project`. Start a fresh writer agent and give it only that result.
+   Never give the writer the lessons or the course's questions. Save its JSON with
+   `course_save_benchmark`. Fix a refusal with the writer, not by editing toward the lessons.
+2. Call `course_packet` with the build `name` and `condition: "baseline"`. Start fresh learner 1
+   with only the returned file. Score its first response with `course_score` and `learner` set
+   to its model name.
+3. Repeat with `condition: "course"` and fresh learner 2 of the same model. Never reuse a learner
+   or show it feedback, another packet or the repository.
+4. If `judge` is not empty, give only that list to a fresh grader and send its verdicts with
+   `course_judge`. Do not judge the answers yourself.
+5. Report the gain, the ceiling warning, and the `regressed` and `notLearned` objectives. Read
+   the explanations in the report. A result at the ceiling shows nothing about teaching: say so.
+   Do not infer human learning from an AI score.
