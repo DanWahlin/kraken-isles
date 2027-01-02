@@ -157,3 +157,11 @@ Report authoring, playability and learning evidence separately. Scripted players
 5. Report the gain, the ceiling warning, and the `regressed` and `notLearned` objectives. Read
    the explanations in the report. A result at the ceiling shows nothing about teaching: say so.
    Do not infer human learning from an AI score.
+
+To improve a course without an agent session, run the
+[improvement loop](../../../docs/adding-a-course.md#improve-a-course-automatically):
+`npm run course:improve -- --project=<key> --studio` (it needs the `AI_COURSE_*` settings). It
+measures with counterfactual, grounded and small-model learners, revises only the real lessons,
+and keeps a revision only if the held-out form B rises by more than the noise. It never changes the
+original. Give the author the `report.html` path. Report the "Room to learn" table, the kept and
+refused edits and each before-and-after change. Ask the author to review the changes before use.
