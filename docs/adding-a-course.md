@@ -73,40 +73,99 @@ Keep three questions separate. Do not combine them into one quality score.
    For a faster check during editing, add `--layer=1` (or `layer: 1` with `journey: true`).
    This run skips the title, moves directly to tasks and travels between unlocked quays.
    It must earn every seal on one save. It does not test walking or sailing.
-3. **Can a learner apply it?** Use an independent set of problems. Give a new learner or
-   agent only the generated student packet. Do not provide the ZIP, repository, benchmark,
-   answer key or earlier attempts. Keep the first response before showing feedback.
+3. **Does the course teach it?** Measure what a fresh learner can do before and after the
+   lessons, on problems that the course author did not write. Each step uses a separate agent,
+   so no agent grades its own work:
 
-From the repository root, with the exported ZIP at `tmp/course.zip`:
+   | Step | Agent | Sees |
+   | --- | --- | --- |
+   | Write the benchmark | A fresh writer | The objectives from `course_benchmark` only |
+   | Baseline | Fresh learner 1 | The baseline packet: the questions, no lessons |
+   | Course | Fresh learner 2, same model | The course packet: lessons and questions |
+   | Judge rubric answers | A fresh grader | The `judge` list from `course_score` only |
+
+   Give a learner only its packet file. Do not give it the repository, the ZIP, the benchmark,
+   another packet or earlier attempts. Score its first response without edits.
+
+##### With the agent tools
+
+With Course Studio running and a saved build:
+
+1. Call `course_benchmark` with `project`. Give the result to a fresh writer agent. It returns
+   `{version, scope, references, items}` with one new problem for each objective.
+2. Call `course_save_benchmark` with `project` and `content`. Studio checks it against the saved
+   lessons and keeps it in the project, outside every build. A second save needs `replace: true`.
+   Keep the same benchmark for comparisons.
+3. Call `course_packet` with `project`, the build `name` and `condition: "baseline"`. Studio writes
+   the packet to a new private folder and returns its path. Give that file to fresh learner 1.
+4. Call `course_score` with `project`, `name`, the learner's JSON as `responses` and `learner` (its
+   model name). Then repeat steps 3 and 4 with `condition: "course"` and fresh learner 2.
+   A course run is compared with the latest baseline of the same learner.
+5. If `judge` in the result is not empty, give only that list to a fresh grader. Send its verdicts
+   with `course_judge` and the `run` ID: `{"2": {"correct": true, "reason": "…"}}`.
+6. Read the `gain` and open the instructor report at `report`. `course_results` lists every run
+   and the latest gain.
+
+##### From the command line
+
+With the exported ZIP at `tmp/course.zip` (or `--topic=<topic.json>` for an unbuilt draft):
 
 ```bash
-npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=examples/trigonometry/benchmark.json > tmp/student.json
-# Save the learner's response as tmp/responses.json, using the format in student.json.
-npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=examples/trigonometry/benchmark.json --responses=tmp/responses.json > tmp/instructor.json
+B=examples/trigonometry/benchmark.json
+npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=$B --baseline > tmp/baseline.json
+npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=$B > tmp/student.json
+# Save each fresh learner's response as tmp/before.json and tmp/after.json.
+npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=$B --responses=tmp/after.json --judge
+npm run --silent course:benchmark -- --zip=tmp/course.zip --benchmark=$B --responses=tmp/after.json --before=tmp/before.json --html > tmp/gain.html
 ```
 
-For a browser report, add `--html` to the second command before `>` and redirect the output
-to `tmp/instructor.html`. Both instructor formats contain solutions. Do not give them to the learner.
+`--judge` prints the rubric answers for a grader. Pass its verdicts with `--judgements=<file>`
+(and `--before-judgements=<file>` for the baseline). Without `--before`, the last command scores
+one run. Without `--html`, it prints JSON. Both instructor formats contain solutions. Do not give
+them to a learner.
+
+##### The benchmark
 
 The [applied trigonometry benchmark](../examples/trigonometry/benchmark.json) covers the eight-island
-introductory route, not a full high school syllabus. It maps each objective to a new problem
-and a related OpenStax section. The questions and scoring rules are local, not an OpenStax exam.
-Each row contains a unique objective ID, reference key, new prompt, expected response and method.
-Keep these independent of the course's own answer key. Keep the same benchmark for comparisons.
-For another subject, create a separate benchmark. Do not include it in the player ZIP.
+introductory route, not a full high school syllabus. The [Night Watch benchmark](../examples/astronomy/benchmark.json)
+was written by a separate agent from the objectives only. Each benchmark maps every objective to
+one new problem and a public reference. The questions and scoring rules are local, not an external exam.
+
+Each item has `objective`, `reference`, `prompt`, `answer` and `method`. The answer type sets the marking:
+
+- `number`: a value, an optional `unit` with `aliases`, and an optional `tolerance`. Without a
+  tolerance, the response must round to the value at its decimal places. Common unit names,
+  thousands separators and scientific notation (`3e8`, `3 × 10^8`) are accepted. A wrong unit fails.
+- `choice`: 2 to 8 options, shown to the learner. The response is the exact option text.
+- `text`: accepted short forms, ignoring case, spacing and the minus sign used.
+- `rubric`: required ideas (`criteria`, each with phrases in `any`), how many to `pass`, and
+  misconception phrases to `reject`. Matching is approximate, so a fresh grader should judge each answer.
+
+Version 1 benchmarks (rows of five strings) still work as exact text answers. Keep the benchmark
+out of the player ZIP and out of `public/`.
 
 The packet includes page text, glossary, instructor lines and Explorer narration. It does not
 simulate the visuals, practice feedback or player navigation. Trials must be numeric or single
-choice without a figure. Use the displayed decimal places and exact choice text. New problems
-use short answers, ignoring case and accepting either minus sign. Missing responses count against
-the total. An incomplete submission, a different assessment ID or an unmapped objective fails the command.
+choice without a figure. Missing responses count against the total. An incomplete submission,
+a different assessment ID or an unmapped objective fails the command.
 
-Review `trialCorrect` and `transferCorrect` separately. Inspect `review` for wrong, missing or
-weakly supported answers. Verify the learner's explanation against the lesson and the independent
-method. `support` is a self-report, not a grade. Repeated measurements are a prompt to investigate,
-not proof of a defect. Check whether an issue is in the lesson, the question or the test packet.
-A model may already know the subject. To measure learning, compare equivalent unseen tasks before
-and after instruction with real beginners, then check retention later.
+##### Read the results
+
+- **Gain:** new problems correct before and after, and the normalized gain (the share of
+  unsolved problems that the course taught). Trials are reported the same way.
+- **Objectives:** `learned` (wrong before, right after), `known` (right both times),
+  `regressed` and `notLearned`. Investigate `regressed` and `notLearned` first.
+- **Ceiling:** if the baseline solves 80% or more, the gain cannot show what the course taught.
+  General-purpose models already know most school subjects. The Night Watch trial scored 10/10
+  before and after. Use a learner or a topic that the model does not know, for example an invented
+  system with consistent rules.
+- **Review:** inspect wrong, missing and weakly supported answers, and rubric marks with no verdict.
+  Verify explanations against the lesson and the method. `support` is a self-report, not a grade.
+  Repeated measurements are a prompt to investigate, not proof of a defect.
+
+An AI learner's gain measures what the packet text teaches that model. It does not measure the
+game, the visuals or a human student. To measure human learning, compare equivalent unseen tasks
+before and after instruction with real beginners, then check retention later.
 
 #### Work in Studio
 

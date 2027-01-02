@@ -21,6 +21,7 @@ import {
 import { parseCommand } from './commands';
 import { candidate, pending, stage } from './changes';
 import { playtest } from './playtest';
+import { evaluation } from './evaluate';
 import { stages, workedReview } from '../../../src/learn/explorer';
 import { plots } from '../../../src/learn/plots';
 
@@ -268,6 +269,13 @@ For seasons, latitude is shared by two opposite hemispheres. Phase in degrees: 0
       );
       return { started: true, project: id };
     }
+    case 'benchmark':
+    case 'save_benchmark':
+    case 'packet':
+    case 'score':
+    case 'judge':
+    case 'results':
+      return evaluation(course, name, args);
     case 'status': {
       const job = host.job(course.id);
       if (!job || job.project !== id) return { running: false, kind: null };

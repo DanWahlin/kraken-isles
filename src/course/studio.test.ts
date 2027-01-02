@@ -138,6 +138,61 @@ describe('Course Studio agent', () => {
     expect(result.review).toContain('measure');
     expect(instructorReport(result)).toContain('Counted the &lt;marks&gt;.');
     expect(() => score({ assessment: 'different-run', responses })).toThrow('different assessment');
+
+    const writer = await callStudio(port, 'benchmark', { project });
+    expect(writer.objectives).toHaveLength(40);
+    expect(writer.saved).toBeNull();
+    expect(JSON.stringify(writer)).not.toContain(draft.lessons[0].sections[0].text.slice(0, 40));
+    await expect(callStudio(port, 'packet', { project, name: build, condition: 'course' })).rejects.toThrow(
+      'Save a benchmark first',
+    );
+    await expect(
+      callStudio(port, 'save_benchmark', { project, content: { ...applied, items: applied.items.slice(1) } }),
+    ).rejects.toThrow('Unmapped');
+    expect(await callStudio(port, 'save_benchmark', { project, content: applied })).toMatchObject({
+      saved: true,
+      items: 40,
+    });
+    await expect(callStudio(port, 'save_benchmark', { project, content: applied })).rejects.toThrow(
+      'replace',
+    );
+    const sent = await callStudio(port, 'packet', { project, name: build, condition: 'baseline' });
+    expect(readdirSync(join(sent.path, '..'))).toEqual(['packet.json']);
+    const before: unknown = JSON.parse(readFileSync(sent.path, 'utf8'));
+    rmSync(join(sent.path, '..'), { recursive: true });
+    expect(before).toMatchObject({ condition: 'baseline', assessment: packet.assessment });
+    expect(before).not.toHaveProperty('lessons');
+    const answer = (id: string, transfer: string) => ({
+      [id]: { trial: '?', transfer, reasoning: 'Counted.', support: 'taught' },
+    });
+    const learner = 'test-model';
+    const baseline = await callStudio(port, 'score', {
+      project,
+      name: build,
+      learner,
+      responses: { assessment: packet.assessment, condition: 'baseline', responses: answer('1', '13') },
+    });
+    expect(baseline).toMatchObject({ condition: 'baseline', gain: null });
+    const course = await callStudio(port, 'score', {
+      project,
+      name: build,
+      learner,
+      responses: { assessment: packet.assessment, condition: 'course', responses: answer('1', '14 cm') },
+    });
+    expect(course.gain.transfer).toMatchObject({ before: 0, after: 1, gain: 1 });
+    expect(course.gain.learned).toEqual(['measure']);
+    expect(readFileSync(course.report, 'utf8')).toContain('LEARNING GAIN');
+    expect(course.judge).toEqual([]);
+    await expect(
+      callStudio(port, 'judge', {
+        project,
+        run: course.run,
+        judgements: { 1: { correct: true, reason: 'Fine.' } },
+      }),
+    ).rejects.toThrow('Only answered rubric items');
+    const saved = await callStudio(port, 'results', { project });
+    expect(saved.runs.map((r: { condition: string }) => r.condition)).toEqual(['baseline', 'course']);
+    expect(saved.gain.learner).toBe(learner);
     await expect(
       callStudio(port, 'playtest', { project, name: build, island: 'anchorage', journey: true }),
     ).rejects.toThrow('full route');
@@ -149,7 +204,7 @@ describe('Course Studio agent', () => {
     task.practice.prompt = 'A new rope of 27 m is at 32°. Estimate the reach.';
     task.trial.prompt = 'A 27 m slide is at 32°. Find its reach. Use cos(32°).';
     expect(assessment(copy, applied).warnings).toContainEqual(expect.stringContaining('27m and 32°'));
-    task.trial.prompt = applied.items[0][2];
+    task.trial.prompt = applied.items[0].prompt;
     expect(() => assessment(copy, applied)).toThrow('Repeated transfer prompt');
     expect(() => assessment(draft, { ...applied, items: applied.items.slice(1) })).toThrow('Unmapped');
   });
