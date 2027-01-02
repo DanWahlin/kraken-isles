@@ -15,6 +15,7 @@
     "playtest": "tsx tools/playtest/run.ts",
     "course:benchmark": "tsx tools/topic/benchmark/cli.ts",
     "course:improve": "tsx tools/topic/improve/cli.ts",
+    "course:visuals": "tsx tools/topic/improve/visual-cli.ts",
     "explore": "node tools/explorer.mjs",
     "explore:report": "node tools/explorer-report.mjs",
     "lint": "eslint .",
