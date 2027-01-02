@@ -165,3 +165,11 @@ measures with counterfactual, grounded and small-model learners, revises only th
 and keeps a revision only if the held-out form B rises by more than the noise. It never changes the
 original. Give the author the `report.html` path. Report the "Room to learn" table, the kept and
 refused edits and each before-and-after change. Ask the author to review the changes before use.
+
+To check the visuals, run the
+[visual review](../../../docs/adding-a-course.md#review-the-visuals):
+`npm run course:visuals -- --project=<key>` (add `--audit-only` to skip the learners). It renders
+every plot, diagram and 3D step, audits them against the text and narration, and compares
+learners with and without the pictures. Report the flagged objectives and the high-severity
+picture problems with their picture IDs. Open each picture to confirm a finding before you change
+the course. If the report marks a ceiling, say that the learner results show little.

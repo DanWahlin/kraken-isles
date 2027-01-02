@@ -224,6 +224,56 @@ added a missing step to the "day" objective and reverted a second round whose ga
 noise. Before the lessons, counterfactual learners solved 77% of form B and small-model learners
 67%; after, both solved 90%. On the real course, learners solved 93% before the lessons.
 
+##### Review the visuals
+
+`npm run course:visuals` checks the plots, measurement diagrams and 3D lessons. It uses the same
+`AI_COURSE_*` settings and the installed Chrome. It needs no server.
+
+```bash
+npm run course:visuals -- --topic=examples/trigonometry/topic.json \
+  --benchmark=examples/trigonometry/benchmark.json
+npm run course:visuals -- --project=<key> --audit-only   # pictures and audit only, no learners
+```
+
+1. **Pictures.** The game's own components render each plot and diagram at its start and after
+   4 and 8 presses of its forward control (fewer if the control stops), plus each step of a 3D
+   lesson. The pictures are in the `visuals` folder.
+2. **Audit.** The author model looks at each lesson's pictures with the page text and the
+   narration. It reports these problems, each with a fix:
+   - `mismatch`: a picture disagrees with the text or the narration.
+   - `unreadable`: a label is too small, cut off or overlapping, or a control is off the screen.
+   - `color-only`: a meaning is shown only by color.
+   - `undefined`: a term or symbol appears before the lesson introduces it.
+   - `misleading`: wrong geometry or scale.
+   - `off-objective`: the picture doesn't show what its page teaches.
+   - `clutter`: too much is shown for a beginner to find what matters.
+
+   For each objective, it also judges whether a beginner needs a visual, whether the teaching
+   page's visual serves it, and which listed model to use if it doesn't.
+3. **Learners.** Fresh learners of each model (`--roles=learner,small`, `--learners=3`) answer the
+   benchmark with no lessons, with the text only, and with the text and pictures. A request can
+   carry 50 pictures, so a learner studies a large course in parts. Each part has all the lesson
+   text, plus the questions and pictures of some lessons. The text-only learners use the same
+   parts. A skipped question is asked once more. If a learner still doesn't answer it, it counts
+   as wrong, and the report shows the share left unanswered.
+
+`report.html` lists the flagged objectives first: "Needs a visual", "Visual doesn't serve it",
+"Pictures lowered scores" and "Still weak with pictures". It then lists each picture problem with
+its picture. If the learners solve 85% or more with no lessons, the report marks a ceiling. In
+that case, rely on the audit.
+
+The trigonometry pilot rendered 119 pictures in about a minute. The whole run used 1.4 million
+tokens in about 6 minutes. Both learner models solved 96% or more with no lessons, so the learner
+results showed little. Two audit runs found 22 and 21 high-severity problems, and the main ones were the same. Examples:
+- The law of sines plot highlights side b and B = 60° while its text says "Match 10 m with 30°".
+- The measurement diagram rescales as the angle changes, so the fixed run seems to shrink.
+- At 1280×720, the 3D lesson's play and step buttons are below the screen on long steps.
+- The unit-circle plot shows sine, cosine and tangent on a page that teaches only degrees and
+  radians.
+
+The audit is a model's judgement. Check each finding against its picture before you change the
+course.
+
 #### Work in Studio
 
 The library shows the duration, completed and reviewed islands, and the latest build. Select **Play**

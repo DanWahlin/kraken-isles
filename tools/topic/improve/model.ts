@@ -61,6 +61,8 @@ export interface Ask {
   schema: Record<string, unknown>;
   maxOutputTokens?: number;
   effort?: 'low' | 'medium' | 'high';
+  /** Pictures sent after the input, each with a caption. `url` is a data URL. */
+  images?: { label: string; url: string }[];
 }
 
 interface Usage {
@@ -139,7 +141,20 @@ export function createModels(
     const body = JSON.stringify({
       model: settings.models[role],
       instructions: request.instructions,
-      input: request.input,
+      input: request.images?.length
+        ? [
+            {
+              role: 'user',
+              content: [
+                { type: 'input_text', text: request.input },
+                ...request.images.flatMap((image) => [
+                  { type: 'input_text', text: image.label },
+                  { type: 'input_image', image_url: image.url, detail: 'high' },
+                ]),
+              ],
+            },
+          ]
+        : request.input,
       max_output_tokens: request.maxOutputTokens ?? 32_000,
       ...(request.effort && { reasoning: { effort: request.effort } }),
       text: { format: { type: 'json_schema', name: request.name, strict: true, schema: request.schema } },
