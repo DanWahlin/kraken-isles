@@ -291,7 +291,8 @@ const lessonSchema = record({
 });
 
 /** A root for a schema that holds page fields: their `$ref`s point into the chapter schema's `$defs`. */
-const pageRoot = (schema: JsonSchema) => ({ ...(schema as object), $defs: chapterSchema.$defs }) as JsonSchema;
+const pageRoot = (schema: JsonSchema) =>
+  ({ ...(schema as object), $defs: chapterSchema.$defs }) as JsonSchema;
 
 function requireShape(schema: JsonSchema, value: unknown, path: string) {
   const error = validate(schema, value, pageRoot(schema))[0];
