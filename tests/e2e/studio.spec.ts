@@ -532,7 +532,7 @@ test('Course Studio: turn an idea into an edited, playable course and reopen its
     await button('Preview').click();
     await expect(page.getByLabel('Lesson page', { exact: true })).toHaveValue('3');
     for (let i = 0; i < 4; i++) await page.getByRole('dialog').getByRole('button', { name: '+15°' }).click();
-    await expect(page.locator('dialog .ci-sight figcaption')).toContainText('tan = undefined');
+    await expect(page.locator('dialog .ci-sight figcaption')).toContainText('tan is undefined');
     await page.keyboard.press('Escape');
     await expect(button('Preview')).toBeFocused();
     await page.locator('.ports button').first().click();
