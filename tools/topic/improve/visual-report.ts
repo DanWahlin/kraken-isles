@@ -1,5 +1,6 @@
 import type { Draft } from '../topic';
 import { CEILING } from './loop';
+import type { Attempt } from './add-visuals';
 import type { Effect, Finding, Need, VisualReview } from './visual-review';
 
 const escape = (text: string) =>
@@ -25,9 +26,39 @@ export function flags(need: Need | undefined, effect: Effect | undefined) {
   return out;
 }
 
+function addedSection(attempts: Attempt[]) {
+  const image = (f: { file: string; id: string; state: string }) =>
+    `<figure><img src="${escape(f.file)}" alt="${escape(f.id)}" loading="lazy"><figcaption>${escape(f.id)} · ${escape(f.state)}</figcaption></figure>`;
+  const items = attempts
+    .map((a) => {
+      const rounds = a.rounds
+        .map(
+          (r, i) =>
+            `<h4>Design ${i + 1}${r.diagram ? ` · ${r.serves ? 'serves the objectives' : "doesn't serve them"}` : ''}</h4>${
+              r.diagram
+                ? `<div class="strip">${r.frames.map(image).join('')}</div><p>${escape(r.reason)}</p>${
+                    r.findings.length
+                      ? `<ul>${r.findings.map((f) => `<li><b>${escape(f.severity)} · ${escape(f.kind)}</b> ${escape(f.picture)}: ${escape(f.detail)} <i>Fix:</i> ${escape(f.fix)}</li>`).join('')}</ul>`
+                      : '<p>No problems found.</p>'
+                  }`
+                : `<p>Not drawn: ${escape(r.invalid ?? '')}</p>`
+            }`,
+        )
+        .join('');
+      return `<section class="added ${a.kept ? 'kept' : 'dropped'}"><h3>${escape(a.island)} page ${a.section + 1}: ${escape(a.title)}</h3><p><b>${escape(a.verdict)}</b></p><ul>${a.reasons.map((r) => `<li>${escape(r)}</li>`).join('')}</ul>${
+        a.before.length
+          ? `<h4>Before</h4><div class="strip">${a.before.map(image).join('')}</div>`
+          : '<h4>Before</h4><p>No visual.</p>'
+      }${rounds}</section>`;
+    })
+    .join('');
+  return `<h2>New diagrams</h2><p>Pages whose objectives need a visual they don't get, or whose plot doesn't serve them. Each design was drawn by the game's own component and checked by a separate audit that saw only the page and the pictures. A design is kept when that audit says it serves the objectives and finds no high problem and no medium mismatch, misleading or undefined problem.</p>${items || '<p>No page needed one.</p>'}`;
+}
+
 export function visualReport(
   draft: Draft,
   review: Omit<VisualReview, 'usage'> & { usage: { total: number } },
+  added: Attempt[] = [],
 ) {
   const { frames, findings, needs, cells, effects, usage, models } = review;
   const goals = new Map(draft.brief.route.flatMap((r) => r.goals.map((g) => [g.id, g.objective])));
@@ -81,6 +112,8 @@ export function visualReport(
   table{border-collapse:collapse;width:100%;background:white;margin:.5rem 0}th,td{border:1px solid #ccdcd9;padding:.35rem .55rem;text-align:left;vertical-align:top}
   .warn{background:#fff3dc;border:1px solid #d7a13b;border-radius:.5rem;padding:.5rem .8rem}tr.flag td:first-child{border-left:6px solid #b3541e}.finding{display:grid;grid-template-columns:minmax(0,22rem) 1fr;gap:1rem;background:white;border:1px solid #ccdcd9;border-left:6px solid #ccdcd9;border-radius:.6rem;padding:.6rem;margin:.6rem 0}
   .finding.high{border-left-color:#b3541e}.finding.medium{border-left-color:#d7a13b}.finding img{width:100%;border-radius:.4rem}
+  .added{background:white;border:1px solid #ccdcd9;border-left:6px solid #b3541e;border-radius:.6rem;padding:.2rem 1rem 1rem;margin:1rem 0}.added.kept{border-left-color:#2f7d5b}
+  .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.6rem}.strip img{width:100%;border-radius:.4rem}.strip figcaption{font-size:.8rem}figure{margin:0}
   @media(max-width:48rem){.finding{grid-template-columns:1fr}}</style>
   <header><small>VISUAL REVIEW · INSTRUCTOR ONLY</small><h1>${escape(draft.brief.title)}</h1>
   <p>${frames.length} pictures from ${new Set(frames.map((f) => `${f.lesson}/${f.section}`)).size} pages. ${findings.length} picture problems. Author ${escape(models.author)}. ${usage.total.toLocaleString('en-US')} tokens.</p></header>
@@ -97,5 +130,6 @@ export function visualReport(
   <h2>Objectives</h2><p>Flagged objectives first. "Need" is the author model's judgement of whether a beginner needs a visual to learn the objective, and whether the visuals on its teaching page serve it. A difference smaller than ${pct(CLEAR)} between the text and the pictures is within the noise.</p>
   <table><tr><th>Page</th><th>Objective</th><th>Visuals</th><th>Need</th><th>No lessons</th><th>Text</th><th>Pictures</th><th>Flags</th><th>Why and suggestion</th></tr>${objectives}</table>
   <h2>Picture problems</h2>${problems || '<p>None found.</p>'}
+  ${added.length ? addedSection(added) : ''}
   <p><small>AI learners read pictures; they don't press buttons, drag or listen. A gain from pictures shows that a picture carries information that the text does not; it doesn't show that students learn from it. Only real students can show that.</small></p>`;
 }

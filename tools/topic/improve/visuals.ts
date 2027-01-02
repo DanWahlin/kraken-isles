@@ -10,13 +10,13 @@ import type { Draft } from '../topic';
 import type { Shown } from './visual-page';
 
 export interface Frame {
-  /** A short ID the learner and the author model see, such as L2.P3.b or L6.P1.S4. */
+  /** A short ID the learner and the author model see, such as L2.P3.b, L4.P2.D3 or L6.P1.S4. */
   id: string;
   island: string;
   lesson: number;
   /** Zero-based section index. */
   section: number;
-  kind: 'plot' | 'figure' | 'explorer';
+  kind: 'plot' | 'figure' | 'diagram' | 'explorer';
   /** What the picture shows, such as "start", "after 3 presses of +5°" or "step 4: Label x". */
   state: string;
   /** Narration for an Explorer step. */
@@ -111,6 +111,25 @@ export async function renderVisuals(draft: Draft, out: string, log: (line: strin
               .screenshot({ path: join(dir, name), type: 'jpeg', quality: 85 });
             frames.push({ ...base, id, kind, state, file: `visuals/${name}` });
           });
+        }
+        if (section.diagram) {
+          await show(page, { diagram: section.diagram });
+          const figure = page.locator('figure.ci-diagram').first();
+          await figure.waitFor();
+          for (const [k, step] of section.diagram.steps.entries()) {
+            if (k) await figure.getByRole('button', { name: 'Next step' }).click();
+            await settle(page);
+            const id = `${prefix}.D${k + 1}`;
+            const name = `${id}.jpg`;
+            await figure.screenshot({ path: join(dir, name), type: 'jpeg', quality: 85 });
+            frames.push({
+              ...base,
+              id,
+              kind: 'diagram',
+              state: `step ${k + 1}: ${step.caption}`,
+              file: `visuals/${name}`,
+            });
+          }
         }
         const explorer = section.explorer;
         if (!explorer) continue;

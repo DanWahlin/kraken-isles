@@ -67,6 +67,8 @@ export async function audit(models: Models, draft: Draft, out: string, frames: F
             cable: 'A narrated 3D right-triangle scene with a measured angle, run, rise and cable',
             seasons: 'A narrated 3D Earth and Sun scene for the seasons, tilt and day length',
           },
+          diagram:
+            'A page-specific step-by-step diagram: points, segments, polygons, angle marks, circles, arcs, curves, axes, dimension lines and text, each step with a caption and its own emphasis',
         },
         lesson: {
           title: lesson.title,
@@ -75,6 +77,7 @@ export async function audit(models: Models, draft: Draft, out: string, frames: F
             title: s.title,
             text: s.text,
             plot: s.plot ? `${s.plot}: ${plots[s.plot]}` : null,
+            diagram: s.diagram?.alt ?? null,
             figure: s.figure?.alt ?? null,
             narration: s.explorer?.steps.map((step) => step.say) ?? null,
             pictures: shown.filter((f) => f.section === p).map((f) => f.id),

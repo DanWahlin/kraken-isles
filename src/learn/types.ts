@@ -143,6 +143,8 @@ export interface Page {
   image?: string;
   figure?: SightFigure;
   plot?: import('./plots').Plot;
+  /** A course's own step-by-step diagram (src/learn/diagram.ts). */
+  diagram?: import('./diagram').Diagram;
   explorer?: import('./explorer').Explorer;
   /** 1-3 plain sentences. `**bold**` marks UI labels. */
   caption: string;
