@@ -148,12 +148,28 @@ function survey(kind: Plot, n: number) {
     x1 = 310 - x0;
   const x = x0 + (scale * (b * b + c * c - a * a)) / (2 * c);
   const y = 132 - (scale * a * b * Math.sin(C * rad)) / c;
-  const highlight = kind === 'survey' ? n : kind === 'sine-rule' ? 1 : included ? 2 : 0;
+  // What each step emphasizes: sides a (BC), b (AC), c (AB) and the angles A, B, C, by index 0–2.
+  const emphasis: { sides: number[]; angles: number[] } =
+    kind === 'survey'
+      ? { sides: [n], angles: [n] }
+      : kind === 'sine-rule'
+        ? n === 0
+          ? { sides: [0], angles: [0] }
+          : { sides: [1], angles: [1] }
+        : included
+          ? { sides: [2], angles: [2] }
+          : [
+              { sides: [2], angles: [0, 1] },
+              { sides: [], angles: [2] },
+              { sides: [0], angles: [0, 2] },
+            ][n];
+  const side = (i: number): [string, number] => (emphasis.sides.includes(i) ? [gold, 4] : [ink, 2]);
+  const angle = (i: number) => (emphasis.angles.includes(i) ? gold : ink);
   const readout =
     kind === 'survey'
       ? ['A faces BC (a)', 'B faces AC (b)', 'C faces AB (c)'][n]
       : included
-        ? `c² = 5² + 7² − 2 × 5 × 7 × cos(${C}°) · c ≈ ${show(c)} m`
+        ? `c² = 5² + 7² − 2 × 5 × 7 × cos(${C}°), so c ≈ ${show(c)} m`
         : kind === 'sine-rule'
           ? [
               'Match 10 m with 30° across from it.',
@@ -163,19 +179,19 @@ function survey(kind: Plot, n: number) {
           : [
               'Start with AB and the two shore angles.',
               'C = 180° − 50° − 70° = 60°',
-              `BC = 100 × sin(50°) ÷ sin(60°) ≈ ${show(a)} m`,
+              `BC = 100 × sin(50°) ÷ sin(60°) ≈ ${a.toFixed(1)} m`,
             ][n];
   const baseline = kind === 'baseline';
   return {
     readout,
     graphic: (
       <>
-        {line(`M${x1} 132L${x} ${y}`, highlight === 0 ? gold : ink, highlight === 0 ? 4 : 2)}
-        {line(`M${x0} 132L${x} ${y}`, highlight === 1 ? gold : ink, highlight === 1 ? 4 : 2)}
-        {line(`M${x0} 132H${x1}`, highlight === 2 ? gold : ink, highlight === 2 ? 4 : 2)}
-        {label(x0 - 24, 135, included ? 'A' : `A ${A}°`, highlight === 0 ? gold : ink)}
-        {label(x1 + 25, 135, included ? 'B' : `B ${B}°`, highlight === 1 ? gold : ink)}
-        {label(x, y - 10, baseline && !n ? 'C ?' : `C ${C}°`, highlight === 2 ? gold : ink)}
+        {line(`M${x1} 132L${x} ${y}`, ...side(0))}
+        {line(`M${x0} 132L${x} ${y}`, ...side(1))}
+        {line(`M${x0} 132H${x1}`, ...side(2))}
+        {label(x0 - 24, 135, included ? 'A' : `A ${A}°`, angle(0))}
+        {label(x1 + 25, 135, included ? 'B' : `B ${B}°`, angle(1))}
+        {label(x, y - 10, baseline && !n ? 'C ?' : `C ${C}°`, angle(2))}
         {label(155, 154, included ? `c ≈ ${show(c)} m` : baseline ? 'c = 100 m' : 'c')}
         {label(
           (x0 + x) / 2 - 22,
@@ -187,7 +203,9 @@ function survey(kind: Plot, n: number) {
           (y + 132) / 2 - 5,
           included || kind === 'sine-rule' ? `${a} m` : baseline && n === 2 ? `${a.toFixed(1)} m` : 'a',
         )}
-        {point([x0, x1, x][highlight], highlight === 2 ? y : 132)}
+        {emphasis.angles.map((i) => (
+          <g key={i}>{point([x0, x1, x][i], i === 2 ? y : 132)}</g>
+        ))}
       </>
     ),
   };
@@ -266,7 +284,7 @@ function draw(kind: Plot, n: number): { graphic: ReactNode; readout: string } {
       const readout = bearing
         ? `Bearing ${n}° clockwise from north · math angle ${degrees}°`
         : ambiguous
-          ? `sin(${degrees}°) = 0.5. With A = 40°, ${degrees + 40}° ${degrees + 40 >= 180 ? 'leaves no room for C.' : 'leaves room for C.'}`
+          ? `B = ${degrees}° gives sin(B) = 0.5. With A = 20°, A + B = ${degrees + 20}°, which ${degrees + 20 >= 180 ? 'leaves no room for C.' : `leaves C = ${160 - degrees}°.`}`
           : arc
             ? `${n} ${n === 1 ? 'radius length' : 'radius lengths'} · ${n} rad ≈ ${show(degrees)}°`
             : `${n}/4 turn = ${degrees}°`;
@@ -333,10 +351,10 @@ function draw(kind: Plot, n: number): { graphic: ReactNode; readout: string } {
             {line('M35 82H275M155 10V154')}
             {line(`M155 82H${x}V34`, water, 3, true)}
             {point(x, 34)}
-            {label(x, 24, `(${n}, 2)`, gold)}
-            {label(169, 102, '0')}
+            {label(x + (n < 0 ? -28 : 28), 39, `(${n}, 2)`, gold)}
+            {label(169, 100, '0')}
             {label(288, 86, 'x')}
-            {label(170, 15, 'y')}
+            {label(166, 22, 'y')}
           </>
         ),
       };

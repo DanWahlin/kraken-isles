@@ -3,6 +3,8 @@ import type { Page } from '../../learn/types';
 import { MathPlot } from './MathPlot';
 
 const fixed = (n: number) => Number(n.toFixed(3));
+/** "= 0.5" when the value is exact to three places, "≈ 0.866" when it was rounded. */
+export const equals = (n: number) => `${Math.abs(fixed(n) - n) < 1e-9 ? '=' : '≈'} ${fixed(n)}`;
 const level = (hour: number) => 3 + 2 * Math.cos((hour * Math.PI) / 6);
 const wave = Array.from({ length: 145 }, (_, i) => `${28 + i * 1.8},${130 - 22 * level(i / 6)}`).join(' ');
 
@@ -27,7 +29,7 @@ function CyclePlot({ plot }: { plot: 'unit-circle' | 'tide' | 'clearance' }) {
   const max = circle ? 360 : 24;
   const step = circle ? 15 : 1;
   const readout = circle
-    ? `${position}° · ${fixed(radians)} rad · cos = ${fixed(x)} · sin = ${fixed(y)} · tan = ${Math.abs(x) < 1e-9 ? 'undefined' : fixed(y / x)}`
+    ? `${position}° ${equals(radians)} rad · cos ${equals(x)} · sin ${equals(y)} · tan ${Math.abs(x) < 1e-9 ? 'is undefined' : equals(y / x)}`
     : clearance
       ? `${position} h · 32 m − ${level(position).toFixed(2)} m = ${(32 - level(position)).toFixed(2)} m above water`
       : `${position} h · ${position * 30}° · Water: ${level(position).toFixed(2)} m`;
@@ -108,7 +110,7 @@ function CyclePlot({ plot }: { plot: 'unit-circle' | 'tide' | 'clearance' }) {
               <text x="232" y="94">
                 {(32 - level(position)).toFixed(2)} m
               </text>
-              <text x="100" y="114">
+              <text x="72" y="114" textAnchor="start">
                 Water · {level(position).toFixed(2)} m
               </text>
               <text x="158" y="160">

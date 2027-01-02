@@ -115,6 +115,8 @@ export async function renderVisuals(draft: Draft, out: string, log: (line: strin
         const explorer = section.explorer;
         if (!explorer) continue;
         log(`Rendering the 3D lesson on ${lesson.island} page ${s + 1}.`);
+        // The last click leaves the pointer over the dialog, and a hover style isn't what a learner sees.
+        await page.mouse.move(0, 0);
         for (const [k, step] of explorer.steps.entries()) {
           await show(page, { explorer, step: k });
           const dialog = page.locator('dialog.cx');
@@ -122,17 +124,23 @@ export async function renderVisuals(draft: Draft, out: string, log: (line: strin
           await page.locator('.cx-loading').waitFor({ state: 'detached', timeout: 30_000 });
           await settle(page);
           await page.waitForTimeout(400);
-          const id = `${prefix}.S${k + 1}`;
-          const name = `${id}.jpg`;
-          await dialog.screenshot({ path: join(dir, name), type: 'jpeg', quality: 80 });
-          frames.push({
-            ...base,
-            id,
-            kind: 'explorer',
-            state: `step ${k + 1}: ${step.title}`,
-            say: step.say,
-            file: `visuals/${name}`,
-          });
+          const shot = async (id: string, state: string) => {
+            const name = `${id}.jpg`;
+            await dialog.screenshot({ path: join(dir, name), type: 'jpeg', quality: 80 });
+            frames.push({ ...base, id, kind: 'explorer', state, say: step.say, file: `visuals/${name}` });
+          };
+          await shot(`${prefix}.S${k + 1}`, `step ${k + 1}: ${step.title}`);
+          // A long step scrolls its text, so the rest of it gets a second picture.
+          const scrolled = await page.evaluate(`(() => {
+            const text = document.querySelector('dialog.cx .cx-scroll');
+            if (!text || text.scrollHeight <= text.clientHeight + 1) return false;
+            text.scrollTop = text.scrollHeight;
+            return true;
+          })()`);
+          if (scrolled) {
+            await settle(page);
+            await shot(`${prefix}.S${k + 1}.end`, `step ${k + 1}: ${step.title}, text scrolled to the end`);
+          }
         }
       }
     if (errors.length) throw new Error(`The visuals page failed: ${errors.join('; ')}`);
